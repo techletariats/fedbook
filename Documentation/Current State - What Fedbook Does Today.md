@@ -56,8 +56,9 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 - **Facts have moved on since 2020.** For example, Derek Chauvin's summary calls him "involved in"
   George Floyd's killing, but he was convicted of murder in 2021. His title also still says
   Police Officer. Outcomes need updating, each with a source, before more profiles are added.
-- **Hosting (checked 2026-12-03):** the Next.js rebuild is on `master`, but Vercel's `fedbook`
-  project hasn't deployed it: its Git connection is to `jadeallencook/fedbook` (the repo moved to
+- **Hosting:** live on Vercel since 2026-12-03 (production deploy from the CLI, `vercel deploy
+  --prod`). `vercel.json` sets the framework to Next.js, overriding the project's old preset.
+  Still to fix (Jade): Vercel's Git link, so pushes deploy again: its Git connection is to `jadeallencook/fedbook` (the repo moved to
   `techletariats/fedbook`), and its framework preset is still Create React App. Reconnect Git, set
   the preset to Next.js with default commands, keep Node 24.x. The old 2022 `dependabot/*`
   branches ask for Node 16 and fail on Vercel. The GitHub Pages copy keeps showing the old app until Pages is turned off.
