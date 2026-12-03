@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- Source for src/app/opengraph-image.jpg (Fedbook's link preview). Re-render from the repo root:
+     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=5000 --screenshot=og/share.png "file://$PWD/og/share.html" && sips -s format jpeg -s formatOptions 86 og/share.png --out src/app/opengraph-image.jpg && rm og/share.png -->
+<meta charset="utf-8" />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=block"
+/>
+<style>
+    * {
+        margin: 0;
+        box-sizing: border-box;
+    }
+    body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #0a0a0a;
+        color: #fafafa;
+        font-family: Geist, system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 64px 72px;
+    }
+    .brand {
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+    h1 {
+        font-size: 76px;
+        line-height: 1.04;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        max-width: 1000px;
+    }
+    .search {
+        margin-top: 36px;
+        display: flex;
+        gap: 16px;
+    }
+    .field {
+        flex: 1;
+        height: 76px;
+        border: 2px solid #8a8a8a;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        padding: 0 28px;
+        font-size: 30px;
+        color: #a1a1a1;
+    }
+    .btn {
+        height: 76px;
+        padding: 0 34px;
+        border-radius: 16px;
+        background: #e5e5e5;
+        color: #171717;
+        font-size: 30px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .foot {
+        display: flex;
+        justify-content: space-between;
+        font-size: 26px;
+        color: #a1a1a1;
+    }
+</style>
+<p class="brand">Fedbook</p>
+<div>
+    <h1>Look up the record of police and government employees</h1>
+    <div class="search">
+        <div class="field">Name, department or keyword</div>
+        <div class="btn">
+            <svg
+                width="30"
+                height="30"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+            >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" /></svg
+            >Search
+        </div>
+    </div>
+</div>
+<p class="foot">
+    <span>An accountability index, with sources for every record</span
+    ><span>fedbook.org</span>
+</p>

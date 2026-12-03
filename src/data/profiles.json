@@ -1,0 +1,3201 @@
+{
+    "profiles": [
+        {
+            "id": "derek-chauvin",
+            "role": "police",
+            "name": "Derek Chauvin",
+            "title": "Police Officer",
+            "department": "Minneapolis Police Department",
+            "departmentUrl": "http://ci.minneapolis.mn.us/police/",
+            "state": "MN",
+            "city": "Minneapolis",
+            "keywords": [
+                "George Floyd",
+                "Police Brutality"
+            ],
+            "details": [],
+            "image": "derek-chauvin.jpg",
+            "events": [],
+            "sources": [
+                {
+                    "url": "https://www.youtube.com/watch?v=vksEJR9EPQ8",
+                    "title": "How George Floyd Was Killed in Police Custody",
+                    "date": "2020-06-01"
+                }
+            ],
+            "summary": {
+                "text": "Derek Michael Chauvin is an American former police officer involved in the killing of George Floyd in Minneapolis, Minnesota on May 25, 2020. During an arrest made by Chauvin and three other officers, he knelt on George Floyd's neck for seven minutes and 46 seconds while Floyd was handcuffed and lying face down on a street.",
+                "url": "https://en.wikipedia.org/wiki/Derek_Chauvin",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "nick-boney",
+            "role": "police",
+            "name": "Nick Boney",
+            "title": "Police Officer",
+            "department": "Gwinnett County Sheriff's Office",
+            "departmentUrl": "http://www.gwinnettcountysheriff.com/",
+            "state": "GA",
+            "city": "Gwinnett County",
+            "keywords": [
+                "Community Service"
+            ],
+            "details": [],
+            "image": "nick-boney.jpg",
+            "events": [],
+            "sources": [
+                {
+                    "url": "https://www.youtube.com/watch?v=FRJAWYJQJfQ",
+                    "title": "Gwinnett Cops Helping Mom Celebrate Daughter’s 1st Birthday",
+                    "date": "2020-03-04"
+                }
+            ]
+        },
+        {
+            "id": "jonathan-mattingly",
+            "role": "police",
+            "name": "Jonathan Mattingly",
+            "title": "Police Officer",
+            "department": "Louisville Metro Police Department",
+            "departmentUrl": "https://www.louisville-police.org",
+            "state": "KY",
+            "city": "Louisville",
+            "keywords": [
+                "Breonna Taylor",
+                "Shooting"
+            ],
+            "details": [],
+            "image": "jonathan-mattingly.jpg",
+            "events": [],
+            "sources": [],
+            "summary": {
+                "text": "Breonna Taylor, a 26-year-old African-American emergency medical technician, was fatally shot by Louisville Metro Police Department officers on March 13, 2020. Three plainclothes LMPD officers executing a no-knock search warrant entered her apartment in Louisville, Kentucky.",
+                "url": "https://en.wikipedia.org/wiki/Death_of_Breonna_Taylor",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "brett-hankinson",
+            "role": "police",
+            "name": "Brett Hankinson",
+            "title": "Police Officer",
+            "department": "Louisville Metro Police Department",
+            "departmentUrl": "https://www.louisville-police.org",
+            "state": "KY",
+            "city": "Louisville",
+            "keywords": [
+                "Breonna Taylor",
+                "Shooting"
+            ],
+            "details": [],
+            "image": "brett-hankinson.jpg",
+            "events": [],
+            "sources": [],
+            "summary": {
+                "text": "Breonna Taylor, a 26-year-old African-American emergency medical technician, was fatally shot by Louisville Metro Police Department officers on March 13, 2020. Three plainclothes LMPD officers executing a no-knock search warrant entered her apartment in Louisville, Kentucky.",
+                "url": "https://en.wikipedia.org/wiki/Death_of_Breonna_Taylor",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "myles-cosgrove",
+            "role": "police",
+            "name": "Myles Cosgrove",
+            "title": "Police Officer",
+            "department": "Louisville Metro Police Department",
+            "departmentUrl": "https://www.louisville-police.org",
+            "state": "KY",
+            "city": "Louisville",
+            "keywords": [
+                "Breonna Taylor",
+                "Shooting"
+            ],
+            "details": [],
+            "image": "myles-cosgrove.jpg",
+            "events": [],
+            "sources": [],
+            "summary": {
+                "text": "Breonna Taylor, a 26-year-old African-American emergency medical technician, was fatally shot by Louisville Metro Police Department officers on March 13, 2020. Three plainclothes LMPD officers executing a no-knock search warrant entered her apartment in Louisville, Kentucky.",
+                "url": "https://en.wikipedia.org/wiki/Death_of_Breonna_Taylor",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "timothy-loehmann",
+            "role": "police",
+            "name": "Timothy Loehmann",
+            "title": "Police Officer",
+            "department": "Cleveland Division of Police",
+            "departmentUrl": "http://city.cleveland.oh.us/CityofCleveland/Home/Government/CityAgencies/PublicSafety/Police",
+            "state": "OH",
+            "city": "Cleveland",
+            "keywords": [
+                "Tamir Rice",
+                "Shooting"
+            ],
+            "details": [],
+            "image": "timothy-loehmann.jpg",
+            "events": [],
+            "sources": [
+                {
+                    "url": "https://www.nytimes.com/2018/10/08/us/timothy-loehmann-tamir-rice-shooting.html",
+                    "title": "Cleveland Officer Who Killed Tamir Rice Is Hired by an Ohio Police Department",
+                    "date": "2018-10-08"
+                },
+                {
+                    "url": "https://www.youtube.com/watch?v=7rfVjh5RtVY",
+                    "title": "Tamir Rice Shooting",
+                    "date": "2015-01-23"
+                }
+            ],
+            "summary": {
+                "text": "On November 22, 2014, Tamir Rice, a 12-year old African-American boy, was killed in Cleveland, Ohio by Timothy Loehmann, a 26-year-old White-American police officer. Rice was carrying a replica toy gun; Loehmann shot him almost immediately after arriving on the scene.",
+                "url": "https://en.wikipedia.org/wiki/Shooting_of_Tamir_Rice",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "daniel-lentz",
+            "role": "police",
+            "name": "Daniel Lentz",
+            "title": "Detective",
+            "department": "Cleveland Division of Police",
+            "departmentUrl": "http://city.cleveland.oh.us/CityofCleveland/Home/Government/CityAgencies/PublicSafety/Police",
+            "state": "OH",
+            "city": "Cleveland",
+            "keywords": [
+                "Assault",
+                "Suspension"
+            ],
+            "details": [],
+            "image": "daniel-lentz.jpg",
+            "events": [],
+            "sources": [
+                {
+                    "url": "https://www.cleveland.com/metro/2019/06/cleveland-police-homicide-detective-arrested-on-felonious-assault-charge.html",
+                    "title": "Cleveland police homicide detective arrested on felonious assault charge",
+                    "date": "2019-06-28"
+                }
+            ],
+            "summary": {
+                "text": "Director of Public Safety, Michael McGrath and Cleveland Police Chief Calvin D. Williams announce that Detective Daniel J. Lentz was charged this morning with Felonious Assault. Detective Lentz, 45, has been suspended without pay pending the adjudication of this case. He was hired by the Division of Police in August 1997 and is currently assigned to the Homicide Unit. All other information or documentation regarding this case will be released through the Cleveland Public Records Center.",
+                "url": "http://city.cleveland.oh.us/06.28.2019PoliceOfficerSuspended",
+                "source": "City of Cleveland"
+            }
+        },
+        {
+            "id": "richard-nelson",
+            "role": "police",
+            "name": "Richard Nelson",
+            "title": "Police Officer",
+            "department": "Las Vegas Metropolitan Police Department",
+            "departmentUrl": "https://www.lvmpd.com/en-us/Pages/default.aspx",
+            "state": "NV",
+            "city": "Las Vegas",
+            "keywords": [
+                "Shooting"
+            ],
+            "details": [],
+            "image": "",
+            "events": [],
+            "sources": [
+                {
+                    "url": "https://www.youtube.com/watch?v=HMlzW6iVrRA",
+                    "title": "Bodycam Shows Police Fatally Shooting Man in Las Vegas Shootout",
+                    "date": "2017-08-07"
+                }
+            ]
+        },
+        {
+            "id": "martin-folczyk",
+            "role": "police",
+            "name": "Martin Folczyk",
+            "title": "Police Officer",
+            "department": "Menomonie Police Department",
+            "departmentUrl": "http://www.menomonie-wi.gov/",
+            "state": "WI",
+            "city": "Menomonie",
+            "keywords": [
+                "Community Service"
+            ],
+            "details": [],
+            "image": "martin-folczyk.jpg",
+            "events": [],
+            "sources": [
+                {
+                    "url": "https://www.youtube.com/watch?v=rYwh2Ogx4RA",
+                    "title": "Dashcam: Police Officer Helps Speeding Student Tie His Tie",
+                    "date": "2016-12-20"
+                }
+            ]
+        },
+        {
+            "id": "tou-thao",
+            "role": "police",
+            "name": "Tou Thao",
+            "title": "Former Police Officer",
+            "department": "Minneapolis Police Department",
+            "departmentUrl": "https://www.minneapolismn.gov/government/departments/police/",
+            "state": "MN",
+            "city": "Minneapolis",
+            "keywords": [
+                "George Floyd",
+                "Civil Rights",
+                "Manslaughter"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2020-05-25",
+                    "type": "incident",
+                    "description": "Thao was one of four officers involved in the arrest of George Floyd, who died after Derek Chauvin knelt on his neck.",
+                    "url": "https://www.justice.gov/opa/pr/three-former-minneapolis-police-officers-convicted-federal-civil-rights-violations-death"
+                },
+                {
+                    "date": "2020-05-26",
+                    "type": "fired",
+                    "description": "Minneapolis Police Chief Medaria Arradondo announced that the four officers involved had been fired.",
+                    "url": "https://www.cbsnews.com/minnesota/news/mpd-chief-arradondo-4-police-officers-fired-following-death-of-george-floyd/"
+                },
+                {
+                    "date": "2022-02-24",
+                    "type": "convicted",
+                    "description": "A federal jury convicted Thao, J. Alexander Kueng and Thomas Lane of willfully violating Floyd's civil rights.",
+                    "url": "https://www.justice.gov/opa/pr/three-former-minneapolis-police-officers-convicted-federal-civil-rights-violations-death"
+                },
+                {
+                    "date": "2022-07-27",
+                    "type": "sentenced",
+                    "description": "A federal judge sentenced Thao to 3 1/2 years in prison on the civil rights conviction.",
+                    "url": "https://www.justice.gov/opa/pr/former-minneapolis-police-officers-tou-thao-and-j-alexander-kueng-sentenced-prison-depriving"
+                },
+                {
+                    "date": "2023-05-02",
+                    "type": "convicted",
+                    "description": "Hennepin County Judge Peter Cahill found Thao guilty of aiding and abetting second-degree manslaughter after a stipulated-evidence bench trial.",
+                    "url": "https://www.mprnews.org/story/2023/05/02/thao-found-guilty-of-aiding-and-abetting-manslaughter-in-the-killing-of-george-floyd"
+                },
+                {
+                    "date": "2023-08-07",
+                    "type": "sentenced",
+                    "description": "Judge Cahill sentenced Thao to 57 months on the state charge, to run concurrently with his federal sentence.",
+                    "url": "https://www.nbcnews.com/news/us-news/former-minneapolis-officer-sentenced-nearly-5-years-state-charge-role-rcna98549"
+                },
+                {
+                    "date": "2024-01-09",
+                    "type": "appeal",
+                    "description": "The U.S. Supreme Court declined to hear Thao's appeal of his federal conviction, which the Eighth Circuit had upheld.",
+                    "url": "https://www.mprnews.org/story/2024/01/09/supreme-court-rejects-appeal-by-exofficer-tou-thao-who-held-back-crowd-as-george-floyd-lay"
+                },
+                {
+                    "date": "2025-11-03",
+                    "type": "released",
+                    "description": "CBS News reported that Thao had been released from federal custody and is on supervised release.",
+                    "url": "https://www.cbsnews.com/minnesota/news/tou-thao-scheduled-prison-release"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.cbsnews.com/minnesota/news/tou-thao-scheduled-prison-release",
+                    "title": "Tou Thao released from prison after serving time for role in George Floyd's killing",
+                    "date": "2025-11-03"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/former-minneapolis-officer-sentenced-nearly-5-years-state-charge-role-rcna98549",
+                    "title": "Former Minneapolis officer sentenced to nearly 5 years on state charge for role in George Floyd's death",
+                    "date": "2023-08-07"
+                },
+                {
+                    "url": "https://www.mprnews.org/story/2023/05/02/thao-found-guilty-of-aiding-and-abetting-manslaughter-in-the-killing-of-george-floyd",
+                    "title": "Thao found guilty of aiding and abetting manslaughter in the killing of George Floyd",
+                    "date": "2023-05-02"
+                },
+                {
+                    "url": "https://www.justice.gov/opa/pr/three-former-minneapolis-police-officers-convicted-federal-civil-rights-violations-death",
+                    "title": "Three Former Minneapolis Police Officers Convicted of Federal Civil Rights Violations for Death of George Floyd",
+                    "date": "2022-02-24"
+                }
+            ],
+            "summary": {
+                "text": "Thao was one of four Minneapolis officers at the May 25, 2020 arrest of George Floyd, during which he held back bystanders; he was fired the next day. A federal jury convicted him in February 2022 of violating Floyd's civil rights (sentenced to 3 1/2 years), and in May 2023 a state judge found him guilty of aiding and abetting second-degree manslaughter (sentenced to 57 months, served concurrently). CBS News reported on November 3, 2025 that he had been released from prison and is on supervised release.",
+                "url": "https://www.cbsnews.com/minnesota/news/tou-thao-scheduled-prison-release",
+                "source": "CBS News Minnesota"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2025-11-03",
+                "url": "https://www.cbsnews.com/minnesota/news/tou-thao-scheduled-prison-release"
+            }
+        },
+        {
+            "id": "j-alexander-kueng",
+            "role": "police",
+            "name": "J. Alexander Kueng",
+            "title": "Former Police Officer",
+            "department": "Minneapolis Police Department",
+            "departmentUrl": "https://www.minneapolismn.gov/government/departments/police/",
+            "state": "MN",
+            "city": "Minneapolis",
+            "keywords": [
+                "George Floyd",
+                "Civil Rights",
+                "Manslaughter"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2020-05-25",
+                    "type": "incident",
+                    "description": "Kueng was one of four officers involved in the arrest of George Floyd, who died after Derek Chauvin knelt on his neck.",
+                    "url": "https://www.justice.gov/opa/pr/three-former-minneapolis-police-officers-convicted-federal-civil-rights-violations-death"
+                },
+                {
+                    "date": "2020-05-26",
+                    "type": "fired",
+                    "description": "Minneapolis Police Chief Medaria Arradondo announced that the four officers involved had been fired.",
+                    "url": "https://www.cbsnews.com/minnesota/news/mpd-chief-arradondo-4-police-officers-fired-following-death-of-george-floyd/"
+                },
+                {
+                    "date": "2022-02-24",
+                    "type": "convicted",
+                    "description": "A federal jury convicted Kueng, Tou Thao and Thomas Lane of willfully violating Floyd's civil rights.",
+                    "url": "https://www.justice.gov/opa/pr/three-former-minneapolis-police-officers-convicted-federal-civil-rights-violations-death"
+                },
+                {
+                    "date": "2022-07-27",
+                    "type": "sentenced",
+                    "description": "A federal judge sentenced Kueng to 3 years in prison on the civil rights conviction.",
+                    "url": "https://www.justice.gov/opa/pr/former-minneapolis-police-officers-tou-thao-and-j-alexander-kueng-sentenced-prison-depriving"
+                },
+                {
+                    "date": "2022-10-24",
+                    "type": "pleaded-guilty",
+                    "description": "Kueng pleaded guilty to a state count of aiding and abetting second-degree manslaughter; a count of aiding and abetting second-degree murder was dropped.",
+                    "url": "https://www.nbcnews.com/news/us-news/former-minneapolis-officer-cop-pleads-guilty-george-floyd-killing-rcna53706"
+                },
+                {
+                    "date": "2022-12-09",
+                    "type": "sentenced",
+                    "description": "Judge Peter Cahill sentenced Kueng to 3 1/2 years on the state charge, to run concurrently with his federal sentence.",
+                    "url": "https://www.nbcnews.com/news/us-news/former-officer-kneeled-george-floyds-back-gets-35-year-prison-term-rcna60948"
+                },
+                {
+                    "date": "2025-01-15",
+                    "type": "released",
+                    "description": "Kueng was released from federal prison and placed on supervised release.",
+                    "url": "https://www.cbsnews.com/minnesota/news/j-alexander-kueng-prison-release-george-floyd"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.cbsnews.com/minnesota/news/j-alexander-kueng-prison-release-george-floyd",
+                    "title": "J. Alexander Kueng, ex-officer who kneeled on George Floyd's back, released from prison",
+                    "date": "2025-01-15"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/former-officer-kneeled-george-floyds-back-gets-35-year-prison-term-rcna60948",
+                    "title": "Former officer who kneeled on George Floyd's back gets 3.5-year prison term",
+                    "date": "2022-12-09"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/former-minneapolis-officer-cop-pleads-guilty-george-floyd-killing-rcna53706",
+                    "title": "Former Minneapolis officer pleads guilty in George Floyd killing",
+                    "date": "2022-10-24"
+                },
+                {
+                    "url": "https://www.justice.gov/opa/pr/former-minneapolis-police-officers-tou-thao-and-j-alexander-kueng-sentenced-prison-depriving",
+                    "title": "Former Minneapolis Police Officers Tou Thao and J. Alexander Kueng Sentenced to Prison for Depriving George Floyd of His Constitutional Rights",
+                    "date": "2022-07-27"
+                }
+            ],
+            "summary": {
+                "text": "Kueng, one of four Minneapolis officers at the May 25, 2020 arrest of George Floyd, knelt on Floyd's back and was fired the next day. A federal jury convicted him in February 2022 of violating Floyd's civil rights (sentenced to 3 years), and he pleaded guilty in October 2022 to a state count of aiding and abetting second-degree manslaughter (sentenced to 3 1/2 years, served concurrently). He was released from federal prison on January 15, 2025.",
+                "url": "https://www.cbsnews.com/minnesota/news/j-alexander-kueng-prison-release-george-floyd",
+                "source": "CBS News Minnesota"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2025-01-15",
+                "url": "https://www.cbsnews.com/minnesota/news/j-alexander-kueng-prison-release-george-floyd"
+            }
+        },
+        {
+            "id": "thomas-lane",
+            "role": "police",
+            "name": "Thomas Lane",
+            "title": "Former Police Officer",
+            "department": "Minneapolis Police Department",
+            "departmentUrl": "https://www.minneapolismn.gov/government/departments/police/",
+            "state": "MN",
+            "city": "Minneapolis",
+            "keywords": [
+                "George Floyd",
+                "Civil Rights",
+                "Manslaughter"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2020-05-25",
+                    "type": "incident",
+                    "description": "Lane was one of four officers involved in the arrest of George Floyd, who died after Derek Chauvin knelt on his neck.",
+                    "url": "https://www.justice.gov/opa/pr/three-former-minneapolis-police-officers-convicted-federal-civil-rights-violations-death"
+                },
+                {
+                    "date": "2020-05-26",
+                    "type": "fired",
+                    "description": "Minneapolis Police Chief Medaria Arradondo announced that the four officers involved had been fired.",
+                    "url": "https://www.cbsnews.com/minnesota/news/mpd-chief-arradondo-4-police-officers-fired-following-death-of-george-floyd/"
+                },
+                {
+                    "date": "2022-02-24",
+                    "type": "convicted",
+                    "description": "A federal jury convicted Lane, Tou Thao and J. Alexander Kueng of willfully violating Floyd's civil rights.",
+                    "url": "https://www.justice.gov/opa/pr/three-former-minneapolis-police-officers-convicted-federal-civil-rights-violations-death"
+                },
+                {
+                    "date": "2022-05-18",
+                    "type": "pleaded-guilty",
+                    "description": "Lane pleaded guilty to a state count of aiding and abetting second-degree manslaughter; a count of aiding and abetting second-degree murder was to be dismissed.",
+                    "url": "https://www.npr.org/2022/05/18/1099729863/george-floyd-minneapolis-police-thomas-lane-guilty-plea"
+                },
+                {
+                    "date": "2022-07-21",
+                    "type": "sentenced",
+                    "description": "A federal judge sentenced Lane to 2 1/2 years in prison on the civil rights conviction.",
+                    "url": "https://www.wbur.org/news/2022/07/21/thomas-lane-sentencing-george-floyd"
+                },
+                {
+                    "date": "2022-09-21",
+                    "type": "sentenced",
+                    "description": "Judge Peter Cahill sentenced Lane to 3 years on the state charge, to run concurrently with his federal sentence.",
+                    "url": "https://www.npr.org/2022/09/21/1124247012/george-floyd-thomas-lane-sentenced-three-years-minneapolis-police"
+                },
+                {
+                    "date": "2024-08-20",
+                    "type": "released",
+                    "description": "Lane was released from custody and placed on supervised release.",
+                    "url": "https://www.cbsnews.com/news/thomas-lane-released-from-prison"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.cbsnews.com/news/thomas-lane-released-from-prison",
+                    "title": "Thomas Lane, ex-Minneapolis officer convicted in George Floyd's murder, released from prison",
+                    "date": "2024-08-20"
+                },
+                {
+                    "url": "https://www.npr.org/2022/09/21/1124247012/george-floyd-thomas-lane-sentenced-three-years-minneapolis-police",
+                    "title": "A former Minneapolis officer is sentenced to 3 years for aiding George Floyd's death",
+                    "date": "2022-09-21"
+                },
+                {
+                    "url": "https://www.npr.org/2022/05/18/1099729863/george-floyd-minneapolis-police-thomas-lane-guilty-plea",
+                    "title": "A former Minneapolis cop pleads guilty to manslaughter in George Floyd killing",
+                    "date": "2022-05-18"
+                },
+                {
+                    "url": "https://www.justice.gov/opa/pr/three-former-minneapolis-police-officers-convicted-federal-civil-rights-violations-death",
+                    "title": "Three Former Minneapolis Police Officers Convicted of Federal Civil Rights Violations for Death of George Floyd",
+                    "date": "2022-02-24"
+                }
+            ],
+            "summary": {
+                "text": "Lane, one of four Minneapolis officers at the May 25, 2020 arrest of George Floyd, held Floyd's legs and was fired the next day. A federal jury convicted him in February 2022 of violating Floyd's civil rights (sentenced to 2 1/2 years), and he pleaded guilty in May 2022 to a state count of aiding and abetting second-degree manslaughter (sentenced to 3 years, served concurrently). He was released from custody on August 20, 2024.",
+                "url": "https://www.cbsnews.com/news/thomas-lane-released-from-prison",
+                "source": "CBS News"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2024-08-20",
+                "url": "https://www.cbsnews.com/news/thomas-lane-released-from-prison"
+            }
+        },
+        {
+            "id": "jeronimo-yanez",
+            "role": "police",
+            "name": "Jeronimo Yanez",
+            "title": "Former Police Officer",
+            "department": "St. Anthony Police Department",
+            "departmentUrl": "https://www.savmn.gov/191/Police-Department",
+            "state": "MN",
+            "city": "St. Anthony",
+            "keywords": [
+                "Philando Castile",
+                "Shooting",
+                "Acquitted"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2016-07-06",
+                    "type": "incident",
+                    "description": "Yanez shot and killed Philando Castile during a traffic stop.",
+                    "url": "https://www.cbsnews.com/news/philando-castile-shooting-jeronimo-yanez-charged-with-manslaughter"
+                },
+                {
+                    "date": "2016-11-16",
+                    "type": "charged",
+                    "description": "Ramsey County Attorney John Choi charged Yanez with second-degree manslaughter and two counts of dangerous discharge of a firearm.",
+                    "url": "https://www.cbsnews.com/news/philando-castile-shooting-jeronimo-yanez-charged-with-manslaughter"
+                },
+                {
+                    "date": "2017-06-16",
+                    "type": "acquitted",
+                    "description": "A jury found Yanez not guilty on all three counts.",
+                    "url": "https://www.aljazeera.com/news/2017/6/16/police-officer-acquitted-of-philando-castile-killing"
+                },
+                {
+                    "date": "2017-07-10",
+                    "type": "resigned",
+                    "description": "The City of St. Anthony announced a voluntary separation agreement ending Yanez's employment.",
+                    "url": "https://www.mprnews.org/story/2017/07/10/jeronimo-yanez-leaves-st-anthony-police-department-castile"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.pbs.org/newshour/nation/minnesota-officer-acquitted-fatal-shooting-philando-castile-receive-buyout",
+                    "title": "Minnesota officer acquitted in fatal shooting of Philando Castile to receive buyout",
+                    "date": "2017-07-11"
+                },
+                {
+                    "url": "https://www.mprnews.org/story/2017/07/10/jeronimo-yanez-leaves-st-anthony-police-department-castile",
+                    "title": "Officer in Castile shooting leaves St. Anthony force",
+                    "date": "2017-07-10"
+                },
+                {
+                    "url": "https://www.aljazeera.com/news/2017/6/16/police-officer-acquitted-of-philando-castile-killing",
+                    "title": "Police officer acquitted of Philando Castile killing",
+                    "date": "2017-06-16"
+                },
+                {
+                    "url": "https://www.cbsnews.com/news/philando-castile-shooting-jeronimo-yanez-charged-with-manslaughter",
+                    "title": "Philando Castile shooting: Jeronimo Yanez charged with manslaughter",
+                    "date": "2016-11-16"
+                }
+            ],
+            "summary": {
+                "text": "Yanez, a St. Anthony police officer, fatally shot Philando Castile during a traffic stop in Falcon Heights, Minnesota, on July 6, 2016, and was charged with second-degree manslaughter and two counts of dangerous discharge of a firearm. A Ramsey County jury acquitted him of all charges on June 16, 2017. He left the department under a voluntary separation agreement the city announced on July 10, 2017.",
+                "url": "https://www.mprnews.org/story/2017/07/10/jeronimo-yanez-leaves-st-anthony-police-department-castile",
+                "source": "MPR News"
+            },
+            "status": {
+                "value": "acquitted",
+                "date": "2017-07-10",
+                "url": "https://www.mprnews.org/story/2017/07/10/jeronimo-yanez-leaves-st-anthony-police-department-castile"
+            }
+        },
+        {
+            "id": "jason-van-dyke",
+            "role": "police",
+            "name": "Jason Van Dyke",
+            "title": "Former Police Officer",
+            "department": "Chicago Police Department",
+            "departmentUrl": "https://www.chicagopolice.org/",
+            "state": "IL",
+            "city": "Chicago",
+            "keywords": [
+                "Laquan McDonald",
+                "Shooting",
+                "Second-Degree Murder"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2014-10-20",
+                    "type": "incident",
+                    "description": "Van Dyke shot and killed Laquan McDonald.",
+                    "url": "https://www.pbs.org/newshour/nation/chicago-cop-charged-with-murder-in-death-of-17-year-old-laquan-mcdonald"
+                },
+                {
+                    "date": "2015-11-24",
+                    "type": "charged",
+                    "description": "Van Dyke was charged with first-degree murder; the city released dashcam video of the shooting hours later under a court order.",
+                    "url": "https://www.pbs.org/newshour/nation/chicago-cop-charged-with-murder-in-death-of-17-year-old-laquan-mcdonald"
+                },
+                {
+                    "date": "2018-10-05",
+                    "type": "convicted",
+                    "description": "A jury convicted Van Dyke of second-degree murder and 16 counts of aggravated battery.",
+                    "url": "https://www.cbsnews.com/chicago/news/jason-van-dyke-gets-six-and-a-half-years-for-laquan-mcdonald-murder"
+                },
+                {
+                    "date": "2019-01-18",
+                    "type": "sentenced",
+                    "description": "Judge Vincent Gaughan sentenced Van Dyke to 81 months in prison.",
+                    "url": "https://www.cbsnews.com/chicago/news/jason-van-dyke-gets-six-and-a-half-years-for-laquan-mcdonald-murder"
+                },
+                {
+                    "date": "2022-02-03",
+                    "type": "released",
+                    "description": "Van Dyke was released from Taylorville Correctional Center on supervised release.",
+                    "url": "https://www.npr.org/2022/02/03/1077574977/jason-van-dyke-chicago-police-released-laquan-mcdonald"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.npr.org/2022/02/03/1077574977/jason-van-dyke-chicago-police-released-laquan-mcdonald",
+                    "title": "The officer who killed Laquan McDonald is free after three years. Activists are angry",
+                    "date": "2022-02-03"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/nation/ex-chicago-officer-convicted-of-murdering-laquan-mcdonald-released-early",
+                    "title": "Ex-Chicago officer convicted of murdering Laquan McDonald released early",
+                    "date": "2022-02-03"
+                },
+                {
+                    "url": "https://www.cbsnews.com/chicago/news/jason-van-dyke-gets-six-and-a-half-years-for-laquan-mcdonald-murder",
+                    "title": "Jason Van Dyke Gets 81 Months For The Murder Of Laquan McDonald",
+                    "date": "2019-01-18"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/nation/chicago-cop-charged-with-murder-in-death-of-17-year-old-laquan-mcdonald",
+                    "title": "Chicago releases graphic video of officer fatally shooting 17-year-old Laquan McDonald",
+                    "date": "2015-11-24"
+                }
+            ],
+            "summary": {
+                "text": "Van Dyke, a Chicago police officer, shot and killed 17-year-old Laquan McDonald on October 20, 2014; he was charged with first-degree murder on November 24, 2015, the day dashcam video of the shooting was released. A jury convicted him on October 5, 2018 of second-degree murder and 16 counts of aggravated battery, and he was sentenced to 81 months. He was released from prison on February 3, 2022, after serving less than half of the sentence.",
+                "url": "https://www.npr.org/2022/02/03/1077574977/jason-van-dyke-chicago-police-released-laquan-mcdonald",
+                "source": "NPR"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2022-02-03",
+                "url": "https://www.npr.org/2022/02/03/1077574977/jason-van-dyke-chicago-police-released-laquan-mcdonald"
+            }
+        },
+        {
+            "id": "kim-potter",
+            "role": "police",
+            "name": "Kimberly Potter",
+            "title": "Former Police Officer",
+            "department": "Brooklyn Center Police Department",
+            "departmentUrl": "https://www.brooklyncentermn.gov/departments/police",
+            "state": "MN",
+            "city": "Brooklyn Center",
+            "keywords": [
+                "Daunte Wright",
+                "Shooting",
+                "Manslaughter"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2021-04-11",
+                    "type": "incident",
+                    "description": "Potter shot and killed Daunte Wright during a traffic stop.",
+                    "url": "https://www.npr.org/2021/12/23/1066012247/kim-potter-trial-daunte-wright"
+                },
+                {
+                    "date": "2021-04-13",
+                    "type": "resigned",
+                    "description": "Potter resigned from the Brooklyn Center Police Department.",
+                    "url": "https://www.npr.org/2021/04/14/987228386/officer-who-shot-daunte-wright-arrested-to-be-charged-with-2nd-degree-manslaught"
+                },
+                {
+                    "date": "2021-04-14",
+                    "type": "charged",
+                    "description": "Prosecutors charged Potter with second-degree manslaughter; a first-degree manslaughter charge was added later.",
+                    "url": "https://www.npr.org/2021/04/14/987228386/officer-who-shot-daunte-wright-arrested-to-be-charged-with-2nd-degree-manslaught"
+                },
+                {
+                    "date": "2021-12-23",
+                    "type": "convicted",
+                    "description": "A Hennepin County jury convicted Potter of first- and second-degree manslaughter.",
+                    "url": "https://www.npr.org/2021/12/23/1066012247/kim-potter-trial-daunte-wright"
+                },
+                {
+                    "date": "2022-02-18",
+                    "type": "sentenced",
+                    "description": "Judge Regina Chu sentenced Potter to two years, 16 months in prison and the rest on supervised release.",
+                    "url": "https://npr.org/2022/02/18/1081597518/kim-potter-daunte-wright-sentencing"
+                },
+                {
+                    "date": "2023-04-24",
+                    "type": "released",
+                    "description": "Potter was released from the Shakopee prison to serve the rest of her sentence on supervised release.",
+                    "url": "https://www.pbs.org/newshour/nation/minnesota-officer-who-killed-daunte-wright-in-2021-released-from-prison"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.pbs.org/newshour/nation/minnesota-officer-who-killed-daunte-wright-in-2021-released-from-prison",
+                    "title": "Minnesota officer who killed Daunte Wright in 2021 released from prison",
+                    "date": "2023-04-24"
+                },
+                {
+                    "url": "https://npr.org/2022/02/18/1081597518/kim-potter-daunte-wright-sentencing",
+                    "title": "Kim Potter, the ex-cop convicted in Daunte Wright's death, is sentenced to 2 years",
+                    "date": "2022-02-18"
+                },
+                {
+                    "url": "https://www.npr.org/2021/12/23/1066012247/kim-potter-trial-daunte-wright",
+                    "title": "Kim Potter is found guilty of manslaughter in the death of Daunte Wright",
+                    "date": "2021-12-23"
+                },
+                {
+                    "url": "https://www.npr.org/2021/04/14/987228386/officer-who-shot-daunte-wright-arrested-to-be-charged-with-2nd-degree-manslaught",
+                    "title": "Officer Who Shot Daunte Wright Charged With 2nd-Degree Manslaughter",
+                    "date": "2021-04-14"
+                }
+            ],
+            "summary": {
+                "text": "Potter, a Brooklyn Center police officer, fatally shot Daunte Wright during a traffic stop on April 11, 2021; she said she confused her handgun with her Taser. She resigned on April 13, 2021, and a jury convicted her of first- and second-degree manslaughter on December 23, 2021. She was sentenced to two years and was released from prison on April 24, 2023, to serve the remainder on supervised release.",
+                "url": "https://www.pbs.org/newshour/nation/minnesota-officer-who-killed-daunte-wright-in-2021-released-from-prison",
+                "source": "PBS NewsHour (AP)"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2023-04-24",
+                "url": "https://www.pbs.org/newshour/nation/minnesota-officer-who-killed-daunte-wright-in-2021-released-from-prison"
+            }
+        },
+        {
+            "id": "christopher-schurr",
+            "role": "police",
+            "name": "Christopher Schurr",
+            "title": "Former Police Officer",
+            "department": "Grand Rapids Police Department",
+            "departmentUrl": "https://www.grandrapidsmi.gov/departments/police-department/",
+            "state": "MI",
+            "city": "Grand Rapids",
+            "keywords": [
+                "Patrick Lyoya",
+                "Shooting",
+                "Mistrial"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2022-04-04",
+                    "type": "incident",
+                    "description": "Schurr shot and killed Patrick Lyoya during a traffic stop.",
+                    "url": "https://www.npr.org/2022/06/09/1103989565/a-michigan-police-officer-is-charged-with-murder-in-patrick-lyoya-shooting"
+                },
+                {
+                    "date": "2022-06-09",
+                    "type": "charged",
+                    "description": "Kent County Prosecutor Chris Becker charged Schurr with second-degree murder.",
+                    "url": "https://www.npr.org/2022/06/09/1103989565/a-michigan-police-officer-is-charged-with-murder-in-patrick-lyoya-shooting"
+                },
+                {
+                    "date": "2022-06-10",
+                    "type": "fired",
+                    "description": "The City of Grand Rapids fired Schurr, effective this date, after he waived his right to a discharge hearing.",
+                    "url": "https://www.michiganpublic.org/criminal-justice-legal-system/2022-06-15/city-of-grand-rapids-fires-officer-who-killed-patrick-lyoya"
+                },
+                {
+                    "date": "2025-05-08",
+                    "type": "mistrial",
+                    "description": "A judge declared a mistrial after the jury deadlocked.",
+                    "url": "https://www.nbcnews.com/news/us-news/mistrial-declared-police-officer-death-patrick-lyoya-rcna204869"
+                },
+                {
+                    "date": "2025-05-22",
+                    "type": "charges-dropped",
+                    "description": "The Kent County prosecutor announced he would not retry Schurr and dropped the murder charge.",
+                    "url": "https://www.michiganpublic.org/criminal-justice-legal-system/2025-05-22/former-grpd-officer-will-not-face-retrial-for-killing-patrick-lyoya"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.michiganpublic.org/criminal-justice-legal-system/2025-05-22/former-grpd-officer-will-not-face-retrial-for-killing-patrick-lyoya",
+                    "title": "Former GRPD officer will not face retrial for killing Patrick Lyoya",
+                    "date": "2025-05-22"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/mistrial-declared-police-officer-death-patrick-lyoya-rcna204869",
+                    "title": "Mistrial declared for former Michigan police officer in death of Patrick Lyoya, Black man shot in traffic stop",
+                    "date": "2025-05-08"
+                },
+                {
+                    "url": "https://www.michiganpublic.org/criminal-justice-legal-system/2022-06-15/city-of-grand-rapids-fires-officer-who-killed-patrick-lyoya",
+                    "title": "City of Grand Rapids fires officer who killed Patrick Lyoya",
+                    "date": "2022-06-15"
+                },
+                {
+                    "url": "https://www.npr.org/2022/06/09/1103989565/a-michigan-police-officer-is-charged-with-murder-in-patrick-lyoya-shooting",
+                    "title": "A Michigan police officer is charged with murder in Patrick Lyoya shooting",
+                    "date": "2022-06-09"
+                }
+            ],
+            "summary": {
+                "text": "Schurr, a Grand Rapids police officer, fatally shot Patrick Lyoya in the back of the head after a struggle during a traffic stop on April 4, 2022. He was charged with second-degree murder and fired effective June 10, 2022. His trial ended in a mistrial after the jury deadlocked on May 8, 2025, and on May 22, 2025 the Kent County prosecutor announced he would not retry Schurr and dropped the charge.",
+                "url": "https://www.michiganpublic.org/criminal-justice-legal-system/2025-05-22/former-grpd-officer-will-not-face-retrial-for-killing-patrick-lyoya",
+                "source": "Michigan Public"
+            },
+            "status": {
+                "value": "fired",
+                "date": "2025-05-22",
+                "url": "https://www.michiganpublic.org/criminal-justice-legal-system/2025-05-22/former-grpd-officer-will-not-face-retrial-for-killing-patrick-lyoya"
+            }
+        },
+        {
+            "id": "rusten-sheskey",
+            "role": "police",
+            "name": "Rusten Sheskey",
+            "title": "Police Officer",
+            "department": "Kenosha Police Department",
+            "departmentUrl": "https://www.kenosha.org/departments/police",
+            "state": "WI",
+            "city": "Kenosha",
+            "keywords": [
+                "Jacob Blake",
+                "Shooting",
+                "No Charges"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2020-08-23",
+                    "type": "incident",
+                    "description": "Sheskey shot Jacob Blake in the back during a call in Kenosha.",
+                    "url": "https://www.npr.org/2021/01/05/953527533/national-guard-mobilized-as-kenosha-braces-for-charging-decision-in-jacob-blake"
+                },
+                {
+                    "date": "2021-01-05",
+                    "type": "cleared",
+                    "description": "Kenosha County District Attorney Michael Graveley announced he would not file charges against Sheskey or the other officers present.",
+                    "url": "https://www.npr.org/2021/01/05/953527533/national-guard-mobilized-as-kenosha-braces-for-charging-decision-in-jacob-blake"
+                },
+                {
+                    "date": "2021-04-13",
+                    "type": "cleared",
+                    "description": "The Kenosha police chief said Sheskey had returned from administrative leave on March 31, was found to have acted within policy and would not be disciplined.",
+                    "url": "https://www.npr.org/2021/04/13/986971743/rusten-sheskey-kenosha-officer-who-shot-jacob-blake-will-not-face-discipline"
+                },
+                {
+                    "date": "2021-10-08",
+                    "type": "cleared",
+                    "description": "The U.S. Justice Department said it would not bring federal civil rights charges, citing insufficient evidence of a willful violation.",
+                    "url": "https://www.pbs.org/newshour/nation/federal-prosecutors-wont-seek-charges-against-cop-in-jacob-blake-shooting"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.wpr.org/justice/blake-drops-civil-rights-lawsuit-against-kenosha-officer",
+                    "title": "Blake drops civil rights lawsuit against Kenosha officer",
+                    "date": "2022-05-09"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/nation/federal-prosecutors-wont-seek-charges-against-cop-in-jacob-blake-shooting",
+                    "title": "Federal prosecutors won't seek charges against cop in Jacob Blake shooting",
+                    "date": "2021-10-08"
+                },
+                {
+                    "url": "https://www.npr.org/2021/04/13/986971743/rusten-sheskey-kenosha-officer-who-shot-jacob-blake-will-not-face-discipline",
+                    "title": "Rusten Sheskey, Kenosha Officer Who Shot Jacob Blake, Will Not Face Discipline",
+                    "date": "2021-04-13"
+                },
+                {
+                    "url": "https://www.npr.org/2021/01/05/953527533/national-guard-mobilized-as-kenosha-braces-for-charging-decision-in-jacob-blake",
+                    "title": "Prosecutor Announces No Charges Will Be Filed Against Officer Who Shot Jacob Blake",
+                    "date": "2021-01-05"
+                }
+            ],
+            "summary": {
+                "text": "Sheskey, a Kenosha police officer, shot Jacob Blake in the back on August 23, 2020, leaving him paralyzed and setting off protests in Kenosha. The Kenosha County district attorney declined to charge him in January 2021, the department said he acted within policy and returned him to duty without discipline, and the U.S. Justice Department declined federal charges in October 2021. Blake voluntarily dismissed his civil lawsuit against Sheskey in May 2022; Sheskey's attorney said there was no settlement.",
+                "url": "https://www.pbs.org/newshour/nation/federal-prosecutors-wont-seek-charges-against-cop-in-jacob-blake-shooting",
+                "source": "PBS NewsHour (AP)"
+            },
+            "status": {
+                "value": "active",
+                "date": "2021-04-13",
+                "url": "https://www.npr.org/2021/04/13/986971743/rusten-sheskey-kenosha-officer-who-shot-jacob-blake-will-not-face-discipline"
+            }
+        },
+        {
+            "id": "daniel-pantaleo",
+            "role": "police",
+            "name": "Daniel Pantaleo",
+            "title": "Former Police Officer",
+            "department": "New York City Police Department",
+            "departmentUrl": "https://www.nyc.gov/site/nypd/index.page",
+            "state": "NY",
+            "city": "New York",
+            "keywords": [
+                "Eric Garner",
+                "Chokehold",
+                "Staten Island"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2014-12-03",
+                    "type": "cleared",
+                    "description": "A Staten Island grand jury declined to indict Pantaleo in Eric Garner's death.",
+                    "url": "https://www.npr.org/2014/12/03/368282841/grand-jury-declines-to-indict-police-officer-in-chokehold-case"
+                },
+                {
+                    "date": "2019-08-19",
+                    "type": "fired",
+                    "description": "Commissioner James O'Neill fired Pantaleo after a departmental judge recommended termination for using a prohibited chokehold.",
+                    "url": "https://www.cnbc.com/2019/08/19/nypd-fires-officer-involved-in-eric-garners-2014-death.html"
+                },
+                {
+                    "date": "2021-03-25",
+                    "type": "appeal",
+                    "description": "A state appellate court ruled against Pantaleo's lawsuit seeking reinstatement, upholding his firing.",
+                    "url": "https://abc7ny.com/amp/daniel-pantaleo-eric-garner-chokehold-officer/10448137/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.cbsnews.com/newyork/news/eric-garner-daniel-pantaleo-appeal",
+                    "title": "Appeals Court Upholds NYPD's Firing Of Daniel Pantaleo In Eric Garner's Death",
+                    "date": "2021-03-26"
+                },
+                {
+                    "url": "https://abc7ny.com/amp/daniel-pantaleo-eric-garner-chokehold-officer/10448137/",
+                    "title": "Daniel Pantaleo, officer fired in Eric Garner's death, loses lawsuit to get job back",
+                    "date": "2021-03-25"
+                },
+                {
+                    "url": "https://www.cnbc.com/2019/08/19/nypd-fires-officer-involved-in-eric-garners-2014-death.html",
+                    "title": "NYPD fires Daniel Pantaleo, officer involved in Eric Garner's death",
+                    "date": "2019-08-19"
+                },
+                {
+                    "url": "https://www.npr.org/2014/12/03/368282841/grand-jury-declines-to-indict-police-officer-in-chokehold-case",
+                    "title": "Grand Jury Declines To Indict Police Officer In Chokehold Case",
+                    "date": "2014-12-03"
+                }
+            ],
+            "summary": {
+                "text": "Pantaleo placed Eric Garner in a chokehold during an arrest on Staten Island in July 2014; Garner died. A Staten Island grand jury declined to indict him in December 2014. NYPD Commissioner James O'Neill fired him in August 2019 after a departmental trial, and a state appeals court upheld the firing in March 2021.",
+                "url": "https://www.cbsnews.com/newyork/news/eric-garner-daniel-pantaleo-appeal",
+                "source": "CBS New York"
+            },
+            "status": {
+                "value": "fired",
+                "date": "2021-03-25",
+                "url": "https://abc7ny.com/amp/daniel-pantaleo-eric-garner-chokehold-officer/10448137/"
+            }
+        },
+        {
+            "id": "peter-liang",
+            "role": "police",
+            "name": "Peter Liang",
+            "title": "Former Police Officer",
+            "department": "New York City Police Department",
+            "departmentUrl": "https://www.nyc.gov/site/nypd/index.page",
+            "state": "NY",
+            "city": "New York",
+            "keywords": [
+                "Akai Gurley",
+                "Shooting",
+                "Stairwell"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2014-11-20",
+                    "type": "incident",
+                    "description": "Liang fired his weapon in a dark stairwell at the Pink Houses in East New York, and the bullet killed Akai Gurley.",
+                    "url": "https://www.cbsnews.com/newyork/news/nypd-officer-peter-liang-akai-gurley-deliberations"
+                },
+                {
+                    "date": "2016-02-11",
+                    "type": "convicted",
+                    "description": "A jury convicted Liang of manslaughter and official misconduct.",
+                    "url": "https://www.cbsnews.com/newyork/news/nypd-officer-peter-liang-akai-gurley-deliberations"
+                },
+                {
+                    "date": "2016-02-11",
+                    "type": "fired",
+                    "description": "Liang was automatically terminated from the NYPD upon his felony conviction.",
+                    "url": "https://www.cbsnews.com/newyork/news/nypd-officer-peter-liang-akai-gurley-deliberations"
+                },
+                {
+                    "date": "2016-04-19",
+                    "type": "sentenced",
+                    "description": "The judge reduced the conviction to criminally negligent homicide and sentenced Liang to five years' probation and 800 hours of community service.",
+                    "url": "https://www.npr.org/sections/thetwo-way/2016/04/19/474846986/former-nypd-officer-peter-liang-gets-house-arrest-probation-for-fatal-shooting"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.npr.org/sections/thetwo-way/2016/04/19/474846986/former-nypd-officer-peter-liang-gets-house-arrest-probation-for-fatal-shooting",
+                    "title": "Former NYPD Officer Peter Liang Gets Probation For Fatal Shooting",
+                    "date": "2016-04-19"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/asian-america/peter-liang-won-t-see-jail-time-manslaughter-charge-reduced-n558326",
+                    "title": "Peter Liang Won't See Jail Time as Manslaughter Charge Reduced",
+                    "date": "2016-04-19"
+                },
+                {
+                    "url": "https://www.cbsnews.com/newyork/news/nypd-officer-peter-liang-akai-gurley-deliberations",
+                    "title": "Peter Liang Terminated From NYPD Following Manslaughter Conviction In Death Of Akai Gurley",
+                    "date": "2016-02-11"
+                }
+            ],
+            "summary": {
+                "text": "Liang fired his gun in a darkened stairwell of the Louis H. Pink Houses in Brooklyn in November 2014, fatally wounding Akai Gurley. A jury convicted him of manslaughter and official misconduct in February 2016, and he was automatically terminated from the NYPD. In April 2016 the judge reduced the conviction to criminally negligent homicide and sentenced him to five years' probation and 800 hours of community service, with no jail time.",
+                "url": "https://www.npr.org/sections/thetwo-way/2016/04/19/474846986/former-nypd-officer-peter-liang-gets-house-arrest-probation-for-fatal-shooting",
+                "source": "NPR"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2016-04-19",
+                "url": "https://www.npr.org/sections/thetwo-way/2016/04/19/474846986/former-nypd-officer-peter-liang-gets-house-arrest-probation-for-fatal-shooting"
+            }
+        },
+        {
+            "id": "richard-haste",
+            "role": "police",
+            "name": "Richard Haste",
+            "title": "Former Police Officer",
+            "department": "New York City Police Department",
+            "departmentUrl": "https://www.nyc.gov/site/nypd/index.page",
+            "state": "NY",
+            "city": "New York",
+            "keywords": [
+                "Ramarley Graham",
+                "Shooting",
+                "Bronx"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2012-06-13",
+                    "type": "charged",
+                    "description": "Haste surrendered and pleaded not guilty to first- and second-degree manslaughter charges in Graham's death.",
+                    "url": "https://cbsnews.com/newyork/news/nypd-officer-expected-to-surrender-in-shooting-of-ramarley-graham"
+                },
+                {
+                    "date": "2013-05-15",
+                    "type": "charges-dropped",
+                    "description": "A Bronx judge dismissed the manslaughter indictment on procedural grounds because of flawed grand jury instructions.",
+                    "url": "https://www.dnainfo.com/new-york/20130515/concourse-village/judge-tosses-indictment-of-nypd-officer-who-killed-unarmed-ramarley-graham"
+                },
+                {
+                    "date": "2017-03-27",
+                    "type": "resigned",
+                    "description": "Haste's resignation was reported, after a departmental trial judge found him guilty and recommended termination.",
+                    "url": "https://abc7ny.com/news/nypd-officer-who-fatally-shot-ramarley-graham-resigns/1819784/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://abc7ny.com/news/nypd-officer-who-fatally-shot-ramarley-graham-resigns/1819784/",
+                    "title": "Richard Haste, NYPD officer in Ramarley Graham shooting, resigns",
+                    "date": "2017-03-27"
+                },
+                {
+                    "url": "https://wnyc.org/story/ramarley-grahams-killer-quits-nypd-he-can-be-fired/",
+                    "title": "Ramarley Graham's Killer Quits NYPD Before He Can Be Fired",
+                    "date": "2017-03-27"
+                },
+                {
+                    "url": "https://www.dnainfo.com/new-york/20130515/concourse-village/judge-tosses-indictment-of-nypd-officer-who-killed-unarmed-ramarley-graham",
+                    "title": "Judge Tosses Indictment of NYPD Officer Who Killed Unarmed Ramarley Graham",
+                    "date": "2013-05-15"
+                },
+                {
+                    "url": "https://cbsnews.com/newyork/news/nypd-officer-expected-to-surrender-in-shooting-of-ramarley-graham",
+                    "title": "NYPD Officer Pleads Not Guilty To Manslaughter In Shooting Of Ramarley Graham",
+                    "date": "2012-06-13"
+                }
+            ],
+            "summary": {
+                "text": "Haste shot and killed 18-year-old Ramarley Graham, who was unarmed, inside Graham's Bronx home in February 2012. A manslaughter indictment was dismissed in May 2013 over flawed grand jury instructions, a second grand jury declined to re-indict, and federal prosecutors declined to bring charges. In March 2017 an NYPD trial judge found him guilty of departmental charges and recommended termination; Haste resigned before he could be fired.",
+                "url": "https://abc7ny.com/news/nypd-officer-who-fatally-shot-ramarley-graham-resigns/1819784/",
+                "source": "ABC7 New York"
+            },
+            "status": {
+                "value": "resigned",
+                "date": "2017-03-27",
+                "url": "https://wnyc.org/story/ramarley-grahams-killer-quits-nypd-he-can-be-fired/"
+            }
+        },
+        {
+            "id": "hugh-barry",
+            "role": "police",
+            "name": "Hugh Barry",
+            "title": "Former Sergeant",
+            "department": "New York City Police Department",
+            "departmentUrl": "https://www.nyc.gov/site/nypd/index.page",
+            "state": "NY",
+            "city": "New York",
+            "keywords": [
+                "Deborah Danner",
+                "Shooting",
+                "Mental Illness"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2017-05-31",
+                    "type": "indicted",
+                    "description": "Barry surrendered and was arraigned on an indictment charging second-degree murder and manslaughter in Danner's death.",
+                    "url": "https://abc7ny.com/shooting-bronx-deborah-danner-nypd/2058854/"
+                },
+                {
+                    "date": "2018-02-15",
+                    "type": "acquitted",
+                    "description": "A Bronx judge acquitted Barry of murder, manslaughter and criminally negligent homicide after a bench trial.",
+                    "url": "https://abc7ny.com/post/sergeant-who-shot-mentally-ill-woman-found-not-guilty/3087715/"
+                },
+                {
+                    "date": "2023-09-22",
+                    "type": "resigned",
+                    "description": "Commissioner Edward Caban modified a recommended termination to a forced resignation, with a 30-day unpaid suspension followed by separation from the NYPD.",
+                    "url": "https://www.yahoo.com/news/nypd-force-resignation-sergeant-fatally-003200376.html"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://reason.com/2024/05/28/the-nypd-took-7-years-to-fire-this-cop-then-the-union-hired-him/",
+                    "title": "The NYPD Took 7 Years To Fire This Cop. Then the Union Hired Him.",
+                    "date": "2024-05-28"
+                },
+                {
+                    "url": "https://www.yahoo.com/news/nypd-force-resignation-sergeant-fatally-003200376.html",
+                    "title": "NYPD to force resignation of sergeant who fatally shot Deborah Danner in Bronx bat incident",
+                    "date": "2023-09-22"
+                },
+                {
+                    "url": "https://abc7ny.com/post/sergeant-who-shot-mentally-ill-woman-found-not-guilty/3087715/",
+                    "title": "NYPD Sergeant who shot mentally ill woman found not guilty",
+                    "date": "2018-02-15"
+                },
+                {
+                    "url": "https://abc7ny.com/shooting-bronx-deborah-danner-nypd/2058854/",
+                    "title": "NYPD sergeant indicted in fatal shooting of woman in the Bronx",
+                    "date": "2017-06-01"
+                }
+            ],
+            "summary": {
+                "text": "Sgt. Barry shot and killed Deborah Danner, a 66-year-old woman with mental illness who was holding a baseball bat, in her Bronx apartment in October 2016. He was indicted on murder and manslaughter charges and was acquitted of all charges by a Bronx judge in a February 2018 bench trial. In September 2023 an NYPD trials commissioner recommended termination; Commissioner Edward Caban modified that to a forced resignation.",
+                "url": "https://www.yahoo.com/news/nypd-force-resignation-sergeant-fatally-003200376.html",
+                "source": "New York Daily News"
+            },
+            "status": {
+                "value": "resigned",
+                "date": "2023-09-22",
+                "url": "https://www.yahoo.com/news/nypd-force-resignation-sergeant-fatally-003200376.html"
+            }
+        },
+        {
+            "id": "christopher-baldner",
+            "role": "police",
+            "name": "Christopher Baldner",
+            "title": "Former Trooper",
+            "department": "New York State Police",
+            "departmentUrl": "https://troopers.ny.gov/",
+            "state": "NY",
+            "city": "Ulster County",
+            "keywords": [
+                "Monica Goods",
+                "Vehicle Pursuit",
+                "Manslaughter"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2020-12-22",
+                    "type": "incident",
+                    "description": "After a traffic stop, Baldner rammed the Goods family's SUV twice; it crashed and 11-year-old Monica Goods was killed.",
+                    "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-announces-former-new-york-state-trooper-sentenced"
+                },
+                {
+                    "date": "2021-10-27",
+                    "type": "indicted",
+                    "description": "The Attorney General announced Baldner's indictment on second-degree murder, second-degree manslaughter and reckless endangerment charges.",
+                    "url": "https://ag.ny.gov/press-release/2021/attorney-general-james-announces-indictment-new-york-state-trooper-murder-charge"
+                },
+                {
+                    "date": "2026-03-13",
+                    "type": "convicted",
+                    "description": "An Ulster County jury found Baldner guilty of second-degree manslaughter.",
+                    "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-announces-former-new-york-state-trooper-sentenced"
+                },
+                {
+                    "date": "2026-06-02",
+                    "type": "sentenced",
+                    "description": "Baldner was sentenced to 2½ to 7½ years in prison and taken into custody.",
+                    "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-announces-former-new-york-state-trooper-sentenced"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-announces-former-new-york-state-trooper-sentenced",
+                    "title": "Attorney General James Announces Former New York State Trooper Sentenced for Manslaughter",
+                    "date": "2026-06-02"
+                },
+                {
+                    "url": "https://wtop.com/news/2026/06/ex-ny-trooper-sentenced-to-at-least-2%c2%bd-years-in-prison-in-chase-that-killed-11-year-old-girl/",
+                    "title": "Ex-NY trooper sentenced to at least 2½ years in prison in chase that killed 11-year-old girl",
+                    "date": "2026-06-02"
+                },
+                {
+                    "url": "https://www.cbsnews.com/newyork/news/christopher-baldner-monica-goods-killing/",
+                    "title": "Former New York state trooper gets up to 7-and-a-half years in prison in 11-year-old's death",
+                    "date": "2026-06-02"
+                },
+                {
+                    "url": "https://ag.ny.gov/press-release/2021/attorney-general-james-announces-indictment-new-york-state-trooper-murder-charge",
+                    "title": "Attorney General James Announces Indictment of New York State Trooper on Murder Charge",
+                    "date": "2021-10-27"
+                }
+            ],
+            "summary": {
+                "text": "During a December 2020 traffic stop on the New York State Thruway in Ulster County, Baldner pursued an SUV and rammed it twice; it flipped and 11-year-old Monica Goods was killed. Indicted by the state Attorney General's office, he was acquitted of murder and reckless endangerment at an earlier trial and convicted of second-degree manslaughter in March 2026. He was sentenced on June 2, 2026, to 2½ to 7½ years in prison; his lawyer said he plans to appeal.",
+                "url": "https://wtop.com/news/2026/06/ex-ny-trooper-sentenced-to-at-least-2%c2%bd-years-in-prison-in-chase-that-killed-11-year-old-girl/",
+                "source": "Associated Press (via WTOP)"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2026-06-02",
+                "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-announces-former-new-york-state-trooper-sentenced"
+            }
+        },
+        {
+            "id": "mark-dial",
+            "role": "police",
+            "name": "Mark Dial",
+            "title": "Former Police Officer",
+            "department": "Philadelphia Police Department",
+            "departmentUrl": "https://www.phillypolice.com/",
+            "state": "PA",
+            "city": "Philadelphia",
+            "keywords": [
+                "Eddie Irizarry",
+                "Shooting",
+                "Traffic Stop"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2023-08-14",
+                    "type": "incident",
+                    "description": "Dial shot and killed Eddie Irizarry during a traffic stop in Kensington.",
+                    "url": "https://www.inquirer.com/news/mark-dial-philly-police-murder-charges-eddie-irizarry-20230908.html"
+                },
+                {
+                    "date": "2023-09-08",
+                    "type": "charged",
+                    "description": "Prosecutors charged Dial with murder, voluntary manslaughter, aggravated assault and related offenses.",
+                    "url": "https://whyy.org/articles/philadelphia-eddie-irizarry-shooting-mark-dial-murder-charges"
+                },
+                {
+                    "date": "2025-05-22",
+                    "type": "convicted",
+                    "description": "A jury found Dial guilty of voluntary manslaughter and acquitted him of third-degree murder.",
+                    "url": "https://6abc.com/post/jury-reaches-verdict-trial-fmr-philadelphia-police-officer-mark-dial/16507752/"
+                },
+                {
+                    "date": "2025-07-17",
+                    "type": "sentenced",
+                    "description": "Judge Glenn Bronson sentenced Dial to 9½ months to two years and granted immediate parole.",
+                    "url": "https://whyy.org/articles/mark-dial-sentenced-granted-immediate-parole-eddie-irizarry-shooting"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://whyy.org/articles/mark-dial-sentenced-granted-immediate-parole-eddie-irizarry-shooting",
+                    "title": "Ex-Philadelphia officer sentenced and immediately paroled after conviction in traffic stop shooting of Eddie Irizarry",
+                    "date": "2025-07-17"
+                },
+                {
+                    "url": "https://6abc.com/post/jury-reaches-verdict-trial-fmr-philadelphia-police-officer-mark-dial/16507752/",
+                    "title": "Fmr. Philadelphia police officer Mark Dial found guilty of voluntary manslaughter in shooting death of Eddie Irizarry",
+                    "date": "2025-05-23"
+                },
+                {
+                    "url": "https://whyy.org/articles/mark-dial-jury-verdict-philadelphia-police/",
+                    "title": "Mark Dial trial: Former Philly officer found not guilty of murder, guilty of manslaughter in Eddie Irizarry killing",
+                    "date": "2025-05-22"
+                },
+                {
+                    "url": "https://whyy.org/articles/philadelphia-eddie-irizarry-shooting-mark-dial-murder-charges",
+                    "title": "Philadelphia police officer charged with murder in Eddie Irizarry killing",
+                    "date": "2023-09-08"
+                }
+            ],
+            "summary": {
+                "text": "Dial shot and killed Eddie Irizarry, 27, seconds after approaching his car during a traffic stop in Kensington in August 2023, and was fired and charged with murder. In May 2025 a jury acquitted him of third-degree murder and convicted him of voluntary manslaughter, reckless endangerment and possessing an instrument of crime. In July 2025 he was sentenced to 9½ months to two years and immediately paroled, having already served about 10 months in jail.",
+                "url": "https://whyy.org/articles/mark-dial-sentenced-granted-immediate-parole-eddie-irizarry-shooting",
+                "source": "WHYY"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2025-07-17",
+                "url": "https://whyy.org/articles/mark-dial-sentenced-granted-immediate-parole-eddie-irizarry-shooting"
+            }
+        },
+        {
+            "id": "edsaul-mendoza",
+            "role": "police",
+            "name": "Edsaul Mendoza",
+            "title": "Former Police Officer",
+            "department": "Philadelphia Police Department",
+            "departmentUrl": "https://www.phillypolice.com/",
+            "state": "PA",
+            "city": "Philadelphia",
+            "keywords": [
+                "Thomas \"TJ\" Siderio",
+                "Shooting",
+                "Third-Degree Murder"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2022-03-01",
+                    "type": "incident",
+                    "description": "Mendoza shot and killed 12-year-old Thomas Siderio after a chase in South Philadelphia.",
+                    "url": "https://www.nbcnews.com/news/us-news/ex-philadelphia-police-officer-sentenced-8-20-years-shooting-12-year-o-rcna163150"
+                },
+                {
+                    "date": "2022-03-08",
+                    "type": "suspended",
+                    "description": "Commissioner Danielle Outlaw suspended Mendoza for 30 days with intent to dismiss for violating the use-of-force directive.",
+                    "url": "https://www.nbcnews.com/news/us-news/former-philadelphia-officer-fatally-shot-12-year-old-boy-charged-murde-rcna26914"
+                },
+                {
+                    "date": "2022-05-02",
+                    "type": "charged",
+                    "description": "District Attorney Larry Krasner announced murder, voluntary manslaughter and weapons charges against Mendoza.",
+                    "url": "https://www.nbcnews.com/news/us-news/former-philadelphia-officer-fatally-shot-12-year-old-boy-charged-murde-rcna26914"
+                },
+                {
+                    "date": "2024-04-19",
+                    "type": "pleaded-guilty",
+                    "description": "Mendoza pleaded guilty to third-degree murder; first-degree murder and voluntary manslaughter charges were dropped under the plea deal.",
+                    "url": "https://www.cbsnews.com/philadelphia/news/edsaul-mendoza-guilty-plea-philadelphia-thomas-siderio"
+                },
+                {
+                    "date": "2024-07-22",
+                    "type": "sentenced",
+                    "description": "Judge Diana Anhalt sentenced Mendoza to 8 to 20 years in prison.",
+                    "url": "https://www.nbcnews.com/news/us-news/ex-philadelphia-police-officer-sentenced-8-20-years-shooting-12-year-o-rcna163150"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/ex-philadelphia-police-officer-sentenced-8-20-years-shooting-12-year-o-rcna163150",
+                    "title": "Ex-Philadelphia police officer sentenced to 8 to 20 years for shooting 12-year-old in the back",
+                    "date": "2024-07-22"
+                },
+                {
+                    "url": "https://www.cbsnews.com/philadelphia/news/edsaul-mendoza-guilty-plea-philadelphia-thomas-siderio",
+                    "title": "Ex-Philadelphia police officer pleads guilty to 3rd-degree murder of 12-year-old Thomas Siderio",
+                    "date": "2024-04-19"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/former-philadelphia-officer-fatally-shot-12-year-old-boy-charged-murde-rcna26914",
+                    "title": "Former Philadelphia officer who fatally shot 12-year-old boy is charged with murder",
+                    "date": "2022-05-02"
+                }
+            ],
+            "summary": {
+                "text": "Mendoza fatally shot 12-year-old Thomas \"TJ\" Siderio in the back during a foot chase in South Philadelphia on March 1, 2022; prosecutors said the fatal shot came after the boy had discarded a gun. He was fired and charged with murder, and in April 2024 pleaded guilty to third-degree murder. In July 2024 he was sentenced to 8 to 20 years in prison.",
+                "url": "https://www.nbcnews.com/news/us-news/ex-philadelphia-police-officer-sentenced-8-20-years-shooting-12-year-o-rcna163150",
+                "source": "NBC News"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2024-07-22",
+                "url": "https://www.nbcnews.com/news/us-news/ex-philadelphia-police-officer-sentenced-8-20-years-shooting-12-year-o-rcna163150"
+            }
+        },
+        {
+            "id": "brian-north",
+            "role": "police",
+            "name": "Brian North",
+            "title": "Trooper",
+            "department": "Connecticut State Police",
+            "departmentUrl": "https://portal.ct.gov/despp/division-of-state-police",
+            "state": "CT",
+            "city": "West Haven",
+            "keywords": [
+                "Mubarak Soulemane",
+                "Shooting",
+                "Acquitted"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2020-01-15",
+                    "type": "incident",
+                    "description": "North shot Mubarak Soulemane in West Haven following a pursuit.",
+                    "url": "https://portal.ct.gov/DCJ/Press-Room/Press-Releases/04202022North"
+                },
+                {
+                    "date": "2022-04-20",
+                    "type": "charged",
+                    "description": "Inspector General Robert J. Devlin Jr. announced North's arrest on a charge of first-degree manslaughter with a firearm.",
+                    "url": "https://portal.ct.gov/DCJ/Press-Room/Press-Releases/04202022North"
+                },
+                {
+                    "date": "2024-03-15",
+                    "type": "acquitted",
+                    "description": "A jury found North not guilty of manslaughter and the lesser included charges.",
+                    "url": "https://ctmirror.org/2024/03/15/ct-trooper-brian-north-not-guilty-trial-mubarak-soulemane/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://ctmirror.org/2024/03/15/ct-trooper-brian-north-not-guilty-trial-mubarak-soulemane/",
+                    "title": "CT State Trooper Brian North found not guilty in manslaughter trial",
+                    "date": "2024-03-15"
+                },
+                {
+                    "url": "https://ctpublic.org/news/2024-03-15/ct-state-trooper-who-shot-and-killed-man-found-not-guilty",
+                    "title": "CT state trooper who shot and killed man found not guilty of manslaughter",
+                    "date": "2024-03-15"
+                },
+                {
+                    "url": "https://ctmirror.org/2022/04/20/trooper-charged-with-manslaughter-in-fatal-police-shooting-of-mubarak-souleman-in-2020/",
+                    "title": "Trooper charged in fatal police shooting of Mubarak Souleman in 2020",
+                    "date": "2022-04-20"
+                }
+            ],
+            "summary": {
+                "text": "North shot and killed 19-year-old Mubarak Soulemane, who was sitting in a stolen car holding a knife after a pursuit that ended in West Haven in January 2020. The state Inspector General found the shooting unjustified and charged North with first-degree manslaughter with a firearm in April 2022. A jury acquitted him of all charges on March 15, 2024; at the time he remained on administrative duty pending a state police internal affairs review.",
+                "url": "https://ctpublic.org/news/2024-03-15/ct-state-trooper-who-shot-and-killed-man-found-not-guilty",
+                "source": "Connecticut Public"
+            },
+            "status": {
+                "value": "acquitted",
+                "date": "2024-03-15",
+                "url": "https://ctmirror.org/2024/03/15/ct-trooper-brian-north-not-guilty-trial-mubarak-soulemane/"
+            }
+        },
+        {
+            "id": "michael-slager",
+            "role": "police",
+            "name": "Michael Slager",
+            "title": "Former Police Officer",
+            "department": "North Charleston Police Department",
+            "departmentUrl": "https://police.northcharleston.org/",
+            "state": "SC",
+            "city": "North Charleston",
+            "keywords": [
+                "Walter Scott",
+                "Shooting",
+                "Federal Civil Rights"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2015-04-04",
+                    "type": "incident",
+                    "description": "Slager fatally shot Walter Scott after a traffic stop in North Charleston.",
+                    "url": "https://www.pbs.org/newshour/nation/former-south-carolina-officer-gets-20-year-sentence-for-fatal-shooting-of-walter-scott"
+                },
+                {
+                    "date": "2015-04-07",
+                    "type": "charged",
+                    "description": "Slager was arrested and charged with murder after officials viewed bystander video of the shooting.",
+                    "url": "https://www.pbs.org/newshour/nation/caught-video-white-cop-charged-murdering-black-man"
+                },
+                {
+                    "date": "2015-04-08",
+                    "type": "fired",
+                    "description": "North Charleston's mayor announced that Slager had been fired.",
+                    "url": "https://www.npr.org/sections/thetwo-way/2015/04/08/398292202/my-heart-was-broken-says-father-of-sc-man-slain-by-police"
+                },
+                {
+                    "date": "2017-05-02",
+                    "type": "pleaded-guilty",
+                    "description": "Slager pleaded guilty in federal court to deprivation of rights under color of law, and the state murder charge was dropped under the plea agreement.",
+                    "url": "https://www.npr.org/sections/thetwo-way/2017/05/02/526580300/former-s-c-police-officer-pleads-guilty-in-shooting-of-walter-scott"
+                },
+                {
+                    "date": "2017-12-07",
+                    "type": "sentenced",
+                    "description": "A federal judge sentenced Slager to 20 years in prison.",
+                    "url": "https://www.justice.gov/opa/pr/former-north-charleston-south-carolina-police-officer-michael-slager-sentenced-20-years"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.pbs.org/newshour/nation/former-south-carolina-officer-gets-20-year-sentence-for-fatal-shooting-of-walter-scott",
+                    "title": "Former South Carolina officer gets 20-year sentence for fatal shooting of Walter Scott",
+                    "date": "2017-12-07"
+                },
+                {
+                    "url": "https://www.npr.org/sections/thetwo-way/2017/05/02/526580300/former-s-c-police-officer-pleads-guilty-in-shooting-of-walter-scott",
+                    "title": "Former S.C. Police Officer Pleads Guilty In Shooting Of Walter Scott",
+                    "date": "2017-05-02"
+                },
+                {
+                    "url": "https://www.npr.org/sections/thetwo-way/2015/06/08/412884507/former-north-charleston-s-c-police-officer-indicted-on-murder",
+                    "title": "Former North Charleston, S.C., Police Officer Indicted On Murder Charges",
+                    "date": "2015-06-08"
+                }
+            ],
+            "summary": {
+                "text": "On April 4, 2015, North Charleston officer Michael Slager fatally shot Walter Scott, who was running away after a traffic stop; a bystander's video of the shooting became public and Slager was charged with murder and fired. His state murder trial ended in a hung jury in December 2016. In May 2017 he pleaded guilty to a federal civil rights charge, the state murder charge was dropped under the plea agreement, and on December 7, 2017 a federal judge sentenced him to 20 years in prison.",
+                "url": "https://www.pbs.org/newshour/nation/former-south-carolina-officer-gets-20-year-sentence-for-fatal-shooting-of-walter-scott",
+                "source": "PBS NewsHour"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2017-12-07",
+                "url": "https://www.justice.gov/opa/pr/former-north-charleston-south-carolina-police-officer-michael-slager-sentenced-20-years"
+            }
+        },
+        {
+            "id": "garrett-rolfe",
+            "role": "police",
+            "name": "Garrett Rolfe",
+            "title": "Police Officer",
+            "department": "Atlanta Police Department",
+            "departmentUrl": "https://www.atlantapd.org/",
+            "state": "GA",
+            "city": "Atlanta",
+            "keywords": [
+                "Rayshard Brooks",
+                "Shooting",
+                "Charges Dropped"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2020-06-12",
+                    "type": "incident",
+                    "description": "Rolfe fatally shot Rayshard Brooks in a Wendy's parking lot in Atlanta.",
+                    "url": "https://www.nbcnews.com/news/us-news/ex-atlanta-police-officer-who-shot-rayshard-brooks-charged-murder-n1231305"
+                },
+                {
+                    "date": "2020-06-17",
+                    "type": "charged",
+                    "description": "Fulton County District Attorney Paul Howard charged Rolfe with felony murder and 10 other offenses.",
+                    "url": "https://www.nbcnews.com/news/us-news/ex-atlanta-police-officer-who-shot-rayshard-brooks-charged-murder-n1231305"
+                },
+                {
+                    "date": "2021-05-05",
+                    "type": "reinstated",
+                    "description": "The Atlanta Civil Service Board reversed Rolfe's firing, finding the city did not follow its own procedures; he remained on administrative leave.",
+                    "url": "https://www.pbs.org/newshour/nation/firing-of-atlanta-officer-who-shot-rayshard-brooks-reversed"
+                },
+                {
+                    "date": "2022-08-23",
+                    "type": "charges-dropped",
+                    "description": "Special prosecutor Pete Skandalakis dropped all charges, saying the officers' use of force was justified.",
+                    "url": "https://www.axios.com/local/atlanta/2022/08/23/prosecutors-to-drop-charges-in-rayshard-brooks-shooting-death"
+                },
+                {
+                    "date": "2025-07-30",
+                    "type": "charged",
+                    "description": "Atlanta police said Rolfe was charged with simple battery over a June 29, 2025 off-duty bar fight and remained on administrative leave.",
+                    "url": "https://www.wrdw.com/2025/07/30/ga-cop-who-killed-rayshard-brooks-is-charged-bar-fight/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.atlantanewsfirst.com/2026/10/19/officer-involved-rayshard-brooks-shooting-due-court-over-bar-fight/",
+                    "title": "Officer involved in Rayshard Brooks shooting due in court over bar fight",
+                    "date": "2026-10-19"
+                },
+                {
+                    "url": "https://www.wrdw.com/2025/07/30/ga-cop-who-killed-rayshard-brooks-is-charged-bar-fight/",
+                    "title": "Ga. cop who killed Rayshard Brooks is charged in bar fight",
+                    "date": "2025-07-30"
+                },
+                {
+                    "url": "https://www.axios.com/local/atlanta/2022/08/23/prosecutors-to-drop-charges-in-rayshard-brooks-shooting-death",
+                    "title": "Prosecutors to drop charges in Rayshard Brooks shooting death",
+                    "date": "2022-08-23"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/nation/firing-of-atlanta-officer-who-shot-rayshard-brooks-reversed",
+                    "title": "Firing of Atlanta officer who shot Rayshard Brooks reversed",
+                    "date": "2021-05-05"
+                }
+            ],
+            "summary": {
+                "text": "On June 12, 2020, Atlanta officer Garrett Rolfe fatally shot Rayshard Brooks in a Wendy's parking lot; he was fired and on June 17, 2020 was charged with felony murder and other offenses. The Atlanta Civil Service Board reversed his firing on procedural grounds in May 2021, and on August 23, 2022 a special prosecutor dropped all charges, saying the use of force was justified. In July 2025 Rolfe was charged with simple battery over an off-duty bar fight and placed on administrative leave; a trial in that case was set to begin October 19, 2026, and its outcome was not found.",
+                "url": "https://www.axios.com/local/atlanta/2022/08/23/prosecutors-to-drop-charges-in-rayshard-brooks-shooting-death",
+                "source": "Axios Atlanta"
+            },
+            "status": {
+                "value": "active",
+                "date": "2025-07-30",
+                "url": "https://www.wrdw.com/2025/07/30/ga-cop-who-killed-rayshard-brooks-is-charged-bar-fight/"
+            }
+        },
+        {
+            "id": "nouman-raja",
+            "role": "police",
+            "name": "Nouman Raja",
+            "title": "Former Police Officer",
+            "department": "Palm Beach Gardens Police Department",
+            "departmentUrl": "https://www.pbgfl.gov/1415/Police",
+            "state": "FL",
+            "city": "Palm Beach Gardens",
+            "keywords": [
+                "Corey Jones",
+                "Shooting",
+                "Manslaughter"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2015-10-18",
+                    "type": "incident",
+                    "description": "Raja fatally shot Corey Jones, who was waiting for a tow truck beside his disabled car.",
+                    "url": "https://www.pbs.org/newshour/nation/ex-officer-sentenced-to-25-years-in-black-motorists-killing"
+                },
+                {
+                    "date": "2016-06-01",
+                    "type": "charged",
+                    "description": "Raja was arrested and charged with manslaughter by culpable negligence and attempted first-degree murder with a firearm.",
+                    "url": "https://www.nbcnews.com/news/us-news/former-florida-cop-charged-drummer-corey-jones-fatal-shooting-gets-n584591"
+                },
+                {
+                    "date": "2019-03-07",
+                    "type": "convicted",
+                    "description": "A Palm Beach County jury found Raja guilty of manslaughter and attempted first-degree murder.",
+                    "url": "https://www.pbs.org/newshour/nation/fired-florida-police-officer-found-guilty-of-killing-corey-jones"
+                },
+                {
+                    "date": "2019-04-25",
+                    "type": "sentenced",
+                    "description": "Raja was sentenced to 25 years in prison on each count, to run concurrently.",
+                    "url": "https://www.pbs.org/newshour/nation/ex-officer-sentenced-to-25-years-in-black-motorists-killing"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.pbs.org/newshour/nation/ex-officer-sentenced-to-25-years-in-black-motorists-killing",
+                    "title": "Ex-officer sentenced to 25 years in black motorist's killing",
+                    "date": "2019-04-25"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/nbcblk/ex-florida-officer-sentenced-25-years-fatally-shooting-black-motorist-n998626",
+                    "title": "Ex-officer gets 25 years for fatally shooting black motorist",
+                    "date": "2019-04-25"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/nation/fired-florida-police-officer-found-guilty-of-killing-corey-jones",
+                    "title": "Fired Florida police officer found guilty of killing Corey Jones",
+                    "date": "2019-03-07"
+                }
+            ],
+            "summary": {
+                "text": "On October 18, 2015, Palm Beach Gardens officer Nouman Raja, in plain clothes and an unmarked van, fatally shot Corey Jones, who was waiting beside his broken-down car; Raja was fired after the shooting. A jury convicted him on March 7, 2019 of manslaughter and attempted first-degree murder, and on April 25, 2019 he was sentenced to 25 years in prison.",
+                "url": "https://www.pbs.org/newshour/nation/ex-officer-sentenced-to-25-years-in-black-motorists-killing",
+                "source": "PBS NewsHour (AP)"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2019-04-25",
+                "url": "https://www.pbs.org/newshour/nation/ex-officer-sentenced-to-25-years-in-black-motorists-killing"
+            }
+        },
+        {
+            "id": "terence-sutton",
+            "role": "police",
+            "name": "Terence Sutton",
+            "title": "Former Police Officer",
+            "department": "Metropolitan Police Department of the District of Columbia",
+            "departmentUrl": "https://mpdc.dc.gov/",
+            "state": "DC",
+            "city": "Washington",
+            "keywords": [
+                "Karon Hylton-Brown",
+                "Pursuit",
+                "Pardoned"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2020-10-23",
+                    "type": "incident",
+                    "description": "Sutton pursued Karon Hylton-Brown, who was struck by another vehicle on exiting an alley and died of his injuries two days later.",
+                    "url": "https://www.justice.gov/usao-dc/pr/former-mpd-officers-convicted-death-20-year-old-karon-hylton-brown"
+                },
+                {
+                    "date": "2022-12-21",
+                    "type": "convicted",
+                    "description": "A federal jury found Sutton guilty of second-degree murder, conspiracy to obstruct justice and obstruction of justice.",
+                    "url": "https://www.justice.gov/usao-dc/pr/former-mpd-officers-convicted-death-20-year-old-karon-hylton-brown"
+                },
+                {
+                    "date": "2024-09-12",
+                    "type": "sentenced",
+                    "description": "Sutton was sentenced to 66 months in prison and allowed to remain free pending appeal.",
+                    "url": "https://wtop.com/dc/2024/09/5-and-1-2-years-in-prison-for-dc-officer-convicted-in-fatal-chase-of-scooter-driver"
+                },
+                {
+                    "date": "2025-01-22",
+                    "type": "pardoned",
+                    "description": "President Trump granted Sutton a full and unconditional pardon.",
+                    "url": "https://www.nbcnews.com/news/us-news/trump-pardons-two-dc-officers-convicted-fatal-chase-20-year-old-man-co-rcna188920"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/trump-pardons-two-dc-officers-convicted-fatal-chase-20-year-old-man-co-rcna188920",
+                    "title": "Trump pardons two D.C. officers convicted in fatal chase and cover-up",
+                    "date": "2025-01-23"
+                },
+                {
+                    "url": "https://wtop.com/dc/2024/09/5-and-1-2-years-in-prison-for-dc-officer-convicted-in-fatal-chase-of-scooter-driver",
+                    "title": "Prison time for 2 DC officers convicted in fatal chase of scooter driver",
+                    "date": "2024-09-12"
+                },
+                {
+                    "url": "https://wtop.com/dc/2022/12/2-dc-officers-convicted-in-fatal-chase-of-scooter-driver",
+                    "title": "2 DC officers convicted in fatal chase of scooter driver",
+                    "date": "2022-12-21"
+                }
+            ],
+            "summary": {
+                "text": "On October 23, 2020, MPD officer Terence Sutton pursued Karon Hylton-Brown, who was riding a moped, into an alley; Hylton-Brown was struck by another car as he exited it and died two days later. A federal jury convicted Sutton on December 21, 2022 of second-degree murder, conspiracy to obstruct justice and obstruction of justice, and he was sentenced on September 12, 2024 to 66 months in prison while remaining free pending appeal. President Trump granted him a full and unconditional pardon on January 22, 2025.",
+                "url": "https://www.nbcnews.com/news/us-news/trump-pardons-two-dc-officers-convicted-fatal-chase-20-year-old-man-co-rcna188920",
+                "source": "NBC News"
+            },
+            "status": {
+                "value": "pardoned",
+                "date": "2025-01-22",
+                "url": "https://www.nbcnews.com/news/us-news/trump-pardons-two-dc-officers-convicted-fatal-chase-20-year-old-man-co-rcna188920"
+            }
+        },
+        {
+            "id": "wayne-jenkins",
+            "role": "police",
+            "name": "Wayne Jenkins",
+            "title": "Former Sergeant",
+            "department": "Baltimore Police Department",
+            "departmentUrl": "https://www.baltimorepolice.org/",
+            "state": "MD",
+            "city": "Baltimore",
+            "keywords": [
+                "Gun Trace Task Force",
+                "Racketeering",
+                "Corruption"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2017-03-01",
+                    "type": "indicted",
+                    "description": "Jenkins and six other Gun Trace Task Force officers were arrested on a federal racketeering indictment.",
+                    "url": "https://www.justice.gov/usao-md/pr/seven-baltimore-city-police-officers-arrested-abusing-power-federal-racketeering"
+                },
+                {
+                    "date": "2018-01-05",
+                    "type": "pleaded-guilty",
+                    "description": "Jenkins pleaded guilty in federal court to racketeering, robbery, falsifying records and related charges.",
+                    "url": "https://www.justice.gov/usao-md/pr/former-baltimore-city-sergeant-pleads-guilty-racketeering-robberies-overtime-fraud-and"
+                },
+                {
+                    "date": "2018-06-07",
+                    "type": "sentenced",
+                    "description": "A federal judge sentenced Jenkins to 25 years in prison followed by three years of supervised release.",
+                    "url": "https://www.justice.gov/usao-md/pr/former-gttf-baltimore-city-sergeant-sentenced-25-years-prison-racketeering-robberies"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.cbsnews.com/baltimore/news/corrupt-baltimore-pd-task-force-sentencing",
+                    "title": "Leader Of Corrupt Baltimore PD Task Force Sentenced To 25 Years Behind Bars",
+                    "date": "2018-06-07"
+                },
+                {
+                    "url": "https://www.baltimorebrew.com/2018/06/07/ringleader-of-gun-trace-task-force-sentenced-to-25-years/",
+                    "title": "Ringleader of Gun Trace Task Force sentenced to 25 years",
+                    "date": "2018-06-07"
+                },
+                {
+                    "url": "https://m.washingtontimes.com/news/2018/jan/5/head-of-corrupt-baltimore-police-task-force-pleads/",
+                    "title": "Head of corrupt Baltimore police task force pleads guilty",
+                    "date": "2018-01-05"
+                }
+            ],
+            "summary": {
+                "text": "Sgt. Wayne Jenkins led the Baltimore Police Department's Gun Trace Task Force and was one of seven officers arrested on federal racketeering charges on March 1, 2017. On January 5, 2018 he pleaded guilty to racketeering, robbery and other charges, including planting evidence and writing a false police report that led to two men's imprisonment in 2010. On June 7, 2018 he was sentenced to 25 years in federal prison.",
+                "url": "https://www.justice.gov/usao-md/pr/former-gttf-baltimore-city-sergeant-sentenced-25-years-prison-racketeering-robberies",
+                "source": "U.S. Attorney's Office, District of Maryland"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2018-06-07",
+                "url": "https://www.justice.gov/usao-md/pr/former-gttf-baltimore-city-sergeant-sentenced-25-years-prison-racketeering-robberies"
+            }
+        },
+        {
+            "id": "caesar-goodson",
+            "role": "police",
+            "name": "Caesar Goodson Jr.",
+            "title": "Police Officer",
+            "department": "Baltimore Police Department",
+            "departmentUrl": "https://www.baltimorepolice.org/",
+            "state": "MD",
+            "city": "Baltimore",
+            "keywords": [
+                "Freddie Gray",
+                "In-Custody Death",
+                "Acquitted"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2015-04-12",
+                    "type": "incident",
+                    "description": "Freddie Gray was arrested and transported in a police van driven by Goodson; he died of his injuries on April 19, 2015.",
+                    "url": "https://www.mprnews.org/story/2015/05/01/npr-freddie-gray"
+                },
+                {
+                    "date": "2015-05-01",
+                    "type": "charged",
+                    "description": "Baltimore State's Attorney Marilyn Mosby announced charges against six officers, including second-degree depraved-heart murder against Goodson.",
+                    "url": "https://www.mprnews.org/story/2015/05/01/npr-freddie-gray"
+                },
+                {
+                    "date": "2016-06-23",
+                    "type": "acquitted",
+                    "description": "Judge Barry Williams, in a bench trial, found Goodson not guilty of all charges.",
+                    "url": "https://www.npr.org/sections/thetwo-way/2016/06/23/483227430/officer-who-drove-van-in-freddie-gray-case-found-not-guilty-of-murder"
+                },
+                {
+                    "date": "2017-11-07",
+                    "type": "cleared",
+                    "description": "A police disciplinary trial board found Goodson not guilty of all administrative charges.",
+                    "url": "https://www.pbs.org/newshour/nation/disciplinary-panel-finds-baltimore-officer-who-drove-police-van-not-guilty-in-freddie-grays-death"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.pbs.org/newshour/nation/disciplinary-panel-finds-baltimore-officer-who-drove-police-van-not-guilty-in-freddie-grays-death",
+                    "title": "Disciplinary panel finds Baltimore officer who drove police van not guilty in Freddie Gray's death",
+                    "date": "2017-11-07"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/nbcblk/freddie-gray-van-driver-found-not-guilty-administrative-charges-n818486",
+                    "title": "Freddie Gray Van Driver Found Not Guilty of Administrative Charges",
+                    "date": "2017-11-07"
+                },
+                {
+                    "url": "https://www.npr.org/sections/thetwo-way/2016/06/23/483227430/officer-who-drove-van-in-freddie-gray-case-found-not-guilty-of-murder",
+                    "title": "Officer Who Drove Van In Freddie Gray Case Found Not Guilty Of Murder",
+                    "date": "2016-06-23"
+                }
+            ],
+            "summary": {
+                "text": "Officer Caesar Goodson Jr. drove the police van in which Freddie Gray suffered a fatal spinal injury after his April 12, 2015 arrest, and was the only one of six officers charged with murder. A judge acquitted him of all charges, including second-degree depraved-heart murder, on June 23, 2016. A police trial board found him not guilty of all administrative charges on November 7, 2017; his employment status after that was not verified.",
+                "url": "https://www.npr.org/sections/thetwo-way/2016/06/23/483227430/officer-who-drove-van-in-freddie-gray-case-found-not-guilty-of-murder",
+                "source": "NPR"
+            },
+            "status": {
+                "value": "acquitted",
+                "date": "2017-11-07",
+                "url": "https://www.pbs.org/newshour/nation/disciplinary-panel-finds-baltimore-officer-who-drove-police-van-not-guilty-in-freddie-grays-death"
+            }
+        },
+        {
+            "id": "wesley-shifflett",
+            "role": "police",
+            "name": "Wesley Shifflett",
+            "title": "Former Sergeant",
+            "department": "Fairfax County Police Department",
+            "departmentUrl": "https://www.fairfaxcounty.gov/police/",
+            "state": "VA",
+            "city": "Fairfax County",
+            "keywords": [
+                "Timothy Johnson",
+                "Shooting",
+                "Pardoned"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2023-02-22",
+                    "type": "incident",
+                    "description": "Shifflett fatally shot Timothy McCree Johnson outside Tysons Corner Center.",
+                    "url": "https://www.fairfaxcounty.gov/commonwealthattorney/sites/commonwealthattorney/files/Assets/press%20releases%20master/10.4.24%20Shifflett%20verdict.pdf"
+                },
+                {
+                    "date": "2023-10-12",
+                    "type": "indicted",
+                    "description": "A special grand jury indicted Shifflett on involuntary manslaughter and reckless discharge of a firearm.",
+                    "url": "https://wtop.com/fairfax-county/2023/10/former-fairfax-co-officer-who-shot-unarmed-man-outside-tysons-mall-indicted-by-special-grand-jury"
+                },
+                {
+                    "date": "2024-10-04",
+                    "type": "convicted",
+                    "description": "A jury found Shifflett not guilty of involuntary manslaughter and guilty of reckless discharge of a firearm.",
+                    "url": "https://www.fairfaxcounty.gov/commonwealthattorney/sites/commonwealthattorney/files/Assets/press%20releases%20master/10.4.24%20Shifflett%20verdict.pdf"
+                },
+                {
+                    "date": "2025-02-28",
+                    "type": "sentenced",
+                    "description": "A judge sentenced Shifflett to five years with two suspended, leaving three years to serve.",
+                    "url": "https://wtop.com/virginia/2025/02/former-fairfax-co-police-officer-sentenced-to-3-years-in-deadly-tysons-mall-shooting"
+                },
+                {
+                    "date": "2025-03-02",
+                    "type": "clemency",
+                    "description": "Gov. Glenn Youngkin granted Shifflett clemency, releasing him from prison while leaving the conviction in place.",
+                    "url": "https://www.clickorlando.com/news/national/2025/03/03/youngkin-grants-clemency-to-a-fired-virginia-police-sergeant-who-shot-and-killed-an-unarmed-man/"
+                },
+                {
+                    "date": "2026-01-15",
+                    "type": "pardoned",
+                    "description": "Youngkin issued Shifflett an absolute pardon shortly before leaving office.",
+                    "url": "https://wtop.com/fairfax-county/2026/01/former-virginia-gov-youngkin-pardoned-ex-police-sergeant-in-fatal-2023-shooting-of-unarmed-man/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://wtop.com/fairfax-county/2026/01/former-virginia-gov-youngkin-pardoned-ex-police-sergeant-in-fatal-2023-shooting-of-unarmed-man/",
+                    "title": "Former Virginia Gov. Youngkin pardoned ex-police sergeant in fatal 2023 shooting of unarmed man",
+                    "date": "2026-01-27"
+                },
+                {
+                    "url": "https://www.clickorlando.com/news/national/2025/03/03/youngkin-grants-clemency-to-a-fired-virginia-police-sergeant-who-shot-and-killed-an-unarmed-man/",
+                    "title": "Youngkin grants clemency to a fired Virginia police sergeant who shot and killed an unarmed man",
+                    "date": "2025-03-03"
+                },
+                {
+                    "url": "https://wtop.com/virginia/2025/02/former-fairfax-co-police-officer-sentenced-to-3-years-in-deadly-tysons-mall-shooting",
+                    "title": "Former Fairfax County cop who killed Tysons shoplifting suspect sentenced to 3 years on firearm charge",
+                    "date": "2025-02-28"
+                }
+            ],
+            "summary": {
+                "text": "On February 22, 2023, Fairfax County police Sgt. Wesley Shifflett fatally shot Timothy McCree Johnson, who was unarmed, after a foot chase outside Tysons Corner Center; the department fired him the following month. On October 4, 2024 a jury acquitted him of involuntary manslaughter and convicted him of reckless discharge of a firearm, and he was sentenced in February 2025 to five years with two suspended. Gov. Glenn Youngkin granted him clemency in March 2025, releasing him from prison, and issued him an absolute pardon on January 15, 2026.",
+                "url": "https://wtop.com/fairfax-county/2026/01/former-virginia-gov-youngkin-pardoned-ex-police-sergeant-in-fatal-2023-shooting-of-unarmed-man/",
+                "source": "WTOP (AP)"
+            },
+            "status": {
+                "value": "pardoned",
+                "date": "2026-01-15",
+                "url": "https://wtop.com/fairfax-county/2026/01/former-virginia-gov-youngkin-pardoned-ex-police-sergeant-in-fatal-2023-shooting-of-unarmed-man/"
+            }
+        },
+        {
+            "id": "eddie-duran",
+            "role": "police",
+            "name": "Eddie Duran",
+            "title": "Former Deputy",
+            "department": "Okaloosa County Sheriff's Office",
+            "departmentUrl": "https://www.sheriff-okaloosa.org/",
+            "state": "FL",
+            "city": "Okaloosa County",
+            "keywords": [
+                "Roger Fortson",
+                "Shooting",
+                "Acquitted"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2024-05-03",
+                    "type": "incident",
+                    "description": "Duran fatally shot Senior Airman Roger Fortson at his apartment in Fort Walton Beach.",
+                    "url": "https://www.npr.org/2024/08/23/nx-s1-5088020/roger-fortson-death-florida-sheriff-deputy-charged-manslaughter"
+                },
+                {
+                    "date": "2024-05-31",
+                    "type": "fired",
+                    "description": "The Okaloosa County Sheriff's Office fired Duran after an internal affairs investigation.",
+                    "url": "https://www.cbsnews.com/news/florida-deputy-fired-killed-airman-roger-fortson"
+                },
+                {
+                    "date": "2024-08-23",
+                    "type": "charged",
+                    "description": "The State Attorney's Office confirmed Duran would be charged with one count of manslaughter with a firearm.",
+                    "url": "https://www.npr.org/2024/08/23/nx-s1-5088020/roger-fortson-death-florida-sheriff-deputy-charged-manslaughter"
+                },
+                {
+                    "date": "2026-10-01",
+                    "type": "acquitted",
+                    "description": "A jury found Duran not guilty of manslaughter after a four-day trial.",
+                    "url": "https://www.fox10tv.com/2026/10/01/jury-finds-duran-not-guilty-senior-airmans-death/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.fox10tv.com/2026/10/01/jury-finds-duran-not-guilty-senior-airmans-death/",
+                    "title": "Jury finds Duran not guilty in senior airman's death",
+                    "date": "2026-10-01"
+                },
+                {
+                    "url": "https://www.npr.org/2024/08/23/nx-s1-5088020/roger-fortson-death-florida-sheriff-deputy-charged-manslaughter",
+                    "title": "The ex-Florida deputy who killed Roger Fortson has been charged with manslaughter",
+                    "date": "2024-08-23"
+                },
+                {
+                    "url": "https://www.cbsnews.com/news/florida-deputy-fired-killed-airman-roger-fortson",
+                    "title": "Florida deputy who fatally shot U.S. airman is fired following internal investigation",
+                    "date": "2024-05-31"
+                }
+            ],
+            "summary": {
+                "text": "On May 3, 2024, Okaloosa County deputy Eddie Duran fatally shot U.S. Air Force Senior Airman Roger Fortson in Fortson's Fort Walton Beach apartment while responding to a disturbance call. The sheriff's office fired Duran on May 31, 2024 after an internal review found his use of force was not objectively reasonable, and he was charged with manslaughter with a firearm in August 2024. A jury found him not guilty on October 1, 2026; Fortson's family said it would continue its civil lawsuit.",
+                "url": "https://www.fox10tv.com/2026/10/01/jury-finds-duran-not-guilty-senior-airmans-death/",
+                "source": "FOX10 News"
+            },
+            "status": {
+                "value": "acquitted",
+                "date": "2026-10-01",
+                "url": "https://www.fox10tv.com/2026/10/01/jury-finds-duran-not-guilty-senior-airmans-death/"
+            }
+        },
+        {
+            "id": "amber-guyger",
+            "role": "police",
+            "name": "Amber Guyger",
+            "title": "Former Police Officer",
+            "department": "Dallas Police Department",
+            "departmentUrl": "https://dallaspolice.net/",
+            "state": "TX",
+            "city": "Dallas",
+            "keywords": [
+                "Botham Jean",
+                "Shooting",
+                "Murder conviction"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2018-09-06",
+                    "type": "incident",
+                    "description": "Guyger fatally shot Botham Jean in his apartment.",
+                    "url": "https://www.texastribune.org/2018/09/24/amber-guyger-fired-dallas-police-after-shooting-botham-jean"
+                },
+                {
+                    "date": "2018-09-24",
+                    "type": "fired",
+                    "description": "The Dallas Police Department fired Guyger, citing adverse conduct.",
+                    "url": "https://www.texastribune.org/2018/09/24/amber-guyger-fired-dallas-police-after-shooting-botham-jean"
+                },
+                {
+                    "date": "2019-10-01",
+                    "type": "convicted",
+                    "description": "A Dallas County jury found Guyger guilty of murder.",
+                    "url": "https://time.com/5689975/amber-guyger-verdict/"
+                },
+                {
+                    "date": "2019-10-02",
+                    "type": "sentenced",
+                    "description": "The jury sentenced Guyger to 10 years in prison.",
+                    "url": "https://www.texastribune.org/2019/10/02/amber-guyger-sentencing-former-dallas-officer-gets-10-years-prison"
+                },
+                {
+                    "date": "2022-03-30",
+                    "type": "appeal",
+                    "description": "The Texas Court of Criminal Appeals upheld her murder conviction and sentence.",
+                    "url": "https://dallasnews.com/news/courts/2022/03/30/court-upholds-conviction-sentence-of-amber-guyger-ex-dallas-officer-who-murdered-botham-jean"
+                },
+                {
+                    "date": "2026-10-01",
+                    "type": "parole",
+                    "description": "The Texas Board of Pardons and Paroles granted Guyger parole; the release date is set by the state prison system.",
+                    "url": "https://www.pbs.org/newshour/nation/former-cop-who-fatally-shot-botham-jean-in-apartment-that-she-mistook-for-hers-gets-parole"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.pbs.org/newshour/nation/former-cop-who-fatally-shot-botham-jean-in-apartment-that-she-mistook-for-hers-gets-parole",
+                    "title": "Former cop who fatally shot Botham Jean in apartment that she mistook for hers gets parole",
+                    "date": "2026-10-01"
+                },
+                {
+                    "url": "https://www.nbcdfw.com/news/local/amber-guyger-paroled-7-years-after-the-murder-of-botham-jean/4085406/",
+                    "title": "Amber Guyger paroled 8 years after the murder of Botham Jean",
+                    "date": "2026-10-01"
+                },
+                {
+                    "url": "https://www.npr.org/2019/10/02/766454839/amber-guyger-ex-ficer-who-killed-man-in-his-apartment-given-10-years-in-prison",
+                    "title": "Amber Guyger, Ex-Officer Who Killed Man In His Apartment, Given 10 Years In Prison",
+                    "date": "2019-10-02"
+                },
+                {
+                    "url": "https://www.texastribune.org/2018/09/24/amber-guyger-fired-dallas-police-after-shooting-botham-jean",
+                    "title": "Amber Guyger fired from Dallas Police Department after shooting of Botham Jean",
+                    "date": "2018-09-24"
+                }
+            ],
+            "summary": {
+                "text": "Off-duty Dallas officer Amber Guyger fatally shot her neighbor Botham Jean in his own apartment in September 2018, which she said she mistook for hers. She was fired that month, convicted of murder in October 2019 and sentenced to 10 years; Texas appeals courts upheld the conviction. The Texas Board of Pardons and Paroles granted her parole on October 1, 2026, after denying it in 2024.",
+                "url": "https://www.pbs.org/newshour/nation/former-cop-who-fatally-shot-botham-jean-in-apartment-that-she-mistook-for-hers-gets-parole",
+                "source": "PBS NewsHour (Associated Press)"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2026-10-01",
+                "url": "https://www.pbs.org/newshour/nation/former-cop-who-fatally-shot-botham-jean-in-apartment-that-she-mistook-for-hers-gets-parole"
+            }
+        },
+        {
+            "id": "aaron-dean",
+            "role": "police",
+            "name": "Aaron Dean",
+            "title": "Former Police Officer",
+            "department": "Fort Worth Police Department",
+            "departmentUrl": "https://police.fortworthtexas.gov/",
+            "state": "TX",
+            "city": "Fort Worth",
+            "keywords": [
+                "Atatiana Jefferson",
+                "Shooting",
+                "Manslaughter"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2019-10-12",
+                    "type": "incident",
+                    "description": "Dean fatally shot Atatiana Jefferson inside her home during a welfare check.",
+                    "url": "https://www.pbs.org/newshour/nation/texas-officer-convicted-for-fatal-shooting-of-atatiana-jefferson"
+                },
+                {
+                    "date": "2019-10-14",
+                    "type": "resigned",
+                    "description": "Dean resigned; the interim police chief said he would otherwise have been fired that day.",
+                    "url": "https://dallasnews.com/news/crime/2019/10/14/fort-worth-officer-who-fatally-shot-atatiana-jefferson-has-resigned-chief-says"
+                },
+                {
+                    "date": "2019-10-14",
+                    "type": "charged",
+                    "description": "Dean was charged with murder and booked into the Tarrant County jail.",
+                    "url": "https://www.upi.com/Top_News/US/2019/10/14/Fort-Worth-officer-who-fatally-shot-black-woman-in-her-home-charged-with-murder/7101571081714/"
+                },
+                {
+                    "date": "2022-12-15",
+                    "type": "convicted",
+                    "description": "A Tarrant County jury convicted Dean of manslaughter, a lesser offense than the murder charge.",
+                    "url": "https://dallasnews.com/news/crime/2022/12/15/community-leaders-activists-react-after-aaron-dean-convicted-of-manslaughter"
+                },
+                {
+                    "date": "2022-12-20",
+                    "type": "sentenced",
+                    "description": "Dean was sentenced to 11 years, 10 months and 12 days in prison.",
+                    "url": "https://www.texastribune.org/2022/12/20/aaron-dean-fort-worth-cop-atatiana-jefferson-killing"
+                },
+                {
+                    "date": "2024-02-16",
+                    "type": "appeal",
+                    "description": "Texas's Second Court of Appeals upheld the manslaughter conviction.",
+                    "url": "https://www.keranews.org/news/2024-02-16/court-upholds-manslaughter-conviction-of-former-fort-worth-police-officer-aaron-dean"
+                },
+                {
+                    "date": "2024-10-07",
+                    "type": "appeal",
+                    "description": "The U.S. Supreme Court declined to hear Dean's appeal.",
+                    "url": "https://dallasnews.com/news/courts/2024/10/07/us-supreme-court-rejects-appeal-of-ex-fort-worth-officer-aaron-dean"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.texastribune.org/2022/12/20/aaron-dean-fort-worth-cop-atatiana-jefferson-killing",
+                    "title": "Ex-Fort Worth cop sentenced to nearly 12 years for manslaughter of Atatiana Jefferson",
+                    "date": "2022-12-20"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/nation/former-officer-who-killed-atatiana-jefferson-sentenced-to-nearly-12-years",
+                    "title": "Former officer who killed Atatiana Jefferson sentenced to nearly 12 years",
+                    "date": "2022-12-20"
+                }
+            ],
+            "summary": {
+                "text": "Fort Worth officer Aaron Dean fatally shot Atatiana Jefferson through a window of her home during a welfare check on October 12, 2019, and resigned two days later before he could be fired. He was charged with murder; in December 2022 a jury convicted him of the lesser offense of manslaughter and sentenced him to 11 years, 10 months and 12 days. A state appeals court upheld the conviction in 2024 and the U.S. Supreme Court declined to hear his appeal.",
+                "url": "https://www.texastribune.org/2022/12/20/aaron-dean-fort-worth-cop-atatiana-jefferson-killing",
+                "source": "The Texas Tribune"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2024-10-07",
+                "url": "https://dallasnews.com/news/courts/2024/10/07/us-supreme-court-rejects-appeal-of-ex-fort-worth-officer-aaron-dean"
+            }
+        },
+        {
+            "id": "roy-oliver",
+            "role": "police",
+            "name": "Roy Oliver",
+            "title": "Former Police Officer",
+            "department": "Balch Springs Police Department",
+            "departmentUrl": "https://www.balchspringstx.gov/",
+            "state": "TX",
+            "city": "Balch Springs",
+            "keywords": [
+                "Jordan Edwards",
+                "Shooting",
+                "Murder conviction"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2017-04-29",
+                    "type": "incident",
+                    "description": "Oliver fired into a moving car of teenagers, killing passenger Jordan Edwards.",
+                    "url": "https://abcnews.com/US/texas-cop-fatally-shot-15-year-fired-police/story?id=47162793"
+                },
+                {
+                    "date": "2017-05-02",
+                    "type": "fired",
+                    "description": "The Balch Springs police chief announced Oliver's firing for violating department policies.",
+                    "url": "https://dallasnews.com/news/dallas/2017/05/02/balch-springs-police-fires-officer-fatally-shot-15-year-old-rifle"
+                },
+                {
+                    "date": "2018-08-28",
+                    "type": "convicted",
+                    "description": "A Dallas County jury found Oliver guilty of murder and not guilty of two aggravated assault counts.",
+                    "url": "https://www.nbcnews.com/news/us-news/ex-texas-police-officer-roy-oliver-found-guilty-murder-shooting-n904166"
+                },
+                {
+                    "date": "2018-08-29",
+                    "type": "sentenced",
+                    "description": "The jury sentenced Oliver to 15 years in prison and a $10,000 fine.",
+                    "url": "https://www.pbs.org/newshour/nation/victims-family-calls-ex-cops-15-year-sentence-too-short"
+                },
+                {
+                    "date": "2020-08-10",
+                    "type": "appeal",
+                    "description": "Texas's Fifth Court of Appeals upheld the murder conviction.",
+                    "url": "https://dallasnews.com/news/courts/2020/08/10/court-upholds-murder-conviction-for-ex-cop-roy-oliver-who-killed-black-teen-jordan-edwards"
+                },
+                {
+                    "date": "2022-06-22",
+                    "type": "appeal",
+                    "description": "The Texas Court of Criminal Appeals dismissed his appeal.",
+                    "url": "https://dallasnews.com/news/courts/2022/06/22/court-tosses-appeal-of-former-balch-springs-cop-roy-oliver-in-murder-of-jordan-edwards"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.npr.org/2018/08/30/643207427/texas-officer-who-fatally-shot-black-teen-sentenced-to-15-years-in-prison",
+                    "title": "Texas Officer Who Fatally Shot Black Teen Is Sentenced To 15 Years In Prison",
+                    "date": "2018-08-30"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/nation/victims-family-calls-ex-cops-15-year-sentence-too-short",
+                    "title": "Victim's family calls ex-cop's 15-year sentence too short",
+                    "date": "2018-08-30"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/ex-texas-police-officer-roy-oliver-found-guilty-murder-shooting-n904166",
+                    "title": "White Texas police officer found guilty of murder for fatally shooting black teen in car",
+                    "date": "2018-08-28"
+                }
+            ],
+            "summary": {
+                "text": "Balch Springs officer Roy Oliver fired a rifle into a car of teenagers leaving a party on April 29, 2017, killing 15-year-old passenger Jordan Edwards; he was fired three days later. A Dallas County jury convicted him of murder on August 28, 2018 (acquitting him of two aggravated assault counts) and sentenced him to 15 years. A state appeals court upheld the conviction in 2020 and the Texas Court of Criminal Appeals rejected his further appeal in 2022.",
+                "url": "https://www.nbcnews.com/news/us-news/ex-texas-police-officer-roy-oliver-found-guilty-murder-shooting-n904166",
+                "source": "NBC News"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2022-06-22",
+                "url": "https://dallasnews.com/news/courts/2022/06/22/court-tosses-appeal-of-former-balch-springs-cop-roy-oliver-in-murder-of-jordan-edwards"
+            }
+        },
+        {
+            "id": "betty-shelby",
+            "role": "police",
+            "name": "Betty Jo Shelby",
+            "title": "Former Police Officer",
+            "department": "Tulsa Police Department",
+            "departmentUrl": "https://www.tulsapolice.org/",
+            "state": "OK",
+            "city": "Tulsa",
+            "keywords": [
+                "Terence Crutcher",
+                "Shooting",
+                "Acquitted"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2016-09-16",
+                    "type": "incident",
+                    "description": "Shelby shot and killed Terence Crutcher during a roadside encounter; no weapon was found.",
+                    "url": "https://www.nbcnews.com/news/us-news/ex-tulsa-officer-betty-shelby-acquitted-fatal-shooting-work-sheriff-n791436"
+                },
+                {
+                    "date": "2017-05-17",
+                    "type": "acquitted",
+                    "description": "A Tulsa jury found Shelby not guilty of first-degree manslaughter.",
+                    "url": "https://www.npr.org/sections/thetwo-way/2017/05/18/528915380/tulsa-police-officer-is-found-not-guilty-in-death-of-terence-crutcher"
+                },
+                {
+                    "date": "2017-08-10",
+                    "type": "rehired",
+                    "description": "Shelby was sworn in as a reserve deputy with the Rogers County Sheriff's Office after resigning from Tulsa police.",
+                    "url": "https://www.publicradiotulsa.org/local-regional/2017-08-10/shelby-joins-rogers-county-sheriffs-office"
+                },
+                {
+                    "date": "2018-03-05",
+                    "type": "rehired",
+                    "description": "The Frontier reported she had returned to patrol as a full-time Rogers County deputy.",
+                    "url": "https://www.readfrontier.org/?p=11462"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.readfrontier.org/?p=11462",
+                    "title": "'Doing her job and doing a good one:' Months after acquittal, Betty Shelby quietly returns to patrol duty",
+                    "date": "2018-03-05"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/ex-tulsa-officer-betty-shelby-acquitted-fatal-shooting-work-sheriff-n791436",
+                    "title": "Ex-Tulsa Officer Betty Shelby, Acquitted in Fatal Shooting, to Work for Sheriff's Office",
+                    "date": "2017-08-10"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/tulsa-cop-betty-shelby-resigns-after-acquittal-shooting-death-terence-n783061",
+                    "title": "Tulsa Cop Betty Shelby Resigns After Acquittal in Shooting Death of Terence Crutcher",
+                    "date": "2017-07-14"
+                },
+                {
+                    "url": "https://www.npr.org/sections/thetwo-way/2017/05/18/528915380/tulsa-police-officer-is-found-not-guilty-in-death-of-terence-crutcher",
+                    "title": "Tulsa Police Officer Is Found Not Guilty In Death Of Terence Crutcher",
+                    "date": "2017-05-18"
+                }
+            ],
+            "summary": {
+                "text": "Tulsa officer Betty Shelby fatally shot Terence Crutcher, who was unarmed, as he stood near his SUV on September 16, 2016. A jury acquitted her of first-degree manslaughter in May 2017; she said she fired out of fear he was reaching for a weapon. She resigned from the Tulsa Police Department in July 2017 and joined the Rogers County Sheriff's Office, where she was reported in March 2018 to be a full-time deputy.",
+                "url": "https://www.npr.org/sections/thetwo-way/2017/05/18/528915380/tulsa-police-officer-is-found-not-guilty-in-death-of-terence-crutcher",
+                "source": "NPR"
+            }
+        },
+        {
+            "id": "blane-salamoni",
+            "role": "police",
+            "name": "Blane Salamoni",
+            "title": "Former Police Officer",
+            "department": "Baton Rouge Police Department",
+            "departmentUrl": "https://www.brla.gov/3405/Police-Department",
+            "state": "LA",
+            "city": "Baton Rouge",
+            "keywords": [
+                "Alton Sterling",
+                "Shooting",
+                "No charges"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2016-07-05",
+                    "type": "incident",
+                    "description": "Salamoni shot and killed Alton Sterling during a struggle outside a convenience store.",
+                    "url": "https://www.pbs.org/newshour/nation/baton-rouge-police-fire-officer-who-fatally-shot-alton-sterling-in-2016"
+                },
+                {
+                    "date": "2018-03-30",
+                    "type": "fired",
+                    "description": "Police Chief Murphy Paul fired Salamoni for violating use-of-force and command-of-temper policies, days after the state attorney general declined charges.",
+                    "url": "https://www.pbs.org/newshour/nation/baton-rouge-police-fire-officer-who-fatally-shot-alton-sterling-in-2016"
+                },
+                {
+                    "date": "2019-08-01",
+                    "type": "resigned",
+                    "description": "The department announced a settlement withdrawing his termination and allowing him to resign.",
+                    "url": "https://www.wwltv.com/article/news/blane-salamoni-not-returning-to-baton-rouge-police-department/289-4b3b9ee0-1828-40e7-a0e1-20d918b3ee8a"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.wwltv.com/article/news/blane-salamoni-not-returning-to-baton-rouge-police-department/289-4b3b9ee0-1828-40e7-a0e1-20d918b3ee8a",
+                    "title": "Officer who killed Alton Sterling happy he can resign, not fired",
+                    "date": "2019-08-01"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/nation/baton-rouge-police-fire-officer-who-fatally-shot-alton-sterling-in-2016",
+                    "title": "Baton Rouge Police fire officer who fatally shot Alton Sterling in 2016",
+                    "date": "2018-03-30"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/baton-rouge-police-fire-officer-who-killed-alton-sterling-n861606",
+                    "title": "Baton Rouge police fire officer who killed Alton Sterling",
+                    "date": "2018-03-30"
+                }
+            ],
+            "summary": {
+                "text": "Baton Rouge officer Blane Salamoni shot Alton Sterling six times outside a convenience store on July 5, 2016. The Justice Department (May 2017) and the Louisiana Attorney General (March 2018) declined to bring criminal charges; the police chief fired him on March 30, 2018 for violating use-of-force and 'command of temper' policies. In August 2019 a settlement of his appeal withdrew the termination and allowed him to resign instead.",
+                "url": "https://www.pbs.org/newshour/nation/baton-rouge-police-fire-officer-who-fatally-shot-alton-sterling-in-2016",
+                "source": "PBS NewsHour (Associated Press)"
+            },
+            "status": {
+                "value": "resigned",
+                "date": "2019-08-01",
+                "url": "https://www.wwltv.com/article/news/blane-salamoni-not-returning-to-baton-rouge-police-department/289-4b3b9ee0-1828-40e7-a0e1-20d918b3ee8a"
+            }
+        },
+        {
+            "id": "demetrius-haley",
+            "role": "police",
+            "name": "Demetrius Haley",
+            "title": "Former Police Officer",
+            "department": "Memphis Police Department",
+            "departmentUrl": "https://www.memphispolice.org/",
+            "state": "TN",
+            "city": "Memphis",
+            "keywords": [
+                "Tyre Nichols",
+                "Beating",
+                "Acquitted (state)"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2023-01-20",
+                    "type": "fired",
+                    "description": "Memphis police fired Haley and four other officers for violating policies including excessive force, duty to intervene and duty to render aid.",
+                    "url": "https://www.pbs.org/newshour/nation/5-police-officers-fired-for-excessive-use-of-force-in-arrest-of-memphis-man-who-died"
+                },
+                {
+                    "date": "2024-10-03",
+                    "type": "convicted",
+                    "description": "A federal jury convicted Haley of a civil-rights violation causing bodily injury and witness tampering, and acquitted him of a civil-rights violation causing death.",
+                    "url": "https://www.cbsnews.com/news/tyre-nichols-civil-rights-trial-memphis-officers/"
+                },
+                {
+                    "date": "2025-05-07",
+                    "type": "acquitted",
+                    "description": "A state jury acquitted Haley of all state charges, including second-degree murder.",
+                    "url": "https://www.npr.org/2025/05/07/nx-s1-5389902/jury-finds-3-former-memphis-police-officers-not-guilty-in-death-of-tyre-nichols"
+                },
+                {
+                    "date": "2025-08-28",
+                    "type": "other",
+                    "description": "U.S. District Judge Sheryl Lipman ordered a new federal trial for Haley and two co-defendants, citing the risk of bias by the original trial judge.",
+                    "url": "https://www.pbs.org/newshour/nation/judge-orders-new-trial-for-3-memphis-ex-officers-convicted-over-fatal-beating-of-tyre-nichols"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.pbs.org/newshour/nation/judge-orders-new-trial-for-3-memphis-ex-officers-convicted-over-fatal-beating-of-tyre-nichols",
+                    "title": "Judge orders new trial for 3 Memphis ex-officers convicted over fatal beating of Tyre Nichols",
+                    "date": "2025-08-28"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/nation/3-former-memphis-police-officers-acquitted-in-state-trial-over-fatal-beating-of-tyre-nichols",
+                    "title": "3 former Memphis police officers acquitted in state trial over fatal beating of Tyre Nichols",
+                    "date": "2025-05-07"
+                },
+                {
+                    "url": "https://www.cbsnews.com/news/tyre-nichols-civil-rights-trial-memphis-officers/",
+                    "title": "Tyre Nichols jury returns mixed verdict for 3 ex-Memphis officers charged in fatal beating",
+                    "date": "2024-10-03"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/nation/5-police-officers-fired-for-excessive-use-of-force-in-arrest-of-memphis-man-who-died",
+                    "title": "5 police officers fired for excessive use of force in arrest of Memphis man who died",
+                    "date": "2023-01-20"
+                }
+            ],
+            "summary": {
+                "text": "Haley was one of five Memphis officers fired in January 2023 after the beating of Tyre Nichols, who died three days after a January 7 traffic stop. A federal jury in October 2024 convicted him of a civil-rights violation causing bodily injury and witness tampering but acquitted him of causing Nichols' death; a state jury acquitted him of all charges, including second-degree murder, on May 7, 2025. In August 2025 a federal judge ordered a new federal trial over concerns the original judge was biased, so his federal case remains unresolved.",
+                "url": "https://www.pbs.org/newshour/nation/judge-orders-new-trial-for-3-memphis-ex-officers-convicted-over-fatal-beating-of-tyre-nichols",
+                "source": "PBS NewsHour (Associated Press)"
+            },
+            "status": {
+                "value": "fired",
+                "date": "2023-01-20",
+                "url": "https://www.pbs.org/newshour/nation/5-police-officers-fired-for-excessive-use-of-force-in-arrest-of-memphis-man-who-died"
+            }
+        },
+        {
+            "id": "hunter-elward",
+            "role": "police",
+            "name": "Hunter Elward",
+            "title": "Former Deputy",
+            "department": "Rankin County Sheriff's Department",
+            "departmentUrl": "https://www.rankincounty.org/department/index.php?structureid=13",
+            "state": "MS",
+            "city": "Rankin County",
+            "keywords": [
+                "Michael Corey Jenkins",
+                "Eddie Parker",
+                "Torture",
+                "Civil rights"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2023-08-03",
+                    "type": "pleaded-guilty",
+                    "description": "Elward and five other former officers pleaded guilty to federal charges in the assault on Jenkins and Parker.",
+                    "url": "https://www.gpb.org/news/2023/08/04/6-white-ex-officers-in-mississippi-plead-guilty-assault-on-2-black-men"
+                },
+                {
+                    "date": "2024-03-19",
+                    "type": "sentenced",
+                    "description": "U.S. District Judge Tom Lee sentenced Elward to 241 months in federal prison.",
+                    "url": "https://www.wlox.com/2024/03/19/i-am-truly-sorry-rankin-county-goon-squad-member-gets-more-than-20-years-federal-charges/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.npr.org/2024/03/19/1239590094/2-mississippi-goon-squad-deputies-get-yearslong-sentences-for-torturing-2-black-",
+                    "title": "2 Mississippi 'Goon Squad' deputies get yearslong sentences for torturing 2 Black men",
+                    "date": "2024-03-19"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/mississippi-goon-squad-ex-deputy-gets-20-year-sentence-racist-torture-rcna144104",
+                    "title": "Mississippi 'Goon Squad' ex-deputy gets 20-year sentence in racist torture of 2 Black men",
+                    "date": "2024-03-19"
+                },
+                {
+                    "url": "https://www.gpb.org/news/2023/08/04/6-white-ex-officers-in-mississippi-plead-guilty-assault-on-2-black-men",
+                    "title": "6 white ex-officers in Mississippi plead guilty to assault on 2 Black men",
+                    "date": "2023-08-04"
+                }
+            ],
+            "summary": {
+                "text": "Elward was one of six white former officers, five from the Rankin County Sheriff's Department, who pleaded guilty in August 2023 to federal charges over the January 2023 torture of two Black men, Michael Corey Jenkins and Eddie Parker, during a home raid; he admitted putting a gun in Jenkins' mouth and firing. On March 19, 2024, a federal judge sentenced him to 241 months (about 20 years) in prison, to be served after any state sentence.",
+                "url": "https://www.wlox.com/2024/03/19/i-am-truly-sorry-rankin-county-goon-squad-member-gets-more-than-20-years-federal-charges/",
+                "source": "WLOX"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2024-03-19",
+                "url": "https://www.nbcnews.com/news/us-news/mississippi-goon-squad-ex-deputy-gets-20-year-sentence-racist-torture-rcna144104"
+            }
+        },
+        {
+            "id": "kory-york",
+            "role": "police",
+            "name": "Kory York",
+            "title": "Former Trooper",
+            "department": "Louisiana State Police",
+            "departmentUrl": "https://lsp.org/",
+            "state": "LA",
+            "city": "",
+            "keywords": [
+                "Ronald Greene",
+                "In-custody death",
+                "No contest plea"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2022-12-15",
+                    "type": "indicted",
+                    "description": "A grand jury indicted York on one count of negligent homicide and ten counts of malfeasance in office.",
+                    "url": "https://www.wafb.com/2022/12/15/grand-jury-decision-ronald-greene-case-expected-soon/"
+                },
+                {
+                    "date": "2023-01-12",
+                    "type": "suspended",
+                    "description": "York was placed on unpaid suspension, per State Police Commission minutes.",
+                    "url": "https://www.wafb.com/2024/08/15/sources-state-trooper-indicted-death-ronald-greene-allowed-retire-this-week/"
+                },
+                {
+                    "date": "2024-08-11",
+                    "type": "retired",
+                    "description": "Internal documents show York separated from Louisiana State Police, with retirement as the listed reason.",
+                    "url": "https://www.wafb.com/2024/08/15/sources-state-trooper-indicted-death-ronald-greene-allowed-retire-this-week/"
+                },
+                {
+                    "date": "2024-10-28",
+                    "type": "pleaded-no-contest",
+                    "description": "York pleaded no contest to misdemeanor simple battery counts and was sentenced to probation with no jail time.",
+                    "url": "https://www.nbcnews.com/news/us-news/louisiana-trooper-avoids-jail-time-deadly-arrest-black-motorist-ronald-rcna177761"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/louisiana-trooper-avoids-jail-time-deadly-arrest-black-motorist-ronald-rcna177761",
+                    "title": "Louisiana trooper avoids jail time in deadly arrest of Black motorist Ronald Greene",
+                    "date": "2024-10-29"
+                },
+                {
+                    "url": "https://www.wafb.com/2024/08/15/sources-state-trooper-indicted-death-ronald-greene-allowed-retire-this-week/",
+                    "title": "Sources: State Trooper indicted for the death of Ronald Greene allowed to retire this week",
+                    "date": "2024-08-15"
+                },
+                {
+                    "url": "https://www.goodmorningamerica.com/news/story/5-louisiana-officers-charged-after-deadly-arrest-unarmed-95422762",
+                    "title": "5 Louisiana officers charged after deadly arrest of unarmed Black man in 2019",
+                    "date": "2022-12-16"
+                }
+            ],
+            "summary": {
+                "text": "Louisiana State Police trooper Kory York was seen on body-camera video dragging Ronald Greene by his ankle shackles and holding him facedown during a May 2019 arrest after which Greene died. Indicted in December 2022 on negligent homicide and malfeasance charges, he retired from the agency in August 2024; on October 28, 2024 he pleaded no contest to misdemeanor simple battery and received probation with no jail time after the negligent homicide charge was dropped.",
+                "url": "https://www.nbcnews.com/news/us-news/louisiana-trooper-avoids-jail-time-deadly-arrest-black-motorist-ronald-rcna177761",
+                "source": "NBC News (Associated Press)"
+            },
+            "status": {
+                "value": "retired",
+                "date": "2024-10-28",
+                "url": "https://www.nbcnews.com/news/us-news/louisiana-trooper-avoids-jail-time-deadly-arrest-black-motorist-ronald-rcna177761"
+            }
+        },
+        {
+            "id": "randy-roedema",
+            "role": "police",
+            "name": "Randy Roedema",
+            "title": "Former Police Officer",
+            "department": "Aurora Police Department",
+            "departmentUrl": "https://www.auroragov.org/residents/public_safety/police",
+            "state": "CO",
+            "city": "Aurora",
+            "keywords": [
+                "Elijah McClain",
+                "Restraint",
+                "Convicted"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2019-08-24",
+                    "type": "incident",
+                    "description": "Aurora officers stopped and restrained Elijah McClain; paramedics later injected him with ketamine.",
+                    "url": "https://www.npr.org/2021/09/01/1033289263/elijah-mcclain-death-officers-paramedics-charged"
+                },
+                {
+                    "date": "2021-09-01",
+                    "type": "indicted",
+                    "description": "Colorado Attorney General Phil Weiser announced a grand jury indictment charging Roedema with manslaughter and criminally negligent homicide, among other counts.",
+                    "url": "https://www.npr.org/2021/09/01/1033289263/elijah-mcclain-death-officers-paramedics-charged"
+                },
+                {
+                    "date": "2023-10-12",
+                    "type": "convicted",
+                    "description": "A jury found Roedema guilty of criminally negligent homicide and third-degree assault.",
+                    "url": "https://www.pbs.org/newshour/politics/1-police-officer-convicted-1-acquitted-in-death-of-elijah-mcclain"
+                },
+                {
+                    "date": "2024-01-05",
+                    "type": "sentenced",
+                    "description": "Sentenced to 14 months in jail for third-degree assault and four years of probation for criminally negligent homicide.",
+                    "url": "https://www.cpr.org/2024/01/05/elijah-mcclain-aurora-police-officer-randy-roedema-sentencing"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.cpr.org/2024/01/05/elijah-mcclain-aurora-police-officer-randy-roedema-sentencing",
+                    "title": "Aurora police officer found guilty of brutalizing Elijah McClain sentenced to 14 months in jail, 4 years probation",
+                    "date": "2024-01-05"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/politics/1-police-officer-convicted-1-acquitted-in-death-of-elijah-mcclain",
+                    "title": "1 police officer convicted, 1 acquitted in death of Elijah McClain",
+                    "date": "2023-10-12"
+                },
+                {
+                    "url": "https://www.npr.org/2021/09/01/1033289263/elijah-mcclain-death-officers-paramedics-charged",
+                    "title": "Officers And Paramedics Are Charged In Elijah McClain's 2019 Death In Colorado",
+                    "date": "2021-09-01"
+                }
+            ],
+            "summary": {
+                "text": "Roedema was one of three Aurora officers indicted by a Colorado statewide grand jury over the August 24, 2019 stop and restraint of Elijah McClain, who died days later. On October 12, 2023 a jury found him guilty of criminally negligent homicide and third-degree assault, and the Aurora Police Department then terminated him. On January 5, 2024 a judge sentenced him to 14 months in jail on the assault count plus four years of probation.",
+                "url": "https://www.cpr.org/2024/01/05/elijah-mcclain-aurora-police-officer-randy-roedema-sentencing",
+                "source": "Colorado Public Radio"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2024-01-05",
+                "url": "https://www.cpr.org/2024/01/05/elijah-mcclain-aurora-police-officer-randy-roedema-sentencing"
+            }
+        },
+        {
+            "id": "jason-rosenblatt",
+            "role": "police",
+            "name": "Jason Rosenblatt",
+            "title": "Former Police Officer",
+            "department": "Aurora Police Department",
+            "departmentUrl": "https://www.auroragov.org/residents/public_safety/police",
+            "state": "CO",
+            "city": "Aurora",
+            "keywords": [
+                "Elijah McClain",
+                "Acquitted",
+                "Fired"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2019-08-24",
+                    "type": "incident",
+                    "description": "Aurora officers stopped and restrained Elijah McClain, who died days later.",
+                    "url": "https://www.npr.org/2021/09/01/1033289263/elijah-mcclain-death-officers-paramedics-charged"
+                },
+                {
+                    "date": "2020-07-03",
+                    "type": "fired",
+                    "description": "Fired by Aurora police for replying \"Haha\" to photos of officers re-enacting a chokehold near McClain's memorial; the police union disputed the firing.",
+                    "url": "https://www.cbsnews.com/colorado/news/elijah-mcclain-photo-scandal-aurora-police-officer-jason-rosenblatt-fired-receiving-pictures/"
+                },
+                {
+                    "date": "2021-09-01",
+                    "type": "indicted",
+                    "description": "Indicted by a Colorado statewide grand jury on manslaughter and criminally negligent homicide charges.",
+                    "url": "https://www.npr.org/2021/09/01/1033289263/elijah-mcclain-death-officers-paramedics-charged"
+                },
+                {
+                    "date": "2023-10-12",
+                    "type": "acquitted",
+                    "description": "A jury found Rosenblatt not guilty on all charges.",
+                    "url": "https://www.pbs.org/newshour/politics/1-police-officer-convicted-1-acquitted-in-death-of-elijah-mcclain"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.pbs.org/newshour/politics/1-police-officer-convicted-1-acquitted-in-death-of-elijah-mcclain",
+                    "title": "1 police officer convicted, 1 acquitted in death of Elijah McClain",
+                    "date": "2023-10-12"
+                },
+                {
+                    "url": "https://www.npr.org/2021/09/01/1033289263/elijah-mcclain-death-officers-paramedics-charged",
+                    "title": "Officers And Paramedics Are Charged In Elijah McClain's 2019 Death In Colorado",
+                    "date": "2021-09-01"
+                },
+                {
+                    "url": "https://www.cbsnews.com/colorado/news/elijah-mcclain-photo-scandal-aurora-police-officer-jason-rosenblatt-fired-receiving-pictures/",
+                    "title": "Elijah McClain Death: Aurora Police Officer Jason Rosenblatt Fired",
+                    "date": "2020-07-03"
+                }
+            ],
+            "summary": {
+                "text": "Rosenblatt was one of the Aurora officers involved in the August 24, 2019 stop and restraint of Elijah McClain. He was fired on July 3, 2020, not over the arrest itself but for replying \"Haha\" to photos of other officers re-enacting a chokehold near McClain's memorial. He was later indicted with manslaughter and criminally negligent homicide, and a jury acquitted him of all charges on October 12, 2023.",
+                "url": "https://www.pbs.org/newshour/politics/1-police-officer-convicted-1-acquitted-in-death-of-elijah-mcclain",
+                "source": "PBS NewsHour (AP)"
+            },
+            "status": {
+                "value": "acquitted",
+                "date": "2023-10-12",
+                "url": "https://www.pbs.org/newshour/politics/1-police-officer-convicted-1-acquitted-in-death-of-elijah-mcclain"
+            }
+        },
+        {
+            "id": "nathan-woodyard",
+            "role": "police",
+            "name": "Nathan Woodyard",
+            "title": "Former Police Officer",
+            "department": "Aurora Police Department",
+            "departmentUrl": "https://www.auroragov.org/residents/public_safety/police",
+            "state": "CO",
+            "city": "Aurora",
+            "keywords": [
+                "Elijah McClain",
+                "Neck Hold",
+                "Acquitted"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2019-08-24",
+                    "type": "incident",
+                    "description": "Aurora officers stopped and restrained Elijah McClain, who died days later.",
+                    "url": "https://www.npr.org/2021/09/01/1033289263/elijah-mcclain-death-officers-paramedics-charged"
+                },
+                {
+                    "date": "2021-09-01",
+                    "type": "indicted",
+                    "description": "Indicted by a Colorado statewide grand jury on manslaughter and criminally negligent homicide charges.",
+                    "url": "https://www.npr.org/2021/09/01/1033289263/elijah-mcclain-death-officers-paramedics-charged"
+                },
+                {
+                    "date": "2023-11-06",
+                    "type": "acquitted",
+                    "description": "A jury found Woodyard not guilty of manslaughter and criminally negligent homicide.",
+                    "url": "https://www.pbs.org/newshour/politics/2nd-police-officer-acquitted-in-death-of-elijah-mcclain"
+                },
+                {
+                    "date": "2024-01-12",
+                    "type": "resigned",
+                    "description": "Woodyard resigned from the Aurora Police Department, the city confirmed on January 16, 2024.",
+                    "url": "https://www.upi.com/Top_News/US/2024/01/16/elijah-mcclain-killer-cop-quits/5901705444689/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.cbsnews.com/colorado/news/aurora-police-officer-acquitted-elijah-mcclains-death-resigns-nathan-woodyard",
+                    "title": "Aurora police officer acquitted in Elijah McClain's death resigns from the department",
+                    "date": "2024-01-16"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/politics/2nd-police-officer-acquitted-in-death-of-elijah-mcclain",
+                    "title": "2nd police officer acquitted in death of Elijah McClain",
+                    "date": "2023-11-06"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/elijah-mcclain-chokehold-death-nathan-woodyard-officer-not-guilty-rcna123914",
+                    "title": "First officer to confront Elijah McClain found not guilty in manslaughter case",
+                    "date": "2023-11-06"
+                }
+            ],
+            "summary": {
+                "text": "Woodyard was the first Aurora officer to confront Elijah McClain on August 24, 2019 and used a neck hold on him; he testified that he feared for his life. A jury acquitted him of manslaughter and criminally negligent homicide on November 6, 2023. He resigned from the Aurora Police Department in January 2024.",
+                "url": "https://www.pbs.org/newshour/politics/2nd-police-officer-acquitted-in-death-of-elijah-mcclain",
+                "source": "PBS NewsHour (AP)"
+            },
+            "status": {
+                "value": "resigned",
+                "date": "2024-01-16",
+                "url": "https://www.cbsnews.com/colorado/news/aurora-police-officer-acquitted-elijah-mcclains-death-resigns-nathan-woodyard"
+            }
+        },
+        {
+            "id": "philip-brailsford",
+            "role": "police",
+            "name": "Philip Brailsford",
+            "title": "Former Police Officer",
+            "department": "Mesa Police Department",
+            "departmentUrl": "https://www.mesaaz.gov/residents/police",
+            "state": "AZ",
+            "city": "Mesa",
+            "keywords": [
+                "Daniel Shaver",
+                "Shooting",
+                "Acquitted"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2016-01-18",
+                    "type": "incident",
+                    "description": "Brailsford shot and killed Daniel Shaver, who was unarmed, in a Mesa hotel hallway.",
+                    "url": "https://www.nbcnews.com/news/us-news/police-officer-who-fatally-shot-sobbing-man-temporarily-rehired-apply-n1028981"
+                },
+                {
+                    "date": "2017-12-07",
+                    "type": "acquitted",
+                    "description": "A jury acquitted Brailsford of murder and reckless manslaughter.",
+                    "url": "https://www.cbsnews.com/news/former-cop-learns-verdict-in-his-fatal-shooting-of-man-in-hotel"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/police-officer-who-fatally-shot-sobbing-man-temporarily-rehired-apply-n1028981",
+                    "title": "Police officer who fatally shot sobbing man temporarily rehired to apply for pension",
+                    "date": "2019-07-12"
+                },
+                {
+                    "url": "https://www.cbsnews.com/news/former-cop-learns-verdict-in-his-fatal-shooting-of-man-in-hotel",
+                    "title": "Former cop learns verdict in his fatal shooting of man in hotel",
+                    "date": "2017-12-08"
+                }
+            ],
+            "summary": {
+                "text": "Brailsford fatally shot Daniel Shaver, who was unarmed, in a Mesa hotel hallway on January 18, 2016, and was fired about two months later. A jury acquitted him of second-degree murder and reckless manslaughter on December 7, 2017. Under a settlement, Mesa temporarily rehired him in 2018 so he could apply for an accidental disability pension, which the city's pension board approved, and he is now medically retired.",
+                "url": "https://www.nbcnews.com/news/us-news/police-officer-who-fatally-shot-sobbing-man-temporarily-rehired-apply-n1028981",
+                "source": "NBC News"
+            },
+            "status": {
+                "value": "retired",
+                "date": "2019-07-12",
+                "url": "https://www.nbcnews.com/news/us-news/police-officer-who-fatally-shot-sobbing-man-temporarily-rehired-apply-n1028981"
+            }
+        },
+        {
+            "id": "jeffrey-nelson-auburn",
+            "role": "police",
+            "name": "Jeffrey Nelson",
+            "title": "Former Police Officer",
+            "department": "Auburn Police Department",
+            "departmentUrl": "https://www.auburnwa.gov/city_hall/police",
+            "state": "WA",
+            "city": "Auburn",
+            "keywords": [
+                "Jesse Sarey",
+                "Shooting",
+                "Convicted"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2019-05-31",
+                    "type": "incident",
+                    "description": "Nelson shot Jesse Sarey twice while trying to arrest him for disorderly conduct outside a Sunshine Grocery in Auburn.",
+                    "url": "https://komonews.com/news/local/auburn-police-officer-charged-with-murder-in-2019-shooting"
+                },
+                {
+                    "date": "2024-06-27",
+                    "type": "convicted",
+                    "description": "A jury convicted Nelson of second-degree murder and first-degree assault.",
+                    "url": "https://www.pbs.org/newshour/nation/first-officer-convicted-of-murder-since-washington-passed-law-easing-prosecution-of-police"
+                },
+                {
+                    "date": "2025-01-23",
+                    "type": "sentenced",
+                    "description": "Sentenced to 200 months for second-degree murder and 123 months for first-degree assault, to run concurrently.",
+                    "url": "https://www.kuow.org/stories/ex-auburn-cop-sentenced-to-years-in-prison-for-murder-of-jessey-sarey"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.kentreporter.com/2025/05/09/ex-auburn-officer-convicted-of-murder-is-moved-to-out-of-state-prison/",
+                    "title": "Ex-Auburn officer convicted of murder is moved to out-of-state prison",
+                    "date": "2025-05-09"
+                },
+                {
+                    "url": "https://www.kuow.org/stories/ex-auburn-cop-sentenced-to-years-in-prison-for-murder-of-jessey-sarey",
+                    "title": "Ex-Auburn cop gets nearly 17 years in prison for 2019 murder of Jesse Sarey",
+                    "date": "2025-01-23"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/nation/first-officer-convicted-of-murder-since-washington-passed-law-easing-prosecution-of-police",
+                    "title": "First officer convicted of murder since Washington passed law easing prosecution of police",
+                    "date": "2024-06-27"
+                }
+            ],
+            "summary": {
+                "text": "Nelson shot and killed Jesse Sarey, 26, on May 31, 2019 while trying to arrest him for disorderly conduct outside a grocery store in Auburn. On June 27, 2024 a King County jury convicted him of second-degree murder and first-degree assault, the first murder conviction of an officer since Washington eased prosecution of police for on-duty killings. On January 23, 2025 he was sentenced to 200 months (about 16 years, 8 months) in prison.",
+                "url": "https://www.kuow.org/stories/ex-auburn-cop-sentenced-to-years-in-prison-for-murder-of-jessey-sarey",
+                "source": "KUOW"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2025-05-09",
+                "url": "https://www.kentreporter.com/2025/05/09/ex-auburn-officer-convicted-of-murder-is-moved-to-out-of-state-prison/"
+            }
+        },
+        {
+            "id": "austin-hopp",
+            "role": "police",
+            "name": "Austin Hopp",
+            "title": "Former Police Officer",
+            "department": "Loveland Police Department",
+            "departmentUrl": "https://www.lovgov.org/services/police",
+            "state": "CO",
+            "city": "Loveland",
+            "keywords": [
+                "Karen Garner",
+                "Assault",
+                "Dementia"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2020-06-26",
+                    "type": "incident",
+                    "description": "Hopp arrested Karen Garner, a 73-year-old woman with dementia, who was injured during the arrest.",
+                    "url": "https://www.nbcnews.com/news/us-news/ex-officer-injured-elderly-colorado-woman-dementia-arrest-sentenced-5-rcna27529"
+                },
+                {
+                    "date": "2022-03-02",
+                    "type": "pleaded-guilty",
+                    "description": "Hopp pleaded guilty to second-degree assault under a plea agreement; other charges were dropped.",
+                    "url": "https://www.cbsnews.com/news/karen-garner-arrest-police-officer-austin-hopp-plea"
+                },
+                {
+                    "date": "2022-05-05",
+                    "type": "sentenced",
+                    "description": "Sentenced to five years in prison and three years of mandatory parole.",
+                    "url": "https://www.nbcnews.com/news/us-news/ex-officer-injured-elderly-colorado-woman-dementia-arrest-sentenced-5-rcna27529"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/ex-officer-injured-elderly-colorado-woman-dementia-arrest-sentenced-5-rcna27529",
+                    "title": "Ex-officer who injured elderly Colorado woman with dementia during arrest is sentenced to 5 years in prison",
+                    "date": "2022-05-05"
+                },
+                {
+                    "url": "https://www.cbsnews.com/colorado/news/former-loveland-police-officer-austin-hopp-sentenced-to-5-years-in-prison-3-years-parole",
+                    "title": "Former Loveland Police Officer Austin Hopp Sentenced To 5 Years In Prison, 3 Years Parole",
+                    "date": "2022-05-05"
+                },
+                {
+                    "url": "https://www.cbsnews.com/news/karen-garner-arrest-police-officer-austin-hopp-plea",
+                    "title": "Ex-officer reaches plea deal in violent arrest of 73-year-old woman in Colorado",
+                    "date": "2022-03-02"
+                }
+            ],
+            "summary": {
+                "text": "Hopp forcefully arrested Karen Garner, a 73-year-old woman with dementia, on June 26, 2020 over unpaid items at a Walmart, and she suffered a broken arm and dislocated shoulder. He left the Loveland Police Department in April 2021 and pleaded guilty to second-degree assault on March 2, 2022. On May 5, 2022 he was sentenced to five years in prison followed by three years of mandatory parole.",
+                "url": "https://www.nbcnews.com/news/us-news/ex-officer-injured-elderly-colorado-woman-dementia-arrest-sentenced-5-rcna27529",
+                "source": "NBC News"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2022-05-05",
+                "url": "https://www.nbcnews.com/news/us-news/ex-officer-injured-elderly-colorado-woman-dementia-arrest-sentenced-5-rcna27529"
+            }
+        },
+        {
+            "id": "christopher-burbank",
+            "role": "police",
+            "name": "Christopher Burbank",
+            "title": "Former Police Officer",
+            "department": "Tacoma Police Department",
+            "departmentUrl": "https://tacoma.gov/government/departments/police/",
+            "state": "WA",
+            "city": "Tacoma",
+            "keywords": [
+                "Manuel Ellis",
+                "Restraint",
+                "Acquitted"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2020-03-03",
+                    "type": "incident",
+                    "description": "Manuel Ellis died after Tacoma officers used a stun gun on him, punched him and restrained him on the ground.",
+                    "url": "https://www.opb.org/article/2021/05/27/murder-charges-filed-against-officers-in-black-man-s-death/"
+                },
+                {
+                    "date": "2021-05-27",
+                    "type": "charged",
+                    "description": "Attorney General Bob Ferguson charged Burbank with second-degree murder.",
+                    "url": "https://www.atg.wa.gov/news/news-releases/ag-ferguson-charges-three-officers-killing-manuel-ellis"
+                },
+                {
+                    "date": "2023-12-21",
+                    "type": "acquitted",
+                    "description": "A jury acquitted Burbank of second-degree murder and manslaughter.",
+                    "url": "https://www.pbs.org/newshour/nation/three-washington-state-officers-acquitted-in-death-of-a-black-man-who-told-them-he-couldnt-breathe"
+                },
+                {
+                    "date": "2024-01-16",
+                    "type": "resigned",
+                    "description": "Tacoma released voluntary separation agreements under which Burbank would leave the department with a $500,000 payment.",
+                    "url": "https://www.nbcnews.com/news/us-news/washington-state-officers-cleared-death-manuel-ellis-receive-500k-leav-rcna134366"
+                },
+                {
+                    "date": "2025-08-14",
+                    "type": "other",
+                    "description": "The U.S. Attorney's Office for Western Washington said it had closed its federal civil-rights review of Ellis's death without announcing charges.",
+                    "url": "https://www.justice.gov/usao-wdwa/pr/statement-civil-rights-review-death-manuel-ellis"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/washington-state-officers-cleared-death-manuel-ellis-receive-500k-leav-rcna134366",
+                    "title": "Washington state officers acquitted in death of Manuel Ellis to receive $500K to leave police department",
+                    "date": "2024-01-17"
+                },
+                {
+                    "url": "https://www.adn.com/nation-world/2023/12/21/jury-acquits-3-washington-state-officers-in-death-of-a-black-man-who-told-them-he-couldnt-breathe/",
+                    "title": "Jury acquits 3 Washington state officers in death of a Black man who told them he couldn't breathe",
+                    "date": "2023-12-21"
+                },
+                {
+                    "url": "https://www.opb.org/article/2021/05/27/murder-charges-filed-against-officers-in-black-man-s-death/",
+                    "title": "Murder charges filed against officers in Black man's death in Tacoma",
+                    "date": "2021-05-27"
+                }
+            ],
+            "summary": {
+                "text": "Burbank was one of three Tacoma officers charged by the Washington Attorney General over the March 3, 2020 death of Manuel Ellis, who repeatedly said he couldn't breathe while restrained. A Pierce County jury acquitted him of second-degree murder and manslaughter on December 21, 2023, and the police chief found no use-of-force policy violation. In January 2024 he agreed to a voluntary separation with a $500,000 payment, and in August 2025 federal prosecutors announced they had closed a civil-rights review of the case.",
+                "url": "https://www.nbcnews.com/news/us-news/washington-state-officers-cleared-death-manuel-ellis-receive-500k-leav-rcna134366",
+                "source": "NBC News (AP)"
+            },
+            "status": {
+                "value": "resigned",
+                "date": "2024-01-16",
+                "url": "https://www.nbcnews.com/news/us-news/washington-state-officers-cleared-death-manuel-ellis-receive-500k-leav-rcna134366"
+            }
+        },
+        {
+            "id": "matthew-collins-tacoma",
+            "role": "police",
+            "name": "Matthew Collins",
+            "title": "Former Police Officer",
+            "department": "Tacoma Police Department",
+            "departmentUrl": "https://tacoma.gov/government/departments/police/",
+            "state": "WA",
+            "city": "Tacoma",
+            "keywords": [
+                "Manuel Ellis",
+                "Restraint",
+                "Acquitted"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2020-03-03",
+                    "type": "incident",
+                    "description": "Manuel Ellis died after Tacoma officers used a stun gun on him, punched him and restrained him on the ground.",
+                    "url": "https://www.opb.org/article/2021/05/27/murder-charges-filed-against-officers-in-black-man-s-death/"
+                },
+                {
+                    "date": "2021-05-27",
+                    "type": "charged",
+                    "description": "Attorney General Bob Ferguson charged Collins with second-degree murder.",
+                    "url": "https://www.atg.wa.gov/news/news-releases/ag-ferguson-charges-three-officers-killing-manuel-ellis"
+                },
+                {
+                    "date": "2023-12-21",
+                    "type": "acquitted",
+                    "description": "A jury acquitted Collins of second-degree murder and manslaughter.",
+                    "url": "https://www.pbs.org/newshour/nation/three-washington-state-officers-acquitted-in-death-of-a-black-man-who-told-them-he-couldnt-breathe"
+                },
+                {
+                    "date": "2024-01-16",
+                    "type": "resigned",
+                    "description": "Tacoma released voluntary separation agreements under which Collins would leave the department with a $500,000 payment.",
+                    "url": "https://www.nbcnews.com/news/us-news/washington-state-officers-cleared-death-manuel-ellis-receive-500k-leav-rcna134366"
+                },
+                {
+                    "date": "2025-08-14",
+                    "type": "other",
+                    "description": "The U.S. Attorney's Office for Western Washington said it had closed its federal civil-rights review of Ellis's death without announcing charges.",
+                    "url": "https://www.justice.gov/usao-wdwa/pr/statement-civil-rights-review-death-manuel-ellis"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/washington-state-officers-cleared-death-manuel-ellis-receive-500k-leav-rcna134366",
+                    "title": "Washington state officers acquitted in death of Manuel Ellis to receive $500K to leave police department",
+                    "date": "2024-01-17"
+                },
+                {
+                    "url": "https://www.adn.com/nation-world/2023/12/21/jury-acquits-3-washington-state-officers-in-death-of-a-black-man-who-told-them-he-couldnt-breathe/",
+                    "title": "Jury acquits 3 Washington state officers in death of a Black man who told them he couldn't breathe",
+                    "date": "2023-12-21"
+                },
+                {
+                    "url": "https://www.opb.org/article/2021/05/27/murder-charges-filed-against-officers-in-black-man-s-death/",
+                    "title": "Murder charges filed against officers in Black man's death in Tacoma",
+                    "date": "2021-05-27"
+                }
+            ],
+            "summary": {
+                "text": "Collins was one of three Tacoma officers charged by the Washington Attorney General over the March 3, 2020 death of Manuel Ellis, who repeatedly said he couldn't breathe while restrained. A Pierce County jury acquitted him of second-degree murder and manslaughter on December 21, 2023; the police chief later found no use-of-force violation but sustained a finding that he violated the department's courtesy policy. In January 2024 he agreed to a voluntary separation with a $500,000 payment, and in August 2025 federal prosecutors announced they had closed a civil-rights review of the case.",
+                "url": "https://www.nbcnews.com/news/us-news/washington-state-officers-cleared-death-manuel-ellis-receive-500k-leav-rcna134366",
+                "source": "NBC News (AP)"
+            },
+            "status": {
+                "value": "resigned",
+                "date": "2024-01-16",
+                "url": "https://www.nbcnews.com/news/us-news/washington-state-officers-cleared-death-manuel-ellis-receive-500k-leav-rcna134366"
+            }
+        }
+    ]
+}

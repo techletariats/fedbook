@@ -1,0 +1,24 @@
+import { readFileSync } from 'node:fs';
+import type { NextConfig } from 'next';
+
+// Profiles moved from /profile/<id> to /<role>/<id> on 2026-12-02. Shared links keep working.
+const { profiles } = JSON.parse(
+    readFileSync(new URL('./src/data/profiles.json', import.meta.url), 'utf8')
+) as { profiles: { id: string; role: string }[] };
+
+const nextConfig: NextConfig = {
+    // Shown in the footer (src/lib/build-info.ts). VERCEL_GIT_COMMIT_SHA is
+    // set on Vercel builds only.
+    env: {
+        NEXT_PUBLIC_COMMIT_SHA: process.env.VERCEL_GIT_COMMIT_SHA ?? '',
+    },
+    redirects() {
+        return profiles.map((p) => ({
+            source: `/profile/${p.id}`,
+            destination: `/${p.role}/${p.id}`,
+            permanent: true,
+        }));
+    },
+};
+
+export default nextConfig;

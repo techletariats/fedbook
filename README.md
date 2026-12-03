@@ -1,8 +1,17 @@
 # Fedbook
 
-Fedbook allows you to read/write reviews for government officials.
+An accountability index of police and other government employees. Each profile links to the news,
+video and records it's based on. Reviews are planned.
 
-## Styling
+## Develop
 
-- **$c0-$c9:** shades of grey from darkest to lightest
-- **$sm,$md,$lg:** set of pixel sizes for layout
+```bash
+nvm use        # Node from .nvmrc
+pnpm install
+pnpm dev       # http://localhost:3000
+```
+
+Before calling a change done: `pnpm lint && pnpm typecheck && pnpm test && pnpm format:check && pnpm build`.
+
+Built with Next.js, Tailwind CSS and shadcn/ui. The look matches
+[Communalists](https://github.com/jadeallencook/communalists).

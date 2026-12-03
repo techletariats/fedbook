@@ -1,0 +1,222 @@
+import { describe, expect, it } from 'vitest';
+import {
+    buildProfiles,
+    columnLabel,
+    CORE_COLUMNS,
+    parseCsv,
+    type BuildInput,
+} from './profile-data';
+
+describe('parseCsv', () => {
+    it('reads quoted commas, quotes and line breaks', () => {
+        const text = 'a,b,c\r\n1,"two, ""2""","three\nlines"\r\n';
+        expect(parseCsv(text)).toEqual([
+            ['a', 'b', 'c'],
+            ['1', 'two, "2"', 'three\nlines'],
+        ]);
+    });
+
+    it('drops a byte-order mark and blank rows', () => {
+        expect(parseCsv('﻿a,b\n,\n\n1,2')).toEqual([
+            ['a', 'b'],
+            ['1', '2'],
+        ]);
+    });
+});
+
+const header = CORE_COLUMNS.join(',');
+const row = (over: Partial<Record<string, string>> = {}) => {
+    const v: Record<string, string> = {
+        id: 'jane-roe',
+        name: 'Jane Roe',
+        title: 'Police Officer',
+        department: 'Springfield PD',
+        department_url: 'https://example.gov',
+        state: 'il',
+        city: 'Springfield',
+        keywords: 'Shooting; Suspension',
+        summary: '',
+        summary_url: '',
+        summary_source: '',
+        status: '',
+        status_date: '',
+        status_url: '',
+        ...over,
+    };
+    return CORE_COLUMNS.map((c) => `"${v[c] ?? ''}"`).join(',');
+};
+const sourcesHeader = 'profile_id,url,title,date';
+const oneSource = `${sourcesHeader}\njane-roe,https://news.example/a,A story,2020-01-02`;
+
+const eventsHeader = 'profile_id,date,type,description,url,amount';
+
+const build = (over: Partial<BuildInput>) =>
+    buildProfiles({
+        roles: { police: `${header}\n${row()}` },
+        sources: oneSource,
+        events: eventsHeader,
+        imageFor: () => '',
+        ...over,
+    });
+
+describe('buildProfiles', () => {
+    it('builds a profile with its sources, newest first', () => {
+        const { profiles, errors } = build({
+            sources: `${oneSource}\njane-roe,https://youtu.be/x,B video,2021-05-06`,
+        });
+        expect(errors).toEqual([]);
+        expect(profiles).toHaveLength(1);
+        expect(profiles[0]).toMatchObject({
+            id: 'jane-roe',
+            role: 'police',
+            state: 'IL',
+            city: 'Springfield',
+            keywords: ['Shooting', 'Suspension'],
+            details: [],
+        });
+        expect(profiles[0].summary).toBeUndefined();
+        expect(profiles[0].sources.map((s) => s.date)).toEqual([
+            '2021-05-06',
+            '2020-01-02',
+        ]);
+    });
+
+    it('turns extra columns into details and skips empty ones', () => {
+        const { profiles, errors } = build({
+            roles: {
+                judges: `${header},selection,appointed_by\n${row()},Elected,`,
+            },
+        });
+        expect(errors).toEqual([]);
+        expect(profiles[0].role).toBe('judges');
+        expect(profiles[0].details).toEqual([
+            { label: 'Selection', value: 'Elected' },
+        ]);
+    });
+
+    it('names a summary after its site when no source name is given', () => {
+        const { profiles } = build({
+            roles: {
+                police: `${header}\n${row({ summary: 'Text', summary_url: 'https://www.wikipedia.org/x' })}`,
+            },
+            sources: sourcesHeader,
+        });
+        expect(profiles[0].summary).toEqual({
+            text: 'Text',
+            url: 'https://www.wikipedia.org/x',
+            source: 'wikipedia.org',
+        });
+    });
+
+    it.each([
+        [{ summary: 'A claim' }, 'summary has no summary_url'],
+        [{ summary_url: 'https://x.org' }, 'summary is empty'],
+        [{ id: 'Jane Roe' }, 'must be lowercase words'],
+        [{ id: 'oh' }, 'must be lowercase words'],
+        [{ state: 'Ohio' }, 'two-letter code'],
+        [{ status: 'fired' }, 'status_date'],
+        [
+            { status: 'fired', status_date: '2020-01-01' },
+            'status needs a status_url',
+        ],
+        [
+            {
+                status: 'gone',
+                status_date: '2020-01-01',
+                status_url: 'https://a.org',
+            },
+            'must be one of',
+        ],
+        [{ name: '' }, 'name is empty'],
+        [{ department_url: 'example.gov' }, "department_url isn't"],
+    ])('rejects %o', (over, message) => {
+        const { errors } = build({
+            roles: { police: `${header}\n${row(over)}` },
+        });
+        expect(errors.join('\n')).toContain(message);
+    });
+
+    it('rejects duplicate ids across files', () => {
+        const { errors } = build({
+            roles: {
+                police: `${header}\n${row()}`,
+                judges: `${header}\n${row()}`,
+            },
+        });
+        expect(errors.join('\n')).toContain('already used');
+    });
+
+    it('rejects a missing column', () => {
+        const { errors } = build({ roles: { police: 'id,name\njane-roe,J' } });
+        expect(errors[0]).toContain('missing column(s) title');
+    });
+
+    it.each([
+        ['nobody,https://a.org,T,2020-01-01', 'no profile has the id'],
+        ['jane-roe,a.org,T,2020-01-01', "url isn't"],
+        ['jane-roe,https://a.org,,2020-01-01', 'title is empty'],
+        ['jane-roe,https://a.org,T,Jun 1 2020', 'YYYY-MM-DD'],
+        ['jane-roe,https://a.org,T,2020-02-30', 'YYYY-MM-DD'],
+        ['jane-roe,https://news.example/a,T,2020-01-01', 'listed twice'],
+    ])('rejects the source %s', (line, message) => {
+        const { errors } = build({ sources: `${oneSource}\n${line}` });
+        expect(errors.join('\n')).toContain(message);
+    });
+
+    it('reads status and a dated timeline, oldest first, with amounts', () => {
+        const { profiles, errors } = build({
+            roles: {
+                police: `${header}\n${row({ status: 'fired', status_date: '2021-02-03', status_url: 'https://a.org/s' })}`,
+            },
+            events: `${eventsHeader}
+jane-roe,2022-01-01,settlement,City settled.,https://a.org/2,"$1,500,000"
+jane-roe,2020-05-01,incident,It happened.,https://a.org/1,`,
+        });
+        expect(errors).toEqual([]);
+        expect(profiles[0].status).toEqual({
+            value: 'fired',
+            date: '2021-02-03',
+            url: 'https://a.org/s',
+        });
+        expect(profiles[0].events).toEqual([
+            {
+                date: '2020-05-01',
+                type: 'incident',
+                description: 'It happened.',
+                url: 'https://a.org/1',
+            },
+            {
+                date: '2022-01-01',
+                type: 'settlement',
+                description: 'City settled.',
+                url: 'https://a.org/2',
+                amount: 1500000,
+            },
+        ]);
+    });
+
+    it.each([
+        ['nobody,2020-01-01,fired,D,https://a.org,', 'no profile has the id'],
+        ['jane-roe,2020-01-01,arrested,D,https://a.org,', 'must be one of'],
+        ['jane-roe,2020-01-01,fired,,https://a.org,', 'description is empty'],
+        ['jane-roe,2020-01-01,fired,D,,', 'every event needs a source'],
+        [
+            'jane-roe,2020-01-01,settlement,D,https://a.org,lots',
+            'whole dollars',
+        ],
+    ])('rejects the event %s', (line, message) => {
+        const { errors } = build({ events: `${eventsHeader}\n${line}` });
+        expect(errors.join('\n')).toContain(message);
+    });
+
+    it('rejects a profile with no source at all', () => {
+        const { errors } = build({ sources: sourcesHeader });
+        expect(errors.join('\n')).toContain('every profile needs a source');
+    });
+});
+
+describe('columnLabel', () => {
+    it('makes a header readable', () => {
+        expect(columnLabel('appointed_by')).toBe('Appointed by');
+    });
+});
