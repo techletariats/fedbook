@@ -1,11 +1,20 @@
 import Link from 'next/link';
 
 import { Button } from '@/components/atoms/button';
+import { FilterPanel } from '@/components/filter-panel';
 import { LegacyHashRedirect } from '@/components/legacy-hash-redirect';
 import { ProfileList } from '@/components/profile-card';
 import { SearchForm } from '@/components/search-form';
-import { FEATURED_IDS, findProfile, type Profile } from '@/lib/profiles';
+import { EMPTY_FILTERS, FILTER_PARAMS, filterOptions } from '@/lib/filters';
+import {
+    allProfiles,
+    FEATURED_IDS,
+    findProfile,
+    type Profile,
+} from '@/lib/profiles';
 import { SUBMIT_URL } from '@/lib/site';
+
+const FORM_ID = 'home-form';
 
 export default function HomePage() {
     const featured = FEATURED_IDS.map(findProfile).filter(
@@ -27,7 +36,16 @@ export default function HomePage() {
                     the news, video and records it&apos;s based on, so you can
                     read them for yourself.
                 </p>
-                <SearchForm />
+                <SearchForm id={FORM_ID} />
+                <FilterPanel
+                    formId={FORM_ID}
+                    options={filterOptions(allProfiles(), EMPTY_FILTERS)}
+                    params={FILTER_PARAMS}
+                    activeCount={0}
+                    resetHref="/browse"
+                    title="Filter by role, state, status or topic"
+                    submitLabel="Show profiles"
+                />
             </section>
 
             <section aria-labelledby="featured" className="flex flex-col gap-4">
