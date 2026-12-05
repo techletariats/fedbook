@@ -21,6 +21,10 @@ Started 2026-12-02. Update this as things are decided.
 - **Agreed with Claude's suggestions:** fix the data model, review the legal and safety risk before
   publishing more, and fix accessibility. (Next.js replaced the Vite suggestion.)
 
+- **Filters and media (2026-12-04):** Jade asked for role, state, status and topic filters on
+  the home page and browse, and for photos, YouTube videos, articles and posts on profiles. Claude
+  built them on `draft/filters-and-media` (draft PR).
+
 ## For Jade
 
 1. **Who adds profiles, and who checks them?** Today it's a Google Form and hand edits. Reviews
@@ -30,7 +34,12 @@ Started 2026-12-02. Update this as things are decided.
 3. **Positive profiles too?** Two of the nine are good-news stories. Keep that balance on purpose?
 4. **The old GitHub Pages copy:** the real address is www.fedbook.org (Jade, 2026-12-02;
    `src/lib/site.ts`). The old app is still on GitHub Pages. Turn it off, or redirect it?
-5. **Org repo:** it lives in the `techletariats` org. Is that where it stays, and does anyone
+5. **Photo licenses:** `pnpm data` takes public domain, CC0, CC BY and CC BY-SA (2.0 to 4.0) and
+   refuses NonCommercial and NoDerivatives. Is that the right line? Should media photos also be
+   black and white like headshots (fine for public domain; a change to note for CC works)?
+6. **Media vs. sources:** `sources.csv` stays the list of sources behind a profile, and
+   `media.csv` is for showing things. A video can be in both. Merge them later, or keep both?
+7. **Org repo:** it lives in the `techletariats` org. Is that where it stays, and does anyone
    else work on it?
 
 ## Open (from the 2026-12-02 research)
@@ -47,6 +56,8 @@ Started 2026-12-02. Update this as things are decided.
 
 - **Rebuild order:** port the current screens and data to Next.js first (done 2026-12-02, not
   committed), then fix the data model and update outdated facts, and only then add accounts and reviews.
+- **Media follow-ups:** fetch YouTube titles at data-build time rather than typing them; maybe a
+  `pnpm data` warning when a media article isn't also in `sources.csv`.
 - **Fix the data model:** one field name for bios, nothing shown without a source, and drop or
   fill in the placeholder fields.
 - **Legal and safety review before publishing more:** naming people next to accusations has
