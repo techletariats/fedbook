@@ -4,21 +4,36 @@ import data from '@/data/profiles.json';
 
 import {
     EVENT_TYPES,
+    MEDIA_TYPES,
+    PHOTO_LICENSES,
     ROLES,
     STATES,
     STATUSES,
     isRole,
     isStateCode,
+    youTubeId,
+    type MediaItem,
     type ProfileRecord,
     type Role,
     type Source,
     type StateCode,
+    type Status,
     type TimelineEvent,
 } from './profile-data';
 
 export type Profile = ProfileRecord;
-export type { Role, Source, StateCode, TimelineEvent };
-export { EVENT_TYPES, ROLES, STATES, STATUSES, isRole, isStateCode };
+export type { MediaItem, Role, Source, StateCode, Status, TimelineEvent };
+export {
+    EVENT_TYPES,
+    MEDIA_TYPES,
+    PHOTO_LICENSES,
+    ROLES,
+    STATES,
+    STATUSES,
+    isRole,
+    isStateCode,
+    youTubeId,
+};
 
 // The JSON's strings are checked against these unions by `pnpm data`.
 const stored = data as unknown as { profiles: Profile[] };
@@ -92,19 +107,6 @@ export function searchProfiles(profiles: Profile[], query: string): Profile[] {
 
 export const photoSrc = (p: Pick<Profile, 'image'>) =>
     `/profiles/${p.image || 'default.jpg'}`;
-
-/** The YouTube id from a watch URL, or null for any other link (those show as articles). */
-export function youTubeId(url: string): string | null {
-    try {
-        const u = new URL(url);
-        const host = u.hostname.replace(/^(www|m)\./, '');
-        if (host === 'youtu.be') return u.pathname.slice(1) || null;
-        if (host !== 'youtube.com') return null;
-        return u.searchParams.get('v');
-    } catch {
-        return null;
-    }
-}
 
 /** The site a link points to, without "www.", for labels. */
 export function siteName(url: string): string {

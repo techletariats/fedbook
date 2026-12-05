@@ -1,0 +1,227 @@
+'use client';
+
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import Link from 'next/link';
+import { ChevronDown } from 'lucide-react';
+
+import { Button } from '@/components/atoms/button';
+import type { FilterGroup, FilterOption, FilterOptions } from '@/lib/filters';
+
+const LEGENDS: Record<FilterGroup, string> = {
+    roles: 'Role',
+    states: 'State',
+    statuses: 'Status',
+    topics: 'Topic',
+};
+
+/** Topics are shown most used first; the rest sit behind "More topics". */
+const TOPICS_SHOWN = 8;
+
+/** True once React runs in the browser; false in the server HTML. */
+const useHydrated = () =>
+    useSyncExternalStore(
+        () => () => {},
+        () => true,
+        () => false
+    );
+
+type Selection = Record<FilterGroup, string[]>;
+
+const selectionOf = (options: FilterOptions): Selection => ({
+    roles: options.roles.filter((o) => o.checked).map((o) => o.value),
+    states: options.states.filter((o) => o.checked).map((o) => o.value),
+    statuses: options.statuses.filter((o) => o.checked).map((o) => o.value),
+    topics: options.topics.filter((o) => o.checked).map((o) => o.value),
+});
+
+/**
+ * Role, state, status and topic checkboxes. They belong to the search form named by `formId`, so
+ * the search and the filters always travel together in the URL. Without JavaScript, "Show
+ * results" submits the form and the server renders the list. With it, `autoSubmit` updates the
+ * results as soon as a box changes (results stay on the same page, so it isn't a change of
+ * context), and back and forward put the boxes back. Collapsible on every width, and starts closed
+ * so results come first on a phone; with JavaScript, `openOnWide` opens it on wide screens.
+ */
+export function FilterPanel({
+    formId,
+    options,
+    params,
+    activeCount,
+    resetHref,
+    autoSubmit = false,
+    resultsCount,
+    openOnWide = false,
+    title = 'Filters',
+    submitLabel = 'Show results',
+}: {
+    formId: string;
+    options: FilterOptions;
+    /** Each group's name in the URL, from FILTER_PARAMS. */
+    params: Record<FilterGroup, string>;
+    activeCount: number;
+    resetHref: string;
+    autoSubmit?: boolean;
+    /** With autoSubmit, a link down to the results, for narrow screens where they're below. */
+    resultsCount?: number;
+    openOnWide?: boolean;
+    title?: string;
+    submitLabel?: string;
+}) {
+    const hydrated = useHydrated();
+    const details = useRef<HTMLDetailsElement>(null);
+
+    // The boxes follow the URL: when it changes (back, forward, a "remove" link), reset them.
+    const fromUrl = selectionOf(options);
+    const signature = JSON.stringify(fromUrl);
+    const [state, setState] = useState({ signature, selected: fromUrl });
+    if (state.signature !== signature)
+        setState({ signature, selected: fromUrl });
+
+    useEffect(() => {
+        if (
+            openOnWide &&
+            details.current &&
+            window.matchMedia('(min-width: 64rem)').matches
+        )
+            details.current.open = true;
+    }, [openOnWide]);
+
+    const toggle = (
+        group: FilterGroup,
+        value: string,
+        input: HTMLInputElement
+    ) => {
+        const current = state.selected[group];
+        const next = input.checked
+            ? [...current, value]
+            : current.filter((v) => v !== value);
+        setState((s) => ({
+            ...s,
+            selected: { ...s.selected, [group]: next },
+        }));
+        if (autoSubmit) input.form?.requestSubmit();
+    };
+
+    const fieldset = (group: FilterGroup, list: FilterOption[]) => (
+        <ul className="flex flex-col">
+            {list.map((o) => {
+                const id = `${formId}-${params[group]}-${o.value}`;
+                return (
+                    <li key={o.value}>
+                        <label
+                            htmlFor={id}
+                            className="flex min-h-8 cursor-pointer items-center gap-2.5 rounded-md px-1 py-1 hover:bg-muted"
+                        >
+                            <input
+                                id={id}
+                                type="checkbox"
+                                form={formId}
+                                name={params[group]}
+                                value={o.value}
+                                checked={state.selected[group].includes(
+                                    o.value
+                                )}
+                                onChange={(e) =>
+                                    toggle(group, o.value, e.currentTarget)
+                                }
+                                className="size-4 shrink-0 accent-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                            />
+                            <span className="min-w-0 flex-1">{o.label}</span>
+                            <span className="text-sm text-muted-foreground tabular-nums">
+                                {o.count}
+                                <span className="sr-only">
+                                    {o.count === 1 ? ' profile' : ' profiles'}
+                                </span>
+                            </span>
+                        </label>
+                    </li>
+                );
+            })}
+        </ul>
+    );
+
+    const group = (g: FilterGroup) => {
+        const list = options[g];
+        if (list.length === 0) return null;
+        const shown = g === 'topics' ? list.slice(0, TOPICS_SHOWN) : list;
+        const more = g === 'topics' ? list.slice(TOPICS_SHOWN) : [];
+        return (
+            <fieldset key={g} className="flex min-w-0 flex-col gap-1">
+                <legend className="mb-1 text-sm font-semibold">
+                    {LEGENDS[g]}
+                </legend>
+                {fieldset(g, shown)}
+                {more.length > 0 && (
+                    <details
+                        className="group/more"
+                        open={more.some((o) => o.checked) || undefined}
+                    >
+                        <summary className="flex min-h-8 cursor-pointer items-center gap-1 rounded-md px-1 text-sm underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none">
+                            <ChevronDown
+                                aria-hidden
+                                className="size-4 transition-transform group-open/more:rotate-180"
+                            />
+                            More topics ({more.length})
+                        </summary>
+                        <div className="mt-1">{fieldset(g, more)}</div>
+                    </details>
+                )}
+            </fieldset>
+        );
+    };
+
+    return (
+        <details
+            ref={details}
+            className="group/panel rounded-xl border bg-card"
+        >
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-4 py-2 font-medium focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+                <span>
+                    {title}
+                    {activeCount > 0 && (
+                        <span className="text-muted-foreground">
+                            {' '}
+                            ({activeCount} chosen)
+                        </span>
+                    )}
+                </span>
+                <ChevronDown
+                    aria-hidden
+                    className="size-5 shrink-0 transition-transform group-open/panel:rotate-180"
+                />
+            </summary>
+            <div className="flex flex-col gap-5 border-t px-3 py-4">
+                {group('roles')}
+                {group('states')}
+                {group('statuses')}
+                {group('topics')}
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1">
+                    {/* With autoSubmit and JavaScript, results already follow the boxes. */}
+                    {!(autoSubmit && hydrated) && (
+                        <Button type="submit" form={formId} size="lg">
+                            {submitLabel}
+                        </Button>
+                    )}
+                    {autoSubmit && hydrated && resultsCount !== undefined && (
+                        <a
+                            href="#results-heading"
+                            className="inline-flex min-h-9 items-center rounded-md text-sm underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none lg:hidden"
+                        >
+                            See {resultsCount}{' '}
+                            {resultsCount === 1 ? 'result' : 'results'}
+                        </a>
+                    )}
+                    {activeCount > 0 && (
+                        <Link
+                            href={resetHref}
+                            scroll={false}
+                            className="inline-flex min-h-9 items-center rounded-md text-sm underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                        >
+                            Reset filters
+                        </Link>
+                    )}
+                </div>
+            </div>
+        </details>
+    );
+}

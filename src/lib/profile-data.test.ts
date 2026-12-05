@@ -3,7 +3,9 @@ import {
     buildProfiles,
     columnLabel,
     CORE_COLUMNS,
+    MEDIA_COLUMNS,
     parseCsv,
+    postHandle,
     type BuildInput,
 } from './profile-data';
 
@@ -212,6 +214,247 @@ jane-roe,2020-05-01,incident,It happened.,https://a.org/1,`,
     it('rejects a profile with no source at all', () => {
         const { errors } = build({ sources: sourcesHeader });
         expect(errors.join('\n')).toContain('every profile needs a source');
+    });
+});
+
+const mediaHeader = MEDIA_COLUMNS.join(',');
+const media = (over: Partial<Record<string, string>> = {}) => {
+    const v: Record<string, string> = {
+        profile_id: 'jane-roe',
+        type: 'photo',
+        url: 'https://commons.wikimedia.org/wiki/File:Jane_Roe.jpg',
+        file: 'jane-roe-2020.jpg',
+        title: '',
+        date: '',
+        source: 'Wikimedia Commons',
+        credit: 'Pat Photographer',
+        license: 'cc-by-4.0',
+        license_url: 'https://creativecommons.org/licenses/by/4.0/',
+        alt: 'Jane Roe at a press conference',
+        text: '',
+        ...over,
+    };
+    return MEDIA_COLUMNS.map((c) => `"${v[c] ?? ''}"`).join(',');
+};
+const withMedia = (
+    rows: string[],
+    sizes: Record<string, number> = { 'jane-roe-2020.jpg': 120_000 }
+) =>
+    build({
+        media: [mediaHeader, ...rows].join('\n'),
+        mediaFileSize: (file) => sizes[file],
+    });
+
+describe('media.csv', () => {
+    it('is optional, and an empty file gives every profile no media', () => {
+        expect(build({}).profiles[0].media).toEqual([]);
+        const { profiles, errors } = withMedia([]);
+        expect(errors).toEqual([]);
+        expect(profiles[0].media).toEqual([]);
+    });
+
+    it('reads each type, newest first with undated photos last', () => {
+        const { profiles, errors } = withMedia([
+            media(),
+            media({
+                type: 'youtube',
+                url: 'https://www.youtube.com/watch?v=abc_DEF-123',
+                file: '',
+                title: 'Body camera video',
+                date: '2020-06-01',
+                source: 'City of Springfield',
+                credit: '',
+                license: '',
+                license_url: '',
+                alt: '',
+            }),
+            media({
+                type: 'article',
+                url: 'https://www.news.example/story',
+                file: '',
+                title: 'Officer fired',
+                date: '2021-01-02',
+                source: '',
+                credit: '',
+                license: '',
+                license_url: '',
+                alt: '',
+            }),
+            media({
+                type: 'tweet',
+                url: 'https://x.com/SpringfieldPD/status/123456',
+                file: '',
+                date: '2020-06-02',
+                source: '',
+                credit: '',
+                license: '',
+                license_url: '',
+                alt: '',
+                text: 'The officer has been placed on leave.',
+            }),
+        ]);
+        expect(errors).toEqual([]);
+        expect(profiles[0].media).toEqual([
+            {
+                type: 'article',
+                url: 'https://www.news.example/story',
+                title: 'Officer fired',
+                date: '2021-01-02',
+                source: 'news.example',
+            },
+            {
+                type: 'tweet',
+                url: 'https://x.com/SpringfieldPD/status/123456',
+                source: '@SpringfieldPD',
+                date: '2020-06-02',
+                text: 'The officer has been placed on leave.',
+                title: '',
+            },
+            {
+                type: 'youtube',
+                url: 'https://www.youtube.com/watch?v=abc_DEF-123',
+                videoId: 'abc_DEF-123',
+                title: 'Body camera video',
+                date: '2020-06-01',
+                source: 'City of Springfield',
+            },
+            {
+                type: 'photo',
+                file: 'jane-roe-2020.jpg',
+                url: 'https://commons.wikimedia.org/wiki/File:Jane_Roe.jpg',
+                alt: 'Jane Roe at a press conference',
+                title: '',
+                date: '',
+                source: 'Wikimedia Commons',
+                credit: 'Pat Photographer',
+                license: 'cc-by-4.0',
+                licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+            },
+        ]);
+    });
+
+    it('takes a public-domain photo without a license_url', () => {
+        const { errors } = withMedia([
+            media({ license: 'public-domain', license_url: '' }),
+        ]);
+        expect(errors).toEqual([]);
+    });
+
+    it.each([
+        [{ license: '' }, 'must be one that allows reuse'],
+        [{ license: 'cc-by-nc-4.0' }, 'must be one that allows reuse'],
+        [{ license: 'all-rights-reserved' }, 'must be one that allows reuse'],
+        [{ license_url: '' }, 'license_url is required'],
+        [{ credit: '' }, 'every photo needs a credit'],
+        [{ alt: '' }, 'alt is empty'],
+        [{ file: '' }, 'must be a lowercase .jpg'],
+        [{ file: '../secret.jpg' }, 'must be a lowercase .jpg'],
+        [{ file: 'https://example.com/a.jpg' }, 'must be a lowercase .jpg'],
+        [{ file: 'missing-photo.jpg' }, "doesn't exist"],
+        [{ file: 'huge-photo.jpg' }, 'resize it'],
+        [{ url: '' }, "url isn't a web address"],
+        [{ date: '2020' }, 'YYYY-MM-DD'],
+        [{ text: 'Words' }, 'text is only for posts'],
+        [{ type: 'gif' }, 'must be one of: photo, youtube, article, tweet'],
+        [{ profile_id: 'nobody' }, 'no profile has the id'],
+    ])('rejects the photo %o', (over, message) => {
+        const { errors } = withMedia([media(over)], {
+            'jane-roe-2020.jpg': 1000,
+            'huge-photo.jpg': 2_000_000,
+        });
+        expect(errors.join('\n')).toContain(message);
+    });
+
+    const blank = { file: '', credit: '', license: '', license_url: '' };
+    it.each([
+        [
+            { type: 'youtube', url: 'https://vimeo.com/1', date: '2020-01-01' },
+            "isn't a YouTube video link",
+        ],
+        [
+            {
+                type: 'youtube',
+                url: 'https://youtu.be/abc_DEF-123',
+                date: '2020-01-01',
+                title: '',
+            },
+            'it names the video player',
+        ],
+        [
+            {
+                type: 'youtube',
+                url: 'https://youtu.be/abc_DEF-123',
+                title: 'T',
+            },
+            'YYYY-MM-DD',
+        ],
+        [
+            { type: 'article', url: 'https://a.org/x', date: '2020-01-01' },
+            'title is empty',
+        ],
+        [
+            {
+                type: 'article',
+                url: 'https://a.org/x',
+                date: '2020-01-01',
+                title: 'T',
+                file: 'jane-roe-2020.jpg',
+            },
+            'file is only for photos',
+        ],
+        [
+            {
+                type: 'tweet',
+                url: 'https://x.com/SpringfieldPD',
+                date: '2020-01-01',
+            },
+            'must link to one post',
+        ],
+        [
+            {
+                type: 'tweet',
+                url: 'https://x.com.evil.example/a/status/1',
+                date: '2020-01-01',
+            },
+            'must link to one post',
+        ],
+    ])('rejects %o', (over, message) => {
+        const { errors } = withMedia([media({ ...blank, ...over })]);
+        expect(errors.join('\n')).toContain(message);
+    });
+
+    it('rejects the same link twice on one profile', () => {
+        const { errors } = withMedia([media(), media()]);
+        expect(errors.join('\n')).toContain('listed twice');
+    });
+
+    it('rejects a missing column', () => {
+        const { errors } = withMedia([]);
+        expect(errors).toEqual([]);
+        const missing = build({ media: 'profile_id,type,url\n' });
+        expect(missing.errors[0]).toContain('missing column(s) file');
+    });
+
+    it("does not count media as a profile's source", () => {
+        const { errors } = build({
+            sources: sourcesHeader,
+            media: `${mediaHeader}\n${media()}`,
+            mediaFileSize: () => 1000,
+        });
+        expect(errors.join('\n')).toContain('every profile needs a source');
+    });
+});
+
+describe('postHandle', () => {
+    it.each([
+        ['https://x.com/SpringfieldPD/status/123', 'SpringfieldPD'],
+        ['https://twitter.com/a_b/status/1/', 'a_b'],
+        ['https://mobile.twitter.com/a/status/1', 'a'],
+        ['https://x.com/a/status/1/photo/1', null],
+        ['https://x.com/a', null],
+        ['nope', null],
+    ])('postHandle(%s)', (url, handle) => {
+        expect(postHandle(url)).toBe(handle);
     });
 });
 

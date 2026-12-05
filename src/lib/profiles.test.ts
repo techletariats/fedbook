@@ -30,6 +30,7 @@ const base: Profile = {
     image: '',
     events: [],
     sources: [],
+    media: [],
 };
 
 describe('stored data', () => {
@@ -89,8 +90,11 @@ describe('searchProfiles', () => {
 describe('helpers', () => {
     it.each([
         ['https://www.youtube.com/watch?v=vksEJR9EPQ8', 'vksEJR9EPQ8'],
-        ['https://m.youtube.com/watch?v=abc', 'abc'],
-        ['https://youtu.be/abc123', 'abc123'],
+        ['https://m.youtube.com/watch?v=abc_DEF-123', 'abc_DEF-123'],
+        ['https://youtu.be/abc_DEF-123', 'abc_DEF-123'],
+        ['https://www.youtube.com/shorts/abc_DEF-123', 'abc_DEF-123'],
+        ['https://www.youtube.com/watch?v=short', null],
+        ['https://youtube.com.evil.example/watch?v=abc_DEF-123', null],
         ['https://example.com/story?v=2', null],
         ['not a url', null],
     ])('youTubeId(%s)', (url, id) => expect(youTubeId(url)).toBe(id));

@@ -35,6 +35,57 @@ export const CORE_COLUMNS = [
 
 export const SOURCE_COLUMNS = ['profile_id', 'url', 'title', 'date'] as const;
 
+/** data/media.csv: photos, YouTube videos, articles and posts shown on a profile. */
+export const MEDIA_COLUMNS = [
+    'profile_id',
+    'type',
+    'url',
+    'file',
+    'title',
+    'date',
+    'source',
+    'credit',
+    'license',
+    'license_url',
+    'alt',
+    'text',
+] as const;
+
+/** Kinds of media. The value goes in media.csv's `type` column. */
+export const MEDIA_TYPES = {
+    photo: 'Photo',
+    youtube: 'YouTube video',
+    article: 'Article',
+    tweet: 'Post on X',
+} as const;
+
+export type MediaType = keyof typeof MEDIA_TYPES;
+
+/**
+ * Licenses that let Fedbook show a photo. Public domain (such as official US government
+ * portraits) or Creative Commons with attribution. No NonCommercial or NoDerivatives licenses:
+ * they don't clearly allow reuse here. The value goes in media.csv's `license` column.
+ */
+export const PHOTO_LICENSES = {
+    'public-domain': { label: 'Public domain', creativeCommons: false },
+    'cc0-1.0': { label: 'CC0 1.0', creativeCommons: true },
+    'cc-by-2.0': { label: 'CC BY 2.0', creativeCommons: true },
+    'cc-by-2.5': { label: 'CC BY 2.5', creativeCommons: true },
+    'cc-by-3.0': { label: 'CC BY 3.0', creativeCommons: true },
+    'cc-by-4.0': { label: 'CC BY 4.0', creativeCommons: true },
+    'cc-by-sa-2.0': { label: 'CC BY-SA 2.0', creativeCommons: true },
+    'cc-by-sa-2.5': { label: 'CC BY-SA 2.5', creativeCommons: true },
+    'cc-by-sa-3.0': { label: 'CC BY-SA 3.0', creativeCommons: true },
+    'cc-by-sa-4.0': { label: 'CC BY-SA 4.0', creativeCommons: true },
+} as const;
+
+export type PhotoLicense = keyof typeof PHOTO_LICENSES;
+
+/** Photos live in public/profiles/media/. Bigger files are refused: resize them first. */
+export const MEDIA_DIR = 'public/profiles/media';
+export const MAX_PHOTO_BYTES = 600_000;
+const PHOTO_FILE = /^[a-z0-9]+(-[a-z0-9]+)*\.(jpg|jpeg|png|webp)$/;
+
 export const EVENT_COLUMNS = [
     'profile_id',
     'date',
@@ -177,6 +228,58 @@ export interface TimelineEvent {
     amount?: number;
 }
 
+export interface PhotoMedia {
+    type: 'photo';
+    /** File name in public/profiles/media/. */
+    file: string;
+    /** The page the photo and its license are published on, such as Wikimedia Commons. */
+    url: string;
+    alt: string;
+    /** Caption, or empty. */
+    title: string;
+    /** YYYY-MM-DD, or empty when unknown. */
+    date: string;
+    source: string;
+    credit: string;
+    license: PhotoLicense;
+    /** The license's deed, or empty for public domain. */
+    licenseUrl: string;
+}
+
+export interface VideoMedia {
+    type: 'youtube';
+    url: string;
+    /** The 11-character YouTube id, from the url. */
+    videoId: string;
+    title: string;
+    date: string;
+    /** The channel, or empty. */
+    source: string;
+}
+
+export interface ArticleMedia {
+    type: 'article';
+    url: string;
+    title: string;
+    date: string;
+    /** The publisher. Defaults to the site's address. */
+    source: string;
+}
+
+export interface PostMedia {
+    type: 'tweet';
+    url: string;
+    /** The account, like @CityOfSpringfield. Defaults to the handle in the url. */
+    source: string;
+    date: string;
+    /** The post's words, quoted exactly, or empty. */
+    text: string;
+    /** A short label, or empty. */
+    title: string;
+}
+
+export type MediaItem = PhotoMedia | VideoMedia | ArticleMedia | PostMedia;
+
 export interface ProfileRecord {
     id: string;
     role: Role;
@@ -201,6 +304,8 @@ export interface ProfileRecord {
     events: TimelineEvent[];
     /** Newest first. */
     sources: Source[];
+    /** Photos, videos, articles and posts from media.csv. Newest first; undated photos last. */
+    media: MediaItem[];
 }
 
 /**
@@ -279,6 +384,37 @@ export function isHttpUrl(value: string): boolean {
     }
 }
 
+/** The YouTube id from a watch, youtu.be, shorts, live or embed URL, or null for any other link. */
+export function youTubeId(url: string): string | null {
+    let u: URL;
+    try {
+        u = new URL(url);
+    } catch {
+        return null;
+    }
+    const host = u.hostname.replace(/^(www|m)\./, '');
+    let id: string | null = null;
+    if (host === 'youtu.be') id = u.pathname.slice(1);
+    else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+        const path = u.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/);
+        id = path ? path[1] : u.searchParams.get('v');
+    }
+    return id && /^[\w-]{11}$/.test(id) ? id : null;
+}
+
+/** The account in an X or Twitter post link (https://x.com/<handle>/status/<id>), or null. */
+export function postHandle(url: string): string | null {
+    try {
+        const u = new URL(url);
+        const host = u.hostname.replace(/^(www|mobile)\./, '');
+        if (host !== 'x.com' && host !== 'twitter.com') return null;
+        const m = u.pathname.match(/^\/(\w{1,15})\/status\/\d+\/?$/);
+        return m ? m[1] : null;
+    } catch {
+        return null;
+    }
+}
+
 function isRealDate(value: string): boolean {
     if (!ISO_DATE.test(value)) return false;
     const d = new Date(`${value}T00:00:00Z`);
@@ -307,6 +443,10 @@ export interface BuildInput {
     sources: string;
     /** Contents of data/events.csv. */
     events: string;
+    /** Contents of data/media.csv, if it exists. */
+    media?: string;
+    /** The size in bytes of a file in public/profiles/media/, or undefined when it's missing. */
+    mediaFileSize?: (file: string) => number | undefined;
     /** The photo file name in public/profiles/ for an id, or '' when there isn't one. */
     imageFor: (id: string) => string;
 }
@@ -407,6 +547,7 @@ export function buildProfiles(input: BuildInput): {
                 image: input.imageFor(v.id),
                 events: [],
                 sources: [],
+                media: [],
             };
             if (v.summary)
                 profile.summary = {
@@ -512,7 +653,11 @@ export function buildProfiles(input: BuildInput): {
         }
     }
 
+    if (input.media !== undefined)
+        errors.push(...readMedia(input.media, owner, input.mediaFileSize));
+
     for (const p of profiles) {
+        p.media.sort(newestFirst);
         p.sources.sort((a, b) => b.date.localeCompare(a.date));
         p.events.sort((a, b) => a.date.localeCompare(b.date));
         if (!p.summary && p.sources.length === 0 && p.events.length === 0)
@@ -522,4 +667,141 @@ export function buildProfiles(input: BuildInput): {
     }
 
     return { profiles, errors };
+}
+
+/** Newest first, keeping the file's order for ties; undated items go last. */
+function newestFirst(a: MediaItem, b: MediaItem): number {
+    if (!a.date || !b.date) return a.date ? -1 : b.date ? 1 : 0;
+    return b.date.localeCompare(a.date);
+}
+
+/** Checks data/media.csv and adds each row to its profile. Returns the problems found. */
+function readMedia(
+    text: string,
+    owner: (id: string, problems: string[]) => ProfileRecord | undefined,
+    fileSize: (file: string) => number | undefined = () => undefined
+): string[] {
+    const errors: string[] = [];
+    const table = readTable(text);
+    const missing = MEDIA_COLUMNS.filter((c) => !table.header.includes(c));
+    if (missing.length > 0)
+        return [`data/media.csv: missing column(s) ${missing.join(', ')}`];
+
+    for (const { line, values: v } of table.rows) {
+        const problems: string[] = [];
+        const profile = owner(v.profile_id, problems);
+        const type = v.type as MediaType;
+        const needsDate = type !== 'photo';
+
+        if (!Object.hasOwn(MEDIA_TYPES, v.type))
+            problems.push(
+                `type "${v.type}" must be one of: ${list(MEDIA_TYPES)}`
+            );
+        if (!isHttpUrl(v.url)) problems.push(`url isn't a web address`);
+        if (v.date ? !isRealDate(v.date) : needsDate)
+            problems.push(
+                `date "${v.date}" must be a real date written YYYY-MM-DD`
+            );
+        if (profile?.media.some((m) => m.url === v.url && m.type === v.type))
+            problems.push(`${v.url} is listed twice for ${v.profile_id}`);
+        if (v.file && type !== 'photo')
+            problems.push('file is only for photos');
+        if (v.text && type !== 'tweet')
+            problems.push('text is only for posts (type tweet)');
+        if (v.license_url && !isHttpUrl(v.license_url))
+            problems.push(`license_url isn't a web address`);
+
+        let item: MediaItem | undefined;
+        if (type === 'photo') {
+            const license = PHOTO_LICENSES[v.license as PhotoLicense];
+            if (!PHOTO_FILE.test(v.file))
+                problems.push(
+                    `file "${v.file}" must be a lowercase .jpg, .png or .webp name in ${MEDIA_DIR}/, like jane-doe-2020.jpg`
+                );
+            else {
+                const size = fileSize(v.file);
+                if (size === undefined)
+                    problems.push(`${MEDIA_DIR}/${v.file} doesn't exist`);
+                else if (size > MAX_PHOTO_BYTES)
+                    problems.push(
+                        `${MEDIA_DIR}/${v.file} is ${Math.round(size / 1000)} KB; resize it to ${MAX_PHOTO_BYTES / 1000} KB or less`
+                    );
+            }
+            if (!Object.hasOwn(PHOTO_LICENSES, v.license))
+                problems.push(
+                    `license "${v.license}" must be one that allows reuse: ${list(PHOTO_LICENSES)}`
+                );
+            else if (license.creativeCommons && !v.license_url)
+                problems.push(
+                    'license_url is required for a Creative Commons license'
+                );
+            if (!v.credit)
+                problems.push('credit is empty (every photo needs a credit)');
+            if (!v.alt)
+                problems.push(
+                    "alt is empty (describe the photo for people who can't see it)"
+                );
+            item = {
+                type,
+                file: v.file,
+                url: v.url,
+                alt: v.alt,
+                title: v.title,
+                date: v.date,
+                source: v.source,
+                credit: v.credit,
+                license: v.license as PhotoLicense,
+                licenseUrl: v.license_url,
+            };
+        } else if (type === 'youtube') {
+            const videoId = youTubeId(v.url);
+            if (!videoId) problems.push(`url isn't a YouTube video link`);
+            if (!v.title)
+                problems.push('title is empty (it names the video player)');
+            item = {
+                type,
+                url: v.url,
+                videoId: videoId ?? '',
+                title: v.title,
+                date: v.date,
+                source: v.source,
+            };
+        } else if (type === 'article') {
+            if (!v.title) problems.push('title is empty');
+            item = {
+                type,
+                url: v.url,
+                title: v.title,
+                date: v.date,
+                source:
+                    v.source ||
+                    (isHttpUrl(v.url)
+                        ? new URL(v.url).hostname.replace(/^www\./, '')
+                        : ''),
+            };
+        } else if (type === 'tweet') {
+            const handle = postHandle(v.url);
+            if (!handle)
+                problems.push(
+                    `url must link to one post, like https://x.com/account/status/123`
+                );
+            item = {
+                type,
+                url: v.url,
+                source: v.source || (handle ? `@${handle}` : ''),
+                date: v.date,
+                text: v.text,
+                title: v.title,
+            };
+        }
+
+        if (problems.length > 0) {
+            errors.push(
+                ...problems.map((p) => `data/media.csv line ${line}: ${p}`)
+            );
+            continue;
+        }
+        if (item) profile?.media.push(item);
+    }
+    return errors;
 }

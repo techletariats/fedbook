@@ -21,6 +21,9 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   any new kind of personal detail.
 - `pnpm data` refuses a summary, status or timeline event without its link, and a profile with no
   source at all. Don't weaken those checks.
+- Media (`data/media.csv`) follows the same rules: photos only with a reuse license (public
+  domain or Creative Commons with attribution), a credit and alt text, saved in
+  `public/profiles/media/`, never hotlinked. Post text is quoted exactly or left out.
 - Research by agents goes to the scratchpad first, and gets its links checked, before it's merged
   into `data/`. Jade reviews it before it's pushed.
 
@@ -49,23 +52,29 @@ React App version is in git history.
   labels for every field, zoom never turned off, contrast in light and dark. Text links are underlined at rest, not only on hover (Jade, 2026-12-02).
 - **pnpm 12** and Node `v24.22.3` (`.nvmrc`). Run `nvm use` first. New build scripts must be
   allowed or denied in `pnpm-workspace.yaml`, with a comment saying why.
+- **No third-party loads before a click:** YouTube is play-on-click (`lite-youtube.tsx`), with
+  thumbnails through Next's image optimizer; posts on X are static cards, never X's script.
+- **Filters live in the URL** (`?q=&role=&state=&status=&topic=`) and work without JavaScript.
+  Keep new filters that way, with the logic pure in `src/lib/filters.ts`.
 - **Vitest** for tests next to the code (`foo.test.ts`). Prettier with 4 spaces, like Communalists.
 
 ## Layout
 
 | Path                      | What                                                                                     |
 | ------------------------- | ---------------------------------------------------------------------------------------- |
-| `data/*.csv`              | Profiles (one file per role), `events.csv`, `sources.csv`. See `data/README.md`          |
+| `data/*.csv`              | Profiles (one file per role), `events.csv`, `sources.csv`, `media.csv`. See its README   |
 | `scripts/build-data.ts`   | `pnpm data`: checks the CSVs and writes `src/data/profiles.json`                         |
 | `src/lib/profile-data.ts` | CSV parsing and the checks. Pure and tested; Node runs it, so no enums                   |
 | `src/data/profiles.json`  | Generated. Never edit by hand; committed so dev and tests work                           |
 | `src/lib/profiles.ts`     | Reads the JSON, search, and helpers. Pure and tested; no React or Next                   |
+| `src/lib/filters.ts`      | Role, state, status and topic filters: URL parsing, matching, counts. Pure and tested    |
 | `src/lib/legacy-hash.ts`  | Sends the old `#/profile/<id>` links to `/profile/<id>`                                  |
 | `src/lib/site.ts`         | Name, URL, description, and the Google Form for suggesting a profile                     |
 | `src/app/`                | Home, `/browse?q=`, `/<role>` lists, `/<role>/<state>` and `/<role>/<id>` (same segment) |
-| `src/components/`         | Header, footer, profile cards, search form; `atoms/` from Communalists                   |
+| `src/components/`         | Header, footer, profile cards, search, filter panel, media; `atoms/` from Communalists   |
 | `og/share.html`           | Source for `src/app/opengraph-image.jpg`, the link preview. Render command inside        |
 | `public/profiles/`        | Profile photos, named after the profile id. `default.jpg` when there's none              |
+| `public/profiles/media/`  | Photos listed in `data/media.csv` (licensed for reuse, 600 KB at most)                   |
 
 ## Commands
 

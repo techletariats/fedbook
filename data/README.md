@@ -21,6 +21,7 @@ a bad row stops a deploy instead of going live.
 | `politicians.csv` | Governors, mayors, legislators, council       | `/politicians/<id>`     |
 | `events.csv`      | Each profile's dated timeline                 | Timeline on the profile |
 | `sources.csv`     | News and video for each profile               | News and video          |
+| `media.csv`       | Photos, YouTube videos, articles, posts on X  | Photos, video and posts |
 
 Every role also gets a list page (`/police`) and one per state with profiles (`/police/oh`).
 
@@ -72,6 +73,64 @@ One row per article or video. A profile can have as many as you like.
 | `title`      | The headline or video title                                     |
 | `date`       | Published date, written `YYYY-MM-DD`                            |
 
+## media.csv
+
+Photos, YouTube videos, articles and posts on X, shown on the profile in a "Photos, video and
+posts" section, grouped by kind. One row per item. It can be empty (just the header).
+
+`sources.csv` stays the list of sources behind the profile's facts. `media.csv` is for showing
+things well: photos with credits, videos that play on the page, posts quoted as cards. It's a
+separate file because photos need columns (file, credit, license, alt) that a source never has.
+A video or article can be in both.
+
+| Column        | photo                 | youtube           | article             | tweet                                |
+| ------------- | --------------------- | ----------------- | ------------------- | ------------------------------------ |
+| `profile_id`  | Required              | Required          | Required            | Required                             |
+| `type`        | `photo`               | `youtube`         | `article`           | `tweet`                              |
+| `url`         | Page with the license | The video         | The article         | One post: `x.com/<acct>/status/<id>` |
+| `file`        | Required              | Leave empty       | Leave empty         | Leave empty                          |
+| `title`       | Caption, optional     | Required          | Required            | Optional                             |
+| `date`        | Optional              | Required          | Required            | Required                             |
+| `source`      | Where it's published  | Channel, optional | Publisher, optional | Account, optional                    |
+| `credit`      | Required              |                   |                     |                                      |
+| `license`     | Required              |                   |                     |                                      |
+| `license_url` | Required for CC       |                   |                     |                                      |
+| `alt`         | Required              |                   |                     |                                      |
+| `text`        | Leave empty           | Leave empty       | Leave empty         | The post's words, optional           |
+
+- **Dates** are `YYYY-MM-DD`, like everywhere else. Newest shows first; undated photos last.
+- **Photos** (`photo`):
+  - `file` is the file name in `public/profiles/media/`: lowercase, hyphens, `.jpg`, `.png` or
+    `.webp`, 600 KB at most. Name it after the profile: `jane-doe-2020-hearing.jpg`. Resize to
+    about 1600 px on the long side first. Never link to a photo on another site; save it here.
+  - `url` is the page the photo and its license are published on, such as its Wikimedia Commons
+    file page or the official bio page. `source` names it (`Wikimedia Commons`).
+  - `license` must allow reuse: `public-domain` (for example official US government portraits),
+    `cc0-1.0`, `cc-by-2.0`, `cc-by-2.5`, `cc-by-3.0`, `cc-by-4.0`, `cc-by-sa-2.0`,
+    `cc-by-sa-2.5`, `cc-by-sa-3.0` or `cc-by-sa-4.0`. NonCommercial (NC) and NoDerivatives (ND)
+    licenses, and anything all rights reserved, are refused. Creative Commons needs `license_url`,
+    the license deed (`https://creativecommons.org/licenses/by/4.0/`).
+  - `credit` is the author, as the license asks to be credited (`Jane Photographer`,
+    `U.S. House of Representatives`). `alt` describes the photo for someone who can't see it.
+- **YouTube** (`youtube`): any watch, `youtu.be` or shorts link. `title` names the player for
+  screen readers. Nothing loads from YouTube until someone presses play, and then only from
+  `youtube-nocookie.com`.
+- **Articles** (`article`): a link card with publisher, title and date. Nothing is fetched from
+  the article; type the headline in `title`. `source` defaults to the site's address.
+- **Posts on X** (`tweet`): a static card with the account, date, the quoted `text` and a link.
+  X's script is never loaded. Copy `text` exactly from the post, or leave it empty; never
+  paraphrase. `source` defaults to the account in the link (`@CityOfSpringfield`). Official
+  accounts only (agencies, officials' office accounts), never personal ones.
+
+`pnpm data` refuses a row with a missing or wrong value, a photo without its file, license,
+credit or alt, and the same link twice on one profile.
+
+Header row, for copying:
+
+```csv
+profile_id,type,url,file,title,date,source,credit,license,license_url,alt,text
+```
+
 ## Rules (these are real people)
 
 - **Every claim needs a source:** summaries, statuses and timeline events each carry their own
@@ -80,5 +139,5 @@ One row per article or video. A profile can have as many as you like.
   outlets. Keep outcomes current (charges, verdicts, firings, reinstatements), with a source.
 - No home addresses, family members, personal social accounts, salaries, badge numbers or birth
   dates.
-- Photos go in `public/profiles/`, named after the id (`jane-doe.jpg`; `.png` and `.webp` work
+- The profile photo goes in `public/profiles/`, named after the id (`jane-doe.jpg`; `.png` and `.webp` work
   too). They're found automatically. Use official or press photos.
