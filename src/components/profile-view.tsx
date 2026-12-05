@@ -2,6 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Building2, ExternalLink, MapPin } from 'lucide-react';
 
+import { LiteYouTube } from '@/components/lite-youtube';
+import { MediaSection } from '@/components/media-section';
 import {
     EVENT_TYPES,
     ROLES,
@@ -224,6 +226,8 @@ export function ProfileView({ profile }: { profile: Profile }) {
                 </section>
             )}
 
+            <MediaSection profile={profile} />
+
             {profile.sources.length > 0 && (
                 <section
                     aria-labelledby="sources"
@@ -244,12 +248,10 @@ export function ProfileView({ profile }: { profile: Profile }) {
                                     className="flex flex-col overflow-hidden rounded-xl ring-1 ring-foreground/10"
                                 >
                                     {videoId && (
-                                        <iframe
+                                        <LiteYouTube
+                                            videoId={videoId}
                                             title={r.title}
-                                            src={`https://www.youtube-nocookie.com/embed/${videoId}`}
-                                            loading="lazy"
-                                            allowFullScreen
-                                            className="aspect-video w-full"
+                                            url={r.url}
                                         />
                                     )}
                                     <div className="flex flex-col gap-1 p-4">

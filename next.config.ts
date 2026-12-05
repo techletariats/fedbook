@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
     env: {
         NEXT_PUBLIC_COMMIT_SHA: process.env.VERCEL_GIT_COMMIT_SHA ?? '',
     },
+    images: {
+        // YouTube thumbnails for the play-on-click video player (src/components/lite-youtube.tsx).
+        // The optimizer fetches them, so visitors' browsers never contact YouTube before playing.
+        remotePatterns: [new URL('https://i.ytimg.com/vi/**')],
+    },
     redirects() {
         return profiles.map((p) => ({
             source: `/profile/${p.id}`,

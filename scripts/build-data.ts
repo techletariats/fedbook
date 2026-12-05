@@ -2,10 +2,15 @@
 //   pnpm data          check the CSVs and write the JSON
 //   pnpm data --check  fail if the JSON is out of date with the CSVs (writes nothing)
 // Runs on Node's built-in TypeScript support, so keep to erasable syntax.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { buildProfiles, ROLES, type Role } from '../src/lib/profile-data.ts';
+import {
+    buildProfiles,
+    MEDIA_DIR,
+    ROLES,
+    type Role,
+} from '../src/lib/profile-data.ts';
 
 const root = join(import.meta.dirname, '..');
 const out = join(root, 'src/data/profiles.json');
@@ -23,6 +28,11 @@ const { profiles, errors } = buildProfiles({
     roles,
     sources: read(join(root, 'data/sources.csv')) ?? '',
     events: read(join(root, 'data/events.csv')) ?? '',
+    media: read(join(root, 'data/media.csv')),
+    mediaFileSize: (file) => {
+        const path = join(root, MEDIA_DIR, file);
+        return existsSync(path) ? statSync(path).size : undefined;
+    },
     imageFor: (id) => {
         const ext = photoTypes.find((e) =>
             existsSync(join(root, 'public/profiles', `${id}.${e}`))
