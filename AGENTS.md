@@ -9,7 +9,7 @@ Fedbook is an accountability index of police and other government employees, whe
 also leave reviews (Jade, 2026-12-02). Each profile has their department, what they're known for,
 and links to news and video. Reviews don't exist yet. Built in June 2020 with Create React App and
 last touched in July 2022.
-Jade plans to work on it more. Read `Documentation/` before starting.
+Read `Documentation/` before starting.
 
 ## Real people
 
@@ -46,8 +46,7 @@ React App version is in git history.
   training data: read `node_modules/next/dist/docs/` before using an API you're unsure of.
 - **Look:** Tailwind v4 and shadcn/ui, copied from Communalists (`~/Developer/communalists`) so
   the community projects match. `src/app/globals.css` and the atoms in `src/components/atoms/`
-  come from there. Change them in Communalists first, then copy them here. See
-  `~/Developer/Documentation/Community Projects - Shared Look Based on Communalists.md`.
+  come from there. Change them in Communalists first, then copy them here.
 - **Accessibility follows Communalists' rules** (WCAG 2.2 AA): keyboard use with visible focus,
   labels for every field, zoom never turned off, contrast in light and dark. Text links are underlined at rest, not only on hover (Jade, 2026-12-02).
 - **pnpm 12** and Node `v24.22.3` (`.nvmrc`). Run `nvm use` first. New build scripts must be
@@ -96,10 +95,9 @@ React App version is in git history.
 ## Documentation
 
 - `Documentation/` holds this project's living notes. Read the ones relevant to the task.
-- When you learn something worth keeping (a decision, a fact, an open question, a gotcha),
-  update the right document before you finish. Keep Jade's decisions separate from your suggestions.
+- Keep Jade's decisions separate from your suggestions.
 - Use descriptive filenames with spaces and title case.
-- The repo is public. Put private plans in `~/Developer/Documentation/`, not here.
+- The repo is public. Put private plans in Jade's second-brain, not in this repo.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
