@@ -3,5 +3,7 @@
 export function pathFromLegacyHash(hash: string): string | null {
     const m = hash.match(/^#\/(profile\/[\w-]+|browse|dashboard)\/?$/);
     if (!m) return null;
-    return m[1] === 'dashboard' ? '/' : `/${m[1]}`;
+    if (m[1] === 'dashboard') return '/';
+    // Browse became /find on 2026-12-05.
+    return m[1] === 'browse' ? '/find' : `/${m[1]}`;
 }

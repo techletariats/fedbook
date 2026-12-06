@@ -96,6 +96,38 @@ describe('buildProfiles', () => {
         ]);
     });
 
+    it('reads a district with its source, not as a detail', () => {
+        const { profiles, errors } = build({
+            roles: {
+                police: `${header},district,district_url\n${row()},Third Precinct,https://news.example/p`,
+            },
+        });
+        expect(errors).toEqual([]);
+        expect(profiles[0]).toMatchObject({
+            district: 'Third Precinct',
+            districtUrl: 'https://news.example/p',
+            details: [],
+        });
+    });
+
+    it.each([
+        ['Third Precinct,', 'district has no district_url'],
+        [',https://news.example/p', 'district is empty'],
+        ['Third Precinct,news', `district_url isn't a web address`],
+    ])('refuses the district "%s"', (cells, message) => {
+        const { errors } = build({
+            roles: {
+                police: `${header},district,district_url\n${row()},${cells}`,
+            },
+        });
+        expect(errors.join('\n')).toContain(message);
+    });
+
+    it('leaves the district empty when the file has no such column', () => {
+        const { profiles } = build({});
+        expect(profiles[0]).toMatchObject({ district: '', districtUrl: '' });
+    });
+
     it('names a summary after its site when no source name is given', () => {
         const { profiles } = build({
             roles: {

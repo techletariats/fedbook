@@ -67,11 +67,8 @@ export function RoleList({ role, state }: { role: Role; state?: StateCode }) {
             ) : (
                 <p>
                     No profiles here yet.{' '}
-                    <Link
-                        href="/browse"
-                        className="underline underline-offset-4"
-                    >
-                        Browse everyone
+                    <Link href="/find" className="underline underline-offset-4">
+                        Find anyone
                     </Link>
                     .
                 </p>

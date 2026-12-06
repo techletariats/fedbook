@@ -14,8 +14,9 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 
 | Route          | What it does                                                                                                                                                                  |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`            | Heading, search, a collapsed filter panel (sends you to `/browse`), four featured profiles, and a "Suggest a profile" box                                                     |
-| `/browse?q=`   | Every profile, or the ones matching every word of the search, narrowed by the filters below. Works without JavaScript                                                         |
+| `/`            | "Name and badge number." heading, search, a collapsed filter panel (sends you to `/find`), category links with counts, four featured profiles, and a "Suggest a profile" box  |
+| `/find?q=`     | Every profile, or the ones matching every word of the search, narrowed by the filters below. Works without JavaScript. `/browse` redirects here                               |
+| `/find/<role>` | The same, for one role (`/find/police`). The role filter is hidden; category links switch roles and keep the search and filters                                               |
 | `/<role>`      | Everyone in a role (`/police`), with a link per state that has profiles                                                                                                       |
 | `/<role>/<st>` | One state's list (`/police/mn`)                                                                                                                                               |
 | `/<role>/<id>` | Profile: breadcrumb, photo, title, department, city and state, status with its date and source, summary, sourced timeline, news and video. `/profile/<id>` 308-redirects here |
@@ -55,6 +56,21 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 - Posts on X are static cards with the quoted text from the data, the account, date and a link.
   X's widget script is never loaded.
 - The file ships empty; a research agent is gathering real rows for review.
+
+## Find pages, categories, photos and districts (2026-12-05, Jade asked)
+
+- Homepage heading "Name and badge number." (what people ask an officer for), with the search
+  placeholder "Name or badge number". Fedbook has no badge numbers (data/README.md rules out the
+  column), so search matches names; a number-only search with no results says so.
+- Homepage "Browse by category": Police, Politicians, Prosecutors, Judges, with counts, linking to
+  `/find/<role>`. Header nav: Police (`/find/police`), Find, Suggest a profile.
+- `/sitemap.xml` (`src/app/sitemap.ts`) lists home, the find pages, role and state lists and every
+  profile; `robots.txt` points to it.
+- Avatars: until now only `public/profiles/<id>.jpg` was read, so profiles whose only photo was
+  in `media.csv` showed the default. Now the first licensed `media.csv` photo is the avatar on
+  cards and the profile, in color, with its alt text and its credit and license under the name.
+- `district` and `district_url` in `police.csv`: shown on cards and the profile with the source,
+  and searchable. `pnpm data` refuses a district without its link.
 
 ## Dropped in the rebuild
 

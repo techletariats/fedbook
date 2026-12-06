@@ -9,6 +9,8 @@
             "departmentUrl": "http://ci.minneapolis.mn.us/police/",
             "state": "MN",
             "city": "Minneapolis",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "George Floyd",
                 "Police Brutality"
@@ -39,6 +41,8 @@
             "departmentUrl": "http://www.gwinnettcountysheriff.com/",
             "state": "GA",
             "city": "Gwinnett County",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Community Service"
             ],
@@ -63,6 +67,8 @@
             "departmentUrl": "https://www.louisville-police.org",
             "state": "KY",
             "city": "Louisville",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Breonna Taylor",
                 "Shooting"
@@ -87,6 +93,8 @@
             "departmentUrl": "https://www.louisville-police.org",
             "state": "KY",
             "city": "Louisville",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Breonna Taylor",
                 "Shooting"
@@ -111,6 +119,8 @@
             "departmentUrl": "https://www.louisville-police.org",
             "state": "KY",
             "city": "Louisville",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Breonna Taylor",
                 "Shooting"
@@ -135,6 +145,8 @@
             "departmentUrl": "http://city.cleveland.oh.us/CityofCleveland/Home/Government/CityAgencies/PublicSafety/Police",
             "state": "OH",
             "city": "Cleveland",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Tamir Rice",
                 "Shooting"
@@ -170,6 +182,8 @@
             "departmentUrl": "http://city.cleveland.oh.us/CityofCleveland/Home/Government/CityAgencies/PublicSafety/Police",
             "state": "OH",
             "city": "Cleveland",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Assault",
                 "Suspension"
@@ -200,6 +214,8 @@
             "departmentUrl": "https://www.lvmpd.com/en-us/Pages/default.aspx",
             "state": "NV",
             "city": "Las Vegas",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Shooting"
             ],
@@ -224,6 +240,8 @@
             "departmentUrl": "http://www.menomonie-wi.gov/",
             "state": "WI",
             "city": "Menomonie",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Community Service"
             ],
@@ -248,6 +266,8 @@
             "departmentUrl": "https://www.minneapolismn.gov/government/departments/police/",
             "state": "MN",
             "city": "Minneapolis",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "George Floyd",
                 "Civil Rights",
@@ -348,6 +368,8 @@
             "departmentUrl": "https://www.minneapolismn.gov/government/departments/police/",
             "state": "MN",
             "city": "Minneapolis",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "George Floyd",
                 "Civil Rights",
@@ -442,6 +464,8 @@
             "departmentUrl": "https://www.minneapolismn.gov/government/departments/police/",
             "state": "MN",
             "city": "Minneapolis",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "George Floyd",
                 "Civil Rights",
@@ -536,6 +560,8 @@
             "departmentUrl": "https://www.savmn.gov/191/Police-Department",
             "state": "MN",
             "city": "St. Anthony",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Philando Castile",
                 "Shooting",
@@ -612,6 +638,8 @@
             "departmentUrl": "https://www.chicagopolice.org/",
             "state": "IL",
             "city": "Chicago",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Laquan McDonald",
                 "Shooting",
@@ -694,6 +722,8 @@
             "departmentUrl": "https://www.brooklyncentermn.gov/departments/police",
             "state": "MN",
             "city": "Brooklyn Center",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Daunte Wright",
                 "Shooting",
@@ -782,6 +812,8 @@
             "departmentUrl": "https://www.grandrapidsmi.gov/departments/police-department/",
             "state": "MI",
             "city": "Grand Rapids",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Patrick Lyoya",
                 "Shooting",
@@ -864,6 +896,8 @@
             "departmentUrl": "https://www.kenosha.org/departments/police",
             "state": "WI",
             "city": "Kenosha",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Jacob Blake",
                 "Shooting",
@@ -940,6 +974,8 @@
             "departmentUrl": "https://www.nyc.gov/site/nypd/index.page",
             "state": "NY",
             "city": "New York",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Eric Garner",
                 "Chokehold",
@@ -1010,6 +1046,8 @@
             "departmentUrl": "https://www.nyc.gov/site/nypd/index.page",
             "state": "NY",
             "city": "New York",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Akai Gurley",
                 "Shooting",
@@ -1081,6 +1119,8 @@
             "departmentUrl": "https://www.nyc.gov/site/nypd/index.page",
             "state": "NY",
             "city": "New York",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Ramarley Graham",
                 "Shooting",
@@ -1151,6 +1191,8 @@
             "departmentUrl": "https://www.nyc.gov/site/nypd/index.page",
             "state": "NY",
             "city": "New York",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Deborah Danner",
                 "Shooting",
@@ -1221,6 +1263,8 @@
             "departmentUrl": "https://troopers.ny.gov/",
             "state": "NY",
             "city": "Ulster County",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Monica Goods",
                 "Vehicle Pursuit",
@@ -1297,6 +1341,8 @@
             "departmentUrl": "https://www.phillypolice.com/",
             "state": "PA",
             "city": "Philadelphia",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Eddie Irizarry",
                 "Shooting",
@@ -1373,6 +1419,8 @@
             "departmentUrl": "https://www.phillypolice.com/",
             "state": "PA",
             "city": "Philadelphia",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Thomas \"TJ\" Siderio",
                 "Shooting",
@@ -1450,6 +1498,8 @@
             "departmentUrl": "https://portal.ct.gov/despp/division-of-state-police",
             "state": "CT",
             "city": "West Haven",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Mubarak Soulemane",
                 "Shooting",
@@ -1515,6 +1565,8 @@
             "departmentUrl": "https://police.northcharleston.org/",
             "state": "SC",
             "city": "North Charleston",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Walter Scott",
                 "Shooting",
@@ -1592,6 +1644,8 @@
             "departmentUrl": "https://www.atlantapd.org/",
             "state": "GA",
             "city": "Atlanta",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Rayshard Brooks",
                 "Shooting",
@@ -1674,6 +1728,8 @@
             "departmentUrl": "https://www.pbgfl.gov/1415/Police",
             "state": "FL",
             "city": "Palm Beach Gardens",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Corey Jones",
                 "Shooting",
@@ -1745,6 +1801,8 @@
             "departmentUrl": "https://mpdc.dc.gov/",
             "state": "DC",
             "city": "Washington",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Karon Hylton-Brown",
                 "Pursuit",
@@ -1816,6 +1874,8 @@
             "departmentUrl": "https://www.baltimorepolice.org/",
             "state": "MD",
             "city": "Baltimore",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Gun Trace Task Force",
                 "Racketeering",
@@ -1881,6 +1941,8 @@
             "departmentUrl": "https://www.baltimorepolice.org/",
             "state": "MD",
             "city": "Baltimore",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Freddie Gray",
                 "In-Custody Death",
@@ -1952,6 +2014,8 @@
             "departmentUrl": "https://www.fairfaxcounty.gov/police/",
             "state": "VA",
             "city": "Fairfax County",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Timothy Johnson",
                 "Shooting",
@@ -2035,6 +2099,8 @@
             "departmentUrl": "https://www.sheriff-okaloosa.org/",
             "state": "FL",
             "city": "Okaloosa County",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Roger Fortson",
                 "Shooting",
@@ -2106,6 +2172,8 @@
             "departmentUrl": "https://dallaspolice.net/",
             "state": "TX",
             "city": "Dallas",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Botham Jean",
                 "Shooting",
@@ -2194,6 +2262,8 @@
             "departmentUrl": "https://police.fortworthtexas.gov/",
             "state": "TX",
             "city": "Fort Worth",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Atatiana Jefferson",
                 "Shooting",
@@ -2278,6 +2348,8 @@
             "departmentUrl": "https://www.balchspringstx.gov/",
             "state": "TX",
             "city": "Balch Springs",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Jordan Edwards",
                 "Shooting",
@@ -2361,6 +2433,8 @@
             "departmentUrl": "https://www.tulsapolice.org/",
             "state": "OK",
             "city": "Tulsa",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Terence Crutcher",
                 "Shooting",
@@ -2432,6 +2506,8 @@
             "departmentUrl": "https://www.brla.gov/3405/Police-Department",
             "state": "LA",
             "city": "Baton Rouge",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Alton Sterling",
                 "Shooting",
@@ -2497,6 +2573,8 @@
             "departmentUrl": "https://www.memphispolice.org/",
             "state": "TN",
             "city": "Memphis",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Tyre Nichols",
                 "Beating",
@@ -2573,6 +2651,8 @@
             "departmentUrl": "https://www.rankincounty.org/department/index.php?structureid=13",
             "state": "MS",
             "city": "Rankin County",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Michael Corey Jenkins",
                 "Eddie Parker",
@@ -2633,6 +2713,8 @@
             "departmentUrl": "https://lsp.org/",
             "state": "LA",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Ronald Greene",
                 "In-custody death",
@@ -2704,6 +2786,8 @@
             "departmentUrl": "https://www.auroragov.org/residents/public_safety/police",
             "state": "CO",
             "city": "Aurora",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Elijah McClain",
                 "Restraint",
@@ -2775,6 +2859,8 @@
             "departmentUrl": "https://www.auroragov.org/residents/public_safety/police",
             "state": "CO",
             "city": "Aurora",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Elijah McClain",
                 "Acquitted",
@@ -2846,6 +2932,8 @@
             "departmentUrl": "https://www.auroragov.org/residents/public_safety/police",
             "state": "CO",
             "city": "Aurora",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Elijah McClain",
                 "Neck Hold",
@@ -2917,6 +3005,8 @@
             "departmentUrl": "https://www.mesaaz.gov/residents/police",
             "state": "AZ",
             "city": "Mesa",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Daniel Shaver",
                 "Shooting",
@@ -2971,6 +3061,8 @@
             "departmentUrl": "https://www.auburnwa.gov/city_hall/police",
             "state": "WA",
             "city": "Auburn",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Jesse Sarey",
                 "Shooting",
@@ -3036,6 +3128,8 @@
             "departmentUrl": "https://www.lovgov.org/services/police",
             "state": "CO",
             "city": "Loveland",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Karen Garner",
                 "Assault",
@@ -3101,6 +3195,8 @@
             "departmentUrl": "https://tacoma.gov/government/departments/police/",
             "state": "WA",
             "city": "Tacoma",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Manuel Ellis",
                 "Restraint",
@@ -3178,6 +3274,8 @@
             "departmentUrl": "https://tacoma.gov/government/departments/police/",
             "state": "WA",
             "city": "Tacoma",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Manuel Ellis",
                 "Restraint",
@@ -3255,6 +3353,8 @@
             "departmentUrl": "https://www.nashville.gov/departments/police",
             "state": "TN",
             "city": "Nashville",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Covenant School shooting",
                 "Metro Nashville Police Department",
@@ -3383,6 +3483,8 @@
             "departmentUrl": "https://www.nashville.gov/departments/police",
             "state": "TN",
             "city": "Nashville",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Covenant School shooting",
                 "Metro Nashville Police Department",
@@ -3511,6 +3613,8 @@
             "departmentUrl": "https://sangamonil.gov/departments/s-t/sheriff",
             "state": "IL",
             "city": "Sangamon County",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Sonya Massey",
                 "Sangamon County Sheriff's Office",
@@ -3668,6 +3772,8 @@
             "departmentUrl": "https://www.flsd.uscourts.gov/",
             "state": "FL",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "federal judge",
                 "Southern District of Florida",
@@ -3809,6 +3915,8 @@
             "departmentUrl": "",
             "state": "NY",
             "city": "New York City",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "New York Supreme Court",
                 "Trump civil fraud case",
@@ -3948,6 +4056,8 @@
             "departmentUrl": "https://www.wicourts.gov/courts/circuit/index.htm",
             "state": "WI",
             "city": "Milwaukee",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Milwaukee County Circuit Court",
                 "ICE",
@@ -4105,6 +4215,8 @@
             "departmentUrl": "",
             "state": "NY",
             "city": "New York",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "New York Supreme Court",
                 "acting justice",
@@ -4252,6 +4364,8 @@
             "departmentUrl": "https://www.manhattanda.org",
             "state": "NY",
             "city": "New York",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Manhattan District Attorney",
                 "Trump hush money case",
@@ -4409,6 +4523,8 @@
             "departmentUrl": "https://fultoncountyga.gov/districtattorney",
             "state": "GA",
             "city": "Fulton County",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Fulton County District Attorney",
                 "Georgia election case",
@@ -4580,6 +4696,8 @@
             "departmentUrl": "https://ag.ny.gov",
             "state": "NY",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "New York Attorney General",
                 "Trump civil fraud case",
@@ -4750,6 +4868,8 @@
             "departmentUrl": "https://www.justice.gov",
             "state": "DC",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "U.S. Attorney General",
                 "Department of Justice",
@@ -4888,6 +5008,8 @@
             "departmentUrl": "https://www.senate.gov/",
             "state": "NJ",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Senate",
                 "New Jersey",
@@ -5045,6 +5167,8 @@
             "departmentUrl": "https://www.schumer.senate.gov/",
             "state": "NY",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "U.S. Senate",
                 "New York",
@@ -5188,6 +5312,8 @@
             "departmentUrl": "https://www.whitehouse.gov/",
             "state": "DC",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "President",
                 "2016 election",
@@ -5399,6 +5525,8 @@
             "departmentUrl": "https://www.nyc.gov/mayors-office",
             "state": "NY",
             "city": "New York City",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Mayor",
                 "NYPD",
@@ -5574,6 +5702,8 @@
             "departmentUrl": "https://www.gov.ca.gov/",
             "state": "CA",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Governor",
                 "Recall election 2021",
@@ -5748,6 +5878,8 @@
             "departmentUrl": "https://www.house.gov/",
             "state": "NY",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Congress",
                 "NY-3",
@@ -5918,6 +6050,8 @@
             "departmentUrl": "https://gov.texas.gov/",
             "state": "TX",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Governor",
                 "Rio Grande buoys",
@@ -6084,6 +6218,8 @@
             "departmentUrl": "https://cuellar.house.gov/",
             "state": "TX",
             "city": "Laredo",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Congress",
                 "TX-28",
@@ -6249,6 +6385,8 @@
             "departmentUrl": "https://gov.illinois.gov/",
             "state": "IL",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "governor",
                 "Illinois",
@@ -6388,6 +6526,8 @@
             "departmentUrl": "https://mayor.lacity.gov/",
             "state": "CA",
             "city": "Los Angeles",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Mayor",
                 "Los Angeles",
@@ -6540,6 +6680,8 @@
             "departmentUrl": "https://www.governor.ny.gov/",
             "state": "NY",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Governor",
                 "First female governor of New York",
@@ -6695,6 +6837,8 @@
             "departmentUrl": "https://www.dhs.gov/",
             "state": "SD",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Secretary of Homeland Security",
                 "DHS",
@@ -6851,6 +6995,8 @@
             "departmentUrl": "https://www.speaker.gov/",
             "state": "LA",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Speaker of the House",
                 "Louisiana 4th district",
@@ -7018,6 +7164,8 @@
             "departmentUrl": "https://www.flgov.com/",
             "state": "FL",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "Governor",
                 "2024 presidential campaign",
@@ -7185,6 +7333,8 @@
             "departmentUrl": "https://mn.gov/governor/",
             "state": "MN",
             "city": "",
+            "district": "",
+            "districtUrl": "",
             "keywords": [
                 "governor",
                 "Minnesota",

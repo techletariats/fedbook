@@ -1,12 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Building2, ExternalLink, MapPin } from 'lucide-react';
+import { Building2, ExternalLink, MapPin, Signpost } from 'lucide-react';
 
 import { LiteYouTube } from '@/components/lite-youtube';
-import { MediaSection } from '@/components/media-section';
+import { MediaSection, PhotoCredit } from '@/components/media-section';
 import {
     EVENT_TYPES,
     ROLES,
+    avatarPhoto,
     STATES,
     STATUSES,
     formatDate,
@@ -44,6 +45,7 @@ function SourceLink({ href, children }: { href: string; children: string }) {
 export function ProfileView({ profile }: { profile: Profile }) {
     const role = ROLES[profile.role];
     const place = locationLabel(profile);
+    const licensed = avatarPhoto(profile);
 
     return (
         <article className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-12">
@@ -77,14 +79,26 @@ export function ProfileView({ profile }: { profile: Profile }) {
             </nav>
 
             <header className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                <Image
-                    src={photoSrc(profile)}
-                    alt={`Photo of ${profile.name}`}
-                    width={128}
-                    height={128}
-                    priority
-                    className="size-32 rounded-xl object-cover grayscale"
-                />
+                {licensed ? (
+                    <Image
+                        src={photoSrc(profile)}
+                        alt={licensed.alt}
+                        width={128}
+                        height={128}
+                        priority
+                        className="size-32 shrink-0 rounded-xl object-cover object-[50%_20%]"
+                    />
+                ) : (
+                    <Image
+                        src={photoSrc(profile)}
+                        // The default picture is a placeholder, not a photo of them.
+                        alt={profile.image ? `Photo of ${profile.name}` : ''}
+                        width={128}
+                        height={128}
+                        priority
+                        className="size-32 shrink-0 rounded-xl object-cover grayscale"
+                    />
+                )}
                 <div className="flex flex-col gap-1">
                     <h1 className="font-heading text-3xl font-semibold tracking-tight">
                         {profile.name}
@@ -101,6 +115,20 @@ export function ProfileView({ profile }: { profile: Profile }) {
                             profile.department
                         )}
                     </p>
+                    {profile.district && (
+                        <p className="flex flex-wrap items-center gap-x-1.5">
+                            <Signpost aria-hidden className="size-4 shrink-0" />
+                            <span className="sr-only">District: </span>
+                            {profile.district}
+                            <span className="text-sm text-muted-foreground">
+                                (source:{' '}
+                                <SourceLink href={profile.districtUrl}>
+                                    {siteName(profile.districtUrl)}
+                                </SourceLink>
+                                )
+                            </span>
+                        </p>
+                    )}
                     {place && (
                         <p className="flex items-center gap-1.5">
                             <MapPin aria-hidden className="size-4 shrink-0" />
@@ -119,6 +147,11 @@ export function ProfileView({ profile }: { profile: Profile }) {
                                 </div>
                             ))}
                         </dl>
+                    )}
+                    {licensed && (
+                        <p className="text-xs text-muted-foreground">
+                            <PhotoCredit item={licensed} />
+                        </p>
                     )}
                 </div>
             </header>

@@ -33,6 +33,12 @@ export const CORE_COLUMNS = [
     'status_url',
 ] as const;
 
+/**
+ * Optional columns with their own place on the profile instead of a generic detail. police.csv
+ * has them: the precinct, district or division, with the source that states it.
+ */
+export const OPTIONAL_COLUMNS = ['district', 'district_url'] as const;
+
 export const SOURCE_COLUMNS = ['profile_id', 'url', 'title', 'date'] as const;
 
 /** data/media.csv: photos, YouTube videos, articles and posts shown on a profile. */
@@ -296,6 +302,10 @@ export interface ProfileRecord {
     summary?: { text: string; url: string; source: string };
     /** Where they stand now, as of a date, with its source. */
     status?: { value: Status; date: string; url: string };
+    /** Precinct, district or division, such as "Third Precinct", or empty. */
+    district: string;
+    /** The source that states the district, or empty when there's none. */
+    districtUrl: string;
     /** Role-specific columns, such as a politician's party. */
     details: { label: string; value: string }[];
     /** File name in public/profiles/, or empty for the default photo. */
@@ -476,9 +486,8 @@ export function buildProfiles(input: BuildInput): {
             errors.push(`${file}: missing column(s) ${missing.join(', ')}`);
             continue;
         }
-        const extra = header.filter(
-            (h) => h && !(CORE_COLUMNS as readonly string[]).includes(h)
-        );
+        const known: readonly string[] = [...CORE_COLUMNS, ...OPTIONAL_COLUMNS];
+        const extra = header.filter((h) => h && !known.includes(h));
 
         for (const { line, values: v } of rows) {
             const at = `${file} line ${line}`;
@@ -499,6 +508,16 @@ export function buildProfiles(input: BuildInput): {
                 problems.push(
                     `state "${v.state}" must be a two-letter code, like OH`
                 );
+            const district = v.district ?? '';
+            const districtUrl = v.district_url ?? '';
+            if (district && !districtUrl)
+                problems.push(
+                    'district has no district_url (every claim needs a source)'
+                );
+            if (districtUrl && !isHttpUrl(districtUrl))
+                problems.push(`district_url isn't a web address`);
+            if (districtUrl && !district)
+                problems.push('district_url is set but district is empty');
             if (v.summary && !v.summary_url)
                 problems.push(
                     'summary has no summary_url (every claim needs a source)'
@@ -537,6 +556,8 @@ export function buildProfiles(input: BuildInput): {
                 departmentUrl: v.department_url,
                 state: state as StateCode | '',
                 city: v.city,
+                district,
+                districtUrl,
                 keywords: v.keywords
                     .split(';')
                     .map((k) => k.trim())

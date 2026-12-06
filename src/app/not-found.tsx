@@ -10,8 +10,8 @@ export default function NotFound() {
                 This profile or page doesn&apos;t exist, or it has moved.
             </p>
             <p>
-                <Link href="/browse" className="underline underline-offset-4">
-                    Browse all profiles
+                <Link href="/find" className="underline underline-offset-4">
+                    Find a profile
                 </Link>
             </p>
         </div>

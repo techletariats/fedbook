@@ -5,30 +5,37 @@ import { Button } from '@/components/atoms/button';
 import { Input } from '@/components/atoms/input';
 
 /**
- * Searches /browse by name, title, department or keyword. Works without JavaScript. Give it an
+ * Searches /find (or /find/<role>, from `action`) by name, title, department or keyword. Works without JavaScript. Give it an
  * `id` and the filter checkboxes (FilterPanel) join it through their `form` attribute, so one
  * submit sends the search and the filters together.
  */
 export function SearchForm({
+    action = '/find',
     defaultValue = '',
     id,
     keepScroll = false,
+    label = 'Search profiles',
+    placeholder = 'Name, department or keyword',
 }: {
+    action?: string;
     defaultValue?: string;
     id?: string;
-    /** On /browse, results update in place, so don't jump to the top. */
+    /** On /find, results update in place, so don't jump to the top. */
     keepScroll?: boolean;
+    /** The field's label, read by screen readers (it's visually hidden). */
+    label?: string;
+    placeholder?: string;
 }) {
     return (
         <Form
             id={id}
-            action="/browse"
+            action={action}
             role="search"
             scroll={!keepScroll}
             className="flex gap-2"
         >
             <label htmlFor="q" className="sr-only">
-                Search profiles
+                {label}
             </label>
             <Input
                 key={defaultValue}
@@ -36,7 +43,7 @@ export function SearchForm({
                 name="q"
                 type="search"
                 defaultValue={defaultValue}
-                placeholder="Name, department or keyword"
+                placeholder={placeholder}
                 className="h-10"
             />
             <Button type="submit" size="lg" className="min-h-10">
