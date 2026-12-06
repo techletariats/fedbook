@@ -27,7 +27,8 @@ export const metadata: Metadata = {
     openGraph: {
         type: 'website',
         siteName: SITE_NAME,
-        title: SITE_NAME,
+        // Matches the homepage headline (Jade, 2026-12-05).
+        title: `${SITE_NAME}: Name and badge number.`,
         description: SITE_DESCRIPTION,
     },
     // The image comes from src/app/opengraph-image.jpg (source: og/share.html).
