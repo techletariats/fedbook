@@ -4,8 +4,8 @@ import { pathFromLegacyHash } from './legacy-hash';
 describe('pathFromLegacyHash', () => {
     it.each([
         ['#/profile/derek-chauvin', '/profile/derek-chauvin'],
-        ['#/browse', '/browse'],
-        ['#/browse/', '/browse'],
+        ['#/browse', '/find'],
+        ['#/browse/', '/find'],
         ['#/dashboard', '/'],
         ['#/', null],
         ['', null],

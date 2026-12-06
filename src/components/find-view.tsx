@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { X } from 'lucide-react';
 
@@ -7,40 +6,95 @@ import { ProfileList } from '@/components/profile-card';
 import { SearchForm } from '@/components/search-form';
 import {
     activeFilterCount,
-    browseHref,
     chosenFilters,
     FILTER_PARAMS,
     filterOptions,
     filterProfiles,
+    findHref,
     parseFilters,
     resetFilters,
     resultsSummary,
     withoutFilter,
 } from '@/lib/filters';
-import { allProfiles } from '@/lib/profiles';
+import { ROLES, allProfiles, findPath, type Role } from '@/lib/profiles';
 
-export const metadata: Metadata = {
-    title: 'Browse profiles',
-    description:
-        'Search every profile on Fedbook by name, department or keyword, and filter by role, state, status or topic.',
-};
+type SearchParams = Record<string, string | string[] | undefined>;
 
-const FORM_ID = 'browse-form';
+const FORM_ID = 'find-form';
 
-export default async function BrowsePage(props: PageProps<'/browse'>) {
-    const filters = parseFilters(await props.searchParams);
+const chipClass =
+    'inline-flex min-h-8 items-center gap-1 rounded-full border border-control px-3 py-1 text-sm hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none';
+
+/**
+ * /find (everyone) and /find/<role> (one role): the search, the filters and the results. On a
+ * role's page the role is the path, so the role filter is hidden and every link keeps the role.
+ */
+export function FindView({
+    role,
+    searchParams,
+}: {
+    role?: Role;
+    searchParams: SearchParams;
+}) {
+    const parsed = parseFilters(searchParams);
+    // What the URL asks for, minus a role the path already fixes.
+    const filters = role ? { ...parsed, roles: [] } : parsed;
     const everyone = allProfiles();
-    const results = filterProfiles(everyone, filters);
+    const pool = role ? everyone.filter((p) => p.role === role) : everyone;
+    const results = filterProfiles(pool, filters);
     const active = activeFilterCount(filters);
     const chosen = chosenFilters(filters);
+    const options = filterOptions(pool, filters);
+    if (role) options.roles = [];
+    const href = (f: typeof filters) => findHref(f, role);
+
+    // Category links keep the search and the other filters, and count what they would show.
+    const beyondRole = filterProfiles(everyone, { ...filters, roles: [] });
+    const categories: { role?: Role; label: string; count: number }[] = [
+        { label: 'Everyone', count: beyondRole.length },
+        ...(Object.keys(ROLES) as Role[]).map((r) => ({
+            role: r,
+            label: ROLES[r].label,
+            count: beyondRole.filter((p) => p.role === r).length,
+        })),
+    ];
+    const heading = role ? `Find ${ROLES[role].label.toLowerCase()}` : 'Find';
 
     return (
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12">
             <h1 className="font-heading text-3xl font-semibold tracking-tight">
-                Browse profiles
+                {heading}
             </h1>
-            <div className="max-w-3xl">
-                <SearchForm id={FORM_ID} defaultValue={filters.q} keepScroll />
+            <div className="flex max-w-3xl flex-col gap-4">
+                <SearchForm
+                    id={FORM_ID}
+                    action={findPath(role)}
+                    defaultValue={filters.q}
+                    keepScroll
+                />
+                <nav aria-label="Categories">
+                    <ul className="flex flex-wrap gap-2">
+                        {categories.map((c) => (
+                            <li key={c.label}>
+                                <Link
+                                    href={findHref(
+                                        { ...filters, roles: [] },
+                                        c.role
+                                    )}
+                                    aria-current={
+                                        c.role === role ? 'page' : undefined
+                                    }
+                                    className="block rounded-full border border-control px-3 py-1 text-sm hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none aria-[current=page]:bg-foreground aria-[current=page]:text-background"
+                                >
+                                    {c.label}{' '}
+                                    <span className="tabular-nums">
+                                        ({c.count})
+                                    </span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
             </div>
             <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start">
                 <section aria-labelledby="filters-heading">
@@ -49,10 +103,10 @@ export default async function BrowsePage(props: PageProps<'/browse'>) {
                     </h2>
                     <FilterPanel
                         formId={FORM_ID}
-                        options={filterOptions(everyone, filters)}
+                        options={options}
                         params={FILTER_PARAMS}
                         activeCount={active}
-                        resetHref={browseHref(resetFilters(filters))}
+                        resetHref={href(resetFilters(filters))}
                         autoSubmit
                         resultsCount={results.length}
                         openOnWide
@@ -70,11 +124,7 @@ export default async function BrowsePage(props: PageProps<'/browse'>) {
                         Results
                     </h2>
                     <p role="status" className="text-sm text-muted-foreground">
-                        {resultsSummary(
-                            results.length,
-                            everyone.length,
-                            filters
-                        )}
+                        {resultsSummary(results.length, pool.length, filters)}
                     </p>
                     {chosen.length > 0 && (
                         <div className="flex flex-col gap-2">
@@ -88,7 +138,7 @@ export default async function BrowsePage(props: PageProps<'/browse'>) {
                                 {chosen.map((c) => (
                                     <li key={`${c.group}-${c.value}`}>
                                         <Link
-                                            href={browseHref(
+                                            href={href(
                                                 withoutFilter(
                                                     filters,
                                                     c.group,
@@ -96,7 +146,7 @@ export default async function BrowsePage(props: PageProps<'/browse'>) {
                                                 )
                                             )}
                                             scroll={false}
-                                            className="inline-flex min-h-8 items-center gap-1 rounded-full border border-control px-3 py-1 text-sm hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                                            className={chipClass}
                                         >
                                             <span className="sr-only">
                                                 Remove filter:{' '}
@@ -111,7 +161,7 @@ export default async function BrowsePage(props: PageProps<'/browse'>) {
                                 ))}
                                 <li>
                                     <Link
-                                        href={browseHref(resetFilters(filters))}
+                                        href={href(resetFilters(filters))}
                                         scroll={false}
                                         className="inline-flex min-h-8 items-center px-1 text-sm underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                                     >
@@ -126,15 +176,19 @@ export default async function BrowsePage(props: PageProps<'/browse'>) {
                     ) : (
                         <p>
                             No profiles match.{' '}
-                            {active > 0
-                                ? 'Try removing a filter, '
-                                : 'Try a last name, a city’s department, or a word like “shooting”, '}
+                            {/^\d+$/.test(filters.q)
+                                ? 'Fedbook doesn’t list badge numbers, so try a name, '
+                                : active > 0
+                                  ? 'Try removing a filter, '
+                                  : 'Try a last name, a city’s department, or a word like “shooting”, '}
                             or{' '}
                             <Link
-                                href="/browse"
+                                href={findPath(role)}
                                 className="underline underline-offset-4"
                             >
-                                see every profile
+                                {role
+                                    ? `see every profile in ${ROLES[role].label}`
+                                    : 'see every profile'}
                             </Link>
                             .
                         </p>

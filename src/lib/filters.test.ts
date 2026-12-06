@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
     activeFilterCount,
-    browseHref,
+    findHref,
     chosenFilters,
     EMPTY_FILTERS,
     filterOptions,
@@ -25,6 +25,8 @@ const base: Profile = {
     departmentUrl: '',
     state: 'IL',
     city: 'Springfield',
+    district: '',
+    districtUrl: '',
     keywords: ['Shooting'],
     details: [],
     image: '',
@@ -105,7 +107,7 @@ describe('parseFilters', () => {
     });
 });
 
-describe('filtersToQuery and browseHref', () => {
+describe('filtersToQuery and findHref', () => {
     it('round-trips through parseFilters', () => {
         const filters = f({
             q: 'police brutality',
@@ -124,11 +126,19 @@ describe('filtersToQuery and browseHref', () => {
         expect(parseFilters(params)).toEqual(filters);
     });
 
-    it('links to plain /browse with nothing chosen', () => {
-        expect(browseHref(EMPTY_FILTERS)).toBe('/browse');
-        expect(browseHref(f({ roles: ['judges'] }))).toBe(
-            '/browse?role=judges'
-        );
+    it('links to plain /find with nothing chosen', () => {
+        expect(findHref(EMPTY_FILTERS)).toBe('/find');
+        expect(findHref(f({ roles: ['judges'] }))).toBe('/find?role=judges');
+    });
+
+    it('puts a fixed role in the path and leaves it out of the query', () => {
+        expect(findHref(EMPTY_FILTERS, 'police')).toBe('/find/police');
+        expect(
+            findHref(
+                f({ q: 'floyd', roles: ['police'], states: ['MN'] }),
+                'police'
+            )
+        ).toBe('/find/police?q=floyd&state=mn');
     });
 });
 

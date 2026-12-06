@@ -18,11 +18,15 @@ const nextConfig: NextConfig = {
         remotePatterns: [new URL('https://i.ytimg.com/vi/**')],
     },
     redirects() {
-        return profiles.map((p) => ({
-            source: `/profile/${p.id}`,
-            destination: `/${p.role}/${p.id}`,
-            permanent: true,
-        }));
+        return [
+            // /browse became /find on 2026-12-05. The query (?q=&role=…) carries over.
+            { source: '/browse', destination: '/find', permanent: true },
+            ...profiles.map((p) => ({
+                source: `/profile/${p.id}`,
+                destination: `/${p.role}/${p.id}`,
+                permanent: true,
+            })),
+        ];
     },
 };
 

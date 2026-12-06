@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
     allProfiles,
+    avatarPhoto,
     FEATURED_IDS,
+    findPath,
     findProfile,
     formatDate,
     formatMoney,
@@ -9,6 +11,7 @@ import {
     locationLabel,
     photoSrc,
     profilePath,
+    roleCounts,
     statesFor,
     searchProfiles,
     siteName,
@@ -25,6 +28,8 @@ const base: Profile = {
     departmentUrl: 'https://example.gov',
     state: 'IL',
     city: 'Springfield',
+    district: '',
+    districtUrl: '',
     keywords: ['Shooting', 'Suspension'],
     details: [],
     image: '',
@@ -68,19 +73,27 @@ describe('searchProfiles', () => {
             keywords: ['Community Service'],
             details: [{ label: 'Selection', value: 'Elected' }],
         },
+        {
+            ...base,
+            id: 'jim-poe',
+            name: 'Jim Poe',
+            district: 'Third Precinct',
+            districtUrl: 'https://news.example/p',
+        },
     ];
 
     it.each([
-        ['', ['jane-roe', 'john-doe']],
-        ['  ', ['jane-roe', 'john-doe']],
+        ['', ['jane-roe', 'john-doe', 'jim-poe']],
+        ['  ', ['jane-roe', 'john-doe', 'jim-poe']],
+        ['third precinct', ['jim-poe']],
         ['jane', ['jane-roe']],
         ['DOE', ['john-doe']],
-        ['springfield shooting', ['jane-roe']],
+        ['springfield shooting', ['jane-roe', 'jim-poe']],
         ['community', ['john-doe']],
         ['judges', ['john-doe']],
         ['ohio', ['john-doe']],
         ['columbus elected', ['john-doe']],
-        ['illinois', ['jane-roe']],
+        ['illinois', ['jane-roe', 'jim-poe']],
         ['nobody', []],
     ])('"%s" finds %o', (q, ids) => {
         expect(searchProfiles(profiles, q).map((p) => p.id)).toEqual(ids);
@@ -143,7 +156,58 @@ describe('helpers', () => {
     });
 
     it('falls back to the default photo', () => {
-        expect(photoSrc({ image: '' })).toBe('/profiles/default.jpg');
-        expect(photoSrc({ image: 'a.jpg' })).toBe('/profiles/a.jpg');
+        expect(photoSrc({ image: '', media: [] })).toBe(
+            '/profiles/default.jpg'
+        );
+        expect(photoSrc({ image: 'a.jpg', media: [] })).toBe('/profiles/a.jpg');
+    });
+
+    it('uses the first licensed photo from media.csv when there is no headshot', () => {
+        const photo = {
+            type: 'photo' as const,
+            file: 'jane-roe-1.jpg',
+            url: 'https://commons.wikimedia.org/wiki/File:X.jpg',
+            alt: 'Jane Roe at a podium',
+            title: '',
+            date: '',
+            source: 'Wikimedia Commons',
+            credit: 'A Photographer',
+            license: 'cc-by-4.0' as const,
+            licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+        };
+        const video = {
+            type: 'youtube' as const,
+            url: 'https://youtu.be/abcdefghijk',
+            videoId: 'abcdefghijk',
+            title: 'A video',
+            date: '2020-01-01',
+            source: '',
+        };
+        expect(photoSrc({ image: '', media: [video, photo] })).toBe(
+            '/profiles/media/jane-roe-1.jpg'
+        );
+        expect(avatarPhoto({ image: '', media: [video, photo] })).toBe(photo);
+        // A headshot wins, and then the media photo isn't the avatar.
+        expect(photoSrc({ image: 'a.jpg', media: [photo] })).toBe(
+            '/profiles/a.jpg'
+        );
+        expect(avatarPhoto({ image: 'a.jpg', media: [photo] })).toBeUndefined();
+    });
+
+    it('gives every profile with a licensed photo that photo as its avatar', () => {
+        for (const p of allProfiles())
+            if (p.media.some((m) => m.type === 'photo'))
+                expect(photoSrc(p), p.id).not.toBe('/profiles/default.jpg');
+    });
+
+    it('counts profiles per role and builds find paths', () => {
+        expect(findPath()).toBe('/find');
+        expect(findPath('judges')).toBe('/find/judges');
+        expect(roleCounts([base, { ...base, role: 'judges' }, base])).toEqual([
+            { role: 'police', count: 2 },
+            { role: 'judges', count: 1 },
+            { role: 'prosecutors', count: 0 },
+            { role: 'politicians', count: 0 },
+        ]);
     });
 });

@@ -34,6 +34,8 @@ Every profile is a real, named person, and some are tied to deaths that got nati
 - `/<role>/<state>` lists a state's profiles. It shares the segment with profile ids, which is why
   every id needs a hyphen.
 - `/profile/<id>` 308-redirects to the new address (`next.config.ts`, built from the JSON).
+- Search is `/find` (everyone) and `/find/<role>` (one role), with the same filters (Jade,
+  2026-12-05). `/browse` 308-redirects to `/find`, keeping the query.
 - The old `snapshot.json` had placeholder `salary`, `badge`, `dob` and `zipcode` values. They were
   dropped when profiles moved to CSV (2026-12-02). Don't bring them back as columns.
 
@@ -59,21 +61,21 @@ React App version is in git history.
 
 ## Layout
 
-| Path                      | What                                                                                     |
-| ------------------------- | ---------------------------------------------------------------------------------------- |
-| `data/*.csv`              | Profiles (one file per role), `events.csv`, `sources.csv`, `media.csv`. See its README   |
-| `scripts/build-data.ts`   | `pnpm data`: checks the CSVs and writes `src/data/profiles.json`                         |
-| `src/lib/profile-data.ts` | CSV parsing and the checks. Pure and tested; Node runs it, so no enums                   |
-| `src/data/profiles.json`  | Generated. Never edit by hand; committed so dev and tests work                           |
-| `src/lib/profiles.ts`     | Reads the JSON, search, and helpers. Pure and tested; no React or Next                   |
-| `src/lib/filters.ts`      | Role, state, status and topic filters: URL parsing, matching, counts. Pure and tested    |
-| `src/lib/legacy-hash.ts`  | Sends the old `#/profile/<id>` links to `/profile/<id>`                                  |
-| `src/lib/site.ts`         | Name, URL, description, and the Google Form for suggesting a profile                     |
-| `src/app/`                | Home, `/browse?q=`, `/<role>` lists, `/<role>/<state>` and `/<role>/<id>` (same segment) |
-| `src/components/`         | Header, footer, profile cards, search, filter panel, media; `atoms/` from Communalists   |
-| `og/share.html`           | Source for `src/app/opengraph-image.jpg`, the link preview. Render command inside        |
-| `public/profiles/`        | Profile photos, named after the profile id. `default.jpg` when there's none              |
-| `public/profiles/media/`  | Photos listed in `data/media.csv` (licensed for reuse, 600 KB at most)                   |
+| Path                      | What                                                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| `data/*.csv`              | Profiles (one file per role), `events.csv`, `sources.csv`, `media.csv`. See its README |
+| `scripts/build-data.ts`   | `pnpm data`: checks the CSVs and writes `src/data/profiles.json`                       |
+| `src/lib/profile-data.ts` | CSV parsing and the checks. Pure and tested; Node runs it, so no enums                 |
+| `src/data/profiles.json`  | Generated. Never edit by hand; committed so dev and tests work                         |
+| `src/lib/profiles.ts`     | Reads the JSON, search, and helpers. Pure and tested; no React or Next                 |
+| `src/lib/filters.ts`      | Role, state, status and topic filters: URL parsing, matching, counts. Pure and tested  |
+| `src/lib/legacy-hash.ts`  | Sends the old `#/profile/<id>` links to `/profile/<id>`                                |
+| `src/lib/site.ts`         | Name, URL, description, and the Google Form for suggesting a profile                   |
+| `src/app/`                | Home, `/find?q=`, `/find/<role>`, `/<role>` lists, `/<role>/<state>`, `/<role>/<id>`   |
+| `src/components/`         | Header, footer, profile cards, search, filter panel, media; `atoms/` from Communalists |
+| `og/share.html`           | Source for `src/app/opengraph-image.jpg`, the link preview. Render command inside      |
+| `public/profiles/`        | Headshots, named after the id. Else the first `media.csv` photo, else `default.jpg`    |
+| `public/profiles/media/`  | Photos listed in `data/media.csv` (licensed for reuse, 600 KB at most)                 |
 
 ## Commands
 

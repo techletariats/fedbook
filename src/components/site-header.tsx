@@ -6,7 +6,7 @@ import { SITE_NAME, SUBMIT_URL } from '@/lib/site';
 const linkClass =
     'rounded-md px-2 py-1 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none';
 
-/** Top bar on every page: the wordmark, Police, Browse, and the form for suggesting a profile. */
+/** Top bar on every page: the wordmark, Police, Find, and the form for suggesting a profile. */
 export function SiteHeader() {
     return (
         <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
@@ -20,13 +20,13 @@ export function SiteHeader() {
                 <nav aria-label="Main" className="ms-auto">
                     <ul className="flex flex-wrap items-center gap-1">
                         <li>
-                            <Link href="/police" className={linkClass}>
+                            <Link href="/find/police" className={linkClass}>
                                 Police
                             </Link>
                         </li>
                         <li>
-                            <Link href="/browse" className={linkClass}>
-                                Browse
+                            <Link href="/find" className={linkClass}>
+                                Find
                             </Link>
                         </li>
                         <li>

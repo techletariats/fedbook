@@ -51,6 +51,19 @@ export function findProfile(id: string): Profile | undefined {
 export const profilePath = (p: Pick<Profile, 'role' | 'id'>) =>
     `/${p.role}/${p.id}`;
 
+/** The search page, everyone or one role: /find, /find/police. */
+export const findPath = (role?: Role) => (role ? `/find/${role}` : '/find');
+
+/** How many profiles each role has, in ROLES order. */
+export function roleCounts(
+    profiles: Profile[]
+): { role: Role; count: number }[] {
+    return (Object.keys(ROLES) as Role[]).map((role) => ({
+        role,
+        count: profiles.filter((p) => p.role === role).length,
+    }));
+}
+
 /** A role's list, or one state's part of it: /police, /police/oh. */
 export const listPath = (role: Role, state?: StateCode) =>
     state ? `/${role}/${state.toLowerCase()}` : `/${role}`;
@@ -83,7 +96,7 @@ export const FEATURED_IDS = [
     'martin-folczyk',
 ] as const;
 
-/** Matches every word of the query against name, title, role, department, place, keywords and details. */
+/** Matches every word of the query against name, title, role, department, district, place, keywords and details. */
 export function searchProfiles(profiles: Profile[], query: string): Profile[] {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     if (words.length === 0) return profiles;
@@ -93,6 +106,7 @@ export function searchProfiles(profiles: Profile[], query: string): Profile[] {
             p.title,
             ROLES[p.role].label,
             p.department,
+            p.district,
             p.city,
             p.state,
             p.state ? STATES[p.state] : '',
@@ -105,8 +119,25 @@ export function searchProfiles(profiles: Profile[], query: string): Profile[] {
     });
 }
 
-export const photoSrc = (p: Pick<Profile, 'image'>) =>
-    `/profiles/${p.image || 'default.jpg'}`;
+type PhotoItem = Extract<MediaItem, { type: 'photo' }>;
+
+/**
+ * The licensed photo from media.csv that stands in for a headshot: the first one the profile's
+ * media section shows. Undefined when there's a headshot in public/profiles/ or no photo at all.
+ */
+export function avatarPhoto(
+    p: Pick<Profile, 'image' | 'media'>
+): PhotoItem | undefined {
+    if (p.image) return undefined;
+    return p.media.find((m): m is PhotoItem => m.type === 'photo');
+}
+
+/** The avatar: the headshot, else the first licensed photo in media.csv, else the default. */
+export function photoSrc(p: Pick<Profile, 'image' | 'media'>): string {
+    if (p.image) return `/profiles/${p.image}`;
+    const photo = avatarPhoto(p);
+    return photo ? `/profiles/media/${photo.file}` : '/profiles/default.jpg';
+}
 
 /** The site a link points to, without "www.", for labels. */
 export function siteName(url: string): string {

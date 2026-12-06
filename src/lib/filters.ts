@@ -1,4 +1,4 @@
-// Filters for the home page and /browse: role, state, status and topic, on top of the search
+// Filters for the home page and /find: role, state, status and topic, on top of the search
 // (?q=). All of it lives in the URL query (?role=police&state=mn&topic=Shooting), so a filtered
 // list can be shared and works with back and forward. Pure: no React or Next imports.
 import {
@@ -99,10 +99,14 @@ export function filtersToQuery(filters: Filters): string {
     return params.toString();
 }
 
-/** /browse with these filters. */
-export function browseHref(filters: Filters): string {
-    const query = filtersToQuery(filters);
-    return query ? `/browse?${query}` : '/browse';
+/**
+ * /find with these filters. Given a role, the link is that role's page (/find/police), and the
+ * role is the path, not a filter in the query.
+ */
+export function findHref(filters: Filters, role?: Role): string {
+    const query = filtersToQuery(role ? { ...filters, roles: [] } : filters);
+    const path = role ? `/find/${role}` : '/find';
+    return query ? `${path}?${query}` : path;
 }
 
 /** How many filters are chosen, not counting the search. */

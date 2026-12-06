@@ -44,6 +44,17 @@ Every role also gets a list page (`/police`) and one per state with profiles (`/
 | `status_date`    | With status  | The date that status is known to be true, `YYYY-MM-DD`                                                                                                                                                                          |
 | `status_url`     | With status  | The source for it                                                                                                                                                                                                               |
 
+## Columns in police.csv only
+
+| Column         | Required      | Notes                                                                                                                                        |
+| -------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `district`     |               | Precinct, district, division or unit at the time of what they're known for, as the source names it: `Third Precinct`, `Gun Trace Task Force` |
+| `district_url` | With district | The source that states it. Add the same article to `sources.csv` too, so it's listed under News and video                                    |
+
+Fill `district` only when a court record, official statement or established news outlet says it
+outright. Leave it empty otherwise. It shows on the card and the profile, with its source, and is
+searchable. Other role files can add the two columns the same way.
+
 Any other column is shown on the profile as a detail, labeled from its header (`appointed_by`
 shows as "Appointed by"), and is searchable. `judges.csv` starts with `selection` (appointed or
 elected) and `politicians.csv` with `party`. Add or remove those freely. Leave a cell empty and it
@@ -141,3 +152,5 @@ profile_id,type,url,file,title,date,source,credit,license,license_url,alt,text
   dates.
 - The profile photo goes in `public/profiles/`, named after the id (`jane-doe.jpg`; `.png` and `.webp` work
   too). They're found automatically. Use official or press photos.
+- Without one, the profile's first photo in `media.csv` is its picture (on cards and the profile),
+  with its credit and license under the name. Without either, the default picture shows.

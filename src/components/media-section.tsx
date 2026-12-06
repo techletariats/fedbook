@@ -49,8 +49,25 @@ function Byline({ source, date }: { source: string; date: string }) {
     );
 }
 
-function Photo({ item }: { item: Of<'photo'> }) {
+/** "Photo: Jane Photographer · CC BY 4.0 · Wikimedia Commons", with links, as the license asks. */
+export function PhotoCredit({ item }: { item: Of<'photo'> }) {
     const license = PHOTO_LICENSES[item.license];
+    return (
+        <>
+            Photo: {item.credit}
+            {' · '}
+            {item.licenseUrl ? (
+                <OutLink href={item.licenseUrl}>{license.label}</OutLink>
+            ) : (
+                license.label
+            )}
+            {' · '}
+            <OutLink href={item.url}>{item.source || 'Source'}</OutLink>
+        </>
+    );
+}
+
+function Photo({ item }: { item: Of<'photo'> }) {
     return (
         <figure className="flex flex-col overflow-hidden rounded-xl ring-1 ring-foreground/10">
             <a
@@ -82,17 +99,7 @@ function Photo({ item }: { item: Of<'photo'> }) {
                     </time>
                 )}
                 <span className="text-muted-foreground">
-                    Photo: {item.credit}
-                    {' · '}
-                    {item.licenseUrl ? (
-                        <OutLink href={item.licenseUrl}>
-                            {license.label}
-                        </OutLink>
-                    ) : (
-                        license.label
-                    )}
-                    {' · '}
-                    <OutLink href={item.url}>{item.source || 'Source'}</OutLink>
+                    <PhotoCredit item={item} />
                 </span>
             </figcaption>
         </figure>
