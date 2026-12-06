@@ -42,6 +42,17 @@ Started 2026-12-02. Update this as things are decided.
 7. **Org repo:** it lives in the `techletariats` org. Is that where it stays, and does anyone
    else work on it?
 
+## For Jade (2026-12-05)
+
+1. **Badge numbers:** the homepage says "Name and badge number." and the search hint says "Name
+   or badge number", but the data rules forbid badge numbers, so search matches names only.
+   Allow publicly reported badge numbers, with a source, or keep them out?
+2. **Avatars in color:** licensed `media.csv` photos stand in for headshots and show in color
+   (headshots are black and white). Make them all black and white (needs a "modified" note for
+   CC BY-SA photos), or all color?
+3. **Districts:** only 10 officers have a sourced district. More need a deeper research pass
+   (smaller departments often have none).
+
 ## Open (from the 2026-12-02 research)
 
 - Settlement amounts weren't collected in the first research run; it needs its own pass.

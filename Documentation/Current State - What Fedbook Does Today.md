@@ -70,7 +70,14 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
   in `media.csv` showed the default. Now the first licensed `media.csv` photo is the avatar on
   cards and the profile, in color, with its alt text and its credit and license under the name.
 - `district` and `district_url` in `police.csv`: shown on cards and the profile with the source,
-  and searchable. `pnpm data` refuses a district without its link.
+  and searchable. `pnpm data` refuses a district without its link. 10 of 52 officers have one
+  (2026-12-05 research, every quote checked on the page): Barry (43rd Precinct), Dial (24th
+  District), Sutton (Fourth District Crime Suppression Team), Haley (SCORPION unit), Jenkins (Gun
+  Trace Task Force), Mendoza (Criminal Intelligence Unit), Haste (SNEU team), and Mattingly,
+  Hankison and Cosgrove (Criminal Interdiction Division). Left blank where a source only implied
+  it (Pantaleo's 120th Precinct, Chauvin's Third Precinct, Guyger's division at hire).
+- No badge numbers: `data/README.md` rules them out, and AGENTS.md says not to bring the old
+  placeholder `badge` column back.
 
 ## Dropped in the rebuild
 

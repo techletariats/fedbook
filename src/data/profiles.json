@@ -67,8 +67,8 @@
             "departmentUrl": "https://www.louisville-police.org",
             "state": "KY",
             "city": "Louisville",
-            "district": "",
-            "districtUrl": "",
+            "district": "Criminal Interdiction Division",
+            "districtUrl": "https://news.yahoo.com/breonna-taylor-case-whats-latest-115609419.html",
             "keywords": [
                 "Breonna Taylor",
                 "Shooting"
@@ -76,7 +76,13 @@
             "details": [],
             "image": "jonathan-mattingly.jpg",
             "events": [],
-            "sources": [],
+            "sources": [
+                {
+                    "url": "https://news.yahoo.com/breonna-taylor-case-whats-latest-115609419.html",
+                    "title": "Breonna Taylor case: The latest news on the Louisville police officers connected to raid",
+                    "date": "2022-03-15"
+                }
+            ],
             "media": [],
             "summary": {
                 "text": "Breonna Taylor, a 26-year-old African-American emergency medical technician, was fatally shot by Louisville Metro Police Department officers on March 13, 2020. Three plainclothes LMPD officers executing a no-knock search warrant entered her apartment in Louisville, Kentucky.",
@@ -93,8 +99,8 @@
             "departmentUrl": "https://www.louisville-police.org",
             "state": "KY",
             "city": "Louisville",
-            "district": "",
-            "districtUrl": "",
+            "district": "Criminal Interdiction Division",
+            "districtUrl": "https://news.yahoo.com/breonna-taylor-case-whats-latest-115609419.html",
             "keywords": [
                 "Breonna Taylor",
                 "Shooting"
@@ -102,7 +108,13 @@
             "details": [],
             "image": "brett-hankinson.jpg",
             "events": [],
-            "sources": [],
+            "sources": [
+                {
+                    "url": "https://news.yahoo.com/breonna-taylor-case-whats-latest-115609419.html",
+                    "title": "Breonna Taylor case: The latest news on the Louisville police officers connected to raid",
+                    "date": "2022-03-15"
+                }
+            ],
             "media": [],
             "summary": {
                 "text": "Breonna Taylor, a 26-year-old African-American emergency medical technician, was fatally shot by Louisville Metro Police Department officers on March 13, 2020. Three plainclothes LMPD officers executing a no-knock search warrant entered her apartment in Louisville, Kentucky.",
@@ -119,8 +131,8 @@
             "departmentUrl": "https://www.louisville-police.org",
             "state": "KY",
             "city": "Louisville",
-            "district": "",
-            "districtUrl": "",
+            "district": "Criminal Interdiction Division",
+            "districtUrl": "https://news.yahoo.com/breonna-taylor-case-whats-latest-115609419.html",
             "keywords": [
                 "Breonna Taylor",
                 "Shooting"
@@ -128,7 +140,13 @@
             "details": [],
             "image": "myles-cosgrove.jpg",
             "events": [],
-            "sources": [],
+            "sources": [
+                {
+                    "url": "https://news.yahoo.com/breonna-taylor-case-whats-latest-115609419.html",
+                    "title": "Breonna Taylor case: The latest news on the Louisville police officers connected to raid",
+                    "date": "2022-03-15"
+                }
+            ],
             "media": [],
             "summary": {
                 "text": "Breonna Taylor, a 26-year-old African-American emergency medical technician, was fatally shot by Louisville Metro Police Department officers on March 13, 2020. Three plainclothes LMPD officers executing a no-knock search warrant entered her apartment in Louisville, Kentucky.",
@@ -1119,8 +1137,8 @@
             "departmentUrl": "https://www.nyc.gov/site/nypd/index.page",
             "state": "NY",
             "city": "New York",
-            "district": "",
-            "districtUrl": "",
+            "district": "Street narcotics enforcement team (SNEU)",
+            "districtUrl": "https://wnyc.org/story/186204-blog-officer-who-shot-bronx-man-lacked-training-commissioner-reviews-street-narcotics-teams/",
             "keywords": [
                 "Ramarley Graham",
                 "Shooting",
@@ -1168,6 +1186,11 @@
                     "url": "https://cbsnews.com/newyork/news/nypd-officer-expected-to-surrender-in-shooting-of-ramarley-graham",
                     "title": "NYPD Officer Pleads Not Guilty To Manslaughter In Shooting Of Ramarley Graham",
                     "date": "2012-06-13"
+                },
+                {
+                    "url": "https://wnyc.org/story/186204-blog-officer-who-shot-bronx-man-lacked-training-commissioner-reviews-street-narcotics-teams/",
+                    "title": "NYPD Commissioner Orders Reviews of Street Narcotics Teams in Wake of Bronx Shooting",
+                    "date": "2012-02-09"
                 }
             ],
             "media": [],
@@ -1191,8 +1214,8 @@
             "departmentUrl": "https://www.nyc.gov/site/nypd/index.page",
             "state": "NY",
             "city": "New York",
-            "district": "",
-            "districtUrl": "",
+            "district": "43rd Precinct",
+            "districtUrl": "https://www.bronxda.nyc.gov/downloads/pdf/pr/2017/44-2017%20Sgt.%20Hugh%20Barry%20Indicted.pdf",
             "keywords": [
                 "Deborah Danner",
                 "Shooting",
@@ -1240,6 +1263,11 @@
                     "url": "https://abc7ny.com/shooting-bronx-deborah-danner-nypd/2058854/",
                     "title": "NYPD sergeant indicted in fatal shooting of woman in the Bronx",
                     "date": "2017-06-01"
+                },
+                {
+                    "url": "https://www.bronxda.nyc.gov/downloads/pdf/pr/2017/44-2017%20Sgt.%20Hugh%20Barry%20Indicted.pdf",
+                    "title": "NYPD SERGEANT INDICTED FOR MURDER AND OTHER CHARGES IN DEATH OF DEBORAH DANNER",
+                    "date": "2017-05-31"
                 }
             ],
             "media": [],
@@ -1341,8 +1369,8 @@
             "departmentUrl": "https://www.phillypolice.com/",
             "state": "PA",
             "city": "Philadelphia",
-            "district": "",
-            "districtUrl": "",
+            "district": "24th District",
+            "districtUrl": "https://6abc.com/post/eddie-irizarry-shooting-philadelphia-police-officer-mark-dial-kensington/13663603/",
             "keywords": [
                 "Eddie Irizarry",
                 "Shooting",
@@ -1396,6 +1424,11 @@
                     "url": "https://whyy.org/articles/philadelphia-eddie-irizarry-shooting-mark-dial-murder-charges",
                     "title": "Philadelphia police officer charged with murder in Eddie Irizarry killing",
                     "date": "2023-09-08"
+                },
+                {
+                    "url": "https://6abc.com/post/eddie-irizarry-shooting-philadelphia-police-officer-mark-dial-kensington/13663603/",
+                    "title": "Eddie Irizarry shooting: Philadelphia police officer who shot, killed man inside car identified as Mark Dial",
+                    "date": "2023-08-17"
                 }
             ],
             "media": [],
@@ -1419,8 +1452,8 @@
             "departmentUrl": "https://www.phillypolice.com/",
             "state": "PA",
             "city": "Philadelphia",
-            "district": "",
-            "districtUrl": "",
+            "district": "Criminal Intelligence Unit",
+            "districtUrl": "https://phillyda.org/wp-content/uploads/2022/05/GJ-PRESENTMENT-MENDOZA.pdf",
             "keywords": [
                 "Thomas \"TJ\" Siderio",
                 "Shooting",
@@ -1801,8 +1834,8 @@
             "departmentUrl": "https://mpdc.dc.gov/",
             "state": "DC",
             "city": "Washington",
-            "district": "",
-            "districtUrl": "",
+            "district": "Fourth District Crime Suppression Team",
+            "districtUrl": "https://dcist.com/story/22/11/18/karon-hylton-brown-death-police-trial-terence-sutton/",
             "keywords": [
                 "Karon Hylton-Brown",
                 "Pursuit",
@@ -1851,6 +1884,11 @@
                     "url": "https://wtop.com/dc/2022/12/2-dc-officers-convicted-in-fatal-chase-of-scooter-driver",
                     "title": "2 DC officers convicted in fatal chase of scooter driver",
                     "date": "2022-12-21"
+                },
+                {
+                    "url": "https://dcist.com/story/22/11/18/karon-hylton-brown-death-police-trial-terence-sutton/",
+                    "title": "'He Was Pursuing That Moped': MPD Captain Testifies Against Officers In Murder, Obstruction Trial",
+                    "date": "2022-11-18"
                 }
             ],
             "media": [],
@@ -1874,8 +1912,8 @@
             "departmentUrl": "https://www.baltimorepolice.org/",
             "state": "MD",
             "city": "Baltimore",
-            "district": "",
-            "districtUrl": "",
+            "district": "Gun Trace Task Force",
+            "districtUrl": "https://www.cbsnews.com/baltimore/news/corrupt-baltimore-pd-task-force-sentencing",
             "keywords": [
                 "Gun Trace Task Force",
                 "Racketeering",
@@ -2573,8 +2611,8 @@
             "departmentUrl": "https://www.memphispolice.org/",
             "state": "TN",
             "city": "Memphis",
-            "district": "",
-            "districtUrl": "",
+            "district": "SCORPION unit",
+            "districtUrl": "https://www.cbsnews.com/news/tyre-nichols-former-memphis-police-officer-scorpion-unit",
             "keywords": [
                 "Tyre Nichols",
                 "Beating",
@@ -2623,6 +2661,11 @@
                     "url": "https://www.cbsnews.com/news/tyre-nichols-civil-rights-trial-memphis-officers/",
                     "title": "Tyre Nichols jury returns mixed verdict for 3 ex-Memphis officers charged in fatal beating",
                     "date": "2024-10-03"
+                },
+                {
+                    "url": "https://www.cbsnews.com/news/tyre-nichols-former-memphis-police-officer-scorpion-unit",
+                    "title": "Former Memphis police officer on the SCORPION unit and the fired cops charged in Tyre Nichols' death",
+                    "date": "2023-01-27"
                 },
                 {
                     "url": "https://www.pbs.org/newshour/nation/5-police-officers-fired-for-excessive-use-of-force-in-arrest-of-memphis-man-who-died",
