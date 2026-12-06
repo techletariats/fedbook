@@ -7,9 +7,21 @@ Every profile on Fedbook comes from the CSV files in this folder. Edit them in a
 pnpm data
 ```
 
-That checks every row and writes `src/data/profiles.json`, which the site reads. If anything is
-wrong it lists each problem with its file and line, and writes nothing. `pnpm build` runs it too, so
-a bad row stops a deploy instead of going live.
+That checks every row and writes `src/data/profiles.json`. If anything is wrong it lists each
+problem with its file and line, and writes nothing. `pnpm build` runs it too, so a bad row stops a
+deploy instead of going live.
+
+The site reads profiles from Firestore (since 2026-12-06), so to publish a change, copy the JSON
+there too:
+
+```sh
+pnpm import:profiles
+```
+
+It replaces each `profiles/<id>` document with the file's profile, then reads everything back and
+checks that it matches. Running it again is safe. The JSON stays in the repo as the backup: the
+import regenerates Firestore from it, and the site falls back to it if Firestore can't be reached.
+See "Profiles in Firestore" in `Documentation/Current State - What Fedbook Does Today.md`.
 
 ## Files
 

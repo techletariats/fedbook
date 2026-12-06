@@ -61,21 +61,26 @@ React App version is in git history.
 
 ## Layout
 
-| Path                      | What                                                                                   |
-| ------------------------- | -------------------------------------------------------------------------------------- |
-| `data/*.csv`              | Profiles (one file per role), `events.csv`, `sources.csv`, `media.csv`. See its README |
-| `scripts/build-data.ts`   | `pnpm data`: checks the CSVs and writes `src/data/profiles.json`                       |
-| `src/lib/profile-data.ts` | CSV parsing and the checks. Pure and tested; Node runs it, so no enums                 |
-| `src/data/profiles.json`  | Generated. Never edit by hand; committed so dev and tests work                         |
-| `src/lib/profiles.ts`     | Reads the JSON, search, and helpers. Pure and tested; no React or Next                 |
-| `src/lib/filters.ts`      | Role, state, status and topic filters: URL parsing, matching, counts. Pure and tested  |
-| `src/lib/legacy-hash.ts`  | Sends the old `#/profile/<id>` links to `/profile/<id>`                                |
-| `src/lib/site.ts`         | Name, URL, description, and the Google Form for suggesting a profile                   |
-| `src/app/`                | Home, `/find?q=`, `/find/<role>`, `/<role>` lists, `/<role>/<state>`, `/<role>/<id>`   |
-| `src/components/`         | Header, footer, profile cards, search, filter panel, media; `atoms/` from Communalists |
-| `og/share.html`           | Source for `src/app/opengraph-image.jpg`, the link preview. Render command inside      |
-| `public/profiles/`        | Headshots, named after the id. Else the first `media.csv` photo, else `default.jpg`    |
-| `public/profiles/media/`  | Photos listed in `data/media.csv` (licensed for reuse, 600 KB at most)                 |
+| Path                            | What                                                                                   |
+| ------------------------------- | -------------------------------------------------------------------------------------- |
+| `data/*.csv`                    | Profiles (one file per role), `events.csv`, `sources.csv`, `media.csv`. See its README |
+| `scripts/build-data.ts`         | `pnpm data`: checks the CSVs and writes `src/data/profiles.json`                       |
+| `src/lib/profile-data.ts`       | CSV parsing and the checks. Pure and tested; Node runs it, so no enums                 |
+| `src/data/profiles.json`        | Generated. Never edit by hand; committed so dev and tests work                         |
+| `src/lib/profiles.ts`           | The bundled JSON, search, and helpers. Pure and tested; no React or Next               |
+| `src/lib/profile-store.ts`      | `getProfiles()`: Firestore, cached an hour, bundled JSON if it fails. Pages use this   |
+| `src/lib/firestore-profiles.ts` | Profile ↔ Firestore REST document mapping, listing, fallback. Pure and tested          |
+| `src/lib/firebase-config.ts`    | Firebase project (`fedbook-93c5f`), public, with `NEXT_PUBLIC_FIREBASE_*` overrides    |
+| `scripts/import-profiles.ts`    | `pnpm import:profiles`: copies `profiles.json` to Firestore and checks it              |
+| `firestore.rules`               | Anyone reads `profiles`, no client writes, everything else closed                      |
+| `src/lib/filters.ts`            | Role, state, status and topic filters: URL parsing, matching, counts. Pure and tested  |
+| `src/lib/legacy-hash.ts`        | Sends the old `#/profile/<id>` links to `/profile/<id>`                                |
+| `src/lib/site.ts`               | Name, URL, description, and the Google Form for suggesting a profile                   |
+| `src/app/`                      | Home, `/find?q=`, `/find/<role>`, `/<role>` lists, `/<role>/<state>`, `/<role>/<id>`   |
+| `src/components/`               | Header, footer, profile cards, search, filter panel, media; `atoms/` from Communalists |
+| `og/share.html`                 | Source for `src/app/opengraph-image.jpg`, the link preview. Render command inside      |
+| `public/profiles/`              | Headshots, named after the id. Else the first `media.csv` photo, else `default.jpg`    |
+| `public/profiles/media/`        | Photos listed in `data/media.csv` (licensed for reuse, 600 KB at most)                 |
 
 ## Commands
 
@@ -85,7 +90,19 @@ React App version is in git history.
 | `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm format:check` | Run all four before calling a change done    |
 | `pnpm format`                                                      | Prettier                                     |
 | `pnpm data` / `pnpm data:check`                                    | Rebuild `profiles.json` / check it's current |
+| `pnpm import:profiles` (`--dry-run`, `--prune`)                    | Copy `profiles.json` to Firestore, verify    |
 | `pnpm build`                                                       | Runs `pnpm data`, then the production build  |
+
+## Firestore (Jade, 2026-12-06)
+
+- Profiles live in Firestore, project `fedbook-93c5f` (its own project, not Communalists'), one
+  document per profile at `profiles/<id>`. Visitors don't log in; profiles are public data.
+- The CSVs and `src/data/profiles.json` stay the source and the backup. After `pnpm data`, run
+  `pnpm import:profiles` so the live site shows the change (within the hour cache).
+- The import authenticates as the account logged in to the Firebase CLI, with a short-lived token
+  kept in memory. Never create or commit a service account key, and never print the token.
+- Rules: `firebase deploy --only firestore:rules --project fedbook-93c5f`.
+- "Login with Communalists" for comments is a later idea, not built.
 
 ## Repo
 

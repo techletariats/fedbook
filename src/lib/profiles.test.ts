@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
-    allProfiles,
+    bundledProfiles,
     avatarPhoto,
     FEATURED_IDS,
     findPath,
-    findProfile,
+    findById,
     formatDate,
     formatMoney,
     listPath,
@@ -40,19 +40,20 @@ const base: Profile = {
 
 describe('stored data', () => {
     it('has every featured profile', () => {
-        for (const id of FEATURED_IDS) expect(findProfile(id)).toBeDefined();
+        for (const id of FEATURED_IDS)
+            expect(findById(bundledProfiles(), id)).toBeDefined();
     });
 
     it('returns undefined for an unknown id', () => {
-        expect(findProfile('nobody')).toBeUndefined();
+        expect(findById(bundledProfiles(), 'nobody')).toBeUndefined();
     });
 
     it('gives every profile a hyphenated id, so it never looks like a state', () => {
-        for (const p of allProfiles()) expect(p.id).toContain('-');
+        for (const p of bundledProfiles()) expect(p.id).toContain('-');
     });
 
     it('gives every profile at least one source', () => {
-        for (const p of allProfiles()) {
+        for (const p of bundledProfiles()) {
             const links = [p.summary?.url, ...p.sources.map((s) => s.url)];
             expect(links.filter(Boolean).length, p.id).toBeGreaterThan(0);
         }
@@ -195,7 +196,7 @@ describe('helpers', () => {
     });
 
     it('gives every profile with a licensed photo that photo as its avatar', () => {
-        for (const p of allProfiles())
+        for (const p of bundledProfiles())
             if (p.media.some((m) => m.type === 'photo'))
                 expect(photoSrc(p), p.id).not.toBe('/profiles/default.jpg');
     });

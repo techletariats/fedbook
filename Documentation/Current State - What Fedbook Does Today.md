@@ -79,6 +79,28 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 - No badge numbers: `data/README.md` rules them out, and AGENTS.md says not to bring the old
   placeholder `badge` column back.
 
+## Profiles in Firestore (2026-12-06, Jade asked)
+
+- Pages read profiles from Firestore in the Firebase project `fedbook-93c5f` (Jade: its own
+  project, not Communalists'), one document per profile at `profiles/<id>`, plus an `order` field
+  that keeps the CSVs' order. Read on the server through the REST API without logging in.
+- Cached for an hour (`unstable_cache`, tag `profiles`), and pages revalidate hourly, so visits
+  don't reach Firestore. A profile added to Firestore after a deploy gets its page on first visit.
+- If Firestore fails or returns a malformed profile, pages use the bundled `src/data/profiles.json`
+  and that server instance skips Firestore for 5 minutes. Tested by building against a project
+  that doesn't exist: every page still served.
+- Rules (`firestore.rules`, deployed): anyone may read `profiles`, nobody may write from a client,
+  everything else is closed (checked: unauthenticated writes and other collections get 403).
+- Import: `pnpm import:profiles` copies the JSON to Firestore (replacing each document), then reads
+  it back unauthenticated and compares every field. Auth is the Firebase CLI's login, swapped for a
+  short-lived token in memory; no service account key. `--dry-run` previews, `--prune` deletes
+  documents not in the file. First run 2026-12-06: 75 of 75 match.
+- The CSVs stay the source and the JSON the backup. `/profile/<id>` redirects are still built from
+  the JSON, which is fine since they only serve old links.
+- Firebase config (project id, database, optional API key) is in `src/lib/firebase-config.ts`,
+  overridable with `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `_DATABASE_ID` and `_API_KEY`. No web app is
+  registered in the project yet; the REST reads don't need one.
+
 ## Dropped in the rebuild
 
 - **Dashboard** (`#/dashboard`): a hidden form that printed a profile's JSON to the console. It

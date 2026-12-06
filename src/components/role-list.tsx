@@ -1,10 +1,10 @@
 import Link from 'next/link';
 
 import { ProfileList } from '@/components/profile-card';
+import { getProfiles } from '@/lib/profile-store';
 import {
     ROLES,
     STATES,
-    allProfiles,
     listPath,
     statesFor,
     type Role,
@@ -12,8 +12,14 @@ import {
 } from '@/lib/profiles';
 
 /** Everyone in a role, or in one state, with links to each state that has profiles. */
-export function RoleList({ role, state }: { role: Role; state?: StateCode }) {
-    const everyone = allProfiles();
+export async function RoleList({
+    role,
+    state,
+}: {
+    role: Role;
+    state?: StateCode;
+}) {
+    const everyone = await getProfiles();
     const profiles = everyone.filter(
         (p) => p.role === role && (!state || p.state === state)
     );

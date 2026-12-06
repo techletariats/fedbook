@@ -9,13 +9,13 @@ import { SearchForm } from '@/components/search-form';
 import { EMPTY_FILTERS, FILTER_PARAMS, filterOptions } from '@/lib/filters';
 import {
     ROLES,
-    allProfiles,
     FEATURED_IDS,
+    findById,
     findPath,
-    findProfile,
     type Profile,
     type Role,
 } from '@/lib/profiles';
+import { getProfiles } from '@/lib/profile-store';
 import { SUBMIT_URL } from '@/lib/site';
 
 const FORM_ID = 'home-form';
@@ -28,11 +28,14 @@ const CATEGORIES: { role: Role; who: string }[] = [
     { role: 'judges', who: 'Judges and magistrates' },
 ];
 
-export default function HomePage() {
-    const featured = FEATURED_IDS.map(findProfile).filter(
+// Profiles come from Firestore, cached for an hour (src/lib/profile-store.ts).
+export const revalidate = 3600;
+
+export default async function HomePage() {
+    const everyone = await getProfiles();
+    const featured = FEATURED_IDS.map((id) => findById(everyone, id)).filter(
         (p): p is Profile => !!p
     );
-    const everyone = allProfiles();
     const countOf = (role: Role) =>
         everyone.filter((p) => p.role === role).length;
 

@@ -7,25 +7,28 @@ import {
     ROLES,
     STATES,
     STATUSES,
-    allProfiles,
-    findProfile,
     isRole,
     isStateCode,
     listPath,
     photoSrc,
     profilePath,
     statesFor,
+    type Profile,
     type Role,
     type StateCode,
 } from '@/lib/profiles';
+import { getProfile, getProfiles } from '@/lib/profile-store';
 
 // Two kinds of page share this address: a profile (/police/jane-doe) and a state's list
 // (/police/oh). Ids always contain a hyphen (`pnpm data` checks), so they never clash.
-// Every page is built ahead; anything else is a 404.
-export const dynamicParams = false;
+// Every page is built ahead from the profiles at build time. A profile added to Firestore after
+// the build is rendered on its first visit; anything else is a 404. Pages refresh hourly with the
+// cached profiles (src/lib/profile-store.ts).
+export const dynamicParams = true;
+export const revalidate = 3600;
 
-export function generateStaticParams() {
-    const profiles = allProfiles();
+export async function generateStaticParams() {
+    const profiles = await getProfiles();
     const lists = (Object.keys(ROLES) as Role[]).flatMap((role) =>
         statesFor(profiles, role).map(({ state }) => ({
             role,
@@ -36,7 +39,7 @@ export function generateStaticParams() {
 }
 
 type Resolved =
-    | { kind: 'profile'; profile: NonNullable<ReturnType<typeof findProfile>> }
+    | { kind: 'profile'; profile: Profile }
     | { kind: 'state'; role: Role; state: StateCode }
     | null;
 
@@ -44,9 +47,14 @@ async function resolve(props: PageProps<'/[role]/[slug]'>): Promise<Resolved> {
     const { role, slug } = await props.params;
     if (!isRole(role)) return null;
     const state = slug.toUpperCase();
-    if (slug.length === 2 && isStateCode(state))
-        return { kind: 'state', role, state };
-    const profile = findProfile(slug);
+    if (slug.length === 2 && isStateCode(state)) {
+        // Only states with profiles in this role have a list, as before.
+        const listed = statesFor(await getProfiles(), role).some(
+            (s) => s.state === state
+        );
+        return listed ? { kind: 'state', role, state } : null;
+    }
+    const profile = await getProfile(slug);
     return profile && profile.role === role
         ? { kind: 'profile', profile }
         : null;

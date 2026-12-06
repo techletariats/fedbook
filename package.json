@@ -12,6 +12,7 @@
         "dev": "next dev",
         "data": "node scripts/build-data.ts",
         "data:check": "node scripts/build-data.ts --check",
+        "import:profiles": "node scripts/import-profiles.ts",
         "build": "node scripts/build-data.ts && next build",
         "start": "next start",
         "lint": "eslint",
