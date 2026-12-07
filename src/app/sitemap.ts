@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next';
 
+import { getProfiles } from '@/lib/profile-store';
 import {
     ROLES,
-    allProfiles,
     findPath,
     listPath,
     profilePath,
@@ -11,9 +11,12 @@ import {
 } from '@/lib/profiles';
 import { SITE_URL } from '@/lib/site';
 
+// Profiles come from Firestore, cached for an hour (src/lib/profile-store.ts).
+export const revalidate = 3600;
+
 /** /sitemap.xml: home, the find pages, each role's lists and every profile. */
-export default function sitemap(): MetadataRoute.Sitemap {
-    const everyone = allProfiles();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+    const everyone = await getProfiles();
     const roles = Object.keys(ROLES) as Role[];
     const paths = [
         '/',

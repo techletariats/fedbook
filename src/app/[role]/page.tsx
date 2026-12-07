@@ -6,6 +6,8 @@ import { ROLES, isRole, type Role } from '@/lib/profiles';
 
 // /police, /judges, /prosecutors, /politicians. Anything else is a 404.
 export const dynamicParams = false;
+// Profiles come from Firestore, cached for an hour (src/lib/profile-store.ts).
+export const revalidate = 3600;
 
 export function generateStaticParams() {
     return (Object.keys(ROLES) as Role[]).map((role) => ({ role }));

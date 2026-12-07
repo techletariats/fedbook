@@ -16,7 +16,8 @@ import {
     resultsSummary,
     withoutFilter,
 } from '@/lib/filters';
-import { ROLES, allProfiles, findPath, type Role } from '@/lib/profiles';
+import { getProfiles } from '@/lib/profile-store';
+import { ROLES, findPath, type Role } from '@/lib/profiles';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -29,7 +30,7 @@ const chipClass =
  * /find (everyone) and /find/<role> (one role): the search, the filters and the results. On a
  * role's page the role is the path, so the role filter is hidden and every link keeps the role.
  */
-export function FindView({
+export async function FindView({
     role,
     searchParams,
 }: {
@@ -39,7 +40,7 @@ export function FindView({
     const parsed = parseFilters(searchParams);
     // What the URL asks for, minus a role the path already fixes.
     const filters = role ? { ...parsed, roles: [] } : parsed;
-    const everyone = allProfiles();
+    const everyone = await getProfiles();
     const pool = role ? everyone.filter((p) => p.role === role) : everyone;
     const results = filterProfiles(pool, filters);
     const active = activeFilterCount(filters);

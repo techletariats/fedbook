@@ -1,5 +1,7 @@
-// Profiles and their sources, from src/data/profiles.json (built from data/*.csv by
-// `pnpm data`). Pure: no React or Next imports.
+// Profiles and their sources, and helpers for them. Pure: no React or Next imports.
+// Pages read profiles through src/lib/profile-store.ts (Firestore, cached). This file also holds
+// the bundled copy, src/data/profiles.json (built from data/*.csv by `pnpm data`), which is the
+// fallback when Firestore can't be reached and the source the import script copies to Firestore.
 import data from '@/data/profiles.json';
 
 import {
@@ -38,13 +40,18 @@ export {
 // The JSON's strings are checked against these unions by `pnpm data`.
 const stored = data as unknown as { profiles: Profile[] };
 
-/** Every profile, newest first: the last rows of the CSVs come first. */
-export function allProfiles(): Profile[] {
-    return [...stored.profiles].reverse();
+/** The bundled profiles, in the CSVs' order (the order Firestore keeps too). */
+export function bundledProfiles(): Profile[] {
+    return stored.profiles;
 }
 
-export function findProfile(id: string): Profile | undefined {
-    return stored.profiles.find((p) => p.id === id);
+/** Newest first: the last rows of the CSVs come first. */
+export function newestFirst(profiles: Profile[]): Profile[] {
+    return [...profiles].reverse();
+}
+
+export function findById(profiles: Profile[], id: string): Profile | undefined {
+    return profiles.find((p) => p.id === id);
 }
 
 /** A profile's page: /police/jane-doe. */
