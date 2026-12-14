@@ -3807,6 +3807,90 @@
             }
         },
         {
+            "id": "jeff-lubey",
+            "role": "police",
+            "name": "Jeff Lubey",
+            "title": "Officer, Metropolitan Nashville Police Department",
+            "department": "Metropolitan Nashville Police Department",
+            "departmentUrl": "https://www.nashville.gov/departments/police",
+            "state": "TN",
+            "city": "Nashville",
+            "district": "Madison Precinct",
+            "districtUrl": "https://fox17.com/news/local/bagging-not-begging-nashville-mans-cleanup-mission-prompts-police-review",
+            "keywords": [
+                "George Harrell",
+                "Briley Parkway",
+                "Brick Church Pike",
+                "parking ticket",
+                "panhandling",
+                "Metro Nashville Police Department",
+                "MNPD",
+                "Madison Precinct",
+                "viral video"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2026-10-30",
+                    "type": "incident",
+                    "description": "Lubey issued a parking ticket to George Harrell near Briley Parkway and Brick Church Pike after telling him, on video, that he had seen him trying to scam people. Harrell is contesting the $69 ticket.",
+                    "url": "https://fox17.com/news/local/bagging-not-begging-nashville-mans-cleanup-mission-prompts-police-review"
+                },
+                {
+                    "date": "2026-12-10",
+                    "type": "investigation",
+                    "description": "News outlets reported that the department's Office of Professional Accountability had opened a review of the entire interaction, after Harrell's video of it spread online.",
+                    "url": "https://www.newschannel5.com/news/state/tennessee/davidson-county/nashville-man-cleaning-city-streets-gets-ticket-from-police-sparking-review"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://fox17.com/news/local/bagging-not-begging-nashville-mans-cleanup-mission-prompts-police-review",
+                    "title": "'Bagging, not begging': Nashville man's cleanup mission prompts police review",
+                    "date": "2026-12-11"
+                },
+                {
+                    "url": "https://www.wsmv.com/2026/12/11/viral-video-prompts-nashville-police-review-after-man-says-he-was-ticketed-while-cleaning-near-briley-parkway/",
+                    "title": "Viral video prompts Nashville police review after man says he was ticketed while cleaning near Briley Parkway",
+                    "date": "2026-12-11"
+                },
+                {
+                    "url": "https://www.newschannel5.com/news/state/tennessee/davidson-county/nashville-man-cleaning-city-streets-gets-ticket-from-police-sparking-review",
+                    "title": "Nashville man who cleans streets for tips gets parking ticket after officer accuses him of 'scamming'",
+                    "date": "2026-12-10"
+                }
+            ],
+            "media": [
+                {
+                    "type": "article",
+                    "url": "https://fox17.com/news/local/bagging-not-begging-nashville-mans-cleanup-mission-prompts-police-review",
+                    "title": "'Bagging, not begging': Nashville man's cleanup mission prompts police review",
+                    "date": "2026-12-11",
+                    "source": "FOX 17 News"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.wsmv.com/2026/12/11/viral-video-prompts-nashville-police-review-after-man-says-he-was-ticketed-while-cleaning-near-briley-parkway/",
+                    "title": "Viral video prompts Nashville police review after man says he was ticketed while cleaning near Briley Parkway",
+                    "date": "2026-12-11",
+                    "source": "WSMV 4 Nashville"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.newschannel5.com/news/state/tennessee/davidson-county/nashville-man-cleaning-city-streets-gets-ticket-from-police-sparking-review",
+                    "title": "Nashville man who cleans streets for tips gets parking ticket after officer accuses him of 'scamming'",
+                    "date": "2026-12-10",
+                    "source": "NewsChannel 5 Nashville"
+                }
+            ],
+            "summary": {
+                "text": "On October 30, 2026, Officer Jeff Lubey gave a parking ticket to George Harrell, who says he had spent several days cleaning up trash near Briley Parkway and Brick Church Pike in Nashville and accepts tips for the work. On video, Lubey accused Harrell of trying to scam people and declined to look at footage of the cleanup. Police say Lubey was answering a call about a man scamming drivers and that Harrell's truck was parked illegally, which Harrell disputes. The department's Office of Professional Accountability is reviewing the encounter.",
+                "url": "https://fox17.com/news/local/bagging-not-begging-nashville-mans-cleanup-mission-prompts-police-review",
+                "source": "FOX 17 News"
+            }
+        },
+        {
             "id": "aileen-cannon",
             "role": "judges",
             "name": "Aileen Cannon",
