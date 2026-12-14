@@ -20,7 +20,8 @@ const external = (
 
 const linkClass = 'underline underline-offset-4';
 
-function OutLink({
+/** A link to another site: opens in a new tab, and says so. */
+export function OutLink({
     href,
     children,
     className = linkClass,

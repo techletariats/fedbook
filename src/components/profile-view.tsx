@@ -4,6 +4,7 @@ import { Building2, ExternalLink, MapPin, Signpost } from 'lucide-react';
 
 import { LiteYouTube } from '@/components/lite-youtube';
 import { MediaSection, PhotoCredit } from '@/components/media-section';
+import { departmentPath } from '@/lib/department-data';
 import {
     EVENT_TYPES,
     ROLES,
@@ -107,13 +108,13 @@ export function ProfileView({ profile }: { profile: Profile }) {
                     <p className="flex items-center gap-1.5">
                         <Building2 aria-hidden className="size-4 shrink-0" />
                         <span className="sr-only">Department: </span>
-                        {profile.departmentUrl ? (
-                            <SourceLink href={profile.departmentUrl}>
-                                {profile.department}
-                            </SourceLink>
-                        ) : (
-                            profile.department
-                        )}
+                        {/* The department's own website is on its page. */}
+                        <Link
+                            href={departmentPath(profile.department)}
+                            className="underline underline-offset-4"
+                        >
+                            {profile.department}
+                        </Link>
                     </p>
                     {profile.district && (
                         <p className="flex flex-wrap items-center gap-x-1.5">
