@@ -4084,6 +4084,197 @@
             }
         },
         {
+            "id": "phil-crawford-utah-county",
+            "role": "police",
+            "name": "Phil Crawford",
+            "title": "Deputy, Utah County Sheriff's Office",
+            "department": "Utah County Sheriff's Office",
+            "departmentUrl": "https://sheriff.utahcounty.gov/",
+            "state": "UT",
+            "city": "Utah County",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "Phillip Crawford",
+                "Aspen Azalea",
+                "Provo",
+                "data center",
+                "Utah County Planning Commission",
+                "ACLU of Utah",
+                "use of force",
+                "Major Crimes Task Force",
+                "viral video"
+            ],
+            "details": [],
+            "image": "",
+            "added": "2026-12-14",
+            "events": [
+                {
+                    "date": "2019-02-04",
+                    "type": "incident",
+                    "description": "While on the Utah County Major Crimes Task Force, Crawford rammed a suspect's car to pin it after a chase. An investigator wrote that dash camera video shows him \"knee slam\" the man's chest on the ground. When the man asked if officers thought they could beat up anyone, Crawford answered, \"Only pieces of s--- like you, buddy.\"",
+                    "url": "https://www.sltrib.com/news/2020/04/26/utah-county-deputies-were/"
+                },
+                {
+                    "date": "2020-04-26",
+                    "type": "other",
+                    "description": "The Salt Lake Tribune reported that Crawford received a written reprimand after the 2019 arrest. An outside prosecutor declined to file charges. The sheriff's office said its internal review found pursuit policy violations but did not substantiate any use-of-force violations.",
+                    "url": "https://www.sltrib.com/news/2020/04/26/utah-county-deputies-were/"
+                },
+                {
+                    "date": "2026-10-20",
+                    "type": "incident",
+                    "description": "Crawford took Aspen Azalea to the floor in the lobby after removing her from a Utah County Planning Commission meeting in Provo. The sheriff's office said she had struck him in the groin and that both \"went to the ground.\" Azalea denies striking him.",
+                    "url": "https://www.fox13now.com/news/local-news/utah-county/it-was-assault-woman-thrown-to-ground-at-utah-county-meeting-speaks-out"
+                },
+                {
+                    "date": "2026-10-21",
+                    "type": "investigation",
+                    "description": "The Utah County Sheriff's Office said the incident was under review and that the deputies involved remained on duty.",
+                    "url": "https://kutv.com/news/local/utah-county-deputies-under-scrutiny-after-protester-taken-down-at-county-meeting"
+                },
+                {
+                    "date": "2026-12-09",
+                    "type": "lawsuit",
+                    "description": "The ACLU of Utah sued Crawford and Utah County in federal court on Azalea's behalf. The suit alleges excessive force and says Crawford invented the claim that she struck him.",
+                    "url": "https://www.ksl.com/article/51650944/aclu-lawsuit-alleges-excessive-force-by-deputy-in-tense-utah-county-meeting"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.sltrib.com/news/2026/12/10/aclu-sues-utah-county-sheriffs/",
+                    "title": "Utah County sheriff's deputy who 'slammed' data center protester into ground was previously reprimanded for similar use of force",
+                    "date": "2026-12-10"
+                },
+                {
+                    "url": "https://www.ksl.com/article/51650944/aclu-lawsuit-alleges-excessive-force-by-deputy-in-tense-utah-county-meeting",
+                    "title": "ACLU lawsuit alleges excessive force by deputy in tense Utah County meeting",
+                    "date": "2026-12-09"
+                },
+                {
+                    "url": "https://www.acluutah.org/app/uploads/2026/12/Dkt-1-Complaint-and-Jury-Demand-Exhibit-Azalea.pdf",
+                    "title": "Complaint: Azalea v. Utah County",
+                    "date": "2026-12-09"
+                },
+                {
+                    "url": "https://www.fox13now.com/news/local-news/utah-county/it-was-assault-woman-thrown-to-ground-at-utah-county-meeting-speaks-out",
+                    "title": "'It was assault:' Woman 'thrown to ground' at Utah County meeting speaks out",
+                    "date": "2026-10-21"
+                },
+                {
+                    "url": "https://kutv.com/news/local/utah-county-deputies-under-scrutiny-after-protester-taken-down-at-county-meeting",
+                    "title": "Utah County deputies under scrutiny after protester taken down at county meeting",
+                    "date": "2026-10-21"
+                },
+                {
+                    "url": "https://www.sltrib.com/news/2026/10/21/woman-was-arrested-while/",
+                    "title": "A woman was arrested while protesting data centers at a Utah County meeting. Here's how it unfolded.",
+                    "date": "2026-10-21"
+                },
+                {
+                    "url": "https://www.sltrib.com/news/2020/04/26/utah-county-deputies-were/",
+                    "title": "Utah County deputies were investigated for beating suspects, but not charged. Here are the details.",
+                    "date": "2020-04-26"
+                }
+            ],
+            "media": [
+                {
+                    "type": "article",
+                    "url": "https://www.sltrib.com/news/2026/12/10/aclu-sues-utah-county-sheriffs/",
+                    "title": "Utah County sheriff's deputy who 'slammed' data center protester into ground was previously reprimanded for similar use of force",
+                    "date": "2026-12-10",
+                    "source": "The Salt Lake Tribune"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.ksl.com/article/51650944/aclu-lawsuit-alleges-excessive-force-by-deputy-in-tense-utah-county-meeting",
+                    "title": "ACLU lawsuit alleges excessive force by deputy in tense Utah County meeting",
+                    "date": "2026-12-09",
+                    "source": "KSL"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.acluutah.org/app/uploads/2026/12/Dkt-1-Complaint-and-Jury-Demand-Exhibit-Azalea.pdf",
+                    "title": "Complaint: Azalea v. Utah County",
+                    "date": "2026-12-09",
+                    "source": "U.S. District Court filing (via ACLU of Utah)"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.instagram.com/reel/DeycyiTGPiu/",
+                    "title": "Video of the arrest, posted by Al Jazeera English",
+                    "date": "2026-10-22",
+                    "source": "Al Jazeera English on Instagram"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=R-W_oeCo6pg",
+                    "videoId": "R-W_oeCo6pg",
+                    "title": "Utah County deputies under scrutiny after protester taken down at county meeting",
+                    "date": "2026-10-21",
+                    "source": "KUTV 2 News"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=ntn6FBFMvOI",
+                    "videoId": "ntn6FBFMvOI",
+                    "title": "Woman Says She Was Thrown to Ground at Utah County Meeting",
+                    "date": "2026-10-21",
+                    "source": "FOX 13 News Utah"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.fox13now.com/news/local-news/utah-county/it-was-assault-woman-thrown-to-ground-at-utah-county-meeting-speaks-out",
+                    "title": "'It was assault:' Woman 'thrown to ground' at Utah County meeting speaks out",
+                    "date": "2026-10-21",
+                    "source": "FOX 13 News Utah"
+                },
+                {
+                    "type": "article",
+                    "url": "https://kutv.com/news/local/utah-county-deputies-under-scrutiny-after-protester-taken-down-at-county-meeting",
+                    "title": "Utah County deputies under scrutiny after protester taken down at county meeting",
+                    "date": "2026-10-21",
+                    "source": "KUTV 2 News"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.sltrib.com/news/2026/10/21/woman-was-arrested-while/",
+                    "title": "A woman was arrested while protesting data centers at a Utah County meeting. Here's how it unfolded.",
+                    "date": "2026-10-21",
+                    "source": "The Salt Lake Tribune"
+                },
+                {
+                    "type": "photo",
+                    "file": "phil-crawford-2026-10-20-still.jpg",
+                    "url": "https://www.instagram.com/reel/DeycyiTGPiu/",
+                    "alt": "A bearded Utah County sheriff's deputy in a tan uniform, seen from the side, in front of a framed painting",
+                    "title": "Crawford at the planning commission meeting on October 20, 2026",
+                    "date": "2026-10-20",
+                    "source": "Al Jazeera English on Instagram",
+                    "credit": "BreakThrough News",
+                    "license": "video-still",
+                    "licenseUrl": ""
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.sltrib.com/news/2020/04/26/utah-county-deputies-were/",
+                    "title": "Utah County deputies were investigated for beating suspects, but not charged. Here are the details.",
+                    "date": "2020-04-26",
+                    "source": "The Salt Lake Tribune"
+                }
+            ],
+            "summary": {
+                "text": "On October 20, 2026, Deputy Phil Crawford took protester Aspen Azalea to the floor while removing her from a Utah County Planning Commission meeting on data centers in Provo. The video went viral, and Azalea was diagnosed with a concussion. The sheriff's office says she had struck Crawford in the groin, which she denies; she was charged with three misdemeanors. In December the ACLU of Utah sued Crawford and Utah County on her behalf, alleging excessive force.",
+                "url": "https://www.sltrib.com/news/2026/12/10/aclu-sues-utah-county-sheriffs/",
+                "source": "The Salt Lake Tribune"
+            },
+            "status": {
+                "value": "active",
+                "date": "2026-10-21",
+                "url": "https://kutv.com/news/local/utah-county-deputies-under-scrutiny-after-protester-taken-down-at-county-meeting"
+            }
+        },
+        {
             "id": "aileen-cannon",
             "role": "judges",
             "name": "Aileen Cannon",
