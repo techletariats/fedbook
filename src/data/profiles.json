@@ -301,7 +301,7 @@
                 "Manslaughter"
             ],
             "details": [],
-            "image": "",
+            "image": "tou-thao.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -404,7 +404,7 @@
                 "Manslaughter"
             ],
             "details": [],
-            "image": "",
+            "image": "j-alexander-kueng.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -501,7 +501,7 @@
                 "Manslaughter"
             ],
             "details": [],
-            "image": "",
+            "image": "thomas-lane.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -677,7 +677,7 @@
                 "Second-Degree Murder"
             ],
             "details": [],
-            "image": "",
+            "image": "jason-van-dyke.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -762,7 +762,7 @@
                 "Manslaughter"
             ],
             "details": [],
-            "image": "",
+            "image": "kim-potter.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -938,7 +938,7 @@
                 "No Charges"
             ],
             "details": [],
-            "image": "",
+            "image": "rusten-sheskey.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -1399,7 +1399,7 @@
                 "Traffic Stop"
             ],
             "details": [],
-            "image": "",
+            "image": "mark-dial.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -1483,7 +1483,7 @@
                 "Third-Degree Murder"
             ],
             "details": [],
-            "image": "",
+            "image": "edsaul-mendoza.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -1631,7 +1631,7 @@
                 "Federal Civil Rights"
             ],
             "details": [],
-            "image": "",
+            "image": "michael-slager.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -1711,7 +1711,7 @@
                 "Charges Dropped"
             ],
             "details": [],
-            "image": "",
+            "image": "garrett-rolfe.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -1949,7 +1949,7 @@
                 "Corruption"
             ],
             "details": [],
-            "image": "",
+            "image": "wayne-jenkins.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -2177,7 +2177,7 @@
                 "Acquitted"
             ],
             "details": [],
-            "image": "",
+            "image": "eddie-duran.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -2251,7 +2251,7 @@
                 "Murder conviction"
             ],
             "details": [],
-            "image": "",
+            "image": "amber-guyger.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -2342,7 +2342,7 @@
                 "Manslaughter"
             ],
             "details": [],
-            "image": "",
+            "image": "aaron-dean.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -2429,7 +2429,7 @@
                 "Murder conviction"
             ],
             "details": [],
-            "image": "",
+            "image": "roy-oliver.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -3100,7 +3100,7 @@
                 "Acquitted"
             ],
             "details": [],
-            "image": "",
+            "image": "philip-brailsford.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -3157,7 +3157,7 @@
                 "Convicted"
             ],
             "details": [],
-            "image": "",
+            "image": "jeffrey-nelson-auburn.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -3225,7 +3225,7 @@
                 "Dementia"
             ],
             "details": [],
-            "image": "",
+            "image": "austin-hopp.jpg",
             "added": "2026-12-02",
             "events": [
                 {
@@ -3457,7 +3457,7 @@
                 "IACP Police Officer of the Year"
             ],
             "details": [],
-            "image": "",
+            "image": "michael-collazo.jpg",
             "added": "2026-12-05",
             "events": [
                 {
@@ -3588,7 +3588,7 @@
                 "IACP Police Officer of the Year"
             ],
             "details": [],
-            "image": "",
+            "image": "rex-engelbert.jpg",
             "added": "2026-12-05",
             "events": [
                 {
@@ -3719,7 +3719,7 @@
                 "wrongful death settlement"
             ],
             "details": [],
-            "image": "",
+            "image": "sean-grayson.jpg",
             "added": "2026-12-05",
             "events": [
                 {
@@ -5748,15 +5748,15 @@
                 },
                 {
                     "type": "photo",
-                    "file": "fani-willis-1.jpg",
-                    "url": "https://commons.wikimedia.org/wiki/File:Fani_Willis_and_Patrick_Labat.jpg",
-                    "alt": "Fani Willis speaking at a podium",
-                    "title": "Fani Willis speaking at a podium, 2024",
-                    "date": "",
+                    "file": "fani-willis-2024.jpg",
+                    "url": "https://commons.wikimedia.org/wiki/File:Fani_Willis_2024.jpg",
+                    "alt": "Fani Willis smiling with her hands together, seated at an event",
+                    "title": "Fani Willis in February 2024",
+                    "date": "2024-02-27",
                     "source": "Wikimedia Commons",
-                    "credit": "Yedaman54",
-                    "license": "cc0-1.0",
-                    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+                    "credit": "Office of Congresswoman Nikema Williams",
+                    "license": "public-domain",
+                    "licenseUrl": ""
                 }
             ],
             "summary": {
