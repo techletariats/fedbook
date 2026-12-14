@@ -71,6 +71,9 @@ export type MediaType = keyof typeof MEDIA_TYPES;
  * Licenses that let Fedbook show a photo. Public domain (such as official US government
  * portraits) or Creative Commons with attribution. No NonCommercial or NoDerivatives licenses:
  * they don't clearly allow reuse here. The value goes in media.csv's `license` column.
+ *
+ * `video-still` is the one exception, and not a license: a single credited frame from a public
+ * video of the event the profile is about, linked to the video. Jade approves each one.
  */
 export const PHOTO_LICENSES = {
     'public-domain': { label: 'Public domain', creativeCommons: false },
@@ -83,6 +86,7 @@ export const PHOTO_LICENSES = {
     'cc-by-sa-2.5': { label: 'CC BY-SA 2.5', creativeCommons: true },
     'cc-by-sa-3.0': { label: 'CC BY-SA 3.0', creativeCommons: true },
     'cc-by-sa-4.0': { label: 'CC BY-SA 4.0', creativeCommons: true },
+    'video-still': { label: 'Still from video', creativeCommons: false },
 } as const;
 
 export type PhotoLicense = keyof typeof PHOTO_LICENSES;

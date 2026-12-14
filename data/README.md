@@ -133,6 +133,9 @@ A video or article can be in both.
     `cc-by-sa-2.5`, `cc-by-sa-3.0` or `cc-by-sa-4.0`. NonCommercial (NC) and NoDerivatives (ND)
     licenses, and anything all rights reserved, are refused. Creative Commons needs `license_url`,
     the license deed (`https://creativecommons.org/licenses/by/4.0/`).
+  - `video-still` is the one exception, and it isn't a license: a single frame from a public video of
+    the event the profile is about, when no licensed photo exists. `url` is the video, `credit` is
+    who filmed it. Jade approves each one (first used 2026-12-13). Take it down if the owner asks.
   - `credit` is the author, as the license asks to be credited (`Jane Photographer`,
     `U.S. House of Representatives`). `alt` describes the photo for someone who can't see it.
 - **YouTube** (`youtube`): any watch, `youtu.be` or shorts link. `title` names the player for
