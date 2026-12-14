@@ -56,7 +56,7 @@ export function ProfileCard({
                             href={departmentPath(profile.department)}
                             // The padding makes it at least 24px tall (WCAG 2.2 AA target size) without
                             // moving the lines around it.
-                            className="relative z-10 rounded-sm box-decoration-clone py-1 underline underline-offset-4 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                            className="relative z-10 rounded-sm box-decoration-clone py-1 underline underline-offset-4 outline-ring hover:text-foreground focus-visible:outline-3"
                         >
                             {profile.department}
                         </Link>

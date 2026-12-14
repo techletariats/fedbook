@@ -92,7 +92,7 @@ export function DepartmentView({ department }: { department: Department }) {
                                     href={url}
                                     className="block rounded-2xl border border-control px-3 py-1 text-sm underline underline-offset-4 hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                                 >
-                                    {label}{' '}
+                                    {label}
                                 </OutLink>
                             </li>
                         ))}
@@ -125,7 +125,7 @@ export function DepartmentView({ department }: { department: Department }) {
                         id="news"
                         className="font-heading text-xl font-semibold"
                     >
-                        News about the department
+                        News
                     </h2>
                     <ul className="flex flex-col gap-4">
                         {news.map((n) => (
