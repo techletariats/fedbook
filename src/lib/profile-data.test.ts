@@ -277,6 +277,23 @@ const withMedia = (
         mediaFileSize: (file) => sizes[file],
     });
 
+describe('added', () => {
+    const withAdded = (added: string) =>
+        build({ roles: { police: `${header},added\n${row()},${added}` } });
+
+    it('keeps the day a profile was added, without showing it as a detail', () => {
+        const { profiles, errors } = withAdded('2026-12-13');
+        expect(errors).toEqual([]);
+        expect(profiles[0].added).toBe('2026-12-13');
+        expect(profiles[0].details).toEqual([]);
+    });
+
+    it('refuses a row without a real date', () => {
+        expect(withAdded('').errors.join()).toContain('added');
+        expect(withAdded('12/13/2026').errors.join()).toContain('added');
+    });
+});
+
 describe('media.csv', () => {
     it('is optional, and an empty file gives every profile no media', () => {
         expect(build({}).profiles[0].media).toEqual([]);
