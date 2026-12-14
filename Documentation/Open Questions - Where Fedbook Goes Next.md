@@ -35,8 +35,7 @@ Started 2026-12-02. Update this as things are decided.
 4. **The old GitHub Pages copy:** the real address is www.fedbook.org (Jade, 2026-12-02;
    `src/lib/site.ts`). The old app is still on GitHub Pages. Turn it off, or redirect it?
 5. **Photo licenses:** `pnpm data` takes public domain, CC0, CC BY and CC BY-SA (2.0 to 4.0) and
-   refuses NonCommercial and NoDerivatives. Is that the right line? Should media photos also be
-   black and white like headshots (fine for public domain; a change to note for CC works)?
+   refuses NonCommercial and NoDerivatives. Is that the right line?
 6. **Media vs. sources:** `sources.csv` stays the list of sources behind a profile, and
    `media.csv` is for showing things. A video can be in both. Merge them later, or keep both?
 7. **Org repo:** it lives in the `techletariats` org. Is that where it stays, and does anyone
@@ -47,9 +46,7 @@ Started 2026-12-02. Update this as things are decided.
 1. **Badge numbers:** the homepage says "Name and badge number." and the search hint says "Name
    or badge number", but the data rules forbid badge numbers, so search matches names only.
    Allow publicly reported badge numbers, with a source, or keep them out?
-2. **Avatars in color:** licensed `media.csv` photos stand in for headshots and show in color
-   (headshots are black and white). Make them all black and white (needs a "modified" note for
-   CC BY-SA photos), or all color?
+2. **Avatars in color:** answered 2026-12-14. Every profile photo shows in color.
 3. **Districts:** only 10 officers have a sourced district. More need a deeper research pass
    (smaller departments often have none).
 

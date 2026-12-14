@@ -25,7 +25,7 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 
 - Old `#/profile/<id>` and `#/browse` links redirect to the new paths (checked in a browser).
 - "Suggest a profile" opens the same Google Form as before.
-- Photos are shown in black and white to match the monochrome look (Claude's choice; easy to drop).
+- All photos are shown in color (Jade, 2026-12-14). Headshots used to be black and white.
 
 ## Filters (2026-12-04, Jade asked)
 
@@ -50,7 +50,7 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
   JavaScript. Column guide in `data/README.md`.
 - Photos are stored in `public/profiles/media/` (no hotlinking) and served through next/image.
   `pnpm data` refuses a photo without a reuse license (public domain or CC BY / BY-SA), a credit,
-  alt text, or the file (600 KB at most). Media photos are shown in color, since black and white
+  alt text, or the file (600 KB at most). Media photos are never recolored, since that
   would be a change to a CC-licensed work.
 - YouTube (here and in "News and video") is play-on-click: a thumbnail through Next's image
   optimizer, and the `youtube-nocookie.com` player only after a click. Nothing loads from YouTube
