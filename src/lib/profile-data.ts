@@ -35,9 +35,10 @@ export const CORE_COLUMNS = [
 
 /**
  * Optional columns with their own place on the profile instead of a generic detail. police.csv
- * has them: the precinct, district or division, with the source that states it.
+ * has district: the precinct, district or division, with the source that states it. Every file has
+ * `added`: the day the profile joined Fedbook, which picks the newest ones for the home page.
  */
-export const OPTIONAL_COLUMNS = ['district', 'district_url'] as const;
+export const OPTIONAL_COLUMNS = ['district', 'district_url', 'added'] as const;
 
 export const SOURCE_COLUMNS = ['profile_id', 'url', 'title', 'date'] as const;
 
@@ -312,6 +313,8 @@ export interface ProfileRecord {
     districtUrl: string;
     /** Role-specific columns, such as a politician's party. */
     details: { label: string; value: string }[];
+    /** The day the profile joined Fedbook, YYYY-MM-DD. Missing from copies stored before 2026-12-14. */
+    added?: string;
     /** File name in public/profiles/, or empty for the default photo. */
     image: string;
     /** Oldest first. */
@@ -530,6 +533,10 @@ export function buildProfiles(input: BuildInput): {
                 problems.push(`summary_url isn't a web address`);
             if (v.summary_url && !v.summary)
                 problems.push('summary_url is set but summary is empty');
+            if (header.includes('added') && !isRealDate(v.added))
+                problems.push(
+                    `added "${v.added}" must be a real date written YYYY-MM-DD (the day you add the profile)`
+                );
             if (v.status || v.status_date || v.status_url) {
                 if (!Object.hasOwn(STATUSES, v.status))
                     problems.push(
@@ -570,6 +577,7 @@ export function buildProfiles(input: BuildInput): {
                     .filter((c) => v[c])
                     .map((c) => ({ label: columnLabel(c), value: v[c] })),
                 image: input.imageFor(v.id),
+                ...(v.added ? { added: v.added } : {}),
                 events: [],
                 sources: [],
                 media: [],

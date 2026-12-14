@@ -12,16 +12,16 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 
 ## Screens
 
-| Route               | What it does                                                                                                                                                                  |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                 | "Name and badge number." heading, search, a collapsed filter panel (sends you to `/find`), category links with counts, four featured profiles, and a "Suggest a profile" box  |
-| `/find?q=`          | Every profile, or the ones matching every word of the search, narrowed by the filters below. Works without JavaScript. `/browse` redirects here                               |
-| `/find/<role>`      | The same, for one role (`/find/police`). The role filter is hidden; category links switch roles and keep the search and filters                                               |
-| `/<role>`           | Everyone in a role (`/police`), with a link per state that has profiles                                                                                                       |
-| `/<role>/<st>`      | One state's list (`/police/mn`)                                                                                                                                               |
-| `/<role>/<id>`      | Profile: breadcrumb, photo, title, department, city and state, status with its date and source, summary, sourced timeline, news and video. `/profile/<id>` 308-redirects here |
-| `/departments`      | Every department by state, with how many profiles each has                                                                                                                    |
-| `/departments/<id>` | Department: about with its source, official links, its profiles, news. Linked from profiles and cards                                                                         |
+| Route               | What it does                                                                                                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                 | "Name and badge number." heading, search, a collapsed filter panel (sends you to `/find`), category links with counts, the five most recently added profiles, and a "Suggest a profile" box |
+| `/find?q=`          | Every profile, or the ones matching every word of the search, narrowed by the filters below. Works without JavaScript. `/browse` redirects here                                             |
+| `/find/<role>`      | The same, for one role (`/find/police`). The role filter is hidden; category links switch roles and keep the search and filters                                                             |
+| `/<role>`           | Everyone in a role (`/police`), with a link per state that has profiles                                                                                                                     |
+| `/<role>/<st>`      | One state's list (`/police/mn`)                                                                                                                                                             |
+| `/<role>/<id>`      | Profile: breadcrumb, photo, title, department, city and state, status with its date and source, summary, sourced timeline, news and video. `/profile/<id>` 308-redirects here               |
+| `/departments`      | Every department by state, with how many profiles each has                                                                                                                                  |
+| `/departments/<id>` | Department: about with its source, official links, its profiles, news. Linked from profiles and cards                                                                                       |
 
 - Old `#/profile/<id>` and `#/browse` links redirect to the new paths (checked in a browser).
 - "Suggest a profile" opens the same Google Form as before.
@@ -115,8 +115,11 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 - Department names link to the page on profiles and on cards. On a card the link is a sibling of
   the name's stretched link, so nothing is nested and each is its own tab stop. On the
   department's own page the cards leave it as text.
-- The first rows were researched by agents on 2026-12-13, with each link opened and each social
-  account found on an official website.
+- The first rows were researched by agents on 2026-12-13, with each link checked and each social
+  account found on an official website. Some official sites refuse scripts (Atlanta, Brooklyn
+  Center, Chicago, Kenosha, Las Vegas, Loveland, and the New York and Minnesota governors), so
+  their socials are missing, and Kenosha and Loveland have no about. Gaston County's site timed
+  out. Fill these in from a normal browser.
 - Two names stay separate until Jade decides: "New York State Supreme Court, New York County" and
   the same with "(Criminal Term)".
 

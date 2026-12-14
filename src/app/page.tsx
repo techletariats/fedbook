@@ -7,14 +7,7 @@ import { LegacyHashRedirect } from '@/components/legacy-hash-redirect';
 import { ProfileList } from '@/components/profile-card';
 import { SearchForm } from '@/components/search-form';
 import { EMPTY_FILTERS, FILTER_PARAMS, filterOptions } from '@/lib/filters';
-import {
-    ROLES,
-    FEATURED_IDS,
-    findById,
-    findPath,
-    type Profile,
-    type Role,
-} from '@/lib/profiles';
+import { ROLES, findPath, recentlyAdded, type Role } from '@/lib/profiles';
 import { getProfiles } from '@/lib/profile-store';
 import { SUBMIT_URL } from '@/lib/site';
 
@@ -33,9 +26,7 @@ export const revalidate = 3600;
 
 export default async function HomePage() {
     const everyone = await getProfiles();
-    const featured = FEATURED_IDS.map((id) => findById(everyone, id)).filter(
-        (p): p is Profile => !!p
-    );
+    const newest = recentlyAdded(everyone, 5);
     const countOf = (role: Role) =>
         everyone.filter((p) => p.role === role).length;
 
@@ -117,13 +108,13 @@ export default async function HomePage() {
                 </p>
             </section>
 
-            <section aria-labelledby="featured" className="flex flex-col gap-4">
+            <section aria-labelledby="newest" className="flex flex-col gap-4">
                 <div className="flex items-baseline justify-between gap-4">
                     <h2
-                        id="featured"
+                        id="newest"
                         className="font-heading text-xl font-semibold"
                     >
-                        Featured profiles
+                        Recently added
                     </h2>
                     <Link
                         href={findPath()}
@@ -132,7 +123,7 @@ export default async function HomePage() {
                         See all profiles
                     </Link>
                 </div>
-                <ProfileList profiles={featured} />
+                <ProfileList profiles={newest} />
             </section>
 
             <section
