@@ -2648,6 +2648,68 @@
                 "url": "https://en.wikipedia.org/wiki/United_States_Senate",
                 "source": "Wikipedia"
             }
+        },
+        {
+            "id": "utah-county-sheriffs-office",
+            "name": "Utah County Sheriff's Office",
+            "state": "UT",
+            "city": "Utah County",
+            "website": "https://sheriff.utahcounty.gov/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://sheriff.utahcounty.gov/compliment-complaint",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://sheriff.utahcounty.gov/request-records",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/UtahCountySheriffsOffice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/ucso",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/utahcountysheriff/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/channel/UCbk4qQCrbS3DXPxLuHCWg1g",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.ksl.com/article/51497325/utah-county-commission-sheriff-defend-contract-with-ice-after-additional-citizen-pushback",
+                    "title": "Utah County Commission, sheriff defend contract with ICE after additional citizen pushback",
+                    "date": "2026-05-14"
+                },
+                {
+                    "type": "news",
+                    "url": "https://kutv.com/news/local/utah-county-jail-wont-restart-controversial-agreement-to-house-ice-inmates-sheriff-says",
+                    "title": "Utah County Jail won't restart controversial agreement to house ICE inmates, sheriff says",
+                    "date": "2019-12-16"
+                }
+            ],
+            "about": {
+                "text": "The Utah County Sheriff's Office polices the unincorporated areas of Utah County, Utah, and cities that contract with it. It also supports local, state and federal agencies.",
+                "url": "https://sheriff.utahcounty.gov/",
+                "source": "Utah County Sheriff's Office"
+            }
         }
     ]
 }
