@@ -25,8 +25,7 @@ export function ProfileCard({
     profile: Profile;
     linkDepartment?: boolean;
 }) {
-    // Headshots are black and white; licensed photos stay in color, since changing a CC work
-    // would need noting (Documentation/Current State).
+    // Licensed photos are rarely cropped to the face, so they're positioned toward the top.
     const licensed = !!avatarPhoto(profile);
     return (
         <Card
@@ -38,7 +37,7 @@ export function ProfileCard({
                 alt=""
                 width={64}
                 height={64}
-                className={`size-16 shrink-0 rounded-lg object-cover ${licensed ? 'object-[50%_20%]' : 'grayscale'}`}
+                className={`size-16 shrink-0 rounded-lg object-cover ${licensed ? 'object-[50%_20%]' : ''}`}
             />
             <div className="min-w-0">
                 <h3 className="font-heading text-base font-medium">

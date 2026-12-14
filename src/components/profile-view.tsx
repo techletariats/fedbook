@@ -97,7 +97,7 @@ export function ProfileView({ profile }: { profile: Profile }) {
                         width={128}
                         height={128}
                         priority
-                        className="size-32 shrink-0 rounded-xl object-cover grayscale"
+                        className="size-32 shrink-0 rounded-xl object-cover"
                     />
                 )}
                 <div className="flex flex-col gap-1">
