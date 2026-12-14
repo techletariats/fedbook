@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
     bundledProfiles,
     avatarPhoto,
-    FEATURED_IDS,
     findPath,
     findById,
     formatDate,
     formatMoney,
+    newestFirst,
+    recentlyAdded,
     listPath,
     locationLabel,
     photoSrc,
@@ -39,9 +40,9 @@ const base: Profile = {
 };
 
 describe('stored data', () => {
-    it('has every featured profile', () => {
-        for (const id of FEATURED_IDS)
-            expect(findById(bundledProfiles(), id)).toBeDefined();
+    it('knows when every profile was added', () => {
+        for (const p of bundledProfiles())
+            expect(p.added, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     });
 
     it('returns undefined for an unknown id', () => {
@@ -210,5 +211,37 @@ describe('helpers', () => {
             { role: 'prosecutors', count: 0 },
             { role: 'politicians', count: 0 },
         ]);
+    });
+});
+
+describe('recentlyAdded', () => {
+    const p = (id: string, added?: string): Profile => ({ ...base, id, added });
+
+    it('takes the newest by date, whatever their role or place in the files', () => {
+        const list = newestFirst([
+            p('old-one', '2020-06-23'),
+            p('new-one', '2026-12-13'),
+            p('newer-row-same-day', '2026-12-13'),
+            p('middle-one', '2026-12-05'),
+        ]);
+        expect(recentlyAdded(list, 3).map((x) => x.id)).toEqual([
+            'newer-row-same-day',
+            'new-one',
+            'middle-one',
+        ]);
+    });
+
+    it('uses the bundled date for stored copies that have none yet', () => {
+        const stored = newestFirst(bundledProfiles());
+        const undated = stored.map((x) => ({ ...x, added: undefined }));
+        expect(recentlyAdded(undated, 5).map((x) => x.id)).toEqual(
+            recentlyAdded(stored, 5).map((x) => x.id)
+        );
+    });
+
+    it('puts profiles without a date last, and leaves the list it was given alone', () => {
+        const list = [p('no-date'), p('dated-one', '2026-12-02')];
+        expect(recentlyAdded(list, 5)[0].id).toBe('dated-one');
+        expect(list[0].id).toBe('no-date');
     });
 });

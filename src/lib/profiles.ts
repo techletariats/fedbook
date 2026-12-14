@@ -95,13 +95,19 @@ export function statesFor(
         .sort((a, b) => STATES[a.state].localeCompare(STATES[b.state]));
 }
 
-/** Profiles featured on the home page, in this order. */
-export const FEATURED_IDS = [
-    'derek-chauvin',
-    'nick-boney',
-    'timothy-loehmann',
-    'martin-folczyk',
-] as const;
+/**
+ * The profiles added most recently, for the home page (Jade, 2026-12-13). Profiles are stored role
+ * by role, so this goes by the `added` date. Takes them as getProfiles() returns them, newest rows
+ * first, and keeps that order for people added on the same day. Copies stored before `added` existed
+ * use the bundled file's date.
+ */
+export function recentlyAdded(profiles: Profile[], count: number): Profile[] {
+    const addedOn = (p: Profile) =>
+        p.added ?? findById(bundledProfiles(), p.id)?.added ?? '';
+    return [...profiles]
+        .sort((a, b) => addedOn(b).localeCompare(addedOn(a)))
+        .slice(0, count);
+}
 
 /** Matches every word of the query against name, title, role, department, district, place, keywords and details. */
 export function searchProfiles(profiles: Profile[], query: string): Profile[] {

@@ -55,6 +55,7 @@ Every role also gets a list page (`/police`) and one per state with profiles (`/
 | `status`         |              | Where they stand now: `active`, `suspended`, `fired`, `resigned`, `retired`, `charged`, `convicted`, `acquitted`, `pardoned`, `cleared`, `left-office`                                                                          |
 | `status_date`    | With status  | The date that status is known to be true, `YYYY-MM-DD`                                                                                                                                                                          |
 | `status_url`     | With status  | The source for it                                                                                                                                                                                                               |
+| `added`          | Yes          | The day you add the profile, `YYYY-MM-DD`. The home page shows the five newest                                                                                                                                                  |
 
 ## Columns in police.csv only
 
