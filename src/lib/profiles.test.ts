@@ -13,6 +13,8 @@ import {
     profilePath,
     roleCounts,
     statesFor,
+    newestFirst,
+    withNewlyBundled,
     searchProfiles,
     siteName,
     youTubeId,
@@ -210,5 +212,22 @@ describe('helpers', () => {
             { role: 'prosecutors', count: 0 },
             { role: 'politicians', count: 0 },
         ]);
+    });
+});
+
+describe('withNewlyBundled', () => {
+    const all = bundledProfiles();
+
+    it('adds profiles the stored copy is missing, as the newest', () => {
+        const merged = withNewlyBundled(all.slice(0, -2), all);
+        expect(merged).toEqual(all);
+        expect(newestFirst(merged)[0].id).toBe(all[all.length - 1].id);
+    });
+
+    it('keeps the stored version of a profile that is in both, and ones only stored', () => {
+        const edited = { ...all[0], title: 'Edited in Firestore' };
+        const onlyStored = { ...all[1], id: 'only-stored' };
+        const merged = withNewlyBundled([edited, onlyStored], [all[0]]);
+        expect(merged).toEqual([edited, onlyStored]);
     });
 });
