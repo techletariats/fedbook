@@ -99,6 +99,8 @@ React App version is in git history.
   document per profile at `profiles/<id>`. Visitors don't log in; profiles are public data.
 - The CSVs and `src/data/profiles.json` stay the source and the backup. After `pnpm data`, run
   `pnpm import:profiles` so the live site shows the change (within the hour cache).
+- Vercel previews read the branch's `profiles.json`, not Firestore, so a PR shows its new profiles
+  before they're imported (`VERCEL_ENV` in `src/lib/profile-store.ts`).
 - The import authenticates as the account logged in to the Firebase CLI, with a short-lived token
   kept in memory. Never create or commit a service account key, and never print the token.
 - Rules: `firebase deploy --only firestore:rules --project fedbook-93c5f`.
