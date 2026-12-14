@@ -45,6 +45,19 @@ export function bundledProfiles(): Profile[] {
     return stored.profiles;
 }
 
+/**
+ * Firestore's profiles plus any the bundled file has that they don't, at the end like new CSV rows.
+ * The site's copy of Firestore can be an hour old, so this is how a new profile shows on every page
+ * as soon as its pull request deploys. Firestore wins for a profile that's in both.
+ */
+export function withNewlyBundled(
+    stored: Profile[],
+    bundled: Profile[]
+): Profile[] {
+    const ids = new Set(stored.map((p) => p.id));
+    return [...stored, ...bundled.filter((p) => !ids.has(p.id))];
+}
+
 /** Newest first: the last rows of the CSVs come first. */
 export function newestFirst(profiles: Profile[]): Profile[] {
     return [...profiles].reverse();

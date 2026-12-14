@@ -3,6 +3,8 @@
 // requests, so traffic doesn't reach Firestore, and deduplicated within a render. If Firestore
 // can't be reached, pages use the bundled src/data/profiles.json instead. Vercel previews always
 // use the bundled file, so a pull request shows its own profiles before they're imported.
+// In production, profiles that are in the bundled file but not in the cached copy are added, so new
+// people show everywhere as soon as the site deploys.
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
 
@@ -12,6 +14,7 @@ import {
     bundledProfiles,
     findById,
     newestFirst,
+    withNewlyBundled,
     type Profile,
 } from './profiles';
 
@@ -48,7 +51,7 @@ export const getProfiles = cache(async (): Promise<Profile[]> => {
             );
         }
     );
-    return newestFirst(value);
+    return newestFirst(withNewlyBundled(value, bundledProfiles()));
 });
 
 export async function getProfile(id: string): Promise<Profile | undefined> {
