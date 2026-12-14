@@ -2730,6 +2730,62 @@
                 "url": "https://kyma.com/news/national-world/2026/12/14/oklahoma-police-chief-officers-resign-after-body-camera-video-shows-elderly-woman-getting-tased-during-traffic-stop/",
                 "source": "KYMA / NBC News"
             }
+        },
+        {
+            "id": "salt-lake-city-police-department",
+            "name": "Salt Lake City Police Department",
+            "state": "UT",
+            "city": "Salt Lake City",
+            "website": "https://police.slc.gov/",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://police.slc.gov/grama/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/slcpd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/slcpd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/slcpd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/slcpd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.sltrib.com/news/2026/01/22/slc-police-ask-budget-increase/",
+                    "title": "SLC police ask for budget increase to cover overtime, command center",
+                    "date": "2026-01-22"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.ksl.com/article/51416353/ineective-leadership-within-salt-lake-police-led-to-low-morale-and-issues-audit-finds",
+                    "title": "'Ineffective leadership' within Salt Lake police led to low morale and issues, audit finds",
+                    "date": "2025-12-09"
+                }
+            ],
+            "about": {
+                "text": "The Salt Lake City Police Department is the city police force of Salt Lake City, Utah. It was founded in 1851 and is based at the Salt Lake City Public Safety Building downtown.",
+                "url": "https://en.wikipedia.org/wiki/Salt_Lake_City_Police_Department",
+                "source": "Wikipedia"
+            }
         }
     ]
 }

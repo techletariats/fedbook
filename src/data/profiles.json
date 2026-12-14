@@ -4466,6 +4466,222 @@
             }
         },
         {
+            "id": "jeff-payne",
+            "role": "police",
+            "name": "Jeff Payne",
+            "title": "Former Police Detective",
+            "department": "Salt Lake City Police Department",
+            "departmentUrl": "https://police.slc.gov/",
+            "state": "UT",
+            "city": "Salt Lake City",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "Alex Wubbels",
+                "nurse arrest",
+                "blood draw",
+                "University of Utah Hospital",
+                "James Tracy",
+                "body camera",
+                "viral video"
+            ],
+            "details": [],
+            "image": "jeff-payne.jpg",
+            "added": "2026-12-14",
+            "events": [
+                {
+                    "date": "2017-07-26",
+                    "type": "incident",
+                    "description": "Payne arrested nurse Alex Wubbels at University Hospital after she refused to let him draw an unconscious crash victim's blood. She noted the patient was not under arrest and Payne had no warrant. She was held in a police car for about 20 minutes and never charged.",
+                    "url": "https://www.sltrib.com/news/2017/10/31/utah-nurse-arrested-for-blocking-cop-from-drawing-blood-from-patient-receives-500000-settlement/"
+                },
+                {
+                    "date": "2017-09-01",
+                    "type": "suspended",
+                    "description": "Payne was placed on paid administrative leave the day after the body camera footage was released.",
+                    "url": "https://www.sltrib.com/news/2017/10/10/slc-police-chief-fires-one-officer-disciplines-another-in-nurse-arrest-case/"
+                },
+                {
+                    "date": "2017-09-13",
+                    "type": "investigation",
+                    "description": "The mayor announced that an internal affairs investigation found Payne and his watch commander, Lt. James Tracy, had violated several department policies. The city's Police Civilian Review Board also found violations.",
+                    "url": "https://www.sltrib.com/news/2017/10/31/utah-nurse-arrested-for-blocking-cop-from-drawing-blood-from-patient-receives-500000-settlement/"
+                },
+                {
+                    "date": "2017-10-10",
+                    "type": "fired",
+                    "description": "Police Chief Mike Brown fired Payne, citing a \"lack of sound professional judgment.\" Tracy was demoted to officer.",
+                    "url": "https://www.sltrib.com/news/2017/10/10/slc-police-chief-fires-one-officer-disciplines-another-in-nurse-arrest-case/"
+                },
+                {
+                    "date": "2017-10-12",
+                    "type": "appeal",
+                    "description": "Payne appealed his firing to the Salt Lake City Civil Service Commission, citing a lack of prior discipline. The Tribune reported that he had earlier been reprimanded for sexually harassing a department employee and disciplined over a 1995 vehicle pursuit.",
+                    "url": "https://www.sltrib.com/news/2017/10/13/slc-detective-officially-appeals-firing-after-nurses-arrest/"
+                },
+                {
+                    "date": "2017-10-31",
+                    "type": "settlement",
+                    "description": "Wubbels agreed to a $500,000 payment to settle the dispute over her arrest, her attorney said.",
+                    "url": "https://www.sltrib.com/news/2017/10/31/utah-nurse-arrested-for-blocking-cop-from-drawing-blood-from-patient-receives-500000-settlement/",
+                    "amount": 500000
+                },
+                {
+                    "date": "2019-08-09",
+                    "type": "other",
+                    "description": "The Weber County jail hired Payne as a part-time civilian corrections assistant in its medical unit. The sheriff's office said he was not hired as a law enforcement or corrections officer.",
+                    "url": "https://www.sltrib.com/news/politics/2019/08/28/police-officer-who/"
+                },
+                {
+                    "date": "2019-10-10",
+                    "type": "lawsuit",
+                    "description": "Payne sued the Salt Lake City Police Department for wrongful termination and defamation. He said he had followed his commander's orders and department policy.",
+                    "url": "https://www.deseret.com/utah/2019/10/11/20910738/former-detective-who-handcuffed-utah-nurse-sues-salt-lake-city-police-department/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.sltrib.com/news/2019/10/12/ex-salt-lake-city-officer/",
+                    "title": "Ex-Salt Lake City officer who arrested Utah nurse Alex Wubbels over blood draw says in lawsuit he was made the 'fall guy'",
+                    "date": "2019-10-12"
+                },
+                {
+                    "url": "https://www.deseret.com/utah/2019/10/11/20910738/former-detective-who-handcuffed-utah-nurse-sues-salt-lake-city-police-department/",
+                    "title": "Former detective who handcuffed Utah nurse sues Salt Lake City Police Department",
+                    "date": "2019-10-11"
+                },
+                {
+                    "url": "https://www.sltrib.com/news/politics/2019/08/28/police-officer-who/",
+                    "title": "Police officer who handcuffed Utah nurse Alex Wubbels gets hired at Weber County jail",
+                    "date": "2019-08-28"
+                },
+                {
+                    "url": "https://www.sltrib.com/news/2018/11/06/former-detective-jeff/",
+                    "title": "Former Detective Jeff Payne isn't sorry for arresting Alex Wubbels and he plans to sue for $1.5 million",
+                    "date": "2018-11-06"
+                },
+                {
+                    "url": "https://www.fox13now.com/2018/11/05/fox-13-exclusive-interview-with-jeff-payne-officer-fired-after-nurse-alex-wubbels-incident",
+                    "title": "Jeff Payne, officer fired after arresting Utah nurse Alex Wubbels, speaks exclusively to Fox 13",
+                    "date": "2018-11-05"
+                },
+                {
+                    "url": "https://www.sltrib.com/news/2017/10/31/utah-nurse-arrested-for-blocking-cop-from-drawing-blood-from-patient-receives-500000-settlement/",
+                    "title": "Utah nurse reaches $500,000 settlement in dispute over her arrest for blocking cop from drawing blood from patient",
+                    "date": "2017-10-31"
+                },
+                {
+                    "url": "https://www.sltrib.com/news/2017/10/13/slc-detective-officially-appeals-firing-after-nurses-arrest/",
+                    "title": "Salt Lake City detective officially appeals firing after nurse's arrest",
+                    "date": "2017-10-13"
+                },
+                {
+                    "url": "https://www.sltrib.com/news/2017/10/10/slc-police-chief-fires-one-officer-disciplines-another-in-nurse-arrest-case/",
+                    "title": "Footage 'tells the truth,' Utah nurse says after the SLC officer who arrested her was fired",
+                    "date": "2017-10-10"
+                }
+            ],
+            "media": [
+                {
+                    "type": "article",
+                    "url": "https://www.instagram.com/reel/DfVhhu8lK1n/",
+                    "title": "Video of the arrest, posted by Brut.",
+                    "date": "2026-11-04",
+                    "source": "Brut. on Instagram"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.sltrib.com/news/2019/10/12/ex-salt-lake-city-officer/",
+                    "title": "Ex-Salt Lake City officer who arrested Utah nurse Alex Wubbels over blood draw says in lawsuit he was made the 'fall guy'",
+                    "date": "2019-10-12",
+                    "source": "The Salt Lake Tribune"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.deseret.com/utah/2019/10/11/20910738/former-detective-who-handcuffed-utah-nurse-sues-salt-lake-city-police-department/",
+                    "title": "Former detective who handcuffed Utah nurse sues Salt Lake City Police Department",
+                    "date": "2019-10-11",
+                    "source": "Deseret News"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.sltrib.com/news/politics/2019/08/28/police-officer-who/",
+                    "title": "Police officer who handcuffed Utah nurse Alex Wubbels gets hired at Weber County jail",
+                    "date": "2019-08-28",
+                    "source": "The Salt Lake Tribune"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.sltrib.com/news/2018/11/06/former-detective-jeff/",
+                    "title": "Former Detective Jeff Payne isn't sorry for arresting Alex Wubbels and he plans to sue for $1.5 million",
+                    "date": "2018-11-06",
+                    "source": "The Salt Lake Tribune"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.fox13now.com/2018/11/05/fox-13-exclusive-interview-with-jeff-payne-officer-fired-after-nurse-alex-wubbels-incident",
+                    "title": "Jeff Payne, officer fired after arresting Utah nurse Alex Wubbels, speaks exclusively to Fox 13",
+                    "date": "2018-11-05",
+                    "source": "FOX 13 News Utah"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.sltrib.com/news/2017/10/31/utah-nurse-arrested-for-blocking-cop-from-drawing-blood-from-patient-receives-500000-settlement/",
+                    "title": "Utah nurse reaches $500,000 settlement in dispute over her arrest for blocking cop from drawing blood from patient",
+                    "date": "2017-10-31",
+                    "source": "The Salt Lake Tribune"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.sltrib.com/news/2017/10/13/slc-detective-officially-appeals-firing-after-nurses-arrest/",
+                    "title": "Salt Lake City detective officially appeals firing after nurse's arrest",
+                    "date": "2017-10-13",
+                    "source": "The Salt Lake Tribune"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.sltrib.com/news/2017/10/10/slc-police-chief-fires-one-officer-disciplines-another-in-nurse-arrest-case/",
+                    "title": "Footage 'tells the truth,' Utah nurse says after the SLC officer who arrested her was fired",
+                    "date": "2017-10-10",
+                    "source": "The Salt Lake Tribune"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=Aw_FsW4ET80",
+                    "videoId": "Aw_FsW4ET80",
+                    "title": "SLC Mayor: Officers Violated Policies in Wubbels Arrest",
+                    "date": "2017-09-13",
+                    "source": "KSL News Utah"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=ExJDcDaXhJ8",
+                    "videoId": "ExJDcDaXhJ8",
+                    "title": "Detective Jeff Payne body cam excerpts",
+                    "date": "2017-09-01",
+                    "source": "The Salt Lake Tribune"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=hJPVglqR4yM",
+                    "videoId": "hJPVglqR4yM",
+                    "title": "Utah nurse shares police video of 'crazy' arrest by Salt Lake officer",
+                    "date": "2017-08-31",
+                    "source": "Deseret News"
+                }
+            ],
+            "summary": {
+                "text": "On July 26, 2017, Detective Jeff Payne handcuffed University Hospital nurse Alex Wubbels after she refused to let him draw blood from an unconscious patient without a warrant. She was released after about 20 minutes and never charged. Police Chief Mike Brown fired Payne that October, and Wubbels received a $500,000 settlement.",
+                "url": "https://www.sltrib.com/news/2017/10/31/utah-nurse-arrested-for-blocking-cop-from-drawing-blood-from-patient-receives-500000-settlement/",
+                "source": "The Salt Lake Tribune"
+            },
+            "status": {
+                "value": "fired",
+                "date": "2017-10-10",
+                "url": "https://www.sltrib.com/news/2017/10/10/slc-police-chief-fires-one-officer-disciplines-another-in-nurse-arrest-case/"
+            }
+        },
+        {
             "id": "aileen-cannon",
             "role": "judges",
             "name": "Aileen Cannon",
