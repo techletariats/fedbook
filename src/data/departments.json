@@ -1,3 +1,2659 @@
 {
-    "departments": []
+    "departments": [
+        {
+            "id": "atlanta-police-department",
+            "name": "Atlanta Police Department",
+            "state": "GA",
+            "city": "Atlanta",
+            "website": "https://www.atlantapd.org/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/articles/audit-bodycam-atlanta-police-shows-174144251.html",
+                    "title": "Audit of bodycam use by Atlanta police shows program improvements but ‘some risks remain’",
+                    "date": "2025-09-09"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/city-atlanta-apd-reach-oversight-152258351.html",
+                    "title": "City of Atlanta, APD reach new oversight deal with Citizen Review Board",
+                    "date": "2025-07-17"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wsbtv.com/news/local/atlanta/apd-is-getting-rid-program-that-helped-keep-department-staffed-citing-no-more-need/HNJ2VUTQOJEN7JOI6R4Y2NL3IM/",
+                    "title": "APD is getting rid of program that helped keep department staffed, citing no more need",
+                    "date": "2025-05-06"
+                }
+            ],
+            "about": {
+                "text": "The Atlanta Police Department is the main law enforcement agency for the city of Atlanta, Georgia. It was formed in 1873.",
+                "url": "https://en.wikipedia.org/wiki/Atlanta_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "auburn-police-department",
+            "name": "Auburn Police Department",
+            "state": "WA",
+            "city": "Auburn",
+            "website": "https://www.auburnwa.gov/city_hall/police",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.auburnwa.gov/city_hall/police/how_to_make_a_complaint",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://www.auburnwa.gov/city_hall/police/records",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/auburnwapolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/auburnwapolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.auburn-reporter.com/2025/12/20/auburns-legislative-wish-list-includes-more-police/",
+                    "title": "Auburn’s legislative wish list includes more police",
+                    "date": "2025-12-20"
+                }
+            ],
+            "about": {
+                "text": "The Auburn Police Department is the city police department of Auburn, Washington.",
+                "url": "https://www.auburnwa.gov/city_hall/police",
+                "source": "City of Auburn"
+            }
+        },
+        {
+            "id": "aurora-police-department",
+            "name": "Aurora Police Department",
+            "state": "CO",
+            "city": "Aurora",
+            "website": "https://www.auroragov.org/residents/public_safety/police",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://auroraco.seamlessdocs.com/f/AuroraPoliceCommendationComplaint",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://www.auroragov.org/residents/public_safety/police/police_records__reports___property",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/AuroraCOPD/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/AuroraPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/auroracopd/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/user/TheAuroraPolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.coloradopolitics.com/2026/11/02/aurora-police-expected-to-reach-consent-decree-compliance-by-may-2027/",
+                    "title": "Aurora police expected to reach consent decree compliance by May 2027",
+                    "date": "2026-11-02"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.denvergazette.com/2026/04/30/aurora-police-will-likely-not-reach-full-compliance-with-consent-decree-by-deadline-monitor-says/",
+                    "title": "Aurora police will not be fully compliant by end of consent decree",
+                    "date": "2026-04-30"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.coloradopolitics.com/2025/04/16/aurora-consent-decree-monitor-pleased-with-progress-0e8bf7ec-dadc-5c9a-8a17-1d067eb7c1cc/",
+                    "title": "Aurora consent decree monitor 'pleased' with progress",
+                    "date": "2025-04-16"
+                }
+            ],
+            "about": {
+                "text": "The Aurora Police Department provides law enforcement for the city of Aurora, Colorado. It was established in 1907.",
+                "url": "https://www.auroragov.org/residents/public_safety/police",
+                "source": "City of Aurora"
+            }
+        },
+        {
+            "id": "balch-springs-police-department",
+            "name": "Balch Springs Police Department",
+            "state": "TX",
+            "city": "Balch Springs",
+            "website": "https://www.balchspringstx.gov/",
+            "links": [],
+            "about": {
+                "text": "The Balch Springs Police Department is run by the city of Balch Springs, a suburb of Dallas in Dallas County, Texas.",
+                "url": "https://en.wikipedia.org/wiki/Balch_Springs,_Texas",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "baltimore-police-department",
+            "name": "Baltimore Police Department",
+            "state": "MD",
+            "city": "Baltimore",
+            "website": "https://www.baltimorepolice.org/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.baltimorepolice.org/misconduct-complaint",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/BaltimoreCityPolice/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/baltimorepolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/baltimorepolicedepartment",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/channel/UC3aN-2jYviSsfe9GyMJm3-A",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "linkedin",
+                    "url": "https://www.linkedin.com/company/baltimore-police-department/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/baltimore/news/baltimore-police-consent-decree-freddie-gray-technology-recruiting/",
+                    "title": "Baltimore Police found fully compliant in two more sections of federal consent decree",
+                    "date": "2026-01-29"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/baltimore/news/baltimore-police-federal-oversight-consent-decree-motion/",
+                    "title": "Baltimore Mayor Scott, Baltimore Police, DOJ seek to end federal oversight in two areas of consent decree",
+                    "date": "2025-03-07"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/baltimore/news/baltimore-police-department-embraced-reform-but-needs-to-overcome-staffing-woes-doj-says-in-consent-decree-progress-report/",
+                    "title": "Baltimore Police Department 'Embraced Reform' But Needs To Overcome Staffing Woes, DOJ Says In Consent Decree Progress Report",
+                    "date": "2022-04-21"
+                }
+            ],
+            "about": {
+                "text": "The Baltimore Police Department is the municipal police department of Baltimore, Maryland. It dates back to 1784 and had 2,935 employees in 2020.",
+                "url": "https://en.wikipedia.org/wiki/Baltimore_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "baton-rouge-police-department",
+            "name": "Baton Rouge Police Department",
+            "state": "LA",
+            "city": "Baton Rouge",
+            "website": "https://www.brla.gov/3405/Police-Department",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://www.brla.gov/531/Public-Records",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/batonrougepolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/brpdofficial/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://wafb.com/2026/11/02/interest-brpd-jobs-rise-after-pay-raise-goes-into-effect/",
+                    "title": "Baton Rouge police short 170 officers despite surge in applicants after pay raise",
+                    "date": "2026-11-02"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wafb.com/2026/08/26/baton-rouge-police-recruiting-surges-after-historic-pay-raise/",
+                    "title": "Baton Rouge police recruiting surges after historic pay raise",
+                    "date": "2026-08-26"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wafb.com/2026/07/19/brpd-looking-rehire-retired-officers-civilian-support-roles/",
+                    "title": "BRPD looking to rehire retired officers for civilian support roles",
+                    "date": "2026-07-19"
+                }
+            ],
+            "about": {
+                "text": "The Baton Rouge Police Department is the main law enforcement agency in the city of Baton Rouge, Louisiana.",
+                "url": "https://en.wikipedia.org/wiki/Baton_Rouge_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "brooklyn-center-police-department",
+            "name": "Brooklyn Center Police Department",
+            "state": "MN",
+            "city": "Brooklyn Center",
+            "website": "https://www.brooklyncentermn.gov/departments/police",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://ccxmedia.org/news/study-brooklyn-center-needs-to-hire-16-more-police-officers",
+                    "title": "Study: Brooklyn Center Needs To Hire 16 More Police Officers",
+                    "date": "2023-07-27"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/minnesota/news/brooklyn-center-names-kellace-mcdaniel-as-new-chief-of-police",
+                    "title": "Brooklyn Center Names Kellace McDaniel As New Chief Of Police",
+                    "date": "2022-05-25"
+                },
+                {
+                    "type": "news",
+                    "url": "https://ccxmedia.org/news/brooklyn-center-acknowledges-police-staffing-shortage-works-on-next-steps/",
+                    "title": "Brooklyn Center Acknowledges Police Staffing Shortage, Works on Next Steps",
+                    "date": "2021-08-05"
+                }
+            ],
+            "about": {
+                "text": "The Brooklyn Center Police Department serves Brooklyn Center, a suburban city in Hennepin County, Minnesota. It was established in 1953.",
+                "url": "https://en.wikipedia.org/wiki/Brooklyn_Center,_Minnesota",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "chicago-police-department",
+            "name": "Chicago Police Department",
+            "state": "IL",
+            "city": "Chicago",
+            "website": "https://www.chicagopolice.org/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.chicago.gov/city/en/depts/copa.html",
+                    "title": "Complaints: Civilian Office of Police Accountability",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://www.chicago.gov/city/en/depts/cpd/supp_info/cpd_foia.html",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/cpd-gets-good-report-card-203900543.html",
+                    "title": "CPD gets good report card on consent decree, DNC response",
+                    "date": "2025-04-11"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wbez.org/stories/chicago-police-reform-independent-monitors-report-released/9afcdf9a-160b-4264-867a-21d4c3e3500a",
+                    "title": "Independent monitor says Chicago Police staffing shortages are hurting reform efforts",
+                    "date": "2021-10-08"
+                }
+            ],
+            "about": {
+                "text": "The Chicago Police Department is the main law enforcement agency of the city of Chicago, Illinois. It was formed in 1835.",
+                "url": "https://en.wikipedia.org/wiki/Chicago_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "cleveland-division-of-police",
+            "name": "Cleveland Division of Police",
+            "state": "OH",
+            "city": "Cleveland",
+            "website": "https://www.clevelandohio.gov/city-hall/departments/public-safety/divisions/police",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://www.clevelandohio.gov/city-hall/departments/public-safety/divisions/police/public-records-request",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/ClevelandPoliceDept/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/CLEpolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/clepolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://spectrumlocalnews.com/columbus/news/2026/05/15/cleveland-consent-decree-continues",
+                    "title": "Judge denies request to end Cleveland's Consent Decree",
+                    "date": "2026-05-15"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wosu.org/2026-02-19/cleveland-files-motion-to-terminate-federal-consent-decree",
+                    "title": "Cleveland files motion to terminate federal consent decree",
+                    "date": "2026-02-19"
+                }
+            ],
+            "about": {
+                "text": "The Cleveland Division of Police is the agency responsible for law enforcement in the city of Cleveland, Ohio.",
+                "url": "https://en.wikipedia.org/wiki/Cleveland_Division_of_Police",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "connecticut-state-police",
+            "name": "Connecticut State Police",
+            "state": "CT",
+            "city": "",
+            "website": "https://portal.ct.gov/despp/division-of-state-police",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://ctmirror.org/2026/03/05/ct-state-police-tasers-bodycams-120-million/",
+                    "title": "State police deploy new multimillion-dollar technology, equipment",
+                    "date": "2026-03-05"
+                },
+                {
+                    "type": "news",
+                    "url": "https://ctmirror.org/2025/12/11/ct-state-police-short-300-troopers/",
+                    "title": "Was Connecticut State Police short 300 troopers in 2025?",
+                    "date": "2025-12-11"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/newyork/news/connecticut-state-police-fake-traffic-tickets",
+                    "title": "Audit finds Connecticut state troopers wrote nearly 26,000 fake traffic tickets over 7-year period",
+                    "date": "2023-07-19"
+                }
+            ],
+            "about": {
+                "text": "The Connecticut State Police is the state police and highway patrol of Connecticut, with headquarters in Middletown. It was created in 1903.",
+                "url": "https://en.wikipedia.org/wiki/Connecticut_State_Police",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "dallas-police-department",
+            "name": "Dallas Police Department",
+            "state": "TX",
+            "city": "Dallas",
+            "website": "https://dallaspolice.net/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://dallaspolice.net/division/internalaffairs/complaint",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/DallasPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/dallaspd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://instagram.com/dallaspd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/user/DallasPoliceDept",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/texas/news/dallas-police-hiring-crime-response-helicopter-purchase",
+                    "title": "Dallas police exceed hiring goals as city weighs crime response, helicopter purchase",
+                    "date": "2025-10-14"
+                },
+                {
+                    "type": "news",
+                    "url": "https://dallasnews.com/news/politics/2025/02/19/dallas-police-hiring-training-too-many-cops-will-affect-response-times-violent-crime",
+                    "title": "Dallas police: Hiring, training too many cops will affect response times, violent crime",
+                    "date": "2025-02-19"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.fox4news.com/news/dallas-police-response-times-increased-by-one-minute-chief-says",
+                    "title": "Dallas police response times increased by one minute, chief says",
+                    "date": "2022-06-15"
+                }
+            ],
+            "about": {
+                "text": "The Dallas Police Department is the main law enforcement agency serving the city of Dallas, Texas. It was established in 1881.",
+                "url": "https://en.wikipedia.org/wiki/Dallas_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "executive-office-of-the-governor-of-florida",
+            "name": "Executive Office of the Governor of Florida",
+            "state": "FL",
+            "city": "",
+            "website": "https://www.flgov.com/eog/",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://www.flgov.com/eog/leadership/open-government",
+                    "title": "Office of Open Government",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/GovRonDeSantis/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/GovRonDeSantis",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wlrn.org/government-politics/2026-06-30/desantis-signs-florida-budget-what-did-he-veto",
+                    "title": "DeSantis signs Florida's $117.6 billion budget. What did he veto?",
+                    "date": "2026-06-30"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wptv.com/news/politics/gov-ron-desantis-signs-florida-budget-touts-restraint-after-1-6b-in-vetoes",
+                    "title": "Gov. Ron DeSantis signs $117.6B Florida budget, touts restraint after $1.6B in vetoes",
+                    "date": "2026-06-29"
+                }
+            ],
+            "about": {
+                "text": "This is the office of Florida's governor, who heads the state's executive branch and is commander-in-chief of the Florida National Guard and the Florida State Guard.",
+                "url": "https://en.wikipedia.org/wiki/Governor_of_Florida",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "executive-office-of-the-president",
+            "name": "Executive Office of the President",
+            "state": "DC",
+            "city": "Washington",
+            "website": "https://www.whitehouse.gov/",
+            "links": [
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/WhiteHouse/",
+                    "title": "Facebook (The White House)",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/whitehouse",
+                    "title": "X (The White House)",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/whitehouse/",
+                    "title": "Instagram (The White House)",
+                    "date": ""
+                },
+                {
+                    "type": "tiktok",
+                    "url": "https://www.tiktok.com/@WhiteHouse",
+                    "title": "TikTok (The White House)",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/@WhiteHouse",
+                    "title": "YouTube (The White House)",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.npr.org/2025/05/23/nx-s1-5409610/trump-national-security-council",
+                    "title": "Trump shrinks National Security Council in major foreign policy shakeup",
+                    "date": "2025-05-23"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.pbs.org/newshour/politics/white-house-plans-to-cut-foreign-policy-staff-by-nearly-half",
+                    "title": "White House plans to cut foreign policy staff by nearly half",
+                    "date": "2019-10-11"
+                }
+            ],
+            "about": {
+                "text": "The Executive Office of the President is the group of offices and agencies that support the work of the U.S. president. Most of its staff work in the Eisenhower Executive Office Building.",
+                "url": "https://en.wikipedia.org/wiki/Executive_Office_of_the_President_of_the_United_States",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "fairfax-county-police-department",
+            "name": "Fairfax County Police Department",
+            "state": "VA",
+            "city": "Fairfax County",
+            "website": "https://www.fairfaxcounty.gov/police/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.fairfaxcounty.gov/police/compliments-and-complaints",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://www.fairfaxcounty.gov/police/foia",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/FairfaxCountyPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/FairfaxCountyPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/FairfaxCountyPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/@FairfaxCountyPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.ffxnow.com/2025/05/22/fairfax-county-police-say-theyre-on-track-to-meet-staffing-goals-by-2030/",
+                    "title": "Fairfax County police say they’re on track to meet staffing goals by 2030",
+                    "date": "2025-05-22"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.ffxnow.com/2021/10/28/fairfax-county-police-grapple-with-understaffing-retention-issues/",
+                    "title": "Fairfax County police grapple with understaffing, retention issues",
+                    "date": "2021-10-28"
+                }
+            ],
+            "about": {
+                "text": "The Fairfax County Police Department is the main law enforcement agency serving Fairfax County, Virginia. It was created in 1940.",
+                "url": "https://en.wikipedia.org/wiki/Fairfax_County_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "fort-worth-police-department",
+            "name": "Fort Worth Police Department",
+            "state": "TX",
+            "city": "Fort Worth",
+            "website": "https://police.fortworthtexas.gov/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://police.fortworthtexas.gov/How-Do-I/File-Compliment-Complaint",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://police.fortworthtexas.gov/How-Do-I/File-Open-Records-Request",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/InsideFWPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/fortworthpd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/fortworthpd/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/@InsideFWPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "linkedin",
+                    "url": "https://www.linkedin.com/company/fwpd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.fox4news.com/news/fort-worth-police-chief-eddie-garcia-marks-100-days-focus-department-growth",
+                    "title": "Fort Worth Police Chief Eddie Garcia marks 100 days with focus on department growth",
+                    "date": "2025-12-29"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/texas/news/fort-worth-police-constitutional-policing-unit",
+                    "title": "Fort Worth police unveils new constitutional policing unit to build community trust",
+                    "date": "2025-12-02"
+                }
+            ],
+            "about": {
+                "text": "The Fort Worth Police Department handles traffic and general law enforcement within the city limits of Fort Worth, Texas. It started in 1873.",
+                "url": "https://en.wikipedia.org/wiki/Fort_Worth_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "fulton-county-district-attorneys-office",
+            "name": "Fulton County District Attorney's Office",
+            "state": "GA",
+            "city": "Fulton County",
+            "website": "https://fultoncountyga.gov/districtattorney",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://fultoncountyga.gov/Inside-Fulton-County/Fulton-County-Departments/District-Attorney/Public-Record-Access",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/atlanta/news/fulton-county-hosts-free-record-clearing-event-to-help-people-remove-past-arrests/",
+                    "title": "Fulton County hosts free record-clearing event to help people remove past arrests",
+                    "date": "2026-07-10"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.fox5atlanta.com/news/fulton-co-district-attorney-says-accused-violent-inmates-could-be-freed-on-bond-if-she-doesnt-get-more-help",
+                    "title": "Fulton Co. District Attorney says accused violent inmates could be freed on bond if she doesn’t get more help",
+                    "date": "2021-09-13"
+                }
+            ],
+            "about": {
+                "text": "This is the office of the elected district attorney for the Atlanta Judicial District, which covers Fulton County, Georgia.",
+                "url": "https://en.wikipedia.org/wiki/Fulton_County_District_Attorney_(Georgia)",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "gaston-county-police-department",
+            "name": "Gaston County Police Department",
+            "state": "NC",
+            "city": "Gaston County",
+            "website": "",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/gaston-county-police-department-over-195801065.html",
+                    "title": "Gaston County Police Department to take over patrols in McAdenville",
+                    "date": "2025-06-09"
+                }
+            ],
+            "about": {
+                "text": "The Gaston County Police Department is a law enforcement agency of Gaston County, North Carolina. It is one of two county police agencies in the state.",
+                "url": "https://en.wikipedia.org/wiki/Gaston_County_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "grand-rapids-police-department",
+            "name": "Grand Rapids Police Department",
+            "state": "MI",
+            "city": "Grand Rapids",
+            "website": "https://www.grandrapidsmi.gov/departments/police-department/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/articles/chief-lays-grpd-changed-last-205311653.html",
+                    "title": "Chief lays out how GRPD has changed in the last 3 years",
+                    "date": "2025-07-29"
+                },
+                {
+                    "type": "news",
+                    "url": "https://fox17online.com/news/local-news/grand-rapids/grpd-looks-to-boost-staffing-welcomes-11-new-officer",
+                    "title": "GRPD looks to boost staffing, welcomes 11 new officers",
+                    "date": "2024-02-02"
+                },
+                {
+                    "type": "news",
+                    "url": "https://fox17online.com/news/local-news/grand-rapids/city-of-grand-rapids-outlines-progress-on-police-reform-efforts",
+                    "title": "City of Grand Rapids outlines progress on police reform efforts",
+                    "date": "2020-07-07"
+                }
+            ],
+            "about": {
+                "text": "The Grand Rapids Police Department is the municipal police department of Grand Rapids, Michigan. It was established in 1871.",
+                "url": "https://en.wikipedia.org/wiki/Grand_Rapids_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "gwinnett-county-sheriffs-office",
+            "name": "Gwinnett County Sheriff's Office",
+            "state": "GA",
+            "city": "Gwinnett County",
+            "website": "https://www.gwinnettcountysheriff.org/",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://www.gwinnettcountysheriff.org/open-records-forms",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/gwinnettsheriff",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/gwinnettso",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/gwinnettcountysheriffsoffice/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/channel/UCVhpVBKYHD8QJaNmJb-Xh7A",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "linkedin",
+                    "url": "https://www.linkedin.com/company/gwinnettcountysheriffsoffice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.atlantanewsfirst.com/2025/07/31/gwinnett-county-sheriff-defends-immigration-enforcement-policies/",
+                    "title": "Gwinnett County sheriff defends immigration enforcement policies",
+                    "date": "2025-07-31"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.fox5atlanta.com/news/why-are-inmates-dying-gwinnett-county-jail",
+                    "title": "Why are so many inmates dying in the Gwinnett County Jail?",
+                    "date": "2022-02-24"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.fox5atlanta.com/news/new-gwinnett-county-sheriff-ends-287g-participation-immediately",
+                    "title": "New Gwinnett County sheriff ends 287(g) participation immediately",
+                    "date": "2021-01-01"
+                }
+            ],
+            "about": {
+                "text": "The Gwinnett County Sheriff's Office runs the Gwinnett County Jail in Georgia, serves court documents, and provides security at courthouses and county buildings.",
+                "url": "https://www.gwinnettcounty.gov/government/departments/sheriff",
+                "source": "Gwinnett County"
+            }
+        },
+        {
+            "id": "kenosha-police-department",
+            "name": "Kenosha Police Department",
+            "state": "WI",
+            "city": "Kenosha",
+            "website": "https://www.kenosha.org/departments/police",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.wuwm.com/2021-11-02/whats-the-status-of-policing-reforms-in-kenosha-after-the-unrest-of-last-summer",
+                    "title": "What's the status of policing reforms in Kenosha, after the unrest of last summer?",
+                    "date": "2021-11-02"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.fox32chicago.com/news/kenosha-police-chief-daniel-miskinis-retiring-after-tumultuous-year-of-police-shooting-and-protests",
+                    "title": "Kenosha Police Chief Daniel Miskinis retiring after tumultuous year of police shooting and protests",
+                    "date": "2021-04-28"
+                }
+            ]
+        },
+        {
+            "id": "las-vegas-metropolitan-police-department",
+            "name": "Las Vegas Metropolitan Police Department",
+            "state": "NV",
+            "city": "Las Vegas",
+            "website": "https://www.lvmpd.com/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.ktnv.com/news/sheriff-outlines-goals-to-reduce-traffic-deaths-crime-officer-shootings-in-state-of-lvmpd-address",
+                    "title": "Sheriff outlines goals to reduce traffic deaths, crime and officer shootings in State of LVMPD address",
+                    "date": "2025-02-25"
+                },
+                {
+                    "type": "news",
+                    "url": "https://knpr.org/show/knprs-state-of-nevada/2024-08-27/homicides-are-way-down-in-las-vegas-what-changed",
+                    "title": "Violent crime is way down in Las Vegas. Sheriff talks new approach",
+                    "date": "2024-08-27"
+                }
+            ],
+            "about": {
+                "text": "The Las Vegas Metropolitan Police Department is a combined city and county police agency for Las Vegas and Clark County, Nevada. It is headed by the Sheriff of Clark County, who is elected every four years.",
+                "url": "https://en.wikipedia.org/wiki/Las_Vegas_Metropolitan_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "louisiana-state-police",
+            "name": "Louisiana State Police",
+            "state": "LA",
+            "city": "",
+            "website": "https://lsp.org/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://lsp.org/community-outreach/compliments-complaints/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://lsp.org/community-outreach/public-records-request/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/LouisianaStatePolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/LAStatePolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/lastatepolice/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/LAStatePolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wafb.com/2025/05/21/us-department-justice-retracts-findings-louisiana-state-police/",
+                    "title": "U.S. Department of Justice retracts findings on Louisiana State Police",
+                    "date": "2025-05-21"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/articles/feds-detail-pattern-unchecked-misconduct-230458824.html",
+                    "title": "Feds detail pattern of ‘unchecked misconduct’ within Louisiana State Police",
+                    "date": "2025-01-17"
+                }
+            ],
+            "about": {
+                "text": "The Louisiana State Police is the state police agency of Louisiana, with headquarters in Baton Rouge. It has jurisdiction anywhere in the state and is part of the Department of Public Safety and Corrections.",
+                "url": "https://en.wikipedia.org/wiki/Louisiana_State_Police",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "louisville-metro-police-department",
+            "name": "Louisville Metro Police Department",
+            "state": "KY",
+            "city": "Louisville",
+            "website": "https://www.lmpd.gov/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.lmpd.gov/447/ComplimentComplaint-Involving-our-Employ",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://louisvilleky.gov/government/records-management-archives/submit-open-records-request",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/LMPD.ky",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/lmpd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/lmpd.ky/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "tiktok",
+                    "url": "https://www.tiktok.com/@louisvillemetropd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/channel/UCVOD46fxilD7Az4lJilQ-3w",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.npr.org/2025/05/21/nx-s1-5406342/doj-moves-to-dismiss-police-consent-decrees-in-louisville-and-minneapolis",
+                    "title": "DOJ moves to dismiss police consent decrees in Louisville and Minneapolis",
+                    "date": "2025-05-21"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.lpm.org/news/2024-12-12/louisville-signs-consent-decree-starting-lengthy-police-reform-effort",
+                    "title": "Louisville, Department of Justice sign consent decree for police reforms",
+                    "date": "2024-12-12"
+                }
+            ],
+            "about": {
+                "text": "The Louisville Metro Police Department serves Louisville, Kentucky. It began in January 2003, when the city and county governments merged, by combining the Jefferson County Police Department and the Louisville Division of Police.",
+                "url": "https://en.wikipedia.org/wiki/Louisville_Metro_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "loveland-police-department",
+            "name": "Loveland Police Department",
+            "state": "CO",
+            "city": "Loveland",
+            "website": "https://www.lovgov.org/services/police",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/colorado/news/loveland-police-chief-tim-doran-discusses-facing-biggest-challenge-rebuilding-communitys-trust/",
+                    "title": "Loveland Police Chief Tim Doran discusses facing biggest challenge of rebuilding community's trust",
+                    "date": "2023-03-15"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/colorado/news/tim-doran-new-loveland-police-chief/",
+                    "title": "Tim Doran sworn in as new Loveland Police Chief",
+                    "date": "2023-01-04"
+                }
+            ]
+        },
+        {
+            "id": "memphis-police-department",
+            "name": "Memphis Police Department",
+            "state": "TN",
+            "city": "Memphis",
+            "website": "https://www.memphispolice.org/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.memphispolice.org/policies-and-procedures/inspectional-services/submit-a-complaint/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/mpd1827",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/MEM_PoliceDept",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/memphispolicedept/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/channel/UCV2d6QMv9C0JrA2lDIjMRjw",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wsmv.com/2026/02/24/we-found-synergy-mpd-chief-gives-update-federal-task-force/",
+                    "title": "‘We found synergy’: MPD chief gives update on federal task force",
+                    "date": "2026-02-24"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/us-doj-drops-mpd-investigation-145637709.html",
+                    "title": "US DOJ drops MPD investigation, retracts findings of Constitutional violations",
+                    "date": "2025-05-21"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.pbs.org/newshour/nation/watch-memphis-wont-sign-police-reform-agreement-with-doj-following-tyre-nichols-report-mayor-says",
+                    "title": "WATCH: Memphis won't sign police reform agreement with DOJ following Tyre Nichols report, mayor says",
+                    "date": "2024-12-05"
+                }
+            ],
+            "about": {
+                "text": "The Memphis Police Department is a law enforcement agency in Memphis, Tennessee. It was established in 1827.",
+                "url": "https://en.wikipedia.org/wiki/Memphis_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "menomonie-police-department",
+            "name": "Menomonie Police Department",
+            "state": "WI",
+            "city": "Menomonie",
+            "website": "https://www.menomonie-wi.gov/453/Police-Department",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://www.menomonie-wi.gov/468/Request-a-Record",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.menomonieminute.com/post/city-council-approves-collective-bargaining-agreement-with-the-menomonie-professional-police-assoc",
+                    "title": "City Council approves collective bargaining agreement with the Menomonie Professional Police Assoc.",
+                    "date": "2023-09-07"
+                },
+                {
+                    "type": "news",
+                    "url": "https://eyeondunn.com/government/content/rick-hollister-named-new-menomonie-police-chief",
+                    "title": "Rick Hollister named new Menomonie police chief",
+                    "date": "2023-04-14"
+                }
+            ],
+            "about": {
+                "text": "The Menomonie Police Department is the city police department of Menomonie, Wisconsin.",
+                "url": "https://www.menomonie-wi.gov/453/Police-Department",
+                "source": "City of Menomonie"
+            }
+        },
+        {
+            "id": "mesa-police-department",
+            "name": "Mesa Police Department",
+            "state": "AZ",
+            "city": "Mesa",
+            "website": "https://www.mesaaz.gov/Public-Safety/Mesa-Police",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.mesaaz.gov/Public-Safety/Mesa-Police/About-Mesa-Police/Internal-Affairs/Complaint-Process",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://www.mesaaz.gov/Public-Safety/Mesa-Police/Services/Criminal-Justice-Information-Division",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/MesaAzPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/MesaPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/mesaazpd/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/channel/UCYa23yHE2e1yJrlYUtyEM2w/videos",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "linkedin",
+                    "url": "https://www.linkedin.com/company/mesa-police-department",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.kjzz.org/kjzz-news/2025-06-04/dan-butler-appointed-to-chief-of-mesa-police-department",
+                    "title": "Dan Butler appointed to chief of Mesa Police Department",
+                    "date": "2025-06-04"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.kjzz.org/kjzz-news/2025-04-11/phoenix-now-expects-a-new-police-chief-in-july-and-mesa-plans-a-pick-in-june",
+                    "title": "Phoenix now expects a new police chief in July, and Mesa plans a pick in June",
+                    "date": "2025-04-11"
+                }
+            ],
+            "about": {
+                "text": "The Mesa Police Department is the main law enforcement agency in Mesa, Arizona.",
+                "url": "https://en.wikipedia.org/wiki/Mesa_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "metropolitan-nashville-police-department",
+            "name": "Metropolitan Nashville Police Department",
+            "state": "TN",
+            "city": "Nashville",
+            "website": "https://www.nashville.gov/departments/police",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.nashville.gov/departments/police/chief-police/professional-standards-division/how-make-complaint",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://www.nashville.gov/departments/police/administrative-services/central-records-division",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/MetroNashvillePoliceDepartment",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/MNPDNashville",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/metronashvillepolice/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/report-grand-jury-calls-special-184156010.html",
+                    "title": "Report: Grand Jury calls for special prosecutor to investigate MNPD after testimonies from former employees",
+                    "date": "2025-04-04"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/m-excited-metro-councilmember-believes-044826388.html",
+                    "title": "‘I’m so excited’: Metro Councilmember believes new MNPD shift will help reduce response times on urgent calls",
+                    "date": "2025-02-01"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.newschannel5.com/news/nashvilles-community-oversight-board-recommends-new-hiring-practices-for-mnpd",
+                    "title": "Nashville's Community Oversight Board recommends new hiring practices for MNPD",
+                    "date": "2021-05-13"
+                }
+            ],
+            "about": {
+                "text": "The Metropolitan Nashville Police Department is the main law enforcement agency for Nashville and Davidson County, Tennessee. It covers about 526 square miles.",
+                "url": "https://en.wikipedia.org/wiki/Metropolitan_Nashville_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "metropolitan-police-department-of-the-district-of-columbia",
+            "name": "Metropolitan Police Department of the District of Columbia",
+            "state": "DC",
+            "city": "Washington",
+            "website": "https://mpdc.dc.gov/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://policecomplaints.dc.gov/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://mpdc.dc.gov/page/open-government-and-foia-mpdc",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/pages/Washington-Metropolitan-Police-Dept/41218705255",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/DCPoliceDept",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/dcpolicedept/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/user/OfficialDCPolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://komonews.com/news/nation-world/dc-mpd-police-officers-crime-data-investigation-ig-internal-andre-wright-chief-mayor",
+                    "title": "Two DC police officers leave department amid crime data manipulation investigation",
+                    "date": "2026-07-30"
+                },
+                {
+                    "type": "news",
+                    "url": "https://foxbaltimore.com/news/local/crime-police-recruitment-metropolitan-police-department-dc-police-staffing-at-half-century-low-mpd-plans-to-fill-hundreds-of-open-positions-prospect-days-robert-contee-pamela-smith",
+                    "title": "With police staffing at half-century low, MPD plans to fill hundreds of open positions",
+                    "date": "2023-08-11"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.nbcwashington.com/news/local/dc-police-chief-says-staffing-shortages-are-causing-emergency-response-delays/3012697/",
+                    "title": "DC Police Chief Says Staffing Shortages Are Causing Emergency Response Delays",
+                    "date": "2022-03-30"
+                }
+            ],
+            "about": {
+                "text": "The Metropolitan Police Department is the main law enforcement agency for the District of Columbia. It was established in 1861.",
+                "url": "https://en.wikipedia.org/wiki/Metropolitan_Police_Department_of_the_District_of_Columbia",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "milwaukee-county-circuit-court-branch-31",
+            "name": "Milwaukee County Circuit Court (Branch 31)",
+            "state": "WI",
+            "city": "Milwaukee County",
+            "website": "https://www.wicourts.gov/courts/circuit/index.htm",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.wicourts.gov/services/public/complaint.htm",
+                    "title": "Complaints: Wisconsin Court System",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://urbanmilwaukee.com/2026/08/26/key-county-committee-approves-courthouse-project/",
+                    "title": "MKE County: Key County Committee Approves Courthouse Project",
+                    "date": "2026-08-26"
+                }
+            ],
+            "about": {
+                "text": "Wisconsin's circuit courts are divided into branches, with at least one in every county. Milwaukee County's is the largest circuit in the state, with 47 judges, and this is one of its branches.",
+                "url": "https://www.wicourts.gov/courts/circuit/index.htm",
+                "source": "Wisconsin Court System"
+            }
+        },
+        {
+            "id": "minneapolis-police-department",
+            "name": "Minneapolis Police Department",
+            "state": "MN",
+            "city": "Minneapolis",
+            "website": "https://www.minneapolismn.gov/government/departments/police/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.minneapolismn.gov/resident-services/public-safety/complaints-and-compliments/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/MinneapolisPoliceDepartment",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/MinneapolisPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.npr.org/2025/05/21/nx-s1-5406342/doj-moves-to-dismiss-police-consent-decrees-in-louisville-and-minneapolis",
+                    "title": "DOJ moves to dismiss police consent decrees in Louisville and Minneapolis",
+                    "date": "2025-05-21"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.fox9.com/news/minneapolis-city-council-police-settlement",
+                    "title": "Minneapolis City Council approves police plan after human rights investigation",
+                    "date": "2023-03-31"
+                }
+            ],
+            "about": {
+                "text": "The Minneapolis Police Department is the main law enforcement agency in Minneapolis, Minnesota. It was formed in 1867.",
+                "url": "https://en.wikipedia.org/wiki/Minneapolis_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "new-york-city-police-department",
+            "name": "New York City Police Department",
+            "state": "NY",
+            "city": "New York",
+            "website": "https://www.nyc.gov/site/nypd/index.page",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.nyc.gov/site/ccrb/index.page",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/NYPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/NYPDnews",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/nypd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/nypd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.amny.com/law/federal-monitor-says-nypd-unconstitutional-stops/",
+                    "title": "New federal monitor report: Black and Hispanic New Yorkers make up 91% of those stopped and frisked by NYPD special units found to be violating the Constitution",
+                    "date": "2026-08-18"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/newyork/news/hochul-mamdani-tisch-nyc-crime-statistics/",
+                    "title": "NYC had the lowest number of shootings in its history last year, NYPD Commissioner Tisch says",
+                    "date": "2026-01-06"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/newyork/news/nypd-recruitment-officers-quitting/",
+                    "title": "NYPD \"laser focused\" on recruitment after shedding thousands of officers in the last few years",
+                    "date": "2025-10-06"
+                }
+            ],
+            "about": {
+                "text": "The New York City Police Department is the main law enforcement agency in New York City. It was established in 1845.",
+                "url": "https://en.wikipedia.org/wiki/New_York_City_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "new-york-county-district-attorneys-office-manhattan",
+            "name": "New York County District Attorney's Office (Manhattan)",
+            "state": "NY",
+            "city": "New York",
+            "website": "https://manhattanda.org/",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://a860-openrecords.nyc.gov/",
+                    "title": "Request public records (NYC OpenRecords)",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/ManhattanDistrictAttorney/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/ManhattanDA",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/ManhattanDA",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "linkedin",
+                    "url": "https://www.linkedin.com/company/manhattanda",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.amny.com/law/manhattan-da-nyc-worker-protection-agency-crack-down-economic-exploitation/",
+                    "title": "Manhattan DA, NYC worker protection agency launch joint effort to crack down on economic exploitation",
+                    "date": "2026-08-20"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.amny.com/law/manhattans-conviction-integrity-unit-is-reimagining-the-role-of-the-prosecutors-office/",
+                    "title": "Manhattan’s conviction integrity unit is reimagining the role of the prosecutor’s office",
+                    "date": "2025-07-23"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/newyork/news/great-resignation-extends-to-new-york-citys-district-attorney-offices/",
+                    "title": "'Great Resignation' extends to New York City's district attorney offices",
+                    "date": "2022-04-04"
+                }
+            ],
+            "about": {
+                "text": "This is the office of the elected district attorney for New York County, which is Manhattan. It prosecutes violations of New York state law there; federal cases go to the U.S. Attorney for the Southern District of New York.",
+                "url": "https://en.wikipedia.org/wiki/Manhattan_District_Attorney",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "new-york-state-office-of-the-attorney-general",
+            "name": "New York State Office of the Attorney General",
+            "state": "NY",
+            "city": "",
+            "website": "https://ag.ny.gov/",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://ag.ny.gov/i-want/make-foil-request",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/newyorkstateag",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/newyorkstateag",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/newyorkstateag",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "bluesky",
+                    "url": "https://bsky.app/profile/newyorkstateag.bsky.social",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/newyork/news/attorney-general-eric-schneiderman-police/",
+                    "title": "New York Attorney General Schneiderman To Temporarily Take Over Investigations Into Police Killings",
+                    "date": "2015-06-24"
+                }
+            ],
+            "about": {
+                "text": "The office is led by the Attorney General, who is New York State's chief legal officer and heads its Department of Law. It enforces laws that protect groups such as consumers, tenants and workers, and it advises and defends the state's executive branch.",
+                "url": "https://ag.ny.gov/about/about-office",
+                "source": "New York State Office of the Attorney General"
+            }
+        },
+        {
+            "id": "new-york-state-police",
+            "name": "New York State Police",
+            "state": "NY",
+            "city": "",
+            "website": "https://troopers.ny.gov/",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://troopers.ny.gov/request-records",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/nyspolice/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/nyspolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/newyork/news/body-worn-cameras-new-york-state-police/",
+                    "title": "1st Batch Of Body-Worn Cameras Deployed To New York State Police",
+                    "date": "2021-04-01"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.fox5ny.com/news/new-york-state-police-to-launch-body-camera-pilot-program",
+                    "title": "New York State Police to launch body camera pilot program",
+                    "date": "2020-02-24"
+                }
+            ],
+            "about": {
+                "text": "The New York State Police is the state police of New York and part of the New York State Executive Department.",
+                "url": "https://en.wikipedia.org/wiki/New_York_State_Police",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "new-york-state-supreme-court-new-york-county",
+            "name": "New York State Supreme Court, New York County",
+            "state": "NY",
+            "city": "New York",
+            "website": "",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://queenseagle.com/all/2026/6/9/state-lawmakers-fail-to-advance-bills-that-would-grow-nys-supreme-court",
+                    "title": "State lawmakers fail to advance bills that would grow NY’s Supreme Court",
+                    "date": "2026-06-09"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/articles/why-york-judges-fighting-major-113200015.html",
+                    "title": "Why New York Judges are fighting a major plan to fix court backlogs",
+                    "date": "2025-06-09"
+                }
+            ],
+            "about": {
+                "text": "In New York, the Supreme Court is a trial court, not the state's highest court. In New York City, its civil terms hear the major civil cases and its criminal terms hear the felony cases. New York County is Manhattan.",
+                "url": "https://en.wikipedia.org/wiki/New_York_Supreme_Court",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "new-york-state-supreme-court-new-york-county-criminal-term",
+            "name": "New York State Supreme Court, New York County (Criminal Term)",
+            "state": "NY",
+            "city": "New York",
+            "website": "",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://queenseagle.com/all/2026/6/9/state-lawmakers-fail-to-advance-bills-that-would-grow-nys-supreme-court",
+                    "title": "State lawmakers fail to advance bills that would grow NY’s Supreme Court",
+                    "date": "2026-06-09"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/articles/why-york-judges-fighting-major-113200015.html",
+                    "title": "Why New York Judges are fighting a major plan to fix court backlogs",
+                    "date": "2025-06-09"
+                }
+            ],
+            "about": {
+                "text": "In New York, the Supreme Court is a trial court, not the state's highest court. In New York City, felony cases are heard in its criminal terms. This one is for New York County, which is Manhattan.",
+                "url": "https://en.wikipedia.org/wiki/New_York_Supreme_Court",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "north-charleston-police-department",
+            "name": "North Charleston Police Department",
+            "state": "SC",
+            "city": "North Charleston",
+            "website": "https://police.northcharleston.org/",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://www.northcharleston.org/government/city_council/foia_freedom_of_information_act.php",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.live5news.com/2021/11/06/report-finds-racial-disparities-involving-north-charleston-police-chief-releases-video-response/",
+                    "title": "Report finds racial disparities involving North Charleston police; chief releases video in response",
+                    "date": "2021-11-06"
+                },
+                {
+                    "type": "news",
+                    "url": "https://abcnews4.com/news/crime-news/n-charleston-leaders-decide-to-begin-search-for-company-to-complete-pd-audit",
+                    "title": "N. Charleston leaders decide to begin search for company to complete PD audit",
+                    "date": "2020-06-22"
+                }
+            ],
+            "about": {
+                "text": "The North Charleston Police Department is the city police department of North Charleston, South Carolina. It was formed in 1972 with 19 officers.",
+                "url": "https://police.northcharleston.org/",
+                "source": "North Charleston Police Department"
+            }
+        },
+        {
+            "id": "office-of-the-governor-of-california",
+            "name": "Office of the Governor of California",
+            "state": "CA",
+            "city": "",
+            "website": "https://www.gov.ca.gov/",
+            "links": [
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/CAgovernor/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/cagovernor",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/cagovernor/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "tiktok",
+                    "url": "https://www.tiktok.com/@cagovernor",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://youtube.com/cagovernor",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.ksat.com/news/politics/2026/05/14/newsom-outlines-his-final-budget-proposal-with-no-deficit-new-major-spending/",
+                    "title": "Newsom outlines his final budget proposal with no deficit, new major spending",
+                    "date": "2026-05-14"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/sacramento/news/gov-newsom-blames-trump-policies-for-12-billion-california-budget-deficit/",
+                    "title": "Gov. Newsom blames Trump policies for $12 billion California budget deficit",
+                    "date": "2025-05-14"
+                }
+            ],
+            "about": {
+                "text": "This is the office of California's governor, who is the state's head of government and commander-in-chief of the California National Guard and the California State Guard.",
+                "url": "https://en.wikipedia.org/wiki/Governor_of_California",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "office-of-the-governor-of-illinois",
+            "name": "Office of the Governor of Illinois",
+            "state": "IL",
+            "city": "",
+            "website": "https://gov.illinois.gov/",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://gov.illinois.gov/transparency/foia.html",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/GovPritzker/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/govpritzker",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://instagram.com/govpritzker",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "bluesky",
+                    "url": "https://bsky.app/profile/govpritzker.illinois.gov",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.nprillinois.org/illinois/2026-06-16/pritzker-signs-nearly-56b-budget-with-new-business-taxes-as-he-seeks-3rd-term",
+                    "title": "Pritzker signs nearly $56B budget with new business taxes as he seeks 3rd term",
+                    "date": "2026-06-16"
+                },
+                {
+                    "type": "news",
+                    "url": "https://abc7chicago.com/post/governor-jb-pritzker-set-sign-552b-illinois-budget/16763452/",
+                    "title": "Gov. JB Pritzker signs $55.2B Illinois budget reliant on $700M of new taxes",
+                    "date": "2025-06-16"
+                }
+            ],
+            "about": {
+                "text": "This is the office of Illinois's governor, who is the state's head of government. The governor signs or vetoes bills passed by the Illinois General Assembly and can grant pardons and commutations.",
+                "url": "https://en.wikipedia.org/wiki/Governor_of_Illinois",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "office-of-the-governor-of-minnesota",
+            "name": "Office of the Governor of Minnesota",
+            "state": "MN",
+            "city": "",
+            "website": "https://mn.gov/governor/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/minnesota/news/minnesota-legislature-passes-budget-during-special-session",
+                    "title": "Minnesota Legislature passes next state budget in special session, averting government shutdown",
+                    "date": "2025-06-09"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.pbs.org/newshour/politics/minnesota-governor-signs-one-minnesota-budget-in-celebratory-moment-for-democrats",
+                    "title": "Minnesota governor signs 'One Minnesota Budget' in celebratory moment for Democrats",
+                    "date": "2023-05-24"
+                }
+            ],
+            "about": {
+                "text": "This is the office of Minnesota's governor, who is the state's head of government and leads its executive branch.",
+                "url": "https://en.wikipedia.org/wiki/Governor_of_Minnesota",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "office-of-the-governor-of-new-york",
+            "name": "Office of the Governor of New York",
+            "state": "NY",
+            "city": "",
+            "website": "https://www.governor.ny.gov/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.wamc.org/2026-05-28/new-york-lawmakers-pass-268-5b-budget-its-8-weeks-late",
+                    "title": "New York lawmakers pass $268.5B budget. It’s 8 weeks late",
+                    "date": "2026-05-28"
+                },
+                {
+                    "type": "news",
+                    "url": "https://spectrumlocalnews.com/nys/buffalo/politics/2026/05/29/ny-state-budget-complete-",
+                    "title": "N.Y. budget is complete as Hochul walks away with key wins",
+                    "date": "2026-05-28"
+                }
+            ],
+            "about": {
+                "text": "This is the office of New York's governor, who heads the state's executive branch and is commander-in-chief of its military forces. The governor approves or vetoes bills passed by the New York Legislature.",
+                "url": "https://en.wikipedia.org/wiki/Governor_of_New_York",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "office-of-the-mayor-of-los-angeles",
+            "name": "Office of the Mayor of Los Angeles",
+            "state": "CA",
+            "city": "Los Angeles",
+            "website": "https://mayor.lacity.gov/",
+            "links": [
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/mayorofla",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/mayorofla",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/mayorofla/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://spectrumnews1.com/ca/la/politics/2026/05/21/los-angeles-city-council-budget",
+                    "title": "LA Council approves revised $14.9B budget",
+                    "date": "2026-05-21"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.nbclosangeles.com/news/local/mayor-bass-2026-2027-los-angeles-budget/3878623/",
+                    "title": "Mayor Bass unveils her proposed $14.8 billion spending plan for Los Angeles",
+                    "date": "2026-04-20"
+                }
+            ],
+            "about": {
+                "text": "This is the office of the mayor of Los Angeles, who heads the executive branch of the city government. The office is officially nonpartisan.",
+                "url": "https://en.wikipedia.org/wiki/Mayor_of_Los_Angeles",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "office-of-the-mayor-of-new-york-city",
+            "name": "Office of the Mayor of New York City",
+            "state": "NY",
+            "city": "New York",
+            "website": "https://www.nyc.gov/mayors-office",
+            "links": [
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/NYCMayor/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/NYCMayor",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/nycmayor/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/nycmayorsoffice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/newyork/news/nyc-budget-zohran-mamdani-property-taxes/",
+                    "title": "Mayor Mamdani says he has balanced NYC's budget, will not raise property taxes",
+                    "date": "2026-05-12"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/newyork/news/zohran-mamdani-announcement-brooklyn-grand-army-plaza/",
+                    "title": "NYC Mayor Zohran Mamdani creates Office of Mass Engagement to expand City Hall outreach",
+                    "date": "2026-01-02"
+                }
+            ],
+            "about": {
+                "text": "This is the office of the mayor of New York City, who heads the city's executive branch. It administers city services, public property, police and fire protection, and most public agencies.",
+                "url": "https://en.wikipedia.org/wiki/Mayor_of_New_York_City",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "office-of-the-texas-governor",
+            "name": "Office of the Texas Governor",
+            "state": "TX",
+            "city": "",
+            "website": "https://gov.texas.gov/",
+            "links": [
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/TexasGovernor",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/GovAbbott",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/govabbott/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/channel/UCqTttg2CGGqDmMYR1S0q5Hw",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "linkedin",
+                    "url": "https://www.linkedin.com/company/office-of-the-governor-state-of-texas",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.texastribune.org/2025/08/15/texas-abbott-second-special-session-legislature-redistricting-flooding/",
+                    "title": "Abbott calls second special session as first round ends with Democrats still out of state",
+                    "date": "2025-08-15"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.texastribune.org/2025/05/31/texas-state-budget-legislative-approval/",
+                    "title": "Texas Legislature approves $338 billion state budget",
+                    "date": "2025-05-31"
+                }
+            ],
+            "about": {
+                "text": "This is the office of Texas's governor, who heads the state's executive branch and is commander-in-chief of the Texas Military Forces.",
+                "url": "https://en.wikipedia.org/wiki/Governor_of_Texas",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "okaloosa-county-sheriffs-office",
+            "name": "Okaloosa County Sheriff's Office",
+            "state": "FL",
+            "city": "Okaloosa County",
+            "website": "https://www.sheriff-okaloosa.org/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.sheriff-okaloosa.org/org/commendations-and-complaints/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://sheriffokaloosa.justfoia.com/publicportal/home/newrequest",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/OkaloosaSheriff",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/OCSOALERTS",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/okaloosasheriff/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/OkaloosaSheriff",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://weartv.com/news/local/aden-reelected-for-another-term-as-okaloosa-county-sheriff",
+                    "title": "Aden reelected for another term as Okaloosa County Sheriff",
+                    "date": "2024-08-20"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wjhg.com/2021/01/05/new-okaloosa-county-sheriff-officially-takes-office/",
+                    "title": "New Okaloosa County Sheriff officially takes office",
+                    "date": "2021-01-05"
+                }
+            ],
+            "about": {
+                "text": "The Okaloosa County Sheriff's Office is the sheriff's agency for Okaloosa County, Florida. It says its aims are to reduce crime and to treat everyone fairly and equally.",
+                "url": "https://www.sheriff-okaloosa.org/org/mission-statement/",
+                "source": "Okaloosa County Sheriff's Office"
+            }
+        },
+        {
+            "id": "palm-beach-gardens-police-department",
+            "name": "Palm Beach Gardens Police Department",
+            "state": "FL",
+            "city": "Palm Beach Gardens",
+            "website": "https://www.pbgfl.gov/1415/Police",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.pbgfl.gov/204/Commendations-Complaints",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/pbgpd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wpbf.com/article/florida-new-police-chief-palm-beach-gardens-dominick-pape/60159286",
+                    "title": "New police chief starts in Palm Beach Gardens",
+                    "date": "2024-03-11"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wptv.com/news/region-n-palm-beach-county/palm-beach-gardens/palm-beach-gardens-police-now-using-body-cameras",
+                    "title": "Palm Beach Gardens Officers now using body cams",
+                    "date": "2016-08-01"
+                }
+            ],
+            "about": {
+                "text": "The Palm Beach Gardens Police Department serves the city of Palm Beach Gardens, Florida. The city council created a police reserve force in 1965, and the first chief of police was appointed in 1966.",
+                "url": "https://www.pbgfl.gov/895/Our-History",
+                "source": "City of Palm Beach Gardens"
+            }
+        },
+        {
+            "id": "philadelphia-police-department",
+            "name": "Philadelphia Police Department",
+            "state": "PA",
+            "city": "Philadelphia",
+            "website": "https://www.phillypolice.com/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.phillypolice.com/accountability/complaints/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://www.phillypolice.com/right-to-know/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/phillypolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/phillypolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/phillypolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.npr.org/2025/12/24/nx-s1-5652009/philadelphia-police-commissioner-talks-about-the-citys-declining-crime-rate",
+                    "title": "Philadelphia police commissioner talks about the city's declining crime rate",
+                    "date": "2025-12-24"
+                },
+                {
+                    "type": "news",
+                    "url": "https://whyy.org/articles/philadelphia-police-staffing-shortage-recruits-gun-violence-community-policing/",
+                    "title": "Philly police say more officers are needed to make community policing a reality",
+                    "date": "2022-12-15"
+                },
+                {
+                    "type": "news",
+                    "url": "https://whyy.org/articles/city-board-charged-with-oversight-of-philly-police-shootings-hasnt-met-for-a-year/",
+                    "title": "City board charged with oversight of Philly police shootings hasn’t met for a year",
+                    "date": "2020-11-23"
+                }
+            ],
+            "about": {
+                "text": "The Philadelphia Police Department serves the city of Philadelphia, Pennsylvania, an area of 142 square miles with more than 1.5 million residents. It operates across 20 districts.",
+                "url": "https://www.phillypolice.com/",
+                "source": "Philadelphia Police Department"
+            }
+        },
+        {
+            "id": "rankin-county-sheriffs-department",
+            "name": "Rankin County Sheriff's Department",
+            "state": "MS",
+            "city": "Rankin County",
+            "website": "https://www.rankincounty.org/department/index.php?structureid=13",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.rankincounty.org/egov/apps/action/center.egov?view=form;page=1;id=31",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://www.rankincounty.org/topic/index.php?topicid=70&structureid=13",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.wlbt.com/2026/12/04/dept-justice-closes-civil-rights-investigation-into-rankin-co-sheriffs-department/",
+                    "title": "Dept. of Justice closes civil rights investigation into Rankin Co. Sheriff’s Department years after Goon Squad convictions",
+                    "date": "2026-12-04"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cnn.com/2024/09/19/us/goon-squad-mississippi-police-officers/",
+                    "title": "DOJ launches civil rights probe of Mississippi sheriff’s office whose deputies tortured 2 Black men in ‘Goon Squad’ case",
+                    "date": "2024-09-19"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cnn.com/2023/12/01/us/rankin-county-goon-squad-sheriff-reforms-reaj",
+                    "title": "Mississippi sheriff rolls out reforms after deputies and an officer plead guilty to torturing 2 Black men",
+                    "date": "2023-12-01"
+                }
+            ],
+            "about": {
+                "text": "The Rankin County Sheriff's Department answers emergency calls and enforces local, state and federal law in Rankin County, Mississippi. Its office and detention center are in Brandon.",
+                "url": "https://www.rankincounty.org/department/index.php?structureid=13",
+                "source": "Rankin County, Mississippi"
+            }
+        },
+        {
+            "id": "sangamon-county-sheriffs-office",
+            "name": "Sangamon County Sheriff's Office",
+            "state": "IL",
+            "city": "Sangamon County",
+            "website": "https://www.sangamoncounty-sheriff.com/",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://www.sangamoncounty-sheriff.com/freedom-of-information-act/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/sangamoncountysheriff",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/sang_sheriff",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.nprillinois.org/news/2024-12-18/sangamon-county-sheriffs-office-changing-its-hiring-process",
+                    "title": "Sangamon County Sheriff's office changing its hiring process",
+                    "date": "2024-12-17"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.illinoistimes.com/news/new-sheriff-will-voluntarily-enact-reforms-19238472/",
+                    "title": "New sheriff to enact reforms voluntarily",
+                    "date": "2024-10-24"
+                }
+            ],
+            "about": {
+                "text": "The Sangamon County Sheriff's Office is the sheriff's agency for Sangamon County, Illinois, based in Springfield. It was founded in 1821.",
+                "url": "https://www.sangamoncounty-sheriff.com/",
+                "source": "Sangamon County Sheriff's Office"
+            }
+        },
+        {
+            "id": "st-anthony-police-department",
+            "name": "St. Anthony Police Department",
+            "state": "MN",
+            "city": "St. Anthony",
+            "website": "https://www.savmn.gov/191/Police-Department",
+            "links": [
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/StAnthonyPolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/StAnthonyPolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/stanthonypolice/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://kstp.com/kstp-news/local-news/falcon-heights-st-anthony-village-to-renew-police-services-partnership-starting-next-year/",
+                    "title": "Falcon Heights, St. Anthony Village to renew police services partnership starting next year",
+                    "date": "2024-10-24"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/minnesota/news/falcon-heights-st-anthony-police-contract-philando-castile/",
+                    "title": "Nearly 8 years after Philando Castile's death, Falcon Heights considers new contract with St. Anthony Village Police",
+                    "date": "2024-02-05"
+                }
+            ],
+            "about": {
+                "text": "The St. Anthony Police Department serves the city of St. Anthony Village, Minnesota. It also polices the cities of Lauderdale and Falcon Heights under contract.",
+                "url": "https://www.savmn.gov/191/Police-Department",
+                "source": "City of St. Anthony Village"
+            }
+        },
+        {
+            "id": "tacoma-police-department",
+            "name": "Tacoma Police Department",
+            "state": "WA",
+            "city": "Tacoma",
+            "website": "https://tacoma.gov/government/departments/police/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://cms.tacoma.gov/Police/TPDComplaints/UnderstandingTheTacomaPoliceDepartmentComplaintProcess-2014.pdf",
+                    "title": "Complaint process (PDF, 2014)",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://southsound911.org/public-records-requests/",
+                    "title": "Request public records (South Sound 911)",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/TacomaPD/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/TacomaPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/tacomapd/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://komonews.com/news/local/patti-jackson-first-permanent-female-police-chief-city-of-tacoma-city-council-chief-avery-moore-lateral-hires-law-enforcement-gun-violence-violent-crime-vacancies-accountability",
+                    "title": "Tacoma swears in Patti Jackson as first female police chief",
+                    "date": "2026-02-26"
+                },
+                {
+                    "type": "news",
+                    "url": "https://komonews.com/news/local/tacoma-police-chief-speaks-to-community-concerns-over-soaring-crime",
+                    "title": "Tacoma police chief speaks to community concerns over soaring crime",
+                    "date": "2022-04-11"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.fox13seattle.com/news/tacoma-police-announce-hiring-incentives-of-up-to-25000",
+                    "title": "Tacoma police announce hiring incentives of up to $25,000",
+                    "date": "2022-03-11"
+                }
+            ],
+            "about": {
+                "text": "The Tacoma Police Department is the city police department of Tacoma, Washington.",
+                "url": "https://tacoma.gov/government/departments/police/",
+                "source": "City of Tacoma"
+            }
+        },
+        {
+            "id": "tulsa-police-department",
+            "name": "Tulsa Police Department",
+            "state": "OK",
+            "city": "Tulsa",
+            "website": "https://www.tulsapolice.org/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.tulsapolice.org/fileacomplaint",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://www.tulsapolice.org/openrecordsact",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/tulsapolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/TulsaPolice",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/tulsa_police/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/@tulsapolicedept",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.newson6.com/tulsa-oklahoma-news/tulsa-police-chief-jonathan-books-discusses-declining-crime-rates",
+                    "title": "Tulsa Police Chief Jonathan Books discusses declining crime rates",
+                    "date": "2026-11-19"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.newson6.com/tulsa-oklahoma-news/45-million-in-settlements-later-tulsa-city-councilors-try-again-to-create-police-oversight-office",
+                    "title": "$45 million in settlements later, Tulsa city councilors try again to create police oversight office",
+                    "date": "2026-09-17"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.kjrh.com/news/local-news/jonathan-brooks-named-as-new-tulsa-police-chief",
+                    "title": "Jonathan Brooks named as new Tulsa Police Chief",
+                    "date": "2026-08-20"
+                }
+            ],
+            "about": {
+                "text": "The Tulsa Police Department is the city police department of Tulsa, Oklahoma. Its patrol officers work in three divisions: Riverside, Mingo Valley and Gilcrease.",
+                "url": "https://www.tulsapolice.org/leadershipstructure",
+                "source": "Tulsa Police Department"
+            }
+        },
+        {
+            "id": "us-department-of-homeland-security",
+            "name": "U.S. Department of Homeland Security",
+            "state": "DC",
+            "city": "Washington",
+            "website": "https://www.dhs.gov/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.dhs.gov/make-civil-rights-complaint",
+                    "title": "Make a civil rights complaint",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://www.dhs.gov/foia",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/news/ice-failed-track-thousands-use-of-force-complaints-top-dhs-watchdog-finds/",
+                    "title": "ICE failed to track thousands of use-of-force complaints, top DHS watchdog finds",
+                    "date": "2026-12-10"
+                },
+                {
+                    "type": "news",
+                    "url": "https://federalnewsnetwork.com/agency-oversight/2026/01/watchdog-urges-dhs-to-address-fragmented-law-enforcement-hiring/",
+                    "title": "Watchdog urges DHS to address ‘fragmented’ law enforcement hiring",
+                    "date": "2026-01-14"
+                }
+            ],
+            "about": {
+                "text": "The U.S. Department of Homeland Security is the federal executive department responsible for public safety at the national level. Its work includes counterterrorism, immigration and customs, border control, cybersecurity and transportation security. It began operating on March 1, 2003.",
+                "url": "https://en.wikipedia.org/wiki/United_States_Department_of_Homeland_Security",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "us-department-of-justice",
+            "name": "U.S. Department of Justice",
+            "state": "DC",
+            "city": "Washington",
+            "website": "https://www.justice.gov/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://oig.justice.gov/hotline",
+                    "title": "Complaints: Office of the Inspector General",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://www.justice.gov/oip",
+                    "title": "Records requests: Office of Information Policy",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/DOJ",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/TheJusticeDept",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/thejusticedept/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/TheJusticeDepartment",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "linkedin",
+                    "url": "https://www.linkedin.com/company/usdoj",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.npr.org/2026/10/11/g-s1-145063/justice-department-civil-rights-transformed",
+                    "title": "Reshaped civil rights mission at Justice Department transforms its work, workforce",
+                    "date": "2026-10-11"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/news/mass-departures-justice-dept-boon-for-law-firms-legal-groups-campaigns/",
+                    "title": "Mass departures from Justice Dept. are boon for law firms, legal groups and political campaigns",
+                    "date": "2026-02-18"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/news/bureau-of-prisons-justice-department-inspector-general-report/",
+                    "title": "Justice Department watchdog issues blistering report on hundreds of inmate deaths in federal prisons",
+                    "date": "2024-02-15"
+                }
+            ],
+            "about": {
+                "text": "The U.S. Department of Justice is the federal department led by the Attorney General. It states its mission as upholding the rule of law, keeping the country safe and protecting civil rights.",
+                "url": "https://www.justice.gov/about",
+                "source": "U.S. Department of Justice"
+            }
+        },
+        {
+            "id": "us-district-court-for-the-southern-district-of-florida",
+            "name": "U.S. District Court for the Southern District of Florida",
+            "state": "FL",
+            "city": "",
+            "website": "https://www.flsd.uscourts.gov/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://ca.news.yahoo.com/senate-confirms-hialeah-native-braman-205616150.html",
+                    "title": "Senate confirms Hialeah native and Braman’s nephew as federal judges in Miami",
+                    "date": "2024-02-27"
+                }
+            ],
+            "about": {
+                "text": "This is the federal trial court for the southern part of Florida. It covers nine counties, including Miami-Dade, Broward and Palm Beach, and its appeals go to the Eleventh Circuit.",
+                "url": "https://en.wikipedia.org/wiki/United_States_District_Court_for_the_Southern_District_of_Florida",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "us-house-of-representatives",
+            "name": "U.S. House of Representatives",
+            "state": "DC",
+            "city": "Washington",
+            "website": "https://www.house.gov/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.pbs.org/newshour/politics/there-are-new-house-rules-under-gop-leadership-heres-a-short-guide",
+                    "title": "There are new House rules under GOP leadership. Here's a short guide",
+                    "date": "2023-01-10"
+                },
+                {
+                    "type": "news",
+                    "url": "https://katu.com/news/connect-to-congress/democrats-tighten-control-with-house-rules-changes",
+                    "title": "Democrats tighten control with House rules changes",
+                    "date": "2021-01-04"
+                }
+            ],
+            "about": {
+                "text": "The House of Representatives is the lower chamber of the U.S. Congress. Only the House can start revenue bills and impeach federal officers.",
+                "url": "https://en.wikipedia.org/wiki/United_States_House_of_Representatives",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "us-senate",
+            "name": "U.S. Senate",
+            "state": "DC",
+            "city": "Washington",
+            "website": "https://www.senate.gov/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.pbs.org/newshour/politics/how-republicans-are-trying-to-change-senate-rules-to-push-through-trump-nominees",
+                    "title": "A Senate rules change flying under the radar",
+                    "date": "2025-09-10"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.mprnews.org/story/2013/11/21/senate-democrats-force-historic-change-in-filibuster-rules-allowing-obama-nominees-to-move",
+                    "title": "Senate Democrats force historic change in filibuster rules, allowing Obama nominees to move forward",
+                    "date": "2013-11-21"
+                }
+            ],
+            "about": {
+                "text": "The Senate is the upper chamber of the U.S. Congress. Together with the House of Representatives, it can pass or defeat federal legislation.",
+                "url": "https://en.wikipedia.org/wiki/United_States_Senate",
+                "source": "Wikipedia"
+            }
+        }
+    ]
 }
