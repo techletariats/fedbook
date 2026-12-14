@@ -22,7 +22,8 @@ Every profile is a real, named person, and some are tied to deaths that got nati
 - `pnpm data` refuses a summary, status or timeline event without its link, and a profile with no
   source at all. Don't weaken those checks.
 - Media (`data/media.csv`) follows the same rules: photos only with a reuse license (public
-  domain or Creative Commons with attribution), a credit and alt text, saved in
+  domain or Creative Commons with attribution) or, when Jade approves it, a credited `video-still`
+  (see `data/README.md`), with a credit and alt text, saved in
   `public/profiles/media/`, never hotlinked. Post text is quoted exactly or left out.
 - Research by agents goes to the scratchpad first, and gets its links checked, before it's merged
   into `data/`. Jade reviews it before it's pushed.
@@ -99,6 +100,8 @@ React App version is in git history.
   document per profile at `profiles/<id>`. Visitors don't log in; profiles are public data.
 - The CSVs and `src/data/profiles.json` stay the source and the backup. After `pnpm data`, run
   `pnpm import:profiles` so the live site shows the change (within the hour cache).
+- Vercel previews read the branch's `profiles.json`, not Firestore, so a PR shows its new profiles
+  before they're imported (`VERCEL_ENV` in `src/lib/profile-store.ts`).
 - The import authenticates as the account logged in to the Firebase CLI, with a short-lived token
   kept in memory. Never create or commit a service account key, and never print the token.
 - Rules: `firebase deploy --only firestore:rules --project fedbook-93c5f`.

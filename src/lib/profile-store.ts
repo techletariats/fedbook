@@ -1,7 +1,8 @@
 // Where pages get profiles: Firestore (project in src/lib/firebase-config.ts), read on the
 // server without logging in, which the public-read rule allows. Cached for an hour across
 // requests, so traffic doesn't reach Firestore, and deduplicated within a render. If Firestore
-// can't be reached, pages use the bundled src/data/profiles.json instead.
+// can't be reached, pages use the bundled src/data/profiles.json instead. Vercel previews always
+// use the bundled file, so a pull request shows its own profiles before they're imported.
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
 
@@ -33,6 +34,8 @@ let failedAt = -Infinity;
 
 /** Every profile, newest first. */
 export const getProfiles = cache(async (): Promise<Profile[]> => {
+    if (process.env.VERCEL_ENV === 'preview')
+        return newestFirst(bundledProfiles());
     if (Date.now() - failedAt < RETRY_AFTER_MS)
         return newestFirst(bundledProfiles());
     const { value } = await withFallback(

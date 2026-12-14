@@ -372,6 +372,14 @@ describe('media.csv', () => {
         expect(errors).toEqual([]);
     });
 
+    it('takes a credited still from a video, and refuses one without a credit', () => {
+        const still = { license: 'video-still', license_url: '' };
+        expect(withMedia([media(still)]).errors).toEqual([]);
+        expect(
+            withMedia([media({ ...still, credit: '' })]).errors.join('\n')
+        ).toContain('every photo needs a credit');
+    });
+
     it.each([
         [{ license: '' }, 'must be one that allows reuse'],
         [{ license: 'cc-by-nc-4.0' }, 'must be one that allows reuse'],
