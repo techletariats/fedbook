@@ -21,6 +21,13 @@ const nextConfig: NextConfig = {
         return [
             // /browse became /find on 2026-12-05. The query (?q=&role=…) carries over.
             { source: '/browse', destination: '/find', permanent: true },
+            // Its criminal term had its own page for an hour on 2026-12-14.
+            {
+                source: '/departments/new-york-state-supreme-court-new-york-county-criminal-term',
+                destination:
+                    '/departments/new-york-state-supreme-court-new-york-county',
+                permanent: true,
+            },
             ...profiles.map((p) => ({
                 source: `/profile/${p.id}`,
                 destination: `/${p.role}/${p.id}`,
