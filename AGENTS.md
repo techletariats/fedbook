@@ -37,8 +37,25 @@ Every profile is a real, named person, and some are tied to deaths that got nati
 - `/profile/<id>` 308-redirects to the new address (`next.config.ts`, built from the JSON).
 - Search is `/find` (everyone) and `/find/<role>` (one role), with the same filters (Jade,
   2026-12-05). `/browse` 308-redirects to `/find`, keeping the query.
+- Departments live at `/departments/<id>`, with an index at `/departments` (Jade asked,
+  2026-12-13). The id is always made from the name (`departmentId()`), so a department keeps its
+  address when someone adds its row. The folder wins over `[role]`, so no role may be called
+  `departments`.
 - The old `snapshot.json` had placeholder `salary`, `badge`, `dob` and `zipcode` values. They were
   dropped when profiles moved to CSV (2026-12-02). Don't bring them back as columns.
+
+## Departments
+
+- `data/departments.csv` and `data/department_links.csv` are optional extras on top of the
+  profiles: adding a profile never needs them, and `pnpm data` prints the departments without a
+  row. When you add a profile from a new department, add the row too if you can source it.
+- They ship in the build (`src/data/departments.json`), not in Firestore. The people on a page come
+  from `getProfiles()`.
+- The same sourcing rules apply: an about needs its link, socials must be linked from the official
+  site, and news is about the agency, balanced.
+- `department` is the agency at the time of what someone is known for. Don't word a list as
+  current staff.
+- On profile cards the department link sits beside the name's stretched link, never inside it.
 
 ## Stack
 
@@ -62,37 +79,39 @@ React App version is in git history.
 
 ## Layout
 
-| Path                            | What                                                                                   |
-| ------------------------------- | -------------------------------------------------------------------------------------- |
-| `data/*.csv`                    | Profiles (one file per role), `events.csv`, `sources.csv`, `media.csv`. See its README |
-| `scripts/build-data.ts`         | `pnpm data`: checks the CSVs and writes `src/data/profiles.json`                       |
-| `src/lib/profile-data.ts`       | CSV parsing and the checks. Pure and tested; Node runs it, so no enums                 |
-| `src/data/profiles.json`        | Generated. Never edit by hand; committed so dev and tests work                         |
-| `src/lib/profiles.ts`           | The bundled JSON, search, and helpers. Pure and tested; no React or Next               |
-| `src/lib/profile-store.ts`      | `getProfiles()`: Firestore, cached an hour, bundled JSON if it fails. Pages use this   |
-| `src/lib/firestore-profiles.ts` | Profile ↔ Firestore REST document mapping, listing, fallback. Pure and tested          |
-| `src/lib/firebase-config.ts`    | Firebase project (`fedbook-93c5f`), public, with `NEXT_PUBLIC_FIREBASE_*` overrides    |
-| `scripts/import-profiles.ts`    | `pnpm import:profiles`: copies `profiles.json` to Firestore and checks it              |
-| `firestore.rules`               | Anyone reads `profiles`, no client writes, everything else closed                      |
-| `src/lib/filters.ts`            | Role, state, status and topic filters: URL parsing, matching, counts. Pure and tested  |
-| `src/lib/legacy-hash.ts`        | Sends the old `#/profile/<id>` links to `/profile/<id>`                                |
-| `src/lib/site.ts`               | Name, URL, description, and the Google Form for suggesting a profile                   |
-| `src/app/`                      | Home, `/find?q=`, `/find/<role>`, `/<role>` lists, `/<role>/<state>`, `/<role>/<id>`   |
-| `src/components/`               | Header, footer, profile cards, search, filter panel, media; `atoms/` from Communalists |
-| `og/share.html`                 | Source for `src/app/opengraph-image.jpg`, the link preview. Render command inside      |
-| `public/profiles/`              | Headshots, named after the id. Else the first `media.csv` photo, else `default.jpg`    |
-| `public/profiles/media/`        | Photos listed in `data/media.csv` (licensed for reuse, 600 KB at most)                 |
+| Path                            | What                                                                                                      |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `data/*.csv`                    | Profiles (one file per role), `events.csv`, `sources.csv`, `media.csv`, departments. See its README       |
+| `scripts/build-data.ts`         | `pnpm data`: checks the CSVs and writes the JSON in `src/data/`                                           |
+| `src/lib/profile-data.ts`       | CSV parsing and the checks. Pure and tested; Node runs it, so no enums                                    |
+| `src/lib/department-data.ts`    | The same for departments: their CSVs, the checks and the page address. Pure and tested                    |
+| `src/lib/departments.ts`        | Department rows joined with the profiles, for the pages. Pure and tested                                  |
+| `src/data/*.json`               | Generated. Never edit by hand; committed so dev and tests work                                            |
+| `src/lib/profiles.ts`           | The bundled JSON, search, and helpers. Pure and tested; no React or Next                                  |
+| `src/lib/profile-store.ts`      | `getProfiles()`: Firestore, cached an hour, bundled JSON if it fails. Pages use this                      |
+| `src/lib/firestore-profiles.ts` | Profile ↔ Firestore REST document mapping, listing, fallback. Pure and tested                             |
+| `src/lib/firebase-config.ts`    | Firebase project (`fedbook-93c5f`), public, with `NEXT_PUBLIC_FIREBASE_*` overrides                       |
+| `scripts/import-profiles.ts`    | `pnpm import:profiles`: copies `profiles.json` to Firestore and checks it                                 |
+| `firestore.rules`               | Anyone reads `profiles`, no client writes, everything else closed                                         |
+| `src/lib/filters.ts`            | Role, state, status and topic filters: URL parsing, matching, counts. Pure and tested                     |
+| `src/lib/legacy-hash.ts`        | Sends the old `#/profile/<id>` links to `/profile/<id>`                                                   |
+| `src/lib/site.ts`               | Name, URL, description, and the Google Form for suggesting a profile                                      |
+| `src/app/`                      | Home, `/find?q=`, `/find/<role>`, `/<role>` lists, `/<role>/<state>`, `/<role>/<id>`, `/departments/<id>` |
+| `src/components/`               | Header, footer, profile cards, search, filter panel, media; `atoms/` from Communalists                    |
+| `og/share.html`                 | Source for `src/app/opengraph-image.jpg`, the link preview. Render command inside                         |
+| `public/profiles/`              | Headshots, named after the id. Else the first `media.csv` photo, else `default.jpg`                       |
+| `public/profiles/media/`        | Photos listed in `data/media.csv` (licensed for reuse, 600 KB at most)                                    |
 
 ## Commands
 
-| Command                                                            | What it does                                 |
-| ------------------------------------------------------------------ | -------------------------------------------- |
-| `pnpm dev`                                                         | Dev server                                   |
-| `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm format:check` | Run all four before calling a change done    |
-| `pnpm format`                                                      | Prettier                                     |
-| `pnpm data` / `pnpm data:check`                                    | Rebuild `profiles.json` / check it's current |
-| `pnpm import:profiles` (`--dry-run`, `--prune`)                    | Copy `profiles.json` to Firestore, verify    |
-| `pnpm build`                                                       | Runs `pnpm data`, then the production build  |
+| Command                                                            | What it does                                |
+| ------------------------------------------------------------------ | ------------------------------------------- |
+| `pnpm dev`                                                         | Dev server                                  |
+| `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm format:check` | Run all four before calling a change done   |
+| `pnpm format`                                                      | Prettier                                    |
+| `pnpm data` / `pnpm data:check`                                    | Rebuild the JSON / check it's current       |
+| `pnpm import:profiles` (`--dry-run`, `--prune`)                    | Copy `profiles.json` to Firestore, verify   |
+| `pnpm build`                                                       | Runs `pnpm data`, then the production build |
 
 ## Firestore (Jade, 2026-12-06)
 

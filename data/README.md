@@ -25,15 +25,17 @@ See "Profiles in Firestore" in `Documentation/Current State - What Fedbook Does 
 
 ## Files
 
-| File              | Who                                           | Page                    |
-| ----------------- | --------------------------------------------- | ----------------------- |
-| `police.csv`      | Police officers, sheriffs, deputies, troopers | `/police/<id>`          |
-| `judges.csv`      | Judges and magistrates                        | `/judges/<id>`          |
-| `prosecutors.csv` | District attorneys, attorneys general         | `/prosecutors/<id>`     |
-| `politicians.csv` | Governors, mayors, legislators, council       | `/politicians/<id>`     |
-| `events.csv`      | Each profile's dated timeline                 | Timeline on the profile |
-| `sources.csv`     | News and video for each profile               | News and video          |
-| `media.csv`       | Photos, YouTube videos, articles, posts on X  | Photos, video and posts |
+| File                   | Who                                           | Page                    |
+| ---------------------- | --------------------------------------------- | ----------------------- |
+| `police.csv`           | Police officers, sheriffs, deputies, troopers | `/police/<id>`          |
+| `judges.csv`           | Judges and magistrates                        | `/judges/<id>`          |
+| `prosecutors.csv`      | District attorneys, attorneys general         | `/prosecutors/<id>`     |
+| `politicians.csv`      | Governors, mayors, legislators, council       | `/politicians/<id>`     |
+| `events.csv`           | Each profile's dated timeline                 | Timeline on the profile |
+| `sources.csv`          | News and video for each profile               | News and video          |
+| `media.csv`            | Photos, YouTube videos, articles, posts on X  | Photos, video and posts |
+| `departments.csv`      | Each department's about, place and website    | `/departments/<id>`     |
+| `department_links.csv` | Socials, forms and news for each department   | Links and news on it    |
 
 Every role also gets a list page (`/police`) and one per state with profiles (`/police/oh`).
 
@@ -157,6 +159,43 @@ Header row, for copying:
 ```csv
 profile_id,type,url,file,title,date,source,credit,license,license_url,alt,text
 ```
+
+## departments.csv
+
+One row per department, for its page (`/departments/<id>`). **It's optional:** a new profile works
+without one. The department's page is then made from the profiles alone, and `pnpm data` lists it
+under "No row in data/departments.csv yet" as a reminder. The row itself is read from the build, so
+it goes live with the deploy; `pnpm import:profiles` isn't needed for it.
+
+| Column         | Required   | Notes                                                                                                     |
+| -------------- | ---------- | --------------------------------------------------------------------------------------------------------- |
+| `id`           | Yes        | The name as an address: `st-anthony-police-department`. The check tells you the right one                 |
+| `name`         | Yes        | Exactly as the profiles' `department`. At least one profile must use it                                   |
+| `state`        |            | Two-letter code of the department itself, not its people: `DC` for the U.S. Senate                        |
+| `city`         |            | City or county it serves. Empty for statewide agencies                                                    |
+| `website`      |            | Its official website                                                                                      |
+| `about`        |            | One to three neutral sentences, in your own words: what it is, where, size or founding. Needs `about_url` |
+| `about_url`    | With about | The page that says all of it: the official site or Wikipedia                                              |
+| `about_source` |            | The source's name, e.g. `Wikipedia`. Defaults to the site's address                                       |
+
+The page's profiles are whoever has that `department`. It means the agency at the time of what
+they're known for, so the page never calls them current staff. Spell a department the same way in
+every profile: the check refuses two spellings that would share an address.
+
+## department_links.csv
+
+| Column          | Notes                                                                                                                                          |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `department_id` | The `id` from `departments.csv`                                                                                                                |
+| `type`          | `news`, `complaints`, `records`, `facebook`, `x`, `instagram`, `threads`, `bluesky`, `tiktok`, `youtube`, `linkedin`                           |
+| `url`           | Each link once per department, and not the website again                                                                                       |
+| `title`         | News: the headline, required. Others: optional, replaces the default label (`File a complaint`), e.g. when another body handles the complaints |
+| `date`          | News only, required: published date, `YYYY-MM-DD`                                                                                              |
+
+- **Socials:** official accounts only, linked from the department's own website (or its city's).
+  Never guess one from its name.
+- **News:** one to three stories from established outlets about the department itself (reforms,
+  investigations, staffing, programs), not one officer's case. Keep it balanced.
 
 ## Rules (these are real people)
 

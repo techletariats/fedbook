@@ -98,6 +98,14 @@ export default async function HomePage() {
                         );
                     })}
                 </ul>
+                <p className="text-sm">
+                    <Link
+                        href="/departments"
+                        className="underline underline-offset-4"
+                    >
+                        Browse by department
+                    </Link>
+                </p>
             </section>
 
             <section aria-labelledby="newest" className="flex flex-col gap-4">
