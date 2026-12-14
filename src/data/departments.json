@@ -1,6 +1,26 @@
 {
     "departments": [
         {
+            "id": "215th-district-court-harris-county",
+            "name": "215th District Court, Harris County",
+            "state": "TX",
+            "city": "Houston",
+            "website": "https://www.justex.net/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.scjc.texas.gov/complaints/",
+                    "title": "",
+                    "date": ""
+                }
+            ],
+            "about": {
+                "text": "The 215th District Court is one of the Texas district courts in Harris County. District courts are the state's trial courts of general jurisdiction, each with one judge elected to a four-year term.",
+                "url": "https://en.wikipedia.org/wiki/Texas_District_Courts",
+                "source": "Wikipedia"
+            }
+        },
+        {
             "id": "atlanta-police-department",
             "name": "Atlanta Police Department",
             "state": "GA",
@@ -1671,32 +1691,6 @@
             ],
             "about": {
                 "text": "In New York, the Supreme Court is a trial court, not the state's highest court. In New York City, its civil terms hear the major civil cases and its criminal terms hear the felony cases. New York County is Manhattan.",
-                "url": "https://en.wikipedia.org/wiki/New_York_Supreme_Court",
-                "source": "Wikipedia"
-            }
-        },
-        {
-            "id": "new-york-state-supreme-court-new-york-county-criminal-term",
-            "name": "New York State Supreme Court, New York County (Criminal Term)",
-            "state": "NY",
-            "city": "New York",
-            "website": "",
-            "links": [
-                {
-                    "type": "news",
-                    "url": "https://queenseagle.com/all/2026/6/9/state-lawmakers-fail-to-advance-bills-that-would-grow-nys-supreme-court",
-                    "title": "State lawmakers fail to advance bills that would grow NY’s Supreme Court",
-                    "date": "2026-06-09"
-                },
-                {
-                    "type": "news",
-                    "url": "https://www.yahoo.com/news/articles/why-york-judges-fighting-major-113200015.html",
-                    "title": "Why New York Judges are fighting a major plan to fix court backlogs",
-                    "date": "2025-06-09"
-                }
-            ],
-            "about": {
-                "text": "In New York, the Supreme Court is a trial court, not the state's highest court. In New York City, felony cases are heard in its criminal terms. This one is for New York County, which is Manhattan.",
                 "url": "https://en.wikipedia.org/wiki/New_York_Supreme_Court",
                 "source": "Wikipedia"
             }

@@ -4534,7 +4534,7 @@
             "role": "judges",
             "name": "Juan Merchan",
             "title": "Acting Justice, New York State Supreme Court (New York County)",
-            "department": "New York State Supreme Court, New York County (Criminal Term)",
+            "department": "New York State Supreme Court, New York County",
             "departmentUrl": "",
             "state": "NY",
             "city": "New York",
@@ -4677,6 +4677,153 @@
                 "value": "active",
                 "date": "2026-12-04",
                 "url": "https://en.wikipedia.org/wiki/Juan_Merchan"
+            }
+        },
+        {
+            "id": "nathan-milliron",
+            "role": "judges",
+            "name": "Nathan Milliron",
+            "title": "Judge, 215th District Court (Harris County)",
+            "department": "215th District Court, Harris County",
+            "departmentUrl": "https://www.justex.net/",
+            "state": "TX",
+            "city": "Houston",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "Nathan J. Milliron",
+                "215th Civil Court",
+                "Houston",
+                "IT worker",
+                "public warning",
+                "State Commission on Judicial Conduct",
+                "James Stafford",
+                "viral video"
+            ],
+            "details": [
+                {
+                    "label": "Selection",
+                    "value": "elected"
+                }
+            ],
+            "image": "",
+            "added": "2026-12-14",
+            "events": [
+                {
+                    "date": "2024-11-05",
+                    "type": "elected",
+                    "description": "Elected judge of the 215th District Court, defeating incumbent Elaine Palmer. He took office on January 1, 2025.",
+                    "url": "https://ballotpedia.org/Nathan_Milliron"
+                },
+                {
+                    "date": "2026-03-03",
+                    "type": "incident",
+                    "description": "At a hearing, Milliron refused to let an attorney respond to a proposed order that included sanctions and had his bailiff remove her from the bench. He told her co-counsel, \"Step away, you're about to be cuffed.\" Milliron later said he was keeping order after the hearing had ended.",
+                    "url": "https://texasscorecard.com/wp-content/uploads/2026/11/MILLIRON.25-1249.et-al.Final-Public-Warning-signed.pdf"
+                },
+                {
+                    "date": "2026-03-20",
+                    "type": "incident",
+                    "description": "Milliron ordered a county IT worker out of his courtroom after the worker fixed his computer and joked about it. Video of the exchange went viral.",
+                    "url": "https://texasscorecard.com/wp-content/uploads/2026/11/MILLIRON.25-1249.et-al.Final-Public-Warning-signed.pdf"
+                },
+                {
+                    "date": "2026-03-28",
+                    "type": "other",
+                    "description": "Milliron ordered attorney James Stafford, who had emailed to criticize how he treated the IT worker, to appear in his court. Stafford had no case there. Milliron later said he had mistakenly believed he did.",
+                    "url": "https://texasscorecard.com/wp-content/uploads/2026/11/MILLIRON.25-1249.et-al.Final-Public-Warning-signed.pdf"
+                },
+                {
+                    "date": "2026-11-05",
+                    "type": "other",
+                    "description": "The State Commission on Judicial Conduct issued Milliron a public warning. It found he failed to be patient, dignified and courteous, and denied two attorneys and their client a chance to be heard. He said he respects the warning.",
+                    "url": "https://www.click2houston.com/news/local/2026/11/16/harris-county-district-judge-nathan-milliron-publicly-warned-over-viral-courtroom-confrontations/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.houstonpublicmedia.org/articles/court/2026/11/17/567325/harris-county-judge-who-berated-it-worker-in-viral-video-is-publicly-warned-by-state-commission/",
+                    "title": "Harris County judge who berated IT worker in viral video is publicly warned by state commission",
+                    "date": "2026-11-17"
+                },
+                {
+                    "url": "https://www.click2houston.com/news/local/2026/11/16/harris-county-district-judge-nathan-milliron-publicly-warned-over-viral-courtroom-confrontations/",
+                    "title": "Harris County district judge Nathan Milliron publicly warned over viral courtroom confrontations",
+                    "date": "2026-11-16"
+                },
+                {
+                    "url": "https://texasscorecard.com/wp-content/uploads/2026/11/MILLIRON.25-1249.et-al.Final-Public-Warning-signed.pdf",
+                    "title": "State Commission on Judicial Conduct: Public Warning, Honorable Nathan Milliron",
+                    "date": "2026-11-05"
+                },
+                {
+                    "url": "https://abc13.com/post/harris-county-judge-grabs-internets-attention-confrontation-technician/18811411/",
+                    "title": "Harris County judge grabs internet's attention after confrontation with IT technician",
+                    "date": "2026-03-31"
+                }
+            ],
+            "media": [
+                {
+                    "type": "article",
+                    "url": "https://www.instagram.com/reel/Dg55tdhvBVV/",
+                    "title": "Video of the exchange, posted by Brut",
+                    "date": "2026-12-13",
+                    "source": "Brut on Instagram"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.houstonpublicmedia.org/articles/court/2026/11/17/567325/harris-county-judge-who-berated-it-worker-in-viral-video-is-publicly-warned-by-state-commission/",
+                    "title": "Harris County judge who berated IT worker in viral video is publicly warned by state commission",
+                    "date": "2026-11-17",
+                    "source": "Houston Public Media"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.click2houston.com/news/local/2026/11/16/harris-county-district-judge-nathan-milliron-publicly-warned-over-viral-courtroom-confrontations/",
+                    "title": "Harris County district judge Nathan Milliron publicly warned over viral courtroom confrontations",
+                    "date": "2026-11-16",
+                    "source": "KPRC 2 Houston"
+                },
+                {
+                    "type": "article",
+                    "url": "https://texasscorecard.com/wp-content/uploads/2026/11/MILLIRON.25-1249.et-al.Final-Public-Warning-signed.pdf",
+                    "title": "State Commission on Judicial Conduct: Public Warning, Honorable Nathan Milliron",
+                    "date": "2026-11-05",
+                    "source": "State Commission on Judicial Conduct (via Texas Scorecard)"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=-fMkiHTiYSc",
+                    "videoId": "-fMkiHTiYSc",
+                    "title": "Attorneys rally at Harris County courthouse as viral judge backs down",
+                    "date": "2026-04-09",
+                    "source": "KPRC 2 Click2Houston"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=_KmFf95hg7o",
+                    "videoId": "_KmFf95hg7o",
+                    "title": "Harris County judge grabs internet's attention after confrontation with IT technician",
+                    "date": "2026-03-31",
+                    "source": "ABC13 Houston"
+                },
+                {
+                    "type": "article",
+                    "url": "https://abc13.com/post/harris-county-judge-grabs-internets-attention-confrontation-technician/18811411/",
+                    "title": "Harris County judge grabs internet's attention after confrontation with IT technician",
+                    "date": "2026-03-31",
+                    "source": "ABC13 Houston"
+                }
+            ],
+            "summary": {
+                "text": "Nathan Milliron is the elected judge of the 215th District Court in Harris County, Texas. A courtroom video from March 20, 2026 went viral: after a county IT worker fixed his computer and joked about a false alarm, Milliron told him to get out of the courtroom. In November 2026 the State Commission on Judicial Conduct gave Milliron a public warning over his treatment of the worker, a court supervisor and three attorneys. He told the commission \"I could have done better, I do own this,\" and said the worker had insulted him, which he acknowledged the video doesn't show.",
+                "url": "https://texasscorecard.com/wp-content/uploads/2026/11/MILLIRON.25-1249.et-al.Final-Public-Warning-signed.pdf",
+                "source": "State Commission on Judicial Conduct"
+            },
+            "status": {
+                "value": "active",
+                "date": "2026-11-17",
+                "url": "https://www.houstonpublicmedia.org/articles/court/2026/11/17/567325/harris-county-judge-who-berated-it-worker-in-viral-video-is-publicly-warned-by-state-commission/"
             }
         },
         {
