@@ -2710,6 +2710,26 @@
                 "url": "https://sheriff.utahcounty.gov/",
                 "source": "Utah County Sheriff's Office"
             }
+        },
+        {
+            "id": "howe-police-department",
+            "name": "Howe Police Department",
+            "state": "OK",
+            "city": "Howe",
+            "website": "",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/us/articles/entire-howe-police-department-resigns-195555371.html",
+                    "title": "Entire Howe Police Department resigns following disturbing traffic stop of 70-year-old woman",
+                    "date": "2026-12-14"
+                }
+            ],
+            "about": {
+                "text": "The Howe Police Department was the town police department of Howe, Oklahoma. The town began rebuilding it in January 2026 after years without one. Its chief and all of its officers resigned in December 2026.",
+                "url": "https://kyma.com/news/national-world/2026/12/14/oklahoma-police-chief-officers-resign-after-body-camera-video-shows-elderly-woman-getting-tased-during-traffic-stop/",
+                "source": "KYMA / NBC News"
+            }
         }
     ]
 }

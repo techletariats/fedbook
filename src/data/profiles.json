@@ -4275,6 +4275,197 @@
             }
         },
         {
+            "id": "logan-ester",
+            "role": "police",
+            "name": "Logan Ester",
+            "title": "Former Police Officer",
+            "department": "Howe Police Department",
+            "departmentUrl": "",
+            "state": "OK",
+            "city": "Howe",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "Linda Mattox",
+                "traffic stop",
+                "Taser",
+                "pepper spray",
+                "excessive force",
+                "Le Flore County",
+                "Choctaw Nation",
+                "body camera",
+                "viral video"
+            ],
+            "details": [],
+            "image": "",
+            "added": "2026-12-14",
+            "events": [
+                {
+                    "date": "2026-11-24",
+                    "type": "other",
+                    "description": "State Rep. Rick West wrote that he had presented Ester with a citation for helping rescue the wounded Wister police chief, Andy Thompson, during an ambush in April that killed a sheriff's deputy.",
+                    "url": "https://www.yahoo.com/news/us/articles/cop-tasered-70-old-woman-143811320.html"
+                },
+                {
+                    "date": "2026-12-06",
+                    "type": "incident",
+                    "description": "Ester stopped Linda Mattox, 70, for speeding, then moved to arrest her over a suspended license. Body camera video shows him pepper-spray her and tase her at least three times before she lost consciousness. The department said she was argumentative and refused orders to get out of the car.",
+                    "url": "https://www.koco.com/article/howe-oklahoma-police-resign-bodycam-video/74696545"
+                },
+                {
+                    "date": "2026-12-07",
+                    "type": "suspended",
+                    "description": "Ester was placed on paid administrative leave pending an investigation.",
+                    "url": "https://fox23.com/news/local/howe-left-without-police-as-chief-and-remaining-officers-resign-after-viral-arrest"
+                },
+                {
+                    "date": "2026-12-09",
+                    "type": "resigned",
+                    "description": "Ester resigned. Police Chief Keith Toney announced the same day that he was relieved of his duties.",
+                    "url": "https://www.yahoo.com/news/us/articles/cop-tasered-70-old-woman-143811320.html"
+                },
+                {
+                    "date": "2026-12-10",
+                    "type": "investigation",
+                    "description": "The Choctaw Nation said it was referring the matter to the FBI to determine whether federal charges are warranted. It also said it understood that Ester had not received state police certification.",
+                    "url": "https://www.yahoo.com/news/us/articles/oklahoma-police-officer-charged-controversial-004120367.html"
+                },
+                {
+                    "date": "2026-12-10",
+                    "type": "other",
+                    "description": "A Choctaw Nation court dismissed the case against Mattox because the officer who cited her was not cross-commissioned by the tribe. The dismissal was without prejudice and did not decide whether Ester used excessive force.",
+                    "url": "https://www.newsweek.com/entire-police-force-resigns-after-70-year-old-woman-pepper-sprayed-tasered-12819369"
+                },
+                {
+                    "date": "2026-12-11",
+                    "type": "other",
+                    "description": "The town's board accepted Ester's resignation. Chief Toney and the two remaining officers had also resigned. Toney had said a charge of excessive force was being prepared, but it was unclear whether any charge had been formally filed.",
+                    "url": "https://www.newsweek.com/entire-police-force-resigns-after-70-year-old-woman-pepper-sprayed-tasered-12819369"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.cbsnews.com/news/body-cam-footage-traffic-stop-ends-oklahoma-town-police-force-resigning/",
+                    "title": "Oklahoma town's entire police force resigns after bodycam footage shows elderly woman's arrest",
+                    "date": "2026-12-14"
+                },
+                {
+                    "url": "https://www.koco.com/article/howe-oklahoma-police-resign-bodycam-video/74696545",
+                    "title": "Oklahoma police force resigns after officer repeatedly tases 70-year-old woman during traffic stop",
+                    "date": "2026-12-14"
+                },
+                {
+                    "url": "https://www.foxnews.com/us/oklahoma-police-department-folds-officer-faces-charges-tasing-woman-70-unconscious",
+                    "title": "Oklahoma police department folds after officer faces charges for tasing woman, 70, unconscious",
+                    "date": "2026-12-14"
+                },
+                {
+                    "url": "https://fox23.com/news/local/howe-left-without-police-as-chief-and-remaining-officers-resign-after-viral-arrest",
+                    "title": "Howe left without police as chief and remaining officers resign after viral arrest",
+                    "date": "2026-12-14"
+                },
+                {
+                    "url": "https://www.yahoo.com/news/us/articles/cop-tasered-70-old-woman-143811320.html",
+                    "title": "Cop who Tasered 70-year-old woman honored for heroism weeks earlier",
+                    "date": "2026-12-14"
+                },
+                {
+                    "url": "https://www.newsweek.com/entire-police-force-resigns-after-70-year-old-woman-pepper-sprayed-tasered-12819369",
+                    "title": "Entire Police Force Resigns After 70-Year-Old Woman Pepper-Sprayed, Tasered",
+                    "date": "2026-12-12"
+                },
+                {
+                    "url": "https://www.yahoo.com/news/us/articles/oklahoma-police-officer-charged-controversial-004120367.html",
+                    "title": "Oklahoma police officer to be charged after controversial traffic stop on 70-year-old woman",
+                    "date": "2026-12-11"
+                }
+            ],
+            "media": [
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=3T7D05opvbE",
+                    "videoId": "3T7D05opvbE",
+                    "title": "Police force resigns after body cam footage shows 70-year-old pepper-sprayed, tased at traffic stop",
+                    "date": "2026-12-14",
+                    "source": "CBS Mornings"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.cbsnews.com/news/body-cam-footage-traffic-stop-ends-oklahoma-town-police-force-resigning/",
+                    "title": "Oklahoma town's entire police force resigns after bodycam footage shows elderly woman's arrest",
+                    "date": "2026-12-14",
+                    "source": "CBS News"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.koco.com/article/howe-oklahoma-police-resign-bodycam-video/74696545",
+                    "title": "Oklahoma police force resigns after officer repeatedly tases 70-year-old woman during traffic stop",
+                    "date": "2026-12-14",
+                    "source": "KOCO 5 News"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.foxnews.com/us/oklahoma-police-department-folds-officer-faces-charges-tasing-woman-70-unconscious",
+                    "title": "Oklahoma police department folds after officer faces charges for tasing woman, 70, unconscious",
+                    "date": "2026-12-14",
+                    "source": "Fox News"
+                },
+                {
+                    "type": "article",
+                    "url": "https://fox23.com/news/local/howe-left-without-police-as-chief-and-remaining-officers-resign-after-viral-arrest",
+                    "title": "Howe left without police as chief and remaining officers resign after viral arrest",
+                    "date": "2026-12-14",
+                    "source": "FOX23 News"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.yahoo.com/news/us/articles/cop-tasered-70-old-woman-143811320.html",
+                    "title": "Cop who Tasered 70-year-old woman honored for heroism weeks earlier",
+                    "date": "2026-12-14",
+                    "source": "Newsweek (via Yahoo)"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.instagram.com/reel/Dg8GtCptdM4/",
+                    "title": "Body camera video of the stop, posted by Occupy Democrats",
+                    "date": "2026-12-14",
+                    "source": "Occupy Democrats on Instagram"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.newsweek.com/entire-police-force-resigns-after-70-year-old-woman-pepper-sprayed-tasered-12819369",
+                    "title": "Entire Police Force Resigns After 70-Year-Old Woman Pepper-Sprayed, Tasered",
+                    "date": "2026-12-12",
+                    "source": "Newsweek"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.yahoo.com/news/us/articles/oklahoma-police-officer-charged-controversial-004120367.html",
+                    "title": "Oklahoma police officer to be charged after controversial traffic stop on 70-year-old woman",
+                    "date": "2026-12-11",
+                    "source": "5NEWS (via Yahoo)"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=SDEt92I68ek",
+                    "videoId": "SDEt92I68ek",
+                    "title": "Howe officer resigns after bodycam captures traffic stop with 70-year-old",
+                    "date": "2026-12-09",
+                    "source": "5NEWS"
+                }
+            ],
+            "summary": {
+                "text": "On December 6, 2026, Officer Logan Ester pepper-sprayed and repeatedly tased Linda Mattox, 70, while arresting her for driving with a suspended license. She went limp in handcuffs and was taken to a hospital. The police chief said Ester would face an excessive force charge. The town's entire four-officer force has since resigned.",
+                "url": "https://www.cbsnews.com/news/body-cam-footage-traffic-stop-ends-oklahoma-town-police-force-resigning/",
+                "source": "CBS News"
+            },
+            "status": {
+                "value": "resigned",
+                "date": "2026-12-09",
+                "url": "https://www.foxnews.com/us/oklahoma-police-department-folds-officer-faces-charges-tasing-woman-70-unconscious"
+            }
+        },
+        {
             "id": "aileen-cannon",
             "role": "judges",
             "name": "Aileen Cannon",
