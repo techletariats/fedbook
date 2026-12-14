@@ -4682,6 +4682,220 @@
             }
         },
         {
+            "id": "michael-bell-grayson",
+            "role": "police",
+            "name": "Michael Bell",
+            "title": "Former Police Officer",
+            "department": "Grayson Police Department",
+            "departmentUrl": "https://www.graysonky.org/police-department",
+            "state": "KY",
+            "city": "Grayson",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "Nathan Stephens",
+                "Nathaniel Stephens",
+                "DUI arrest",
+                "breath test",
+                "qualified immunity",
+                "Caleel Ware",
+                "Jason Davis",
+                "Paintsville Police Department",
+                "body camera",
+                "viral video"
+            ],
+            "details": [],
+            "image": "michael-bell-grayson.jpg",
+            "added": "2026-12-14",
+            "events": [
+                {
+                    "date": "2025-04-16",
+                    "type": "incident",
+                    "description": "Bell cited Jason Davis, an assistant principal at Boyd County High School, after a traffic stop, writing that he pulled out of a parking lot in an abrupt and reckless manner.",
+                    "url": "https://cartercountytimes.com/local-news/bell-no-longer-employed-in-paintsville/"
+                },
+                {
+                    "date": "2025-10-06",
+                    "type": "incident",
+                    "description": "Bell arrested Nathan Stephens for DUI after a teenager backed into his vehicle. Stephens had blown 0.00 on a breath test. When Stephens said he would have sued over an arrest, Bell answered, \"That's qualified immunity.\" Bell then covered his camera's microphone to talk with a supervisor and made the arrest.",
+                    "url": "https://www.motorbiscuit.com/this-kentucky-cop-arrested-a-sober-man-for-threatening-a-lawsuit-now-hes-out-of-a-job/"
+                },
+                {
+                    "date": "2026-03-16",
+                    "type": "appointed",
+                    "description": "Bell was sworn in as a Paintsville police officer. He had resigned from the Grayson Police Department in February, after 13 months.",
+                    "url": "https://www.paintsvilleherald.com/news/paintsville-official-city-not-fully-aware-of-issues-surrounding-controversial-officer-at-time-of-hiring/article_5b0b27b8-a36e-4a53-9404-64a7cd5cb2e9.html"
+                },
+                {
+                    "date": "2026-04-17",
+                    "type": "lawsuit",
+                    "description": "Davis sued Bell in federal court over the 2025 stop, alleging civil rights violations. The complaint says a business's security video contradicts Bell's account.",
+                    "url": "https://cartercountytimes.com/local-news/bell-no-longer-employed-in-paintsville/"
+                },
+                {
+                    "date": "2026-05-13",
+                    "type": "other",
+                    "description": "The DUI charge against Stephens was dismissed \"due to insufficient evidence of impairment based on testing,\" court records show. A charge of leaving the scene was diverted for 90 days, with no guilty plea.",
+                    "url": "https://www.paintsvilleherald.com/news/paintsville-official-city-not-fully-aware-of-issues-surrounding-controversial-officer-at-time-of-hiring/article_5b0b27b8-a36e-4a53-9404-64a7cd5cb2e9.html"
+                },
+                {
+                    "date": "2026-05-22",
+                    "type": "other",
+                    "description": "Attorney John H. Bryan posted video of Bell and another officer arresting Caleel Ware, 19, in Grayson the previous November. It shows Ware tased while handcuffed and later pepper-sprayed twice in an interview room. Ware pleaded guilty to alcohol intoxication, and his other charges were dismissed.",
+                    "url": "https://www.paintsvilleherald.com/news/paintsville-official-city-not-fully-aware-of-issues-surrounding-controversial-officer-at-time-of-hiring/article_5b0b27b8-a36e-4a53-9404-64a7cd5cb2e9.html"
+                },
+                {
+                    "date": "2026-05-28",
+                    "type": "other",
+                    "description": "Paintsville officials said Bell no longer worked for its police department. They would not say whether he quit or was fired.",
+                    "url": "https://www.paintsvilleherald.com/news/officials-controversial-officer-no-longer-employed-with-paintsville-police-department/article_d5d7f942-113a-45c5-8130-9cef06696344.html"
+                },
+                {
+                    "date": "2026-06-18",
+                    "type": "lawsuit",
+                    "description": "Ware's lawsuit against Bell, officer Cole Cordle, the police department and the City of Grayson was moved from county court to federal court.",
+                    "url": "https://www.pacermonitor.com/public/case/65259073/Ware_v_City_of_Grayson,_Kentucky_et_al"
+                },
+                {
+                    "date": "2026-09-21",
+                    "type": "lawsuit",
+                    "description": "Stephens sued Bell, a supervisor and the City of Grayson in federal court.",
+                    "url": "https://dockets.justia.com/docket/kentucky/kyedce/0:2026cv00141/113793"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://reason.com/2026/09/29/brickbat-evidence-is-overrated/",
+                    "title": "Brickbat: Evidence Is Overrated",
+                    "date": "2026-09-29"
+                },
+                {
+                    "url": "https://dockets.justia.com/docket/kentucky/kyedce/0:2026cv00141/113793",
+                    "title": "Stephens v. City of Grayson et al (0:26-cv-00141), docket",
+                    "date": "2026-09-21"
+                },
+                {
+                    "url": "https://www.motorbiscuit.com/this-kentucky-cop-arrested-a-sober-man-for-threatening-a-lawsuit-now-hes-out-of-a-job/",
+                    "title": "This Kentucky Cop Arrested a Sober Man for Threatening a Lawsuit—Now, He's Out of a Job",
+                    "date": "2026-09-19"
+                },
+                {
+                    "url": "https://cartercountytimes.com/local-news/local-government/accountability-and-transparency/",
+                    "title": "Accountability and transparency",
+                    "date": "2026-07-01"
+                },
+                {
+                    "url": "https://www.pacermonitor.com/public/case/65259073/Ware_v_City_of_Grayson,_Kentucky_et_al",
+                    "title": "Ware v. City of Grayson, Kentucky et al (0:26-cv-00094), docket",
+                    "date": "2026-06-18"
+                },
+                {
+                    "url": "https://cartercountytimes.com/local-news/bell-no-longer-employed-in-paintsville/",
+                    "title": "Bell no longer employed in Paintsville",
+                    "date": "2026-06-03"
+                },
+                {
+                    "url": "https://www.paintsvilleherald.com/news/officials-controversial-officer-no-longer-employed-with-paintsville-police-department/article_d5d7f942-113a-45c5-8130-9cef06696344.html",
+                    "title": "Officials: Controversial officer no longer employed with Paintsville Police Department",
+                    "date": "2026-05-28"
+                },
+                {
+                    "url": "https://www.paintsvilleherald.com/news/paintsville-official-city-not-fully-aware-of-issues-surrounding-controversial-officer-at-time-of-hiring/article_5b0b27b8-a36e-4a53-9404-64a7cd5cb2e9.html",
+                    "title": "Paintsville official: City not fully aware of issues surrounding controversial officer at time of hiring",
+                    "date": "2026-05-25"
+                },
+                {
+                    "url": "https://cartercountytimes.com/local-news/public-expresses-outrage-over-wrongful-arrest/",
+                    "title": "Public expresses outrage over wrongful arrest",
+                    "date": "2026-05-20"
+                }
+            ],
+            "media": [
+                {
+                    "type": "article",
+                    "url": "https://www.instagram.com/reel/Dg6isPUvV3E/",
+                    "title": "Video of the arrest, posted by allboaup",
+                    "date": "2026-12-13",
+                    "source": "allboaup on Instagram"
+                },
+                {
+                    "type": "article",
+                    "url": "https://reason.com/2026/09/29/brickbat-evidence-is-overrated/",
+                    "title": "Brickbat: Evidence Is Overrated",
+                    "date": "2026-09-29",
+                    "source": "Reason"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.motorbiscuit.com/this-kentucky-cop-arrested-a-sober-man-for-threatening-a-lawsuit-now-hes-out-of-a-job/",
+                    "title": "This Kentucky Cop Arrested a Sober Man for Threatening a Lawsuit—Now, He's Out of a Job",
+                    "date": "2026-09-19",
+                    "source": "MotorBiscuit"
+                },
+                {
+                    "type": "article",
+                    "url": "https://cartercountytimes.com/local-news/local-government/accountability-and-transparency/",
+                    "title": "Accountability and transparency",
+                    "date": "2026-07-01",
+                    "source": "Carter County Times"
+                },
+                {
+                    "type": "article",
+                    "url": "https://cartercountytimes.com/local-news/bell-no-longer-employed-in-paintsville/",
+                    "title": "Bell no longer employed in Paintsville",
+                    "date": "2026-06-03",
+                    "source": "Carter County Times"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.paintsvilleherald.com/news/officials-controversial-officer-no-longer-employed-with-paintsville-police-department/article_d5d7f942-113a-45c5-8130-9cef06696344.html",
+                    "title": "Officials: Controversial officer no longer employed with Paintsville Police Department",
+                    "date": "2026-05-28",
+                    "source": "The Paintsville Herald"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.paintsvilleherald.com/news/paintsville-official-city-not-fully-aware-of-issues-surrounding-controversial-officer-at-time-of-hiring/article_5b0b27b8-a36e-4a53-9404-64a7cd5cb2e9.html",
+                    "title": "Paintsville official: City not fully aware of issues surrounding controversial officer at time of hiring",
+                    "date": "2026-05-25",
+                    "source": "The Paintsville Herald"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=eEghW20ftJI",
+                    "videoId": "eEghW20ftJI",
+                    "title": "Cop Pepper Sprays Drunk College Kid Begging for Help (Part 3)",
+                    "date": "2026-05-22",
+                    "source": "The Civil Rights Lawyer"
+                },
+                {
+                    "type": "article",
+                    "url": "https://cartercountytimes.com/local-news/public-expresses-outrage-over-wrongful-arrest/",
+                    "title": "Public expresses outrage over wrongful arrest",
+                    "date": "2026-05-20",
+                    "source": "Carter County Times"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=NEpbB9BbmMI",
+                    "videoId": "NEpbB9BbmMI",
+                    "title": "Blows a ZERO, Passes FSTs, Gets Arrested Anyway - WINS in Court (part 1)",
+                    "date": "2026-05-14",
+                    "source": "The Civil Rights Lawyer"
+                }
+            ],
+            "summary": {
+                "text": "In October 2025, Officer Michael Bell arrested Nathan Stephens for DUI in Grayson, Kentucky, after a breath test found no alcohol. Stephens was held overnight, and the charge was dismissed in May 2026 for insufficient evidence of impairment. Bell had resigned that February and joined the Paintsville police, which he left in May.",
+                "url": "https://www.paintsvilleherald.com/news/paintsville-official-city-not-fully-aware-of-issues-surrounding-controversial-officer-at-time-of-hiring/article_5b0b27b8-a36e-4a53-9404-64a7cd5cb2e9.html",
+                "source": "The Paintsville Herald"
+            },
+            "status": {
+                "value": "resigned",
+                "date": "2026-05-14",
+                "url": "https://cartercountytimes.com/local-news/public-expresses-outrage-over-wrongful-arrest/"
+            }
+        },
+        {
             "id": "aileen-cannon",
             "role": "judges",
             "name": "Aileen Cannon",
