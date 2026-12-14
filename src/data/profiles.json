@@ -4896,6 +4896,103 @@
             }
         },
         {
+            "id": "eddie-price",
+            "role": "police",
+            "name": "Eddie Price",
+            "title": "Police Sergeant",
+            "department": "Mena Police Department",
+            "departmentUrl": "https://www.cityofmena.org/page/police/",
+            "state": "AR",
+            "city": "Mena",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "Edward Corristan",
+                "missing person report",
+                "pepper spray",
+                "use of force",
+                "custody dispute",
+                "Polk County",
+                "Arkansas State Police",
+                "viral video"
+            ],
+            "details": [],
+            "image": "",
+            "added": "2026-12-14",
+            "events": [
+                {
+                    "date": "2026-03-15",
+                    "type": "incident",
+                    "description": "Corristan followed Price to his patrol car, still asking for a report. Price told him several times to step back. KATV reported that Price then used pepper spray and punched Corristan in the face while his hands were up. Corristan fell and was handcuffed.",
+                    "url": "https://katv.com/news/local/mena-pd-provide-background-details-surrounding-viral-social-media-video"
+                },
+                {
+                    "date": "2026-07-21",
+                    "type": "other",
+                    "description": "Corristan was found guilty in Mena District Court of interference with a law enforcement officer and disorderly conduct, and was fined.",
+                    "url": "https://www.aol.com/articles/shocking-moment-officer-violently-attacks-193439000.html"
+                },
+                {
+                    "date": "2026-10-13",
+                    "type": "investigation",
+                    "description": "As video of the arrest spread, Police Chief Tommy Stueart said an internal review had found no policy violations. He said the prosecutor had asked the Arkansas State Police to review the arrest and that he was waiting for the outcome. He also said the child was entered as missing once the custody order was verified, and the FBI took over the case.",
+                    "url": "https://www.yahoo.com/news/us/articles/video-shows-moments-man-requesting-173241200.html"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.yahoo.com/news/us/articles/video-shows-moments-man-requesting-173241200.html",
+                    "title": "Video shows moments man requesting report was pepper-sprayed, arrested by Mena police officer",
+                    "date": "2026-10-14"
+                },
+                {
+                    "url": "https://katv.com/news/local/mena-pd-provide-background-details-surrounding-viral-social-media-video",
+                    "title": "Mena PD provide background details surrounding viral social media video",
+                    "date": "2026-10-13"
+                },
+                {
+                    "url": "https://www.aol.com/articles/shocking-moment-officer-violently-attacks-193439000.html",
+                    "title": "Shocking moment officer violently attacks father with his hands raised searching for his young son",
+                    "date": "2026-10-13"
+                }
+            ],
+            "media": [
+                {
+                    "type": "article",
+                    "url": "https://www.yahoo.com/news/us/articles/video-shows-moments-man-requesting-173241200.html",
+                    "title": "Video shows moments man requesting report was pepper-sprayed, arrested by Mena police officer",
+                    "date": "2026-10-14",
+                    "source": "KARK (via Yahoo)"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.instagram.com/reel/Dee8sfDkSsR/",
+                    "title": "Video of the arrest, posted by KARK 4 News",
+                    "date": "2026-10-14",
+                    "source": "KARK 4 News on Instagram"
+                },
+                {
+                    "type": "article",
+                    "url": "https://katv.com/news/local/mena-pd-provide-background-details-surrounding-viral-social-media-video",
+                    "title": "Mena PD provide background details surrounding viral social media video",
+                    "date": "2026-10-13",
+                    "source": "KATV"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.aol.com/articles/shocking-moment-officer-violently-attacks-193439000.html",
+                    "title": "Shocking moment officer violently attacks father with his hands raised searching for his young son",
+                    "date": "2026-10-13",
+                    "source": "Mirror US (via AOL)"
+                }
+            ],
+            "summary": {
+                "text": "On March 15, 2026, Sgt. Eddie Price pepper-sprayed and arrested Edward Corristan, who had been asking him to file a missing person report for his child during a custody dispute. Corristan was later convicted of interference and disorderly conduct. An internal review found no policy violations, and the prosecutor asked the state police to review the arrest.",
+                "url": "https://www.yahoo.com/news/us/articles/video-shows-moments-man-requesting-173241200.html",
+                "source": "KARK (via Yahoo)"
+            }
+        },
+        {
             "id": "aileen-cannon",
             "role": "judges",
             "name": "Aileen Cannon",

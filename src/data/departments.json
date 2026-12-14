@@ -2806,6 +2806,26 @@
                 "url": "https://www.graysonky.org/police-department",
                 "source": "City of Grayson"
             }
+        },
+        {
+            "id": "mena-police-department",
+            "name": "Mena Police Department",
+            "state": "AR",
+            "city": "Mena",
+            "website": "https://www.cityofmena.org/page/police/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://katv.com/news/local/mena-pd-provide-background-details-surrounding-viral-social-media-video",
+                    "title": "Mena PD provide background details surrounding viral social media video",
+                    "date": "2026-10-13"
+                }
+            ],
+            "about": {
+                "text": "The Mena Police Department is the city police force of Mena, Arkansas, the seat of Polk County.",
+                "url": "https://en.wikipedia.org/wiki/Mena,_Arkansas",
+                "source": "Wikipedia"
+            }
         }
     ]
 }
