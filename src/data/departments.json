@@ -2786,6 +2786,26 @@
                 "url": "https://en.wikipedia.org/wiki/Salt_Lake_City_Police_Department",
                 "source": "Wikipedia"
             }
+        },
+        {
+            "id": "grayson-police-department",
+            "name": "Grayson Police Department",
+            "state": "KY",
+            "city": "Grayson",
+            "website": "https://www.graysonky.org/police-department",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://cartercountytimes.com/local-news/local-government/accountability-and-transparency/",
+                    "title": "Accountability and transparency",
+                    "date": "2026-07-01"
+                }
+            ],
+            "about": {
+                "text": "The Grayson Police Department is the city police force of Grayson, Kentucky, the seat of Carter County. The city lists a chief, 10 full-time officers and one part-time officer.",
+                "url": "https://www.graysonky.org/police-department",
+                "source": "City of Grayson"
+            }
         }
     ]
 }
