@@ -99,7 +99,10 @@ React App version is in git history.
 - Profiles live in Firestore, project `fedbook-93c5f` (its own project, not Communalists'), one
   document per profile at `profiles/<id>`. Visitors don't log in; profiles are public data.
 - The CSVs and `src/data/profiles.json` stay the source and the backup. After `pnpm data`, run
-  `pnpm import:profiles` so the live site shows the change (within the hour cache).
+  `pnpm import:profiles`. The site keeps a copy of Firestore for an hour, so an edited profile can take
+  that long to change. A new one shows as soon as the site deploys: `getProfiles()` adds any bundled
+  profile the copy doesn't have yet. To remove someone, take them out of the CSVs too, then
+  `pnpm import:profiles --prune`.
 - Vercel previews read the branch's `profiles.json`, not Firestore, so a PR shows its new profiles
   before they're imported (`VERCEL_ENV` in `src/lib/profile-store.ts`).
 - The import authenticates as the account logged in to the Firebase CLI, with a short-lived token
