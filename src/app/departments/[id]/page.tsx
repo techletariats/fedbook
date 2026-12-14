@@ -9,6 +9,7 @@ import {
 } from '@/lib/departments';
 import { getProfiles } from '@/lib/profile-store';
 import { locationLabel } from '@/lib/profiles';
+import { SITE_NAME } from '@/lib/site';
 
 // Built ahead for every department at build time. One that arrives later with a new profile in
 // Firestore is rendered on its first visit; anything else is a 404.
@@ -32,7 +33,14 @@ export async function generateMetadata(
         title,
         description,
         alternates: { canonical: departmentPath(department.name) },
-        openGraph: { type: 'website', title, description },
+        // Setting openGraph replaces the layout's, so the name and picture are repeated.
+        openGraph: {
+            type: 'website',
+            siteName: SITE_NAME,
+            title,
+            description,
+            images: ['/opengraph-image.jpg'],
+        },
     };
 }
 
