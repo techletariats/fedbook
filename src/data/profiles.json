@@ -3910,6 +3910,126 @@
             }
         },
         {
+            "id": "cl-jenkins-gaston-county",
+            "role": "police",
+            "name": "C.L. Jenkins",
+            "title": "Officer, Gaston County Police Department",
+            "department": "Gaston County Police Department",
+            "departmentUrl": "",
+            "state": "NC",
+            "city": "Gaston County",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "Hailey Brown",
+                "Lowell North Carolina",
+                "flashing headlights",
+                "use of force",
+                "resisting arrest",
+                "doorbell video",
+                "Gaston County Police Department",
+                "viral video"
+            ],
+            "details": [],
+            "image": "",
+            "events": [
+                {
+                    "date": "2026-11-19",
+                    "type": "incident",
+                    "description": "Jenkins pulled Hailey Brown out of her home in Lowell and arrested her. She was charged with resisting a public officer, expired registration, an expired inspection and failing to dim her headlights.",
+                    "url": "https://abcnews.com/US/police-launch-force-investigation-after-video-shows-woman/story?id=138518423"
+                },
+                {
+                    "date": "2026-11-29",
+                    "type": "investigation",
+                    "description": "The Gaston County Police Department told ABC News that it reviews all use-of-force incidents and that this one was under review.",
+                    "url": "https://abcnews.com/US/police-launch-force-investigation-after-video-shows-woman/story?id=138518423"
+                },
+                {
+                    "date": "2026-12-04",
+                    "type": "other",
+                    "description": "The charges against Brown were dropped. The district attorney's office said it was not considering criminal charges against the officer, finding he had reasonable suspicion to stop her and probable cause to arrest her.",
+                    "url": "https://www.wbtv.com/2026/12/04/charges-dropped-against-woman-pulled-home-by-gaston-county-officer-viral-video/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.wbtv.com/2026/12/04/charges-dropped-against-woman-pulled-home-by-gaston-county-officer-viral-video/",
+                    "title": "Charges dropped against woman pulled from home by Gaston County officer in viral video",
+                    "date": "2026-12-04"
+                },
+                {
+                    "url": "https://www.yahoo.com/news/us/articles/north-carolina-police-review-arrest-025046855.html",
+                    "title": "North Carolina police review arrest as video appears to show woman dragged from home",
+                    "date": "2026-12-01"
+                },
+                {
+                    "url": "https://www.wccbcharlotte.com/2026/12/01/lowell-woman-dragged-out-of-her-house-by-gaston-county-police-officer/",
+                    "title": "Lowell woman dragged out of her house by Gaston County Police officer",
+                    "date": "2026-12-01"
+                },
+                {
+                    "url": "https://abcnews.com/US/police-launch-force-investigation-after-video-shows-woman/story?id=138518423",
+                    "title": "Police launch use-of-force investigation after video shows woman dragged from home",
+                    "date": "2026-11-30"
+                }
+            ],
+            "media": [
+                {
+                    "type": "article",
+                    "url": "https://www.wbtv.com/2026/12/04/charges-dropped-against-woman-pulled-home-by-gaston-county-officer-viral-video/",
+                    "title": "Charges dropped against woman pulled from home by Gaston County officer in viral video",
+                    "date": "2026-12-04",
+                    "source": "WBTV"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.instagram.com/reel/DgdPPNqhqZw/",
+                    "title": "Home security video of the arrest, posted by The Independent",
+                    "date": "2026-12-02",
+                    "source": "The Independent on Instagram"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.yahoo.com/news/us/articles/north-carolina-police-review-arrest-025046855.html",
+                    "title": "North Carolina police review arrest as video appears to show woman dragged from home",
+                    "date": "2026-12-01",
+                    "source": "USA TODAY (Yahoo News)"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.wccbcharlotte.com/2026/12/01/lowell-woman-dragged-out-of-her-house-by-gaston-county-police-officer/",
+                    "title": "Lowell woman dragged out of her house by Gaston County Police officer",
+                    "date": "2026-12-01",
+                    "source": "WCCB Charlotte"
+                },
+                {
+                    "type": "article",
+                    "url": "https://abcnews.com/US/police-launch-force-investigation-after-video-shows-woman/story?id=138518423",
+                    "title": "Police launch use-of-force investigation after video shows woman dragged from home",
+                    "date": "2026-11-30",
+                    "source": "ABC News"
+                },
+                {
+                    "type": "photo",
+                    "file": "cl-jenkins-2026-11-19-still.jpg",
+                    "url": "https://www.instagram.com/reel/DgdPPNqhqZw/",
+                    "alt": "A uniformed Gaston County police officer with short hair and a beard leans over on a porch at night, lit by blue police lights",
+                    "title": "Jenkins during the arrest of Hailey Brown on November 19, 2026",
+                    "date": "2026-11-19",
+                    "source": "The Independent on Instagram",
+                    "credit": "Hailey Brown",
+                    "license": "video-still",
+                    "licenseUrl": ""
+                }
+            ],
+            "summary": {
+                "text": "On November 19, 2026, Officer C.L. Jenkins ran into Hailey Brown's home in Lowell, North Carolina, pulled her outside and arrested her, as shown on doorbell video. Brown says she had flashed her headlights to warn another driver about police; the arrest warrant says she ran from her vehicle during a traffic stop. All charges against her were dropped on December 4. The district attorney's office said the officer had probable cause to arrest her and that it was not considering charges against him.",
+                "url": "https://www.wbtv.com/2026/12/04/charges-dropped-against-woman-pulled-home-by-gaston-county-officer-viral-video/",
+                "source": "WBTV"
+            }
+        },
+        {
             "id": "aileen-cannon",
             "role": "judges",
             "name": "Aileen Cannon",
