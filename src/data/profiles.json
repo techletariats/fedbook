@@ -5162,6 +5162,98 @@
             }
         },
         {
+            "id": "troy-pichon",
+            "role": "police",
+            "name": "Troy Pichon",
+            "title": "State Trooper",
+            "department": "Louisiana State Police",
+            "departmentUrl": "https://lsp.org/",
+            "state": "LA",
+            "city": "",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "head kick",
+                "high-speed chase",
+                "excessive force",
+                "body camera off",
+                "discipline overturned",
+                "record expunged",
+                "State Police Commission",
+                "Zachary Terrell",
+                "Taser",
+                "French Quarter",
+                "WAFB I-TEAM"
+            ],
+            "details": [],
+            "image": "",
+            "added": "2026-12-14",
+            "events": [
+                {
+                    "date": "2017-06-17",
+                    "type": "incident",
+                    "description": "Pichon tased Zachary Terrell, who was riding away on a bicycle, during a French Quarter drug arrest. Terrell needed stitches above his eye and later pleaded guilty to charges including resisting an officer.",
+                    "url": "https://www.ca5.uscourts.gov/opinions/unpub/19/19-30770.0.pdf"
+                },
+                {
+                    "date": "2020-03-04",
+                    "type": "lawsuit",
+                    "description": "The Fifth Circuit upheld the dismissal of Terrell's excessive force lawsuit, which alleged Pichon tased, hit, kicked and dragged him. The court held that his guilty plea to resisting an officer barred the claim.",
+                    "url": "https://www.ca5.uscourts.gov/opinions/unpub/19/19-30770.0.pdf"
+                },
+                {
+                    "date": "2026-09-22",
+                    "type": "other",
+                    "description": "WAFB published the July 2022 video and records. It found at least five use-of-force investigations involving Pichon, all of which cleared him. State Police declined an on-camera interview and said its Early Intervention System is a non-punitive wellness tool.",
+                    "url": "https://www.wafb.com/2026/09/22/i-team-video-shows-trooper-kicking-man-during-arrest-after-chase/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.wafb.com/2026/09/22/i-team-video-shows-trooper-kicking-man-during-arrest-after-chase/",
+                    "title": "I-TEAM: Video shows trooper kicking man during arrest after chase",
+                    "date": "2026-09-22"
+                },
+                {
+                    "url": "https://www.kplctv.com/2026/09/22/i-team-video-shows-trooper-kicking-man-during-arrest-after-chase/",
+                    "title": "I-TEAM: Video shows trooper kicking man during arrest after chase (KPLC)",
+                    "date": "2026-09-22"
+                },
+                {
+                    "url": "https://www.ca5.uscourts.gov/opinions/unpub/19/19-30770.0.pdf",
+                    "title": "Terrell v. Pichon, No. 19-30770 (5th Cir. 2020)",
+                    "date": "2020-03-04"
+                },
+                {
+                    "url": "https://www.theadvocate.com/new_orleans/news/courts/article_36566384-6db6-11e8-86b2-17f46db968ff.html",
+                    "title": "Lawsuit says State Police trooper used excessive force in shocking French Quarter bicyclist",
+                    "date": "2018-06-11"
+                }
+            ],
+            "media": [
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=KyTF6ZtQZcc",
+                    "videoId": "KyTF6ZtQZcc",
+                    "title": "Video shows trooper kicking man during arrest after chase",
+                    "date": "2026-09-23",
+                    "source": "WAFB"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.wafb.com/2026/09/22/i-team-video-shows-trooper-kicking-man-during-arrest-after-chase/",
+                    "title": "I-TEAM: Video shows trooper kicking man during arrest after chase",
+                    "date": "2026-09-22",
+                    "source": "WAFB"
+                }
+            ],
+            "summary": {
+                "text": "Video obtained by the WAFB I-TEAM shows Louisiana State Police Trooper Troy Pichon kicking a suspect in the head during an arrest after a July 2022 high-speed chase. He did not turn on his body camera or file a use-of-force report. An LSP investigator recommended a battery charge, but none was filed. A 60-hour suspension was overturned by the State Police Commission, which ordered back pay and expunged the violation. Pichon told the commission the kick was an accident.",
+                "url": "https://www.wafb.com/2026/09/22/i-team-video-shows-trooper-kicking-man-during-arrest-after-chase/",
+                "source": "WAFB"
+            }
+        },
+        {
             "id": "aileen-cannon",
             "role": "judges",
             "name": "Aileen Cannon",
