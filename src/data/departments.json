@@ -2826,6 +2826,26 @@
                 "url": "https://en.wikipedia.org/wiki/Mena,_Arkansas",
                 "source": "Wikipedia"
             }
+        },
+        {
+            "id": "cherokee-county-sheriffs-office",
+            "name": "Cherokee County Sheriff's Office",
+            "state": "GA",
+            "city": "Canton",
+            "website": "https://sheriff.cherokeecountyga.gov/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.fox5atlanta.com/news/prosecutors-move-drop-charges-against-cherokee-woman-after-deputys-firing",
+                    "title": "Fired deputy's fake Facebook page forces Cherokee County prosecutors to drop charges",
+                    "date": "2026-11-12"
+                }
+            ],
+            "about": {
+                "text": "The Cherokee County Sheriff's Office is the sheriff's office of Cherokee County, Georgia, a suburban county north of Atlanta. The county seat is Canton.",
+                "url": "https://en.wikipedia.org/wiki/Cherokee_County,_Georgia",
+                "source": "Wikipedia"
+            }
         }
     ]
 }
