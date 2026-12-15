@@ -207,8 +207,9 @@ every profile: the check refuses two spellings that would share an address.
   dates.
 - The profile photo goes in `public/profiles/`, named after the id (`jane-doe.jpg`; `.png` and `.webp` work
   too). They're found automatically. Use official or press photos. A caption or
-  credit must name the person; never match by face. Booking photos only while a conviction stands,
-  never for someone acquitted, pardoned or not charged. Add the credit to
+  credit must name the person; never match by face. Use whatever photo can be found, booking
+  photos included (Jade, 2026-12-14), even before a conviction: the profile's status and timeline
+  say where the case stands. Take a photo down if its owner asks. Add the credit to
   `Documentation/Headshot Credits - Where Each Photo Came From.md`.
 - Without one, the profile's first photo in `media.csv` is its picture (on cards and the profile),
   with its credit and license under the name. Without either, the default picture shows.
