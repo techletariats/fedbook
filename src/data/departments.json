@@ -2846,6 +2846,26 @@
                 "url": "https://en.wikipedia.org/wiki/Cherokee_County,_Georgia",
                 "source": "Wikipedia"
             }
+        },
+        {
+            "id": "buckeye-police-department",
+            "name": "Buckeye Police Department",
+            "state": "AZ",
+            "city": "Buckeye",
+            "website": "https://www.buckeyeaz.gov/business/buckeye-police-department",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.fox10phoenix.com/news/hero-buckeye-cop-accused-aggravated-assault-use-of-force-probe",
+                    "title": "'Hero' Buckeye cop accused of aggravated assault in use-of-force probe",
+                    "date": "2026-05-28"
+                }
+            ],
+            "about": {
+                "text": "The Buckeye Police Department serves Buckeye, a fast-growing city in Maricopa County that is the westernmost suburb of the Phoenix metropolitan area and Arizona's second-largest city by area.",
+                "url": "https://en.wikipedia.org/wiki/Buckeye,_Arizona",
+                "source": "Wikipedia"
+            }
         }
     ]
 }

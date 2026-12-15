@@ -5266,6 +5266,124 @@
             }
         },
         {
+            "id": "carri-carrico",
+            "role": "police",
+            "name": "Carri Carrico",
+            "title": "Former Police Officer",
+            "department": "Buckeye Police Department",
+            "departmentUrl": "https://www.buckeyeaz.gov/business/buckeye-police-department",
+            "state": "AZ",
+            "city": "Buckeye",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "pregnant woman",
+                "handcuffed",
+                "booking room",
+                "aggravated assault",
+                "indicted",
+                "distraction strike",
+                "MADD Hero",
+                "COPS",
+                "Riverside County Sheriff",
+                "jail surveillance video"
+            ],
+            "details": [],
+            "image": "carri-carrico.jpg",
+            "added": "2026-12-14",
+            "events": [
+                {
+                    "date": "2025-11-01",
+                    "type": "incident",
+                    "description": "Carrico arrested a 21-year-old woman who was nine months pregnant for reckless driving. Booking-room video shows her pushing the handcuffed woman against a wall and dragging her to a bench; the woman said she was then struck in the head. Carrico's report didn't mention the force, and her sergeant called it \"very aggressive\" and \"over the top and unnecessary.\"",
+                    "url": "https://www.abc15.com/news/region-west-valley/buckeye/video-shows-former-buckeye-officer-accused-of-assaulting-two-people-in-handcuffs"
+                },
+                {
+                    "date": "2026-01-25",
+                    "type": "incident",
+                    "description": "Transporting a handcuffed man to a Maricopa County jail, Carrico took him to the ground after video shows him headbutting her as he got out of the car. He told investigators she punched him in the face while he was restrained. Carrico called it a \"distraction strike\" she learned at the Riverside County Sheriff's Department.",
+                    "url": "https://www.abc15.com/news/region-west-valley/buckeye/video-shows-former-buckeye-officer-accused-of-assaulting-two-people-in-handcuffs"
+                },
+                {
+                    "date": "2026-05-27",
+                    "type": "indicted",
+                    "description": "A grand jury indicted Carrico on two counts of aggravated assault, one for each incident, after an outside investigation by the Maricopa County Sheriff's Office.",
+                    "url": "https://www.abc15.com/news/region-west-valley/buckeye/video-shows-former-buckeye-officer-accused-of-assaulting-two-people-in-handcuffs"
+                },
+                {
+                    "date": "2026-05-28",
+                    "type": "suspended",
+                    "description": "Buckeye Police Chief Robert Sanders put Carrico on unpaid leave. He said he had asked the sheriff's office to investigate in January, and that \"when an officer betrays community trust and Department values, I have a duty to pursue the facts.\"",
+                    "url": "https://www.fox10phoenix.com/news/hero-buckeye-cop-accused-aggravated-assault-use-of-force-probe"
+                },
+                {
+                    "date": "2026-06-26",
+                    "type": "other",
+                    "description": "FOX 10 reported that Carrico had resigned from the department and pleaded not guilty to both counts, with trial set for November.",
+                    "url": "https://www.fox10phoenix.com/news/buckeye-jail-surveillance-video-appears-show-ex-cop-punching-pregnant-woman"
+                },
+                {
+                    "date": "2026-07-01",
+                    "type": "lawsuit",
+                    "description": "ABC15 reported a federal civil rights lawsuit against Carrico and the City of Buckeye by the woman from the November 2025 arrest. It alleges an invasive search, racially derogatory comments and a violent assault, and that the city gave Carrico only minimal discipline for earlier complaints.",
+                    "url": "https://www.abc15.com/news/local-news/investigations/civil-rights-lawsuit-filed-against-buckeye-officer-seen-in-video-hitting-pregnant-woman"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.abc15.com/news/local-news/investigations/civil-rights-lawsuit-filed-against-buckeye-officer-seen-in-video-hitting-pregnant-woman",
+                    "title": "Lawsuit filed against Buckeye officer seen in video hitting pregnant woman",
+                    "date": "2026-07-01"
+                },
+                {
+                    "url": "https://www.fox10phoenix.com/news/buckeye-jail-surveillance-video-appears-show-ex-cop-punching-pregnant-woman",
+                    "title": "Buckeye jail surveillance video appears to show ex-cop punching pregnant woman",
+                    "date": "2026-06-26"
+                },
+                {
+                    "url": "https://www.abc15.com/news/region-west-valley/buckeye/video-shows-former-buckeye-officer-accused-of-assaulting-two-people-in-handcuffs",
+                    "title": "Lawsuit against Buckeye PD coming after video of officer hitting pregnant woman",
+                    "date": "2026-06-25"
+                },
+                {
+                    "url": "https://www.azfamily.com/2026/05/29/buckeye-police-officer-accused-punching-two-handcuffed-suspects/",
+                    "title": "Buckeye police officer accused of punching two handcuffed suspects",
+                    "date": "2026-05-28"
+                },
+                {
+                    "url": "https://www.fox10phoenix.com/news/hero-buckeye-cop-accused-aggravated-assault-use-of-force-probe",
+                    "title": "'Hero' Buckeye cop accused of aggravated assault in use-of-force probe",
+                    "date": "2026-05-28"
+                }
+            ],
+            "media": [
+                {
+                    "type": "article",
+                    "url": "https://www.fox10phoenix.com/news/buckeye-jail-surveillance-video-appears-show-ex-cop-punching-pregnant-woman",
+                    "title": "Buckeye jail surveillance video appears to show ex-cop punching pregnant woman",
+                    "date": "2026-06-26",
+                    "source": "FOX 10 Phoenix"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.abc15.com/news/region-west-valley/buckeye/video-shows-former-buckeye-officer-accused-of-assaulting-two-people-in-handcuffs",
+                    "title": "Lawsuit against Buckeye PD coming after video of officer hitting pregnant woman",
+                    "date": "2026-06-25",
+                    "source": "ABC15"
+                }
+            ],
+            "summary": {
+                "text": "Buckeye, Arizona, Officer Carri Carrico was indicted in May 2026 on two counts of aggravated assault, accused of striking two people who were handcuffed in custody: a woman nine months pregnant during booking in November 2025, and a man at a county jail in January 2026. Her sergeant called her force in the first case \"over the top and unnecessary.\" She resigned and pleaded not guilty, and her trial was set for November 2026.",
+                "url": "https://www.abc15.com/news/region-west-valley/buckeye/video-shows-former-buckeye-officer-accused-of-assaulting-two-people-in-handcuffs",
+                "source": "ABC15"
+            },
+            "status": {
+                "value": "charged",
+                "date": "2026-05-27",
+                "url": "https://www.abc15.com/news/region-west-valley/buckeye/video-shows-former-buckeye-officer-accused-of-assaulting-two-people-in-handcuffs"
+            }
+        },
+        {
             "id": "aileen-cannon",
             "role": "judges",
             "name": "Aileen Cannon",
