@@ -4993,6 +4993,169 @@
             }
         },
         {
+            "id": "charles-mills",
+            "role": "police",
+            "name": "Charles Mills",
+            "title": "Former Sheriff's Corporal",
+            "department": "Cherokee County Sheriff's Office",
+            "departmentUrl": "https://sheriff.cherokeecountyga.gov/",
+            "state": "GA",
+            "city": "Canton",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "Natasha Lopez",
+                "Not So Noble",
+                "Facebook page",
+                "online harassment",
+                "obstruction",
+                "warrantless entry",
+                "Brady disclosure",
+                "Woodstock",
+                "viral video"
+            ],
+            "details": [],
+            "image": "",
+            "added": "2026-12-14",
+            "events": [
+                {
+                    "date": "2025-08-30",
+                    "type": "incident",
+                    "description": "Mills arrested Lopez's adult son over a traffic case, then went into her home while she asked to see a warrant. Court records show no judge had signed one yet. He arrested her for obstruction while she was on the phone with 911. The sheriff's office called the entry a 22-second protective sweep and said a warrant was signed within 30 minutes.",
+                    "url": "https://www.atlantanewsfirst.com/2026/09/22/legal-battle-between-cherokee-county-deputy-mother-arrested-reaches-yearlong-mark/"
+                },
+                {
+                    "date": "2026-09-18",
+                    "type": "other",
+                    "description": "After a motions hearing in Lopez's case, Mills told an investigator with the prosecutor's office that he had created and run the \"Not So Noble\" Facebook page about Lopez. Lopez says the page posted her family's personal information and AI-generated images of her.",
+                    "url": "https://www.fox5atlanta.com/news/prosecutors-move-drop-charges-against-cherokee-woman-after-deputys-firing"
+                },
+                {
+                    "date": "2026-09-22",
+                    "type": "suspended",
+                    "description": "Mills was placed on administrative leave. The sheriff's office opened an internal investigation and asked the Georgia Bureau of Investigation for an independent one.",
+                    "url": "https://www.wsbtv.com/news/local/deputy-leave-after-allegations-he-created-facebook-page-harass-woman-he-arrested/4INRIUMRZJBYDGGO7HUQNUCEOU/"
+                },
+                {
+                    "date": "2026-10-02",
+                    "type": "fired",
+                    "description": "The sheriff's office fired Mills, saying it had enough evidence of a code of conduct violation.",
+                    "url": "https://www.wsbtv.com/news/local/deputy-fired-after-allegations-involving-woman-he-arrested/AEHYLP2CNBAGTDSAKZ6MBBHJE4/"
+                },
+                {
+                    "date": "2026-10-05",
+                    "type": "other",
+                    "description": "The county solicitor general said he could bring charges against Mills only on the basis of a law enforcement investigation. None had been announced.",
+                    "url": "https://www.wsbradio.com/news/local/unclear-if-former-deputy-accused-harassing-woman-he-arrested-will-face-charges/RLM6Y5GRQNG2FGLDETHDOHFGJI/"
+                },
+                {
+                    "date": "2026-10-21",
+                    "type": "other",
+                    "description": "The state court rejected Lopez's challenges to the entry, the arrest and the search warrant. It found that deputies at the scene had broken the sheriff's body camera policy but that this did not require dismissal.",
+                    "url": "https://www.fox5atlanta.com/news/prosecutors-move-drop-charges-against-cherokee-woman-after-deputys-firing"
+                },
+                {
+                    "date": "2026-11-12",
+                    "type": "other",
+                    "description": "Prosecutors dropped the obstruction charges against Lopez. The solicitor general said Mills's Facebook page created a substantial risk that a jury could not fairly weigh his testimony. Lopez and her lawyer said they would file a civil rights lawsuit.",
+                    "url": "https://www.fox5atlanta.com/news/prosecutors-move-drop-charges-against-cherokee-woman-after-deputys-firing"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.fox5atlanta.com/news/prosecutors-move-drop-charges-against-cherokee-woman-after-deputys-firing",
+                    "title": "Fired deputy's fake Facebook page forces Cherokee County prosecutors to drop charges",
+                    "date": "2026-11-12"
+                },
+                {
+                    "url": "https://www.wsbradio.com/news/local/unclear-if-former-deputy-accused-harassing-woman-he-arrested-will-face-charges/RLM6Y5GRQNG2FGLDETHDOHFGJI/",
+                    "title": "Unclear if former deputy accused of harassing woman he arrested will face charges",
+                    "date": "2026-10-05"
+                },
+                {
+                    "url": "https://www.wsbtv.com/news/local/deputy-fired-after-allegations-involving-woman-he-arrested/AEHYLP2CNBAGTDSAKZ6MBBHJE4/",
+                    "title": "Deputy fired after allegations involving woman he arrested",
+                    "date": "2026-10-02"
+                },
+                {
+                    "url": "https://www.cbsnews.com/atlanta/news/georgia-deputy-fired-for-creating-fake-facebook-profile-to-target-someone-he-arrested/",
+                    "title": "Georgia deputy fired for creating fake Facebook profile to target someone he arrested",
+                    "date": "2026-10-02"
+                },
+                {
+                    "url": "https://www.wsbtv.com/news/local/deputy-leave-after-allegations-he-created-facebook-page-harass-woman-he-arrested/4INRIUMRZJBYDGGO7HUQNUCEOU/",
+                    "title": "Deputy on leave after allegations he created Facebook page to harass woman he arrested",
+                    "date": "2026-09-23"
+                },
+                {
+                    "url": "https://www.atlantanewsfirst.com/2026/09/22/legal-battle-between-cherokee-county-deputy-mother-arrested-reaches-yearlong-mark/",
+                    "title": "Legal battle between Cherokee County deputy, mother arrested reaches yearlong mark",
+                    "date": "2026-09-22"
+                }
+            ],
+            "media": [
+                {
+                    "type": "article",
+                    "url": "https://www.fox5atlanta.com/news/prosecutors-move-drop-charges-against-cherokee-woman-after-deputys-firing",
+                    "title": "Fired deputy's fake Facebook page forces Cherokee County prosecutors to drop charges",
+                    "date": "2026-11-12",
+                    "source": "FOX 5 Atlanta"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.wsbradio.com/news/local/unclear-if-former-deputy-accused-harassing-woman-he-arrested-will-face-charges/RLM6Y5GRQNG2FGLDETHDOHFGJI/",
+                    "title": "Unclear if former deputy accused of harassing woman he arrested will face charges",
+                    "date": "2026-10-05",
+                    "source": "95.5 WSB"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.wsbtv.com/news/local/deputy-fired-after-allegations-involving-woman-he-arrested/AEHYLP2CNBAGTDSAKZ6MBBHJE4/",
+                    "title": "Deputy fired after allegations involving woman he arrested",
+                    "date": "2026-10-02",
+                    "source": "WSB-TV"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.cbsnews.com/atlanta/news/georgia-deputy-fired-for-creating-fake-facebook-profile-to-target-someone-he-arrested/",
+                    "title": "Georgia deputy fired for creating fake Facebook profile to target someone he arrested",
+                    "date": "2026-10-02",
+                    "source": "CBS News Atlanta"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.instagram.com/reel/DdrH4dsDdiE/",
+                    "title": "Report on the case, posted by WSB-TV",
+                    "date": "2026-09-24",
+                    "source": "WSB-TV on Instagram"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.wsbtv.com/news/local/deputy-leave-after-allegations-he-created-facebook-page-harass-woman-he-arrested/4INRIUMRZJBYDGGO7HUQNUCEOU/",
+                    "title": "Deputy on leave after allegations he created Facebook page to harass woman he arrested",
+                    "date": "2026-09-23",
+                    "source": "WSB-TV"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.atlantanewsfirst.com/2026/09/22/legal-battle-between-cherokee-county-deputy-mother-arrested-reaches-yearlong-mark/",
+                    "title": "Legal battle between Cherokee County deputy, mother arrested reaches yearlong mark",
+                    "date": "2026-09-22",
+                    "source": "Atlanta News First"
+                }
+            ],
+            "summary": {
+                "text": "In August 2025, Cpl. Charles Mills arrested Natasha Lopez for obstruction at her Woodstock home after entering before a search warrant was signed. While her case was pending, he ran an anonymous Facebook page, \"Not So Noble,\" that targeted her. The sheriff fired him in October 2026, and prosecutors dropped her charges in November.",
+                "url": "https://www.fox5atlanta.com/news/prosecutors-move-drop-charges-against-cherokee-woman-after-deputys-firing",
+                "source": "FOX 5 Atlanta"
+            },
+            "status": {
+                "value": "fired",
+                "date": "2026-10-02",
+                "url": "https://www.wsbtv.com/news/local/deputy-fired-after-allegations-involving-woman-he-arrested/AEHYLP2CNBAGTDSAKZ6MBBHJE4/"
+            }
+        },
+        {
             "id": "aileen-cannon",
             "role": "judges",
             "name": "Aileen Cannon",
