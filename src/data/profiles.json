@@ -5162,6 +5162,118 @@
             }
         },
         {
+            "id": "william-rhodes",
+            "role": "police",
+            "name": "William Rhodes",
+            "title": "Former Police Officer",
+            "department": "DeKalb Police Department",
+            "departmentUrl": "https://www.dekalbtx.org/police-department",
+            "state": "TX",
+            "city": "DeKalb",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "Jacob Jackson",
+                "paraplegic driver",
+                "blind passenger",
+                "tag light",
+                "marijuana odor",
+                "crawl",
+                "catheter",
+                "body camera",
+                "Commerce Police Department",
+                "perjury",
+                "viral video"
+            ],
+            "details": [],
+            "image": "",
+            "added": "2026-12-14",
+            "events": [
+                {
+                    "date": "2025-04-09",
+                    "type": "incident",
+                    "description": "Rhodes pulled over Jacob Jackson, who can't use his legs, and a blind passenger over a broken tag light. He ordered them out, citing the smell of marijuana, told Jackson to crawl away from the car and warned him he would be charged if he used his catheter. No marijuana was found; the search led to an open-container citation.",
+                    "url": "https://www.motorbiscuit.com/a-cop-ordered-a-paraplegic-out-of-his-car-over-a-tag-light-now-hes-charged-with-perjury/"
+                },
+                {
+                    "date": "2025-11-04",
+                    "type": "other",
+                    "description": "After Commerce hired Rhodes, City Manager Howdy Lisenbee defended the hire, saying Rhodes took responsibility for the DeKalb stop and that his former supervisors described a young officer with potential who made mistakes.",
+                    "url": "https://www.yahoo.com/news/articles/commerce-police-officer-involved-dekalb-045900923.html"
+                },
+                {
+                    "date": "2025-11-25",
+                    "type": "fired",
+                    "description": "Commerce fired Rhodes during his probation after an internal investigation into his hiring documents found policy violations. The city referred it for a criminal investigation and reported it to the Texas Commission on Law Enforcement.",
+                    "url": "https://www.ketr.org/news/2025-11-25/city-of-commerce-fires-officer-after-internal-investigation-into-hiring-documents"
+                },
+                {
+                    "date": "2026-10-01",
+                    "type": "charged",
+                    "description": "Rhodes was arrested on a Class A misdemeanor perjury warrant and booked into the Hunt County jail. A charge isn't a conviction.",
+                    "url": "https://eextra.news/greenville/2026/10/01/ex-commerce-probationary-police-officer-arrested/"
+                },
+                {
+                    "date": "2026-10-09",
+                    "type": "other",
+                    "description": "Lisenbee said the perjury case grew out of about three weeks of earlier police work Rhodes left off his application. \"I was wrong,\" he said of the hire.",
+                    "url": "https://www.ketr.org/2026-10-09/commerce-city-manager-reflects-on-officer-rhodes-hiring-details-changes-to-police-background-checks"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.motorbiscuit.com/a-cop-ordered-a-paraplegic-out-of-his-car-over-a-tag-light-now-hes-charged-with-perjury/",
+                    "title": "A Cop Ordered a Paraplegic Out of His Car Over a Tag Light. Now He’s Charged With Perjury",
+                    "date": "2026-12-05"
+                },
+                {
+                    "url": "https://www.ketr.org/2026-10-09/commerce-city-manager-reflects-on-officer-rhodes-hiring-details-changes-to-police-background-checks",
+                    "title": "Commerce City Manager Reflects on Officer Rhodes Hiring, Details Changes to Police Background Checks",
+                    "date": "2026-10-09"
+                },
+                {
+                    "url": "https://eextra.news/greenville/2026/10/01/ex-commerce-probationary-police-officer-arrested/",
+                    "title": "Ex-Commerce probationary police officer arrested",
+                    "date": "2026-10-01"
+                },
+                {
+                    "url": "https://www.yahoo.com/news/articles/commerce-police-officer-involved-dekalb-045900923.html",
+                    "title": "Commerce police officer involved in DeKalb traffic stop fired (The Herald Banner)",
+                    "date": "2025-12-02"
+                },
+                {
+                    "url": "https://www.ketr.org/news/2025-11-25/city-of-commerce-fires-officer-after-internal-investigation-into-hiring-documents",
+                    "title": "City of Commerce fires officer after internal investigation into hiring documents",
+                    "date": "2025-11-25"
+                },
+                {
+                    "url": "https://texarkanafyi.com/dekalb-police-department-gains-national-attention-with-controversial-traffic-stop-involving-disabled-men/",
+                    "title": "DeKalb Police Department Gains National Attention with Controversial Traffic Stop Involving Disabled Men",
+                    "date": "2025-07-28"
+                }
+            ],
+            "media": [
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=TVscphZ3Kuo",
+                    "videoId": "TVscphZ3Kuo",
+                    "title": "Cops Pull Over a Paraplegic Driving a Blind Man, Then Order Them Both Out of the Car",
+                    "date": "2025-07-25",
+                    "source": "The Civil Rights Lawyer"
+                }
+            ],
+            "summary": {
+                "text": "In April 2025, DeKalb, Texas, Officer William Rhodes stopped a car over a broken tag light, said he smelled marijuana, and ordered its paraplegic driver out with no wheelchair, telling him to crawl. He refused to let the driver use his catheter. No marijuana was found. Commerce police later hired him, then fired him in November 2025 over his hiring papers. In October 2026 he was arrested on a misdemeanor perjury charge that is not about the stop.",
+                "url": "https://www.motorbiscuit.com/a-cop-ordered-a-paraplegic-out-of-his-car-over-a-tag-light-now-hes-charged-with-perjury/",
+                "source": "MotorBiscuit"
+            },
+            "status": {
+                "value": "charged",
+                "date": "2026-10-01",
+                "url": "https://www.motorbiscuit.com/a-cop-ordered-a-paraplegic-out-of-his-car-over-a-tag-light-now-hes-charged-with-perjury/"
+            }
+        },
+        {
             "id": "aileen-cannon",
             "role": "judges",
             "name": "Aileen Cannon",

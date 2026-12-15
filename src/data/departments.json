@@ -2846,6 +2846,26 @@
                 "url": "https://en.wikipedia.org/wiki/Cherokee_County,_Georgia",
                 "source": "Wikipedia"
             }
+        },
+        {
+            "id": "dekalb-police-department",
+            "name": "DeKalb Police Department",
+            "state": "TX",
+            "city": "DeKalb",
+            "website": "https://www.dekalbtx.org/police-department",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://texarkanafyi.com/dekalb-police-department-gains-national-attention-with-controversial-traffic-stop-involving-disabled-men/",
+                    "title": "DeKalb Police Department Gains National Attention with Controversial Traffic Stop Involving Disabled Men",
+                    "date": "2025-07-28"
+                }
+            ],
+            "about": {
+                "text": "The DeKalb Police Department serves the small city of DeKalb in Bowie County, northeast Texas. It typically has six officers.",
+                "url": "https://texarkanafyi.com/dekalb-police-department-gains-national-attention-with-controversial-traffic-stop-involving-disabled-men/",
+                "source": "Texarkana FYI"
+            }
         }
     ]
 }
