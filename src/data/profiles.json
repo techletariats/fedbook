@@ -5055,6 +5055,12 @@
                     "url": "https://www.wsbradio.com/news/local/unclear-if-former-deputy-accused-harassing-woman-he-arrested-will-face-charges/RLM6Y5GRQNG2FGLDETHDOHFGJI/"
                 },
                 {
+                    "date": "2026-10-20",
+                    "type": "other",
+                    "description": "Cherokee Superior Court granted Lopez a 12-month stalking protective order against Mills, WSB-TV reported. The report doesn't give the date of the order.",
+                    "url": "https://www.wsbtv.com/news/local/woman-granted-protective-order-against-former-deputy-accused-harassing-her-social-media/7SCC7VFEMRA4DHPZXCDRP7W354/"
+                },
+                {
                     "date": "2026-10-21",
                     "type": "other",
                     "description": "The state court rejected Lopez's challenges to the entry, the arrest and the search warrant. It found that deputies at the scene had broken the sheriff's body camera policy but that this did not require dismissal.",
@@ -5072,6 +5078,11 @@
                     "url": "https://www.fox5atlanta.com/news/prosecutors-move-drop-charges-against-cherokee-woman-after-deputys-firing",
                     "title": "Fired deputy's fake Facebook page forces Cherokee County prosecutors to drop charges",
                     "date": "2026-11-12"
+                },
+                {
+                    "url": "https://www.wsbtv.com/news/local/woman-granted-protective-order-against-former-deputy-accused-harassing-her-social-media/7SCC7VFEMRA4DHPZXCDRP7W354/",
+                    "title": "Woman granted protective order against former deputy accused of harassing her on social media",
+                    "date": "2026-10-20"
                 },
                 {
                     "url": "https://www.wsbradio.com/news/local/unclear-if-former-deputy-accused-harassing-woman-he-arrested-will-face-charges/RLM6Y5GRQNG2FGLDETHDOHFGJI/",
@@ -5106,6 +5117,13 @@
                     "title": "Fired deputy's fake Facebook page forces Cherokee County prosecutors to drop charges",
                     "date": "2026-11-12",
                     "source": "FOX 5 Atlanta"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.wsbtv.com/news/local/woman-granted-protective-order-against-former-deputy-accused-harassing-her-social-media/7SCC7VFEMRA4DHPZXCDRP7W354/",
+                    "title": "Woman granted protective order against former deputy accused of harassing her on social media",
+                    "date": "2026-10-20",
+                    "source": "WSB-TV"
                 },
                 {
                     "type": "article",
