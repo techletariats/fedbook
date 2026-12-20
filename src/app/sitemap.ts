@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 import { departmentPath, listDepartments } from '@/lib/departments';
-import { getProfiles } from '@/lib/profile-store';
+import { getDepartmentRows, getProfiles } from '@/lib/profile-store';
 import {
     ROLES,
     findPath,
@@ -28,7 +28,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             ...statesFor(everyone, r).map(({ state }) => listPath(r, state)),
         ]),
         '/departments',
-        ...listDepartments(everyone).map((d) => departmentPath(d.name)),
+        ...listDepartments(everyone, await getDepartmentRows()).map((d) =>
+            departmentPath(d.name)
+        ),
         ...everyone.map(profilePath),
     ];
     return paths.map((path) => ({ url: new URL(path, SITE_URL).toString() }));

@@ -20,7 +20,7 @@ import {
 import { getProfile, getProfiles } from '@/lib/profile-store';
 
 // Two kinds of page share this address: a profile (/police/jane-doe) and a state's list
-// (/police/oh). Ids always contain a hyphen (`pnpm data` checks), so they never clash.
+// (/police/oh). Ids always contain a hyphen (validateProfile checks), so they never clash.
 // Every page is built ahead from the profiles at build time. A profile added to Firestore after
 // the build is rendered on its first visit; anything else is a 404. Pages refresh hourly with the
 // cached profiles (src/lib/profile-store.ts).

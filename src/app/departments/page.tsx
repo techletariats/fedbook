@@ -6,7 +6,7 @@ import {
     departmentsByState,
     listDepartments,
 } from '@/lib/departments';
-import { getProfiles } from '@/lib/profile-store';
+import { getDepartmentRows, getProfiles } from '@/lib/profile-store';
 import { STATES, locationLabel } from '@/lib/profiles';
 
 // Profiles come from Firestore, cached for an hour (src/lib/profile-store.ts).
@@ -21,7 +21,10 @@ export const metadata: Metadata = {
 
 /** Every department, under its state. */
 export default async function DepartmentsPage() {
-    const departments = listDepartments(await getProfiles());
+    const departments = listDepartments(
+        await getProfiles(),
+        await getDepartmentRows()
+    );
 
     return (
         <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-12">

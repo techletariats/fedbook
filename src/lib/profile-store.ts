@@ -1,59 +1,64 @@
-// Where pages get profiles: Firestore (project in src/lib/firebase-config.ts), read on the
-// server without logging in, which the public-read rule allows. Cached for an hour across
-// requests, so traffic doesn't reach Firestore, and deduplicated within a render. If Firestore
-// can't be reached, pages use the bundled src/data/profiles.json instead. Vercel previews always
-// use the bundled file, so a pull request shows its own profiles before they're imported.
-// In production, profiles that are in the bundled file but not in the cached copy are added, so new
-// people show everywhere as soon as the site deploys.
+// Where pages get profiles and departments: Firestore (project in src/lib/firebase-config.ts),
+// read on the server without logging in, which the rules allow for published documents only.
+// Firestore is the only source (Jade, 2026-12-17): there's no bundled copy to fall back to.
+// Each read is cached for an hour across requests, so traffic doesn't reach Firestore, and
+// deduplicated within a render. A failed read throws and isn't cached: a page that was rendered
+// before keeps its last good copy (Next serves it stale), and one that wasn't shows the error page.
+// Approving or unpublishing in /admin refreshes the cache at once (src/app/api/admin/revalidate).
+// Vercel previews read production's published profiles, like production.
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
 
-import { PROFILES_COLLECTION, firebaseConfig } from './firebase-config';
-import { fetchFirestoreProfiles, withFallback } from './firestore-profiles';
+import type { DepartmentRecord } from './department-data';
+import { firebaseConfig } from './firebase-config';
 import {
-    bundledProfiles,
-    findById,
-    newestFirst,
-    withNewlyBundled,
-    type Profile,
-} from './profiles';
+    fetchPublishedDepartments,
+    fetchPublishedProfiles,
+} from './firestore-profiles';
+import { findById, newestFirst, type Profile } from './profiles';
 
-/** Seconds a cached copy of Firestore's profiles is used before it's fetched again. */
+/** Seconds a cached copy of Firestore is used before it's fetched again. */
 export const PROFILES_REVALIDATE = 3600;
-/** For revalidateTag, to refresh the profiles before the hour is up. */
+/** For revalidateTag: refreshes profiles and departments together. */
 export const PROFILES_TAG = 'profiles';
 
-// Throws on failure, so a failed read isn't cached and the next request tries again.
-const firestoreProfiles = unstable_cache(
-    () => fetchFirestoreProfiles(firebaseConfig, PROFILES_COLLECTION),
-    ['firestore-profiles', firebaseConfig.projectId, firebaseConfig.databaseId],
+const key = [firebaseConfig.projectId, firebaseConfig.databaseId];
+
+const publishedProfiles = unstable_cache(
+    () => fetchPublishedProfiles(firebaseConfig),
+    ['published-profiles', ...key],
     { revalidate: PROFILES_REVALIDATE, tags: [PROFILES_TAG] }
 );
 
-// After a failure, this server instance skips Firestore for a while, so an outage doesn't make
-// every request wait for it.
-const RETRY_AFTER_MS = 5 * 60 * 1000;
-let failedAt = -Infinity;
+const publishedDepartments = unstable_cache(
+    () => fetchPublishedDepartments(firebaseConfig),
+    ['published-departments', ...key],
+    { revalidate: PROFILES_REVALIDATE, tags: [PROFILES_TAG] }
+);
 
-/** Every profile, newest first. */
-export const getProfiles = cache(async (): Promise<Profile[]> => {
-    if (process.env.VERCEL_ENV === 'preview')
-        return newestFirst(bundledProfiles());
-    if (Date.now() - failedAt < RETRY_AFTER_MS)
-        return newestFirst(bundledProfiles());
-    const { value } = await withFallback(
-        firestoreProfiles,
-        bundledProfiles,
-        (error) => {
-            failedAt = Date.now();
-            console.warn(
-                `Profiles: using the bundled copy, Firestore failed: ${error instanceof Error ? error.message : String(error)}`
-            );
-        }
-    );
-    return newestFirst(withNewlyBundled(value, bundledProfiles()));
-});
+/** Every published profile, newest first. Throws when Firestore can't be read. */
+export const getProfiles = cache(async (): Promise<Profile[]> =>
+    newestFirst(await publishedProfiles())
+);
 
 export async function getProfile(id: string): Promise<Profile | undefined> {
     return findById(await getProfiles(), id);
 }
+
+/**
+ * Every published department row. Rows are optional extras (a department's page works from its
+ * profiles alone), so if they can't be read the pages go without them for this request instead of
+ * failing. Nothing is cached then, so the next request tries again.
+ */
+export const getDepartmentRows = cache(
+    async (): Promise<DepartmentRecord[]> => {
+        try {
+            return await publishedDepartments();
+        } catch (error) {
+            console.warn(
+                `Departments: showing pages without their rows, Firestore failed: ${(error instanceof Error ? error.message : String(error)).split(' {')[0]}`
+            );
+            return [];
+        }
+    }
+);

@@ -1,8 +1,10 @@
-// Turns the hand-edited CSVs in data/ into the profiles the app reads (src/data/profiles.json).
-// Pure and dependency-free: scripts/build-data.ts does the file reading and writing.
-// Node runs this file directly, so use only erasable TypeScript (no enums or namespaces).
+// What a profile is, and the checks every profile passes before it's stored in Firestore: the
+// draft script (scripts/draft-add.ts), the migration and the admin dashboard's editor all use
+// validateProfile(), so a profile of a real person never goes out half-checked.
+// Pure and dependency-free. Node runs this file directly, so use only erasable TypeScript (no enums
+// or namespaces).
 
-/** One CSV file per role. The file name is also the URL: /police/<id>. */
+/** The roles. The role is also the URL: /police/<id>. */
 export const ROLES = {
     police: { label: 'Police', singular: 'police officer' },
     judges: { label: 'Judges', singular: 'judge' },
@@ -15,50 +17,7 @@ export type Role = keyof typeof ROLES;
 export const isRole = (value: string): value is Role =>
     Object.hasOwn(ROLES, value);
 
-/** Columns every role file has. Any other column becomes a detail on the profile. */
-export const CORE_COLUMNS = [
-    'id',
-    'name',
-    'title',
-    'department',
-    'department_url',
-    'state',
-    'city',
-    'keywords',
-    'summary',
-    'summary_url',
-    'summary_source',
-    'status',
-    'status_date',
-    'status_url',
-] as const;
-
-/**
- * Optional columns with their own place on the profile instead of a generic detail. police.csv
- * has district: the precinct, district or division, with the source that states it. Every file has
- * `added`: the day the profile joined Fedbook, which picks the newest ones for the home page.
- */
-export const OPTIONAL_COLUMNS = ['district', 'district_url', 'added'] as const;
-
-export const SOURCE_COLUMNS = ['profile_id', 'url', 'title', 'date'] as const;
-
-/** data/media.csv: photos, YouTube videos, articles and posts shown on a profile. */
-export const MEDIA_COLUMNS = [
-    'profile_id',
-    'type',
-    'url',
-    'file',
-    'title',
-    'date',
-    'source',
-    'credit',
-    'license',
-    'license_url',
-    'alt',
-    'text',
-] as const;
-
-/** Kinds of media. The value goes in media.csv's `type` column. */
+/** Kinds of media: a media item's `type`. */
 export const MEDIA_TYPES = {
     photo: 'Photo',
     youtube: 'YouTube video',
@@ -71,7 +30,7 @@ export type MediaType = keyof typeof MEDIA_TYPES;
 /**
  * Licenses that let Fedbook show a photo. Public domain (such as official US government
  * portraits) or Creative Commons with attribution. No NonCommercial or NoDerivatives licenses:
- * they don't clearly allow reuse here. The value goes in media.csv's `license` column.
+ * they don't clearly allow reuse here. The value goes in a photo's `license`.
  *
  * `video-still` is the one exception, and not a license: a single credited frame from a public
  * video of the event the profile is about, linked to the video. Jade approves each one.
@@ -97,16 +56,7 @@ export const MEDIA_DIR = 'public/profiles/media';
 export const MAX_PHOTO_BYTES = 600_000;
 const PHOTO_FILE = /^[a-z0-9]+(-[a-z0-9]+)*\.(jpg|jpeg|png|webp)$/;
 
-export const EVENT_COLUMNS = [
-    'profile_id',
-    'date',
-    'type',
-    'description',
-    'url',
-    'amount',
-] as const;
-
-/** Where someone stands now. The value goes in the `status` column. */
+/** Where someone stands now: `status.value`. */
 export const STATUSES = {
     active: 'Active',
     suspended: 'Suspended',
@@ -123,7 +73,7 @@ export const STATUSES = {
 
 export type Status = keyof typeof STATUSES;
 
-/** Kinds of timeline events. The value goes in events.csv's `type` column. */
+/** Kinds of timeline events: an event's `type`. */
 export const EVENT_TYPES = {
     incident: 'Incident',
     investigation: 'Investigation',
@@ -311,9 +261,9 @@ export interface ProfileRecord {
     district: string;
     /** The source that states the district, or empty when there's none. */
     districtUrl: string;
-    /** Role-specific columns, such as a politician's party. */
+    /** Role-specific facts, such as a politician's party. */
     details: { label: string; value: string }[];
-    /** The day the profile joined Fedbook, YYYY-MM-DD. Missing from copies stored before 2026-12-14. */
+    /** The day the profile joined Fedbook, YYYY-MM-DD. Picks the newest ones for the home page. */
     added?: string;
     /** File name in public/profiles/, or empty for the default photo. */
     image: string;
@@ -321,71 +271,8 @@ export interface ProfileRecord {
     events: TimelineEvent[];
     /** Newest first. */
     sources: Source[];
-    /** Photos, videos, articles and posts from media.csv. Newest first; undated photos last. */
+    /** Photos, videos, articles and posts. Newest first; undated photos last. */
     media: MediaItem[];
-}
-
-/**
- * Parses CSV as spreadsheets export it (RFC 4180): quoted fields may hold commas, quotes ("")
- * and line breaks. Handles a byte-order mark and CRLF. Returns rows of raw strings.
- */
-export function parseCsv(text: string): string[][] {
-    const rows: string[][] = [];
-    let row: string[] = [];
-    let field = '';
-    let quoted = false;
-    const s = text.replace(/^﻿/, '');
-
-    for (let i = 0; i < s.length; i++) {
-        const c = s[i];
-        if (quoted) {
-            if (c === '"' && s[i + 1] === '"') {
-                field += '"';
-                i++;
-            } else if (c === '"') {
-                quoted = false;
-            } else {
-                field += c;
-            }
-        } else if (c === '"') {
-            quoted = true;
-        } else if (c === ',') {
-            row.push(field);
-            field = '';
-        } else if (c === '\n' || c === '\r') {
-            if (c === '\r' && s[i + 1] === '\n') i++;
-            row.push(field);
-            rows.push(row);
-            row = [];
-            field = '';
-        } else {
-            field += c;
-        }
-    }
-    if (field !== '' || row.length > 0) {
-        row.push(field);
-        rows.push(row);
-    }
-    // Skip blank lines, including the ones spreadsheets leave as a row of empty cells.
-    return rows.filter((r) => r.some((f) => f.trim() !== ''));
-}
-
-/** Rows as objects keyed by the header, with values trimmed. Line numbers count the header as 1. */
-export function readTable(text: string): {
-    header: string[];
-    rows: { line: number; values: Record<string, string> }[];
-} {
-    const [header = [], ...body] = parseCsv(text);
-    const names = header.map((h) => h.trim());
-    return {
-        header: names,
-        rows: body.map((cells, i) => ({
-            line: i + 2,
-            values: Object.fromEntries(
-                names.map((n, j) => [n, (cells[j] ?? '').trim()])
-            ),
-        })),
-    };
 }
 
 // At least one hyphen, so an id never looks like a state code in /police/<state>.
@@ -438,403 +325,429 @@ export function isRealDate(value: string): boolean {
     return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(value);
 }
 
-/** "appointed_by" → "Appointed by". */
-export function columnLabel(column: string): string {
-    const words = column.trim().replace(/_/g, ' ');
-    return words.charAt(0).toUpperCase() + words.slice(1);
-}
-
-/** "$1,500,000" or "1500000" → 1500000. Undefined when empty; NaN when it isn't a whole amount. */
-function parseAmount(value: string): number | undefined {
-    if (!value) return undefined;
+/** "$1,500,000", "1500000" or 1500000 → 1500000. Undefined when empty; NaN when it isn't a whole amount. */
+function parseAmount(value: unknown): number | undefined {
+    if (value === undefined || value === null || value === '') return undefined;
+    if (typeof value === 'number')
+        return Number.isInteger(value) && value >= 0 ? value : NaN;
+    if (typeof value !== 'string') return NaN;
     const digits = value.replace(/[$,\s]/g, '');
     return /^\d+$/.test(digits) ? Number(digits) : NaN;
 }
 
 const list = (o: object) => Object.keys(o).join(', ');
 
-export interface BuildInput {
-    /** Contents of each role file that exists. */
-    roles: Partial<Record<Role, string>>;
-    /** Contents of data/sources.csv. */
-    sources: string;
-    /** Contents of data/events.csv. */
-    events: string;
-    /** Contents of data/media.csv, if it exists. */
-    media?: string;
-    /** The size in bytes of a file in public/profiles/media/, or undefined when it's missing. */
+/** The site a link points to, without "www.". */
+const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+
+/** Keys a stored profile may have. Anything else is a typo and is refused. */
+const PROFILE_KEYS = [
+    'id',
+    'role',
+    'name',
+    'title',
+    'department',
+    'departmentUrl',
+    'state',
+    'city',
+    'keywords',
+    'summary',
+    'status',
+    'district',
+    'districtUrl',
+    'details',
+    'added',
+    'image',
+    'events',
+    'sources',
+    'media',
+] as const;
+
+/** A headshot in public/profiles/, named after the id: jane-doe.jpg. */
+const IMAGE_FILE = /^[a-z0-9]+(-[a-z0-9]+)*\.(jpg|jpeg|png|webp)$/;
+
+type Loose = Record<string, unknown>;
+
+const isObject = (value: unknown): value is Loose =>
+    typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** Reads text fields, trimmed, and notes any that aren't text. */
+function reader(errors: string[], at: string) {
+    return (object: Loose, key: string): string => {
+        const value = object[key];
+        if (value === undefined || value === null) return '';
+        if (typeof value !== 'string') {
+            errors.push(`${at}${key} must be text`);
+            return '';
+        }
+        return value.trim();
+    };
+}
+
+/** A list field: missing means empty, anything but a list is an error. */
+function listOf(object: Loose, key: string, errors: string[]): unknown[] {
+    const value = object[key];
+    if (value === undefined || value === null) return [];
+    if (!Array.isArray(value)) {
+        errors.push(`${key} must be a list`);
+        return [];
+    }
+    return value;
+}
+
+export interface ValidateOptions {
+    /**
+     * The size in bytes of a file in public/profiles/media/, or undefined when it's missing.
+     * Leave out where the files can't be seen (the admin dashboard in a browser).
+     */
     mediaFileSize?: (file: string) => number | undefined;
-    /** The photo file name in public/profiles/ for an id, or '' when there isn't one. */
-    imageFor: (id: string) => string;
 }
 
 /**
- * Checks every row and builds the profiles. Any error means nothing should be written: a profile
- * of a real person must not go out half-checked.
+ * Checks a profile and returns it tidied: text trimmed, the state upper-cased, a summary's and an
+ * article's source filled from the link, and events, sources and media sorted. Any error means it
+ * mustn't be stored: a profile of a real person must not go out half-checked. `profile` is null
+ * when there are errors.
+ *
+ * The checks are the ones the CSV build made until 2026-12-20: every claim (summary, status,
+ * district, event) needs its link, a profile needs at least one source, photos need a reuse
+ * license, credit and alt text, and the same link can't be listed twice.
  */
-export function buildProfiles(input: BuildInput): {
-    profiles: ProfileRecord[];
-    errors: string[];
-} {
+export function validateProfile(
+    input: unknown,
+    options: ValidateOptions = {}
+): { profile: ProfileRecord | null; errors: string[] } {
     const errors: string[] = [];
-    const profiles: ProfileRecord[] = [];
-    const byId = new Map<string, ProfileRecord>();
-    /** Ids whose own row failed, so their sources and events don't pile on more errors. */
-    const rejected = new Set<string>();
+    if (!isObject(input))
+        return { profile: null, errors: ['a profile must be an object'] };
+    const text = reader(errors, '');
 
-    for (const role of Object.keys(ROLES) as Role[]) {
-        const text = input.roles[role];
-        if (text === undefined) continue;
-        const file = `data/${role}.csv`;
-        const { header, rows } = readTable(text);
+    for (const key of Object.keys(input))
+        if (!(PROFILE_KEYS as readonly string[]).includes(key))
+            errors.push(`unknown field "${key}"`);
 
-        const missing = CORE_COLUMNS.filter((c) => !header.includes(c));
-        if (missing.length > 0) {
-            errors.push(`${file}: missing column(s) ${missing.join(', ')}`);
-            continue;
-        }
-        const known: readonly string[] = [...CORE_COLUMNS, ...OPTIONAL_COLUMNS];
-        const extra = header.filter((h) => h && !known.includes(h));
+    const id = text(input, 'id');
+    const role = text(input, 'role');
+    const state = text(input, 'state').toUpperCase();
+    const departmentUrl = text(input, 'departmentUrl');
+    const district = text(input, 'district');
+    const districtUrl = text(input, 'districtUrl');
+    const added = text(input, 'added');
+    const image = text(input, 'image');
 
-        for (const { line, values: v } of rows) {
-            const at = `${file} line ${line}`;
-            const problems: string[] = [];
-            const state = v.state.toUpperCase();
-
-            if (!ID.test(v.id))
-                problems.push(
-                    `id "${v.id}" must be lowercase words joined by hyphens, like jane-doe`
-                );
-            else if (byId.has(v.id) || rejected.has(v.id))
-                problems.push(`id "${v.id}" is already used`);
-            for (const col of ['name', 'title', 'department'] as const)
-                if (!v[col]) problems.push(`${col} is empty`);
-            if (v.department_url && !isHttpUrl(v.department_url))
-                problems.push(`department_url isn't a web address`);
-            if (state && !isStateCode(state))
-                problems.push(
-                    `state "${v.state}" must be a two-letter code, like OH`
-                );
-            const district = v.district ?? '';
-            const districtUrl = v.district_url ?? '';
-            if (district && !districtUrl)
-                problems.push(
-                    'district has no district_url (every claim needs a source)'
-                );
-            if (districtUrl && !isHttpUrl(districtUrl))
-                problems.push(`district_url isn't a web address`);
-            if (districtUrl && !district)
-                problems.push('district_url is set but district is empty');
-            if (v.summary && !v.summary_url)
-                problems.push(
-                    'summary has no summary_url (every claim needs a source)'
-                );
-            if (v.summary_url && !isHttpUrl(v.summary_url))
-                problems.push(`summary_url isn't a web address`);
-            if (v.summary_url && !v.summary)
-                problems.push('summary_url is set but summary is empty');
-            if (header.includes('added') && !isRealDate(v.added))
-                problems.push(
-                    `added "${v.added}" must be a real date written YYYY-MM-DD (the day you add the profile)`
-                );
-            if (v.status || v.status_date || v.status_url) {
-                if (!Object.hasOwn(STATUSES, v.status))
-                    problems.push(
-                        `status "${v.status}" must be one of: ${list(STATUSES)}`
-                    );
-                if (!isRealDate(v.status_date))
-                    problems.push(
-                        `status_date "${v.status_date}" must be a real date written YYYY-MM-DD`
-                    );
-                if (!isHttpUrl(v.status_url))
-                    problems.push(
-                        'status needs a status_url (every claim needs a source)'
-                    );
-            }
-
-            if (problems.length > 0) {
-                if (ID.test(v.id)) rejected.add(v.id);
-                errors.push(...problems.map((p) => `${at}: ${p}`));
-                continue;
-            }
-
-            const profile: ProfileRecord = {
-                id: v.id,
-                role,
-                name: v.name,
-                title: v.title,
-                department: v.department,
-                departmentUrl: v.department_url,
-                state: state as StateCode | '',
-                city: v.city,
-                district,
-                districtUrl,
-                keywords: v.keywords
-                    .split(';')
-                    .map((k) => k.trim())
-                    .filter(Boolean),
-                details: extra
-                    .filter((c) => v[c])
-                    .map((c) => ({ label: columnLabel(c), value: v[c] })),
-                image: input.imageFor(v.id),
-                ...(v.added ? { added: v.added } : {}),
-                events: [],
-                sources: [],
-                media: [],
-            };
-            if (v.summary)
-                profile.summary = {
-                    text: v.summary,
-                    url: v.summary_url,
-                    source:
-                        v.summary_source ||
-                        new URL(v.summary_url).hostname.replace(/^www\./, ''),
-                };
-            if (v.status)
-                profile.status = {
-                    value: v.status as Status,
-                    date: v.status_date,
-                    url: v.status_url,
-                };
-            byId.set(profile.id, profile);
-            profiles.push(profile);
-        }
-    }
-
-    /** The profile a row belongs to, or an error when there's none. */
-    const owner = (id: string, problems: string[]) => {
-        const profile = byId.get(id);
-        if (!profile && !rejected.has(id))
-            problems.push(`no profile has the id "${id}"`);
-        return profile;
-    };
-
-    const sources = readTable(input.sources);
-    const missingSource = SOURCE_COLUMNS.filter(
-        (c) => !sources.header.includes(c)
-    );
-    if (missingSource.length > 0) {
+    if (!ID.test(id))
         errors.push(
-            `data/sources.csv: missing column(s) ${missingSource.join(', ')}`
+            `id "${id}" must be lowercase words joined by hyphens, like jane-doe`
         );
-    } else {
-        for (const { line, values: v } of sources.rows) {
-            const problems: string[] = [];
-            const profile = owner(v.profile_id, problems);
-            if (!isHttpUrl(v.url)) problems.push(`url isn't a web address`);
-            if (!v.title) problems.push('title is empty');
-            if (!isRealDate(v.date))
-                problems.push(
-                    `date "${v.date}" must be a real date written YYYY-MM-DD`
-                );
-            if (profile?.sources.some((s) => s.url === v.url))
-                problems.push(`${v.url} is listed twice for ${v.profile_id}`);
-            if (problems.length > 0) {
-                errors.push(
-                    ...problems.map(
-                        (p) => `data/sources.csv line ${line}: ${p}`
-                    )
-                );
-                continue;
-            }
-            profile?.sources.push({ url: v.url, title: v.title, date: v.date });
-        }
-    }
-
-    const events = readTable(input.events);
-    const missingEvent = EVENT_COLUMNS.filter(
-        (c) => !events.header.includes(c)
-    );
-    if (missingEvent.length > 0) {
+    if (!isRole(role))
+        errors.push(`role "${role}" must be one of: ${list(ROLES)}`);
+    for (const key of ['name', 'title', 'department'])
+        if (!text(input, key)) errors.push(`${key} is empty`);
+    if (departmentUrl && !isHttpUrl(departmentUrl))
+        errors.push(`departmentUrl isn't a web address`);
+    if (state && !isStateCode(state))
+        errors.push(`state "${state}" must be a two-letter code, like OH`);
+    if (district && !districtUrl)
+        errors.push('district has no districtUrl (every claim needs a source)');
+    if (districtUrl && !isHttpUrl(districtUrl))
+        errors.push(`districtUrl isn't a web address`);
+    if (districtUrl && !district)
+        errors.push('districtUrl is set but district is empty');
+    if (!isRealDate(added))
         errors.push(
-            `data/events.csv: missing column(s) ${missingEvent.join(', ')}`
+            `added "${added}" must be a real date written YYYY-MM-DD (the day the profile joined)`
         );
-    } else {
-        for (const { line, values: v } of events.rows) {
-            const problems: string[] = [];
-            const profile = owner(v.profile_id, problems);
-            const amount = parseAmount(v.amount);
-            if (!isRealDate(v.date))
-                problems.push(
-                    `date "${v.date}" must be a real date written YYYY-MM-DD`
-                );
-            if (!Object.hasOwn(EVENT_TYPES, v.type))
-                problems.push(
-                    `type "${v.type}" must be one of: ${list(EVENT_TYPES)}`
-                );
-            if (!v.description) problems.push('description is empty');
-            if (!isHttpUrl(v.url))
-                problems.push('url is missing (every event needs a source)');
-            if (Number.isNaN(amount))
-                problems.push(
-                    `amount "${v.amount}" must be whole dollars, like 1500000`
-                );
-            if (problems.length > 0) {
-                errors.push(
-                    ...problems.map((p) => `data/events.csv line ${line}: ${p}`)
-                );
-                continue;
-            }
-            const event: TimelineEvent = {
-                date: v.date,
-                type: v.type as EventType,
-                description: v.description,
-                url: v.url,
+    if (image && !IMAGE_FILE.test(image))
+        errors.push(
+            `image "${image}" must be a lowercase .jpg, .png or .webp name in public/profiles/, like jane-doe.jpg`
+        );
+
+    const keywords: string[] = [];
+    for (const k of listOf(input, 'keywords', errors)) {
+        if (typeof k !== 'string') errors.push('keywords must be text');
+        else if (k.trim()) keywords.push(k.trim());
+    }
+
+    let summary: ProfileRecord['summary'];
+    if (input.summary !== undefined && input.summary !== null) {
+        if (!isObject(input.summary)) errors.push('summary must be an object');
+        else {
+            const t = reader(errors, 'summary.');
+            const s = {
+                text: t(input.summary, 'text'),
+                url: t(input.summary, 'url'),
+                source: t(input.summary, 'source'),
             };
-            if (amount !== undefined) event.amount = amount;
-            profile?.events.push(event);
+            if (s.text || s.url || s.source) {
+                if (!s.text)
+                    errors.push('summary.url is set but summary is empty');
+                if (!s.url)
+                    errors.push(
+                        'summary has no url (every claim needs a source)'
+                    );
+                else if (!isHttpUrl(s.url))
+                    errors.push(`summary.url isn't a web address`);
+                else summary = { ...s, source: s.source || hostOf(s.url) };
+            }
         }
     }
 
-    if (input.media !== undefined)
-        errors.push(...readMedia(input.media, owner, input.mediaFileSize));
+    let status: ProfileRecord['status'];
+    if (input.status !== undefined && input.status !== null) {
+        if (!isObject(input.status)) errors.push('status must be an object');
+        else {
+            const t = reader(errors, 'status.');
+            const s = {
+                value: t(input.status, 'value'),
+                date: t(input.status, 'date'),
+                url: t(input.status, 'url'),
+            };
+            if (s.value || s.date || s.url) {
+                if (!Object.hasOwn(STATUSES, s.value))
+                    errors.push(
+                        `status "${s.value}" must be one of: ${list(STATUSES)}`
+                    );
+                if (!isRealDate(s.date))
+                    errors.push(
+                        `status.date "${s.date}" must be a real date written YYYY-MM-DD`
+                    );
+                if (!isHttpUrl(s.url))
+                    errors.push(
+                        'status needs a url (every claim needs a source)'
+                    );
+                status = { ...s, value: s.value as Status };
+            }
+        }
+    }
 
-    for (const p of profiles) {
-        p.media.sort(newestFirst);
-        p.sources.sort((a, b) => b.date.localeCompare(a.date));
-        p.events.sort((a, b) => a.date.localeCompare(b.date));
-        if (!p.summary && p.sources.length === 0 && p.events.length === 0)
-            errors.push(
-                `${p.id}: has no summary_url and no row in sources.csv or events.csv (every profile needs a source)`
+    const details: ProfileRecord['details'] = [];
+    listOf(input, 'details', errors).forEach((d, i) => {
+        if (!isObject(d)) return errors.push(`details[${i}] must be an object`);
+        const t = reader(errors, `details[${i}].`);
+        const label = t(d, 'label');
+        const value = t(d, 'value');
+        if (!value) return; // An empty detail isn't shown, as with an empty cell.
+        if (!label) errors.push(`details[${i}]: label is empty`);
+        details.push({ label, value });
+    });
+
+    const sources: Source[] = [];
+    listOf(input, 'sources', errors).forEach((v, i) => {
+        const at = `sources[${i}]`;
+        if (!isObject(v)) return errors.push(`${at} must be an object`);
+        const t = reader(errors, `${at}.`);
+        const s = {
+            url: t(v, 'url'),
+            title: t(v, 'title'),
+            date: t(v, 'date'),
+        };
+        const problems: string[] = [];
+        if (!isHttpUrl(s.url)) problems.push(`url isn't a web address`);
+        if (!s.title) problems.push('title is empty');
+        if (!isRealDate(s.date))
+            problems.push(
+                `date "${s.date}" must be a real date written YYYY-MM-DD`
             );
-    }
+        if (sources.some((o) => o.url === s.url))
+            problems.push(`${s.url} is listed twice`);
+        errors.push(...problems.map((p) => `${at}: ${p}`));
+        if (problems.length === 0) sources.push(s);
+    });
 
-    return { profiles, errors };
+    const events: TimelineEvent[] = [];
+    listOf(input, 'events', errors).forEach((v, i) => {
+        const at = `events[${i}]`;
+        if (!isObject(v)) return errors.push(`${at} must be an object`);
+        const t = reader(errors, `${at}.`);
+        const e = {
+            date: t(v, 'date'),
+            type: t(v, 'type'),
+            description: t(v, 'description'),
+            url: t(v, 'url'),
+        };
+        const amount = parseAmount(v.amount);
+        const problems: string[] = [];
+        if (!isRealDate(e.date))
+            problems.push(
+                `date "${e.date}" must be a real date written YYYY-MM-DD`
+            );
+        if (!Object.hasOwn(EVENT_TYPES, e.type))
+            problems.push(
+                `type "${e.type}" must be one of: ${list(EVENT_TYPES)}`
+            );
+        if (!e.description) problems.push('description is empty');
+        if (!isHttpUrl(e.url))
+            problems.push('url is missing (every event needs a source)');
+        if (Number.isNaN(amount))
+            problems.push(
+                `amount "${String(v.amount)}" must be whole dollars, like 1500000`
+            );
+        errors.push(...problems.map((p) => `${at}: ${p}`));
+        if (problems.length > 0) return;
+        const event: TimelineEvent = { ...e, type: e.type as EventType };
+        if (amount !== undefined) event.amount = amount;
+        events.push(event);
+    });
+
+    const media: MediaItem[] = [];
+    listOf(input, 'media', errors).forEach((v, i) => {
+        const at = `media[${i}]`;
+        if (!isObject(v)) return errors.push(`${at} must be an object`);
+        const problems: string[] = [];
+        const item = readMedia(v, problems, options.mediaFileSize);
+        if (
+            item &&
+            media.some((m) => m.url === item.url && m.type === item.type)
+        )
+            problems.push(`${item.url} is listed twice`);
+        errors.push(...problems.map((p) => `${at}: ${p}`));
+        if (item && problems.length === 0) media.push(item);
+    });
+
+    if (!summary && sources.length === 0 && events.length === 0)
+        errors.push(
+            'has no summary, source or event (every profile needs a source)'
+        );
+
+    if (errors.length > 0) return { profile: null, errors };
+
+    media.sort(newestFirst);
+    sources.sort((a, b) => b.date.localeCompare(a.date));
+    events.sort((a, b) => a.date.localeCompare(b.date));
+
+    const profile: ProfileRecord = {
+        id,
+        role: role as Role,
+        name: text(input, 'name'),
+        title: text(input, 'title'),
+        department: text(input, 'department'),
+        departmentUrl,
+        state: state as StateCode | '',
+        city: text(input, 'city'),
+        keywords,
+        district,
+        districtUrl,
+        details,
+        added,
+        image,
+        events,
+        sources,
+        media,
+    };
+    if (summary) profile.summary = summary;
+    if (status) profile.status = status;
+    return { profile, errors };
 }
 
-/** Newest first, keeping the file's order for ties; undated items go last. */
+/** Newest first, keeping the given order for ties; undated items go last. */
 function newestFirst(a: MediaItem, b: MediaItem): number {
     if (!a.date || !b.date) return a.date ? -1 : b.date ? 1 : 0;
     return b.date.localeCompare(a.date);
 }
 
-/** Checks data/media.csv and adds each row to its profile. Returns the problems found. */
+/** Checks one media item and returns it tidied, adding its problems to `problems`. */
 function readMedia(
-    text: string,
-    owner: (id: string, problems: string[]) => ProfileRecord | undefined,
-    fileSize: (file: string) => number | undefined = () => undefined
-): string[] {
-    const errors: string[] = [];
-    const table = readTable(text);
-    const missing = MEDIA_COLUMNS.filter((c) => !table.header.includes(c));
-    if (missing.length > 0)
-        return [`data/media.csv: missing column(s) ${missing.join(', ')}`];
+    v: Loose,
+    problems: string[],
+    fileSize?: (file: string) => number | undefined
+): MediaItem | undefined {
+    const t = reader(problems, '');
+    const type = t(v, 'type') as MediaType;
+    const url = t(v, 'url');
+    const date = t(v, 'date');
+    const title = t(v, 'title');
+    const source = t(v, 'source');
+    const file = t(v, 'file');
+    const text = t(v, 'text');
+    const licenseUrl = t(v, 'licenseUrl');
 
-    for (const { line, values: v } of table.rows) {
-        const problems: string[] = [];
-        const profile = owner(v.profile_id, problems);
-        const type = v.type as MediaType;
-        const needsDate = type !== 'photo';
-
-        if (!Object.hasOwn(MEDIA_TYPES, v.type))
-            problems.push(
-                `type "${v.type}" must be one of: ${list(MEDIA_TYPES)}`
-            );
-        if (!isHttpUrl(v.url)) problems.push(`url isn't a web address`);
-        if (v.date ? !isRealDate(v.date) : needsDate)
-            problems.push(
-                `date "${v.date}" must be a real date written YYYY-MM-DD`
-            );
-        if (profile?.media.some((m) => m.url === v.url && m.type === v.type))
-            problems.push(`${v.url} is listed twice for ${v.profile_id}`);
-        if (v.file && type !== 'photo')
-            problems.push('file is only for photos');
-        if (v.text && type !== 'tweet')
-            problems.push('text is only for posts (type tweet)');
-        if (v.license_url && !isHttpUrl(v.license_url))
-            problems.push(`license_url isn't a web address`);
-
-        let item: MediaItem | undefined;
-        if (type === 'photo') {
-            const license = PHOTO_LICENSES[v.license as PhotoLicense];
-            if (!PHOTO_FILE.test(v.file))
-                problems.push(
-                    `file "${v.file}" must be a lowercase .jpg, .png or .webp name in ${MEDIA_DIR}/, like jane-doe-2020.jpg`
-                );
-            else {
-                const size = fileSize(v.file);
-                if (size === undefined)
-                    problems.push(`${MEDIA_DIR}/${v.file} doesn't exist`);
-                else if (size > MAX_PHOTO_BYTES)
-                    problems.push(
-                        `${MEDIA_DIR}/${v.file} is ${Math.round(size / 1000)} KB; resize it to ${MAX_PHOTO_BYTES / 1000} KB or less`
-                    );
-            }
-            if (!Object.hasOwn(PHOTO_LICENSES, v.license))
-                problems.push(
-                    `license "${v.license}" must be one that allows reuse: ${list(PHOTO_LICENSES)}`
-                );
-            else if (license.creativeCommons && !v.license_url)
-                problems.push(
-                    'license_url is required for a Creative Commons license'
-                );
-            if (!v.credit)
-                problems.push('credit is empty (every photo needs a credit)');
-            if (!v.alt)
-                problems.push(
-                    "alt is empty (describe the photo for people who can't see it)"
-                );
-            item = {
-                type,
-                file: v.file,
-                url: v.url,
-                alt: v.alt,
-                title: v.title,
-                date: v.date,
-                source: v.source,
-                credit: v.credit,
-                license: v.license as PhotoLicense,
-                licenseUrl: v.license_url,
-            };
-        } else if (type === 'youtube') {
-            const videoId = youTubeId(v.url);
-            if (!videoId) problems.push(`url isn't a YouTube video link`);
-            if (!v.title)
-                problems.push('title is empty (it names the video player)');
-            item = {
-                type,
-                url: v.url,
-                videoId: videoId ?? '',
-                title: v.title,
-                date: v.date,
-                source: v.source,
-            };
-        } else if (type === 'article') {
-            if (!v.title) problems.push('title is empty');
-            item = {
-                type,
-                url: v.url,
-                title: v.title,
-                date: v.date,
-                source:
-                    v.source ||
-                    (isHttpUrl(v.url)
-                        ? new URL(v.url).hostname.replace(/^www\./, '')
-                        : ''),
-            };
-        } else if (type === 'tweet') {
-            const handle = postHandle(v.url);
-            if (!handle)
-                problems.push(
-                    `url must link to one post, like https://x.com/account/status/123`
-                );
-            item = {
-                type,
-                url: v.url,
-                source: v.source || (handle ? `@${handle}` : ''),
-                date: v.date,
-                text: v.text,
-                title: v.title,
-            };
-        }
-
-        if (problems.length > 0) {
-            errors.push(
-                ...problems.map((p) => `data/media.csv line ${line}: ${p}`)
-            );
-            continue;
-        }
-        if (item) profile?.media.push(item);
+    if (!Object.hasOwn(MEDIA_TYPES, type)) {
+        problems.push(`type "${type}" must be one of: ${list(MEDIA_TYPES)}`);
+        return undefined;
     }
-    return errors;
+    if (!isHttpUrl(url)) problems.push(`url isn't a web address`);
+    if (date ? !isRealDate(date) : type !== 'photo')
+        problems.push(`date "${date}" must be a real date written YYYY-MM-DD`);
+    if (file && type !== 'photo') problems.push('file is only for photos');
+    if (text && type !== 'tweet')
+        problems.push('text is only for posts (type tweet)');
+    if (licenseUrl && !isHttpUrl(licenseUrl))
+        problems.push(`licenseUrl isn't a web address`);
+
+    if (type === 'photo') {
+        const licenseName = t(v, 'license');
+        const credit = t(v, 'credit');
+        const alt = t(v, 'alt');
+        if (!PHOTO_FILE.test(file))
+            problems.push(
+                `file "${file}" must be a lowercase .jpg, .png or .webp name in ${MEDIA_DIR}/, like jane-doe-2020.jpg`
+            );
+        else if (fileSize) {
+            const size = fileSize(file);
+            if (size === undefined)
+                problems.push(`${MEDIA_DIR}/${file} doesn't exist`);
+            else if (size > MAX_PHOTO_BYTES)
+                problems.push(
+                    `${MEDIA_DIR}/${file} is ${Math.round(size / 1000)} KB; resize it to ${MAX_PHOTO_BYTES / 1000} KB or less`
+                );
+        }
+        if (!Object.hasOwn(PHOTO_LICENSES, licenseName))
+            problems.push(
+                `license "${licenseName}" must be one that allows reuse: ${list(PHOTO_LICENSES)}`
+            );
+        else if (
+            PHOTO_LICENSES[licenseName as PhotoLicense].creativeCommons &&
+            !licenseUrl
+        )
+            problems.push(
+                'licenseUrl is required for a Creative Commons license'
+            );
+        if (!credit)
+            problems.push('credit is empty (every photo needs a credit)');
+        if (!alt)
+            problems.push(
+                "alt is empty (describe the photo for people who can't see it)"
+            );
+        return {
+            type,
+            file,
+            url,
+            alt,
+            title,
+            date,
+            source,
+            credit,
+            license: licenseName as PhotoLicense,
+            licenseUrl,
+        };
+    }
+    if (type === 'youtube') {
+        const videoId = youTubeId(url);
+        if (!videoId) problems.push(`url isn't a YouTube video link`);
+        if (!title) problems.push('title is empty (it names the video player)');
+        return { type, url, videoId: videoId ?? '', title, date, source };
+    }
+    if (type === 'article') {
+        if (!title) problems.push('title is empty');
+        return {
+            type,
+            url,
+            title,
+            date,
+            source: source || (isHttpUrl(url) ? hostOf(url) : ''),
+        };
+    }
+    const handle = postHandle(url);
+    if (!handle)
+        problems.push(
+            `url must link to one post, like https://x.com/account/status/123`
+        );
+    return {
+        type: 'tweet',
+        url,
+        source: source || (handle ? `@${handle}` : ''),
+        date,
+        text,
+        title,
+    };
 }

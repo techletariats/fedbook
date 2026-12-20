@@ -10,18 +10,21 @@
     "packageManager": "pnpm@12.21.0",
     "scripts": {
         "dev": "next dev",
-        "data": "node scripts/build-data.ts",
-        "data:check": "node scripts/build-data.ts --check",
-        "import:profiles": "node scripts/import-profiles.ts",
-        "build": "node scripts/build-data.ts && next build",
+        "draft:add": "node scripts/draft-add.ts",
+        "admin:add": "node scripts/admin-add.ts",
+        "migrate:firestore": "node scripts/migrate-firestore.ts",
+        "build": "next build",
         "start": "next start",
         "lint": "eslint",
         "typecheck": "next typegen && tsc --noEmit",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
-        "test": "vitest run"
+        "test": "vitest run",
+        "test:rules": "firebase emulators:exec --only firestore --project demo-fedbook \"vitest run src/firestore-rules.test.ts\""
     },
     "dependencies": {
+        "@firebase/app": "^0.16.8",
+        "@firebase/auth": "^1.13.13",
         "class-variance-authority": "^0.7.1",
         "cn": "^0.5.2",
         "lucide-react": "^1.85.0",

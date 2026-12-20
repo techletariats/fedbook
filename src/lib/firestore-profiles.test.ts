@@ -1,88 +1,53 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import { fixtureDepartments, fixtureProfiles } from '@/test/fixtures';
 import {
-    documentName,
+    fetchSequence,
+    jsonResponse,
+    profileDoc,
+    published,
+    target,
+} from '@/test/firestore';
+import {
+    documentToDepartment,
     documentToProfile,
-    documentsToProfiles,
-    fetchFirestoreProfiles,
-    fromValue,
-    listDocuments,
-    profileToFields,
-    toValue,
-    withFallback,
-    type FirestoreDocument,
+    fetchPublishedDepartments,
+    fetchPublishedProfiles,
+    recordToFields,
 } from './firestore-profiles';
-import { bundledProfiles, type Profile } from './profiles';
+import { documentName, toValue } from './firestore-rest';
 
-const target = { projectId: 'demo-project', databaseId: '(default)' };
-const docFor = (profile: Profile, order: number): FirestoreDocument => ({
-    name: `${documentName(target, `profiles/${profile.id}`)}`,
-    fields: profileToFields(profile, order),
-});
+const queryRows = (docs: unknown[]) =>
+    jsonResponse(
+        docs.length
+            ? docs.map((document) => ({ document }))
+            : [{ readTime: '2026-12-20T00:00:00Z' }]
+    );
 
-const jsonResponse = (body: unknown, status = 200) =>
-    new Response(JSON.stringify(body), { status });
-
-describe('values', () => {
-    it('round-trips strings, numbers, booleans, null, lists and maps', () => {
-        const value = {
-            s: 'text',
-            i: 1500000,
-            d: 2.5,
-            b: true,
-            n: null,
-            list: ['a', { nested: [1, 2] }],
-            empty: [],
-            map: {},
-        };
-        expect(fromValue(toValue(value))).toEqual(value);
-    });
-
-    it('stores whole numbers as integers, as Firestore expects', () => {
-        expect(toValue(42)).toEqual({ integerValue: '42' });
-        expect(toValue(0.5)).toEqual({ doubleValue: 0.5 });
-    });
-
-    it('leaves out undefined fields', () => {
-        expect(toValue({ a: 'x', b: undefined })).toEqual({
-            mapValue: { fields: { a: { stringValue: 'x' } } },
+describe('documents', () => {
+    it('round-trips every profile, with its publication fields kept apart', () => {
+        fixtureProfiles().forEach((p, i) => {
+            const { profile, meta } = documentToProfile(
+                profileDoc(p, published(i))
+            );
+            expect(profile).toEqual(p);
+            expect(meta).toEqual(published(i));
         });
     });
 
-    it('reads an empty Firestore list or map', () => {
-        expect(fromValue({ arrayValue: {} })).toEqual([]);
-        expect(fromValue({ mapValue: {} })).toEqual({});
-    });
-});
-
-describe('profiles as documents', () => {
-    it('round-trips every bundled profile exactly', () => {
-        const profiles = bundledProfiles();
-        const docs = profiles.map(docFor);
-        expect(documentsToProfiles(docs)).toEqual(profiles);
-    });
-
-    it('keeps the source order, not the id order Firestore lists in', () => {
-        const profiles = bundledProfiles().slice(0, 5);
-        const docs = profiles
-            .map(docFor)
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .reverse();
-        expect(documentsToProfiles(docs).map((p) => p.id)).toEqual(
-            profiles.map((p) => p.id)
-        );
-    });
-
-    it('does not add the order field to the profile', () => {
-        const [first] = bundledProfiles();
-        const { profile, order } = documentToProfile(docFor(first, 7));
-        expect(order).toBe(7);
-        expect(profile).not.toHaveProperty('order');
+    it('round-trips departments', () => {
+        for (const d of fixtureDepartments()) {
+            const doc = {
+                name: documentName(target, `departments/${d.id}`),
+                fields: recordToFields(d, { publishStatus: 'draft' }),
+            };
+            expect(documentToDepartment(doc).department).toEqual(d);
+        }
     });
 
     it('rejects a document that is not a whole profile', () => {
-        const [first] = bundledProfiles();
-        const doc = docFor(first, 0);
+        const [first] = fixtureProfiles();
+        const doc = profileDoc(first);
         const noName = { ...doc.fields };
         delete noName.name;
         expect(() => documentToProfile({ ...doc, fields: noName })).toThrow(
@@ -95,90 +60,97 @@ describe('profiles as documents', () => {
             })
         ).toThrow(/role/);
         expect(() =>
+            documentToProfile({
+                ...doc,
+                fields: { ...doc.fields, publishStatus: toValue('maybe') },
+            })
+        ).toThrow(/publishStatus/);
+        expect(() =>
             documentToProfile({ ...doc, name: `${doc.name}-other` })
         ).toThrow(/id/);
     });
 });
 
-describe('reading Firestore', () => {
-    it('follows page tokens and adds the API key when there is one', async () => {
-        const [a, b] = bundledProfiles();
-        const fetch = vi
-            .fn()
-            .mockResolvedValueOnce(
-                jsonResponse({ documents: [docFor(a, 0)], nextPageToken: 'p2' })
-            )
-            .mockResolvedValueOnce(jsonResponse({ documents: [docFor(b, 1)] }));
-        const docs = await listDocuments(
-            { ...target, apiKey: 'public-key' },
-            'profiles',
-            { fetch, pageSize: 1 }
+describe('the public read', () => {
+    it('asks Firestore for published profiles only, so the rules allow it', async () => {
+        const [a, b] = fixtureProfiles();
+        const fetch = fetchSequence(
+            queryRows([
+                profileDoc(b, published(1)),
+                profileDoc(a, published(0)),
+            ])
         );
-        expect(docs).toHaveLength(2);
-        const urls = fetch.mock.calls.map(([url]) => new URL(url));
-        expect(urls[0].pathname).toBe(
-            '/v1/projects/demo-project/databases/(default)/documents/profiles'
-        );
-        expect(urls[0].searchParams.get('key')).toBe('public-key');
-        expect(urls[1].searchParams.get('pageToken')).toBe('p2');
+        const profiles = await fetchPublishedProfiles(target, { fetch });
+        expect(profiles.map((p) => p.id)).toEqual([a.id, b.id]);
+        const [url, init] = fetch.mock.calls[0];
+        expect(url).toMatch(/documents:runQuery$/);
+        expect(JSON.parse(init.body).structuredQuery.where).toEqual({
+            fieldFilter: {
+                field: { fieldPath: 'publishStatus' },
+                op: 'EQUAL',
+                value: { stringValue: 'published' },
+            },
+        });
     });
 
-    it('throws on an error response', async () => {
-        const fetch = vi.fn().mockResolvedValue(jsonResponse({}, 403));
-        await expect(
-            fetchFirestoreProfiles(target, 'profiles', { fetch })
-        ).rejects.toThrow(/403/);
-    });
-
-    it('throws when the collection is empty', async () => {
-        const fetch = vi.fn().mockResolvedValue(jsonResponse({}));
-        await expect(
-            fetchFirestoreProfiles(target, 'profiles', { fetch })
-        ).rejects.toThrow(/empty/);
-    });
-});
-
-describe('fallback', () => {
-    it('uses Firestore when it answers', async () => {
-        const profiles = bundledProfiles().slice(0, 2);
-        const fetch = vi
-            .fn()
-            .mockResolvedValue(
-                jsonResponse({ documents: profiles.map(docFor) })
-            );
-        const result = await withFallback(
-            () => fetchFirestoreProfiles(target, 'profiles', { fetch }),
-            bundledProfiles
-        );
-        expect(result.from).toBe('firestore');
-        expect(result.value).toEqual(profiles);
-    });
-
-    it('uses the bundled profiles when Firestore is unreachable', async () => {
-        const fetch = vi.fn().mockRejectedValue(new TypeError('fetch failed'));
-        const onError = vi.fn();
-        const result = await withFallback(
-            () => fetchFirestoreProfiles(target, 'profiles', { fetch }),
-            bundledProfiles,
-            onError
-        );
-        expect(result.from).toBe('bundled');
-        expect(result.value).toEqual(bundledProfiles());
-        expect(onError).toHaveBeenCalledOnce();
-    });
-
-    it('uses the bundled profiles when a document is malformed', async () => {
-        const fetch = vi.fn().mockResolvedValue(
+    it('before the migration, shows documents without publishStatus but never drafts', async () => {
+        const [a, b] = fixtureProfiles();
+        const fetch = fetchSequence(
+            queryRows([]),
             jsonResponse({
                 documents: [
-                    { name: documentName(target, 'profiles/x-y'), fields: {} },
+                    profileDoc(a),
+                    profileDoc(b, { publishStatus: 'draft' }),
                 ],
             })
         );
-        const result = await withFallback(
-            () => fetchFirestoreProfiles(target, 'profiles', { fetch }),
-            bundledProfiles
+        const profiles = await fetchPublishedProfiles(target, { fetch });
+        expect(profiles.map((p) => p.id)).toEqual([a.id]);
+    });
+
+    it('throws rather than show an empty or broken site', async () => {
+        await expect(
+            fetchPublishedProfiles(target, {
+                fetch: fetchSequence(queryRows([]), jsonResponse({})),
+            })
+        ).rejects.toThrow(/no published/);
+        await expect(
+            fetchPublishedProfiles(target, {
+                fetch: vi.fn().mockResolvedValue(jsonResponse({}, 503)),
+            })
+        ).rejects.toThrow(/503/);
+        await expect(
+            fetchPublishedProfiles(target, {
+                fetch: fetchSequence(
+                    queryRows([
+                        {
+                            name: documentName(target, 'profiles/x-y'),
+                            fields: { publishStatus: toValue('published') },
+                        },
+                    ])
+                ),
+            })
+        ).rejects.toThrow(/x-y/);
+    });
+
+    it('reads published departments, A to Z, and allows none', async () => {
+        const [a, b] = fixtureDepartments();
+        const doc = (d: typeof a) => ({
+            name: documentName(target, `departments/${d.id}`),
+            fields: recordToFields(d, { publishStatus: 'published' }),
+        });
+        const fetch = fetchSequence(queryRows([doc(b), doc(a)]));
+        expect(
+            (await fetchPublishedDepartments(target, { fetch })).map(
+                (d) => d.id
+            )
+        ).toEqual(
+            [a, b].sort((x, y) => x.name.localeCompare(y.name)).map((d) => d.id)
         );
-        expect(result.from).toBe('bundled');
+        expect(
+            await fetchPublishedDepartments(target, {
+                fetch: fetchSequence(queryRows([])),
+            })
+        ).toEqual([]);
     });
 });

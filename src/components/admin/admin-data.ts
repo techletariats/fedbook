@@ -1,0 +1,164 @@
+'use client';
+
+// Reading Firestore as the signed-in admin, for the admin pages.
+import { useCallback, useEffect, useState } from 'react';
+
+import type { DepartmentRecord } from '@/lib/department-data';
+import { firebaseConfig } from '@/lib/firebase-config';
+import {
+    DEPARTMENTS,
+    PROFILES,
+    REVISIONS,
+    documentToDepartment,
+    documentToProfile,
+} from '@/lib/firestore-profiles';
+import {
+    documentId,
+    fromFields,
+    getDocument,
+    listDocuments,
+    type RequestOptions,
+} from '@/lib/firestore-rest';
+import type { ProfileRecord, Role } from '@/lib/profile-data';
+import {
+    isPublishStatus,
+    type Meta,
+    type PublishStatus,
+} from '@/lib/publication';
+
+export const target = firebaseConfig;
+
+/** A document's status. Documents from before the migration count as published. */
+export const statusOf = (meta: Partial<Meta>): PublishStatus =>
+    meta.publishStatus ?? 'published';
+
+export interface ProfileSummary {
+    id: string;
+    name: string;
+    title: string;
+    role: Role;
+    department: string;
+    status: PublishStatus;
+    meta: Partial<Meta>;
+}
+
+const SUMMARY_FIELDS = [
+    'name',
+    'title',
+    'role',
+    'department',
+    'publishStatus',
+    'createdAt',
+    'updatedAt',
+    'publishedAt',
+    'order',
+];
+
+/** Every profile, any status, with only what the list needs. */
+export async function loadProfileSummaries(
+    options: RequestOptions
+): Promise<ProfileSummary[]> {
+    const docs = await listDocuments(target, PROFILES, {
+        ...options,
+        mask: SUMMARY_FIELDS,
+    });
+    return docs.map((doc) => {
+        const f = fromFields(doc.fields ?? {});
+        const meta: Partial<Meta> = {
+            publishStatus: isPublishStatus(f.publishStatus)
+                ? f.publishStatus
+                : undefined,
+            createdAt: f.createdAt as string | undefined,
+            updatedAt: f.updatedAt as string | undefined,
+            publishedAt: f.publishedAt as string | undefined,
+            order: f.order as number | undefined,
+        };
+        return {
+            id: documentId(doc),
+            name: String(f.name ?? ''),
+            title: String(f.title ?? ''),
+            role: f.role as Role,
+            department: String(f.department ?? ''),
+            status: statusOf(meta),
+            meta,
+        };
+    });
+}
+
+/** Ids of the published profiles with changes waiting, and when each was proposed. */
+export async function loadRevisionIds(
+    options: RequestOptions
+): Promise<{ id: string; createdAt: string }[]> {
+    const docs = await listDocuments(target, REVISIONS, {
+        ...options,
+        mask: ['createdAt'],
+    });
+    return docs.map((d) => ({
+        id: documentId(d),
+        createdAt: String(fromFields(d.fields ?? {}).createdAt ?? ''),
+    }));
+}
+
+export async function loadProfile(
+    id: string,
+    options: RequestOptions
+): Promise<{
+    profile: ProfileRecord;
+    meta: Partial<Meta>;
+    revision: { profile: ProfileRecord; createdAt: string } | null;
+} | null> {
+    const [doc, rev] = await Promise.all([
+        getDocument(target, `${PROFILES}/${id}`, options),
+        getDocument(target, `${REVISIONS}/${id}`, options),
+    ]);
+    if (!doc) return null;
+    const { profile, meta } = documentToProfile(doc);
+    let revision = null;
+    if (rev) {
+        const { createdAt, updatedAt, ...proposed } = fromFields(
+            rev.fields ?? {}
+        );
+        void updatedAt;
+        revision = {
+            profile: proposed as unknown as ProfileRecord,
+            createdAt: String(createdAt ?? ''),
+        };
+    }
+    return { profile, meta, revision };
+}
+
+export async function loadDepartments(
+    options: RequestOptions
+): Promise<{ department: DepartmentRecord; meta: Partial<Meta> }[]> {
+    const docs = await listDocuments(target, DEPARTMENTS, options);
+    return docs
+        .map(documentToDepartment)
+        .sort((a, b) => a.department.name.localeCompare(b.department.name));
+}
+
+/** Loads on mount and on reload(); keeps the last result while reloading. */
+export function useLoad<T>(load: () => Promise<T>) {
+    const [data, setData] = useState<T | undefined>();
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(true);
+
+    const reload = useCallback(async () => {
+        setLoading(true);
+        try {
+            setData(await load());
+            setError('');
+        } catch (e) {
+            setError(e instanceof Error ? e.message : String(e));
+        } finally {
+            setLoading(false);
+        }
+    }, [load]);
+
+    useEffect(() => {
+        // Loading data from Firestore on mount is the point of this hook.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        void reload();
+    }, [reload]);
+
+    return { data, error, loading, reload };
+}

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
+import { fixtureDepartments, fixtureProfiles } from '@/test/fixtures';
 import {
-    bundledDepartments,
     departmentsByState,
     findDepartment,
     listDepartments,
     type DepartmentRecord,
 } from './departments';
-import { bundledProfiles, type Profile } from './profiles';
+import { type Profile } from './profiles';
 
 const person = (over: Partial<Profile>): Profile => ({
     id: 'jane-roe',
@@ -76,15 +76,19 @@ describe('listDepartments', () => {
     });
 
     it('returns undefined for an unknown id', () => {
-        expect(findDepartment([], 'nobody')).toBeUndefined();
+        expect(findDepartment([], 'nobody', [])).toBeUndefined();
     });
 
     it('puts every stored profile in exactly one department', () => {
-        const list = listDepartments(bundledProfiles());
+        const list = listDepartments(fixtureProfiles(), fixtureDepartments());
         expect(list.flatMap((d) => d.profiles)).toHaveLength(
-            bundledProfiles().length
+            fixtureProfiles().length
         );
-        expect(list.length).toBeGreaterThanOrEqual(bundledDepartments().length);
+        expect(list.length).toBe(fixtureDepartments().length);
+    });
+
+    it('gives no page to a row whose people are not published', () => {
+        expect(listDepartments([], [senate])).toEqual([]);
     });
 });
 

@@ -1,0 +1,887 @@
+{
+    "profiles": [
+        {
+            "id": "derek-chauvin",
+            "role": "police",
+            "name": "Derek Chauvin",
+            "title": "Police Officer",
+            "department": "Minneapolis Police Department",
+            "departmentUrl": "http://ci.minneapolis.mn.us/police/",
+            "state": "MN",
+            "city": "Minneapolis",
+            "district": "",
+            "districtUrl": "",
+            "keywords": ["George Floyd", "Police Brutality"],
+            "details": [],
+            "image": "derek-chauvin.jpg",
+            "added": "2020-06-22",
+            "events": [],
+            "sources": [
+                {
+                    "url": "https://www.youtube.com/watch?v=vksEJR9EPQ8",
+                    "title": "How George Floyd Was Killed in Police Custody",
+                    "date": "2020-06-01"
+                }
+            ],
+            "media": [],
+            "summary": {
+                "text": "Derek Michael Chauvin is an American former police officer involved in the killing of George Floyd in Minneapolis, Minnesota on May 25, 2020. During an arrest made by Chauvin and three other officers, he knelt on George Floyd's neck for seven minutes and 46 seconds while Floyd was handcuffed and lying face down on a street.",
+                "url": "https://en.wikipedia.org/wiki/Derek_Chauvin",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "jonathan-mattingly",
+            "role": "police",
+            "name": "Jonathan Mattingly",
+            "title": "Police Officer",
+            "department": "Louisville Metro Police Department",
+            "departmentUrl": "https://www.louisville-police.org",
+            "state": "KY",
+            "city": "Louisville",
+            "district": "Criminal Interdiction Division",
+            "districtUrl": "https://news.yahoo.com/breonna-taylor-case-whats-latest-115609419.html",
+            "keywords": ["Breonna Taylor", "Shooting"],
+            "details": [],
+            "image": "jonathan-mattingly.jpg",
+            "added": "2020-06-23",
+            "events": [],
+            "sources": [
+                {
+                    "url": "https://news.yahoo.com/breonna-taylor-case-whats-latest-115609419.html",
+                    "title": "Breonna Taylor case: The latest news on the Louisville police officers connected to raid",
+                    "date": "2022-03-15"
+                }
+            ],
+            "media": [],
+            "summary": {
+                "text": "Breonna Taylor, a 26-year-old African-American emergency medical technician, was fatally shot by Louisville Metro Police Department officers on March 13, 2020. Three plainclothes LMPD officers executing a no-knock search warrant entered her apartment in Louisville, Kentucky.",
+                "url": "https://en.wikipedia.org/wiki/Death_of_Breonna_Taylor",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "richard-nelson",
+            "role": "police",
+            "name": "Richard Nelson",
+            "title": "Police Officer",
+            "department": "Las Vegas Metropolitan Police Department",
+            "departmentUrl": "https://www.lvmpd.com/en-us/Pages/default.aspx",
+            "state": "NV",
+            "city": "Las Vegas",
+            "district": "",
+            "districtUrl": "",
+            "keywords": ["Shooting"],
+            "details": [],
+            "image": "",
+            "added": "2020-06-23",
+            "events": [],
+            "sources": [
+                {
+                    "url": "https://www.youtube.com/watch?v=HMlzW6iVrRA",
+                    "title": "Bodycam Shows Police Fatally Shooting Man in Las Vegas Shootout",
+                    "date": "2017-08-07"
+                }
+            ],
+            "media": []
+        },
+        {
+            "id": "tou-thao",
+            "role": "police",
+            "name": "Tou Thao",
+            "title": "Former Police Officer",
+            "department": "Minneapolis Police Department",
+            "departmentUrl": "https://www.minneapolismn.gov/government/departments/police/",
+            "state": "MN",
+            "city": "Minneapolis",
+            "district": "",
+            "districtUrl": "",
+            "keywords": ["George Floyd", "Civil Rights", "Manslaughter"],
+            "details": [],
+            "image": "tou-thao.jpg",
+            "added": "2026-12-02",
+            "events": [
+                {
+                    "date": "2020-05-25",
+                    "type": "incident",
+                    "description": "Thao was one of four officers involved in the arrest of George Floyd, who died after Derek Chauvin knelt on his neck.",
+                    "url": "https://www.justice.gov/opa/pr/three-former-minneapolis-police-officers-convicted-federal-civil-rights-violations-death"
+                },
+                {
+                    "date": "2020-05-26",
+                    "type": "fired",
+                    "description": "Minneapolis Police Chief Medaria Arradondo announced that the four officers involved had been fired.",
+                    "url": "https://www.cbsnews.com/minnesota/news/mpd-chief-arradondo-4-police-officers-fired-following-death-of-george-floyd/"
+                },
+                {
+                    "date": "2022-02-24",
+                    "type": "convicted",
+                    "description": "A federal jury convicted Thao, J. Alexander Kueng and Thomas Lane of willfully violating Floyd's civil rights.",
+                    "url": "https://www.justice.gov/opa/pr/three-former-minneapolis-police-officers-convicted-federal-civil-rights-violations-death"
+                },
+                {
+                    "date": "2022-07-27",
+                    "type": "sentenced",
+                    "description": "A federal judge sentenced Thao to 3 1/2 years in prison on the civil rights conviction.",
+                    "url": "https://www.justice.gov/opa/pr/former-minneapolis-police-officers-tou-thao-and-j-alexander-kueng-sentenced-prison-depriving"
+                },
+                {
+                    "date": "2023-05-02",
+                    "type": "convicted",
+                    "description": "Hennepin County Judge Peter Cahill found Thao guilty of aiding and abetting second-degree manslaughter after a stipulated-evidence bench trial.",
+                    "url": "https://www.mprnews.org/story/2023/05/02/thao-found-guilty-of-aiding-and-abetting-manslaughter-in-the-killing-of-george-floyd"
+                },
+                {
+                    "date": "2023-08-07",
+                    "type": "sentenced",
+                    "description": "Judge Cahill sentenced Thao to 57 months on the state charge, to run concurrently with his federal sentence.",
+                    "url": "https://www.nbcnews.com/news/us-news/former-minneapolis-officer-sentenced-nearly-5-years-state-charge-role-rcna98549"
+                },
+                {
+                    "date": "2024-01-09",
+                    "type": "appeal",
+                    "description": "The U.S. Supreme Court declined to hear Thao's appeal of his federal conviction, which the Eighth Circuit had upheld.",
+                    "url": "https://www.mprnews.org/story/2024/01/09/supreme-court-rejects-appeal-by-exofficer-tou-thao-who-held-back-crowd-as-george-floyd-lay"
+                },
+                {
+                    "date": "2025-11-03",
+                    "type": "released",
+                    "description": "CBS News reported that Thao had been released from federal custody and is on supervised release.",
+                    "url": "https://www.cbsnews.com/minnesota/news/tou-thao-scheduled-prison-release"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.cbsnews.com/minnesota/news/tou-thao-scheduled-prison-release",
+                    "title": "Tou Thao released from prison after serving time for role in George Floyd's killing",
+                    "date": "2025-11-03"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/us-news/former-minneapolis-officer-sentenced-nearly-5-years-state-charge-role-rcna98549",
+                    "title": "Former Minneapolis officer sentenced to nearly 5 years on state charge for role in George Floyd's death",
+                    "date": "2023-08-07"
+                },
+                {
+                    "url": "https://www.mprnews.org/story/2023/05/02/thao-found-guilty-of-aiding-and-abetting-manslaughter-in-the-killing-of-george-floyd",
+                    "title": "Thao found guilty of aiding and abetting manslaughter in the killing of George Floyd",
+                    "date": "2023-05-02"
+                },
+                {
+                    "url": "https://www.justice.gov/opa/pr/three-former-minneapolis-police-officers-convicted-federal-civil-rights-violations-death",
+                    "title": "Three Former Minneapolis Police Officers Convicted of Federal Civil Rights Violations for Death of George Floyd",
+                    "date": "2022-02-24"
+                }
+            ],
+            "media": [],
+            "summary": {
+                "text": "Thao was one of four Minneapolis officers at the May 25, 2020 arrest of George Floyd, during which he held back bystanders; he was fired the next day. A federal jury convicted him in February 2022 of violating Floyd's civil rights (sentenced to 3 1/2 years), and in May 2023 a state judge found him guilty of aiding and abetting second-degree manslaughter (sentenced to 57 months, served concurrently). CBS News reported on November 3, 2025 that he had been released from prison and is on supervised release.",
+                "url": "https://www.cbsnews.com/minnesota/news/tou-thao-scheduled-prison-release",
+                "source": "CBS News Minnesota"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2025-11-03",
+                "url": "https://www.cbsnews.com/minnesota/news/tou-thao-scheduled-prison-release"
+            }
+        },
+        {
+            "id": "michael-collazo",
+            "role": "police",
+            "name": "Michael Collazo",
+            "title": "Detective, Metropolitan Nashville Police Department",
+            "department": "Metropolitan Nashville Police Department",
+            "departmentUrl": "https://www.nashville.gov/departments/police",
+            "state": "TN",
+            "city": "Nashville",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "Covenant School shooting",
+                "Metro Nashville Police Department",
+                "MNPD",
+                "active shooter response",
+                "body camera",
+                "Public Safety Officer Medal of Valor",
+                "IACP Police Officer of the Year"
+            ],
+            "details": [],
+            "image": "michael-collazo.jpg",
+            "added": "2026-12-05",
+            "events": [
+                {
+                    "date": "2023-03-27",
+                    "type": "incident",
+                    "description": "Michael Collazo was one of the two MNPD officers who stopped and killed the attacker on the second floor of The Covenant School in Nashville during the mass shooting there.",
+                    "url": "https://www.bja.ojp.gov/program/medalofvalor/recipients/Sergeant-Jeffrey-Mathes-Detective-Michael-Collazo-Detective-Ryan-Cagle-Detective-Zachary-Plese-and-Officer-Rex-Engelbert"
+                },
+                {
+                    "date": "2023-03-28",
+                    "type": "other",
+                    "description": "MNPD released body camera footage of the officers' response, including footage from Collazo's camera.",
+                    "url": "https://www.nbcnews.com/news/crime-courts/body-camera-footage-shows-moment-police-confront-fire-nashville-shoote-rcna76990"
+                },
+                {
+                    "date": "2024-10-21",
+                    "type": "other",
+                    "description": "Named an IACP/Axon Police Officer of the Year, together with Officer Rex Engelbert.",
+                    "url": "https://www.wsmv.com/2024/10/21/mnpd-officers-who-took-down-covenant-shooter-named-officers-year/"
+                },
+                {
+                    "date": "2025-01-03",
+                    "type": "other",
+                    "description": "President Joe Biden awarded the Public Safety Officer Medal of Valor to five MNPD officers, including Michael Collazo, for the Covenant School response.",
+                    "url": "https://www.wsmv.com/2025/01/03/president-biden-awards-medal-valor-responding-officers-covenant-school-shooting/"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.wsmv.com/2025/01/03/president-biden-awards-medal-valor-responding-officers-covenant-school-shooting/",
+                    "title": "President Biden awards Medal of Valor to responding officers at Covenant School shooting",
+                    "date": "2025-01-03"
+                },
+                {
+                    "url": "https://www.wsmv.com/2024/10/21/mnpd-officers-who-took-down-covenant-shooter-named-officers-year/",
+                    "title": "MNPD officers who took down Covenant shooter named Officers of the Year",
+                    "date": "2024-10-21"
+                },
+                {
+                    "url": "https://www.newschannel5.com/news/this-is-protocol-but-the-officers-were-justified-in-shooting-the-covenant-school-gunman",
+                    "title": "This is protocol. But the officers 'were justified' in shooting The Covenant School gunman.",
+                    "date": "2024-03-21"
+                },
+                {
+                    "url": "https://abc7.com/post/nashville-school-shooting-police-officers-covenant-audrey-hale/13086041/",
+                    "title": "Nashville officers who rushed in to face school shooter speak out",
+                    "date": "2023-04-04"
+                },
+                {
+                    "url": "https://www.nbcnews.com/news/crime-courts/body-camera-footage-shows-moment-police-confront-fire-nashville-shoote-rcna76990",
+                    "title": "Body camera footage shows moment police confront and kill Nashville shooter",
+                    "date": "2023-03-28"
+                },
+                {
+                    "url": "https://www.cbsnews.com/news/nashville-school-shooting-bodycam-video-officers-shooter",
+                    "title": "Bodycam video shows officers converge on Nashville school shooter",
+                    "date": "2023-03-28"
+                }
+            ],
+            "media": [
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=ihvL9C-aAUA",
+                    "videoId": "ihvL9C-aAUA",
+                    "title": "MNPD officers receive Medal of Valor for response to Covenant shooting",
+                    "date": "2025-01-03",
+                    "source": "WKRN News 2"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.wsmv.com/2025/01/03/president-biden-awards-medal-valor-responding-officers-covenant-school-shooting/",
+                    "title": "President Biden awards Medal of Valor to responding officers at Covenant School shooting",
+                    "date": "2025-01-03",
+                    "source": "WSMV 4 Nashville"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.wsmv.com/2024/10/21/mnpd-officers-who-took-down-covenant-shooter-named-officers-year/",
+                    "title": "MNPD officers who took down Covenant shooter named Officers of the Year",
+                    "date": "2024-10-21",
+                    "source": "WSMV 4 Nashville"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=O0weLOTpbno",
+                    "videoId": "O0weLOTpbno",
+                    "title": "Detective Michael Collazo speaks on his experiences while responding to the shooting at The Covenant",
+                    "date": "2023-04-04",
+                    "source": "WKRN News 2"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.nbcnews.com/news/crime-courts/body-camera-footage-shows-moment-police-confront-fire-nashville-shoote-rcna76990",
+                    "title": "Body camera footage shows moment police confront and kill Nashville shooter",
+                    "date": "2023-03-28",
+                    "source": "NBC News"
+                }
+            ],
+            "summary": {
+                "text": "Detective Michael Collazo of the Metropolitan Nashville Police Department was part of the team that entered and cleared The Covenant School during the March 27, 2023 shooting in Nashville. On the second floor, he and Officer Rex Engelbert stopped the shooter, ending the encounter 13 minutes after the first 911 call. He was one of five MNPD officers who received the Public Safety Officer Medal of Valor for the response.",
+                "url": "https://www.bja.ojp.gov/program/medalofvalor/recipients/Sergeant-Jeffrey-Mathes-Detective-Michael-Collazo-Detective-Ryan-Cagle-Detective-Zachary-Plese-and-Officer-Rex-Engelbert",
+                "source": "U.S. Bureau of Justice Assistance (Medal of Valor recipients)"
+            },
+            "status": {
+                "value": "active",
+                "date": "2025-01-03",
+                "url": "https://www.wsmv.com/2025/01/03/president-biden-awards-medal-valor-responding-officers-covenant-school-shooting/"
+            }
+        },
+        {
+            "id": "jeff-lubey",
+            "role": "police",
+            "name": "Jeff Lubey",
+            "title": "Officer, Metropolitan Nashville Police Department",
+            "department": "Metropolitan Nashville Police Department",
+            "departmentUrl": "https://www.nashville.gov/departments/police",
+            "state": "TN",
+            "city": "Nashville",
+            "district": "Madison Precinct",
+            "districtUrl": "https://fox17.com/news/local/bagging-not-begging-nashville-mans-cleanup-mission-prompts-police-review",
+            "keywords": [
+                "George Harrell",
+                "Briley Parkway",
+                "Brick Church Pike",
+                "parking ticket",
+                "panhandling",
+                "Metro Nashville Police Department",
+                "MNPD",
+                "Madison Precinct",
+                "viral video"
+            ],
+            "details": [],
+            "image": "",
+            "added": "2026-12-13",
+            "events": [
+                {
+                    "date": "2026-10-30",
+                    "type": "incident",
+                    "description": "Lubey issued a parking ticket to George Harrell near Briley Parkway and Brick Church Pike after telling him, on video, that he had seen him trying to scam people. Harrell is contesting the $69 ticket.",
+                    "url": "https://fox17.com/news/local/bagging-not-begging-nashville-mans-cleanup-mission-prompts-police-review"
+                },
+                {
+                    "date": "2026-12-10",
+                    "type": "investigation",
+                    "description": "News outlets reported that the department's Office of Professional Accountability had opened a review of the entire interaction, after Harrell's video of it spread online.",
+                    "url": "https://www.newschannel5.com/news/state/tennessee/davidson-county/nashville-man-cleaning-city-streets-gets-ticket-from-police-sparking-review"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://fox17.com/news/local/bagging-not-begging-nashville-mans-cleanup-mission-prompts-police-review",
+                    "title": "'Bagging, not begging': Nashville man's cleanup mission prompts police review",
+                    "date": "2026-12-11"
+                },
+                {
+                    "url": "https://www.wsmv.com/2026/12/11/viral-video-prompts-nashville-police-review-after-man-says-he-was-ticketed-while-cleaning-near-briley-parkway/",
+                    "title": "Viral video prompts Nashville police review after man says he was ticketed while cleaning near Briley Parkway",
+                    "date": "2026-12-11"
+                },
+                {
+                    "url": "https://www.newschannel5.com/news/state/tennessee/davidson-county/nashville-man-cleaning-city-streets-gets-ticket-from-police-sparking-review",
+                    "title": "Nashville man who cleans streets for tips gets parking ticket after officer accuses him of 'scamming'",
+                    "date": "2026-12-10"
+                }
+            ],
+            "media": [
+                {
+                    "type": "article",
+                    "url": "https://www.instagram.com/reel/Dg37nSfx9uX/",
+                    "title": "Video of the encounter, posted by George Harrell",
+                    "date": "2026-12-12",
+                    "source": "George Harrell on Instagram"
+                },
+                {
+                    "type": "article",
+                    "url": "https://fox17.com/news/local/bagging-not-begging-nashville-mans-cleanup-mission-prompts-police-review",
+                    "title": "'Bagging, not begging': Nashville man's cleanup mission prompts police review",
+                    "date": "2026-12-11",
+                    "source": "FOX 17 News"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.wsmv.com/2026/12/11/viral-video-prompts-nashville-police-review-after-man-says-he-was-ticketed-while-cleaning-near-briley-parkway/",
+                    "title": "Viral video prompts Nashville police review after man says he was ticketed while cleaning near Briley Parkway",
+                    "date": "2026-12-11",
+                    "source": "WSMV 4 Nashville"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.newschannel5.com/news/state/tennessee/davidson-county/nashville-man-cleaning-city-streets-gets-ticket-from-police-sparking-review",
+                    "title": "Nashville man who cleans streets for tips gets parking ticket after officer accuses him of 'scamming'",
+                    "date": "2026-12-10",
+                    "source": "NewsChannel 5 Nashville"
+                },
+                {
+                    "type": "photo",
+                    "file": "jeff-lubey-2026-10-30-still.jpg",
+                    "url": "https://www.instagram.com/reel/Dg37nSfx9uX/",
+                    "alt": "A uniformed Metro Nashville police officer in sunglasses, with a name tag reading Lubey, stands beside a police SUV",
+                    "title": "Lubey during the October 30, 2026 encounter",
+                    "date": "2026-10-30",
+                    "source": "Instagram",
+                    "credit": "George Harrell",
+                    "license": "video-still",
+                    "licenseUrl": ""
+                }
+            ],
+            "summary": {
+                "text": "On October 30, 2026, Officer Jeff Lubey gave a parking ticket to George Harrell, who says he had spent several days cleaning up trash near Briley Parkway and Brick Church Pike in Nashville and accepts tips for the work. On video, Lubey accused Harrell of trying to scam people and declined to look at footage of the cleanup. Police say Lubey was answering a call about a man scamming drivers and that Harrell's truck was parked illegally, which Harrell disputes. The department's Office of Professional Accountability is reviewing the encounter.",
+                "url": "https://fox17.com/news/local/bagging-not-begging-nashville-mans-cleanup-mission-prompts-police-review",
+                "source": "FOX 17 News"
+            }
+        },
+        {
+            "id": "aileen-cannon",
+            "role": "judges",
+            "name": "Aileen Cannon",
+            "title": "U.S. District Judge, Southern District of Florida",
+            "department": "U.S. District Court for the Southern District of Florida",
+            "departmentUrl": "https://www.flsd.uscourts.gov/",
+            "state": "FL",
+            "city": "",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "federal judge",
+                "Southern District of Florida",
+                "Trump classified documents case",
+                "Mar-a-Lago",
+                "special master",
+                "Jack Smith",
+                "special counsel report",
+                "Trump appointee"
+            ],
+            "details": [
+                {
+                    "label": "Selection",
+                    "value": "appointed"
+                }
+            ],
+            "image": "",
+            "added": "2026-12-05",
+            "events": [
+                {
+                    "date": "2020-11-12",
+                    "type": "appointed",
+                    "description": "The U.S. Senate confirmed Cannon as a U.S. district judge for the Southern District of Florida by a 56-21 vote.",
+                    "url": "https://news.ballotpedia.org/2020/11/16/u-s-senate-confirms-cannon-to-federal-district-court-judgeship/"
+                },
+                {
+                    "date": "2022-12-01",
+                    "type": "appeal",
+                    "description": "A three-judge 11th Circuit panel vacated Cannon's September 5, 2022 order appointing a special master to review records seized from Mar-a-Lago, finding she lacked jurisdiction.",
+                    "url": "https://www.lawfaremedia.org/article/11th-circuit-vacates-cannons-order-appoint-special-master-mar-lago-investigation"
+                },
+                {
+                    "date": "2024-07-15",
+                    "type": "other",
+                    "description": "Dismissed the federal classified documents case against Donald Trump, ruling that special counsel Jack Smith's appointment was unlawful.",
+                    "url": "https://www.pbs.org/newshour/politics/judge-cannon-dismisses-trumps-federal-classified-documents-case"
+                },
+                {
+                    "date": "2026-02-23",
+                    "type": "other",
+                    "description": "Blocked public release of Jack Smith's report on the classified documents investigation.",
+                    "url": "https://www.nbcnews.com/politics/justice-department/trump-appointee-aileen-cannon-blocks-release-jack-smiths-report-classi-rcna260237"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://www.nbcnews.com/politics/justice-department/trump-appointee-aileen-cannon-blocks-release-jack-smiths-report-classi-rcna260237",
+                    "title": "Trump appointee Aileen Cannon blocks release of Jack Smith's report on classified documents probe",
+                    "date": "2026-02-23"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/politics/judge-cannon-dismisses-trumps-federal-classified-documents-case",
+                    "title": "Judge Cannon dismisses Trump's federal classified documents case",
+                    "date": "2024-07-15"
+                },
+                {
+                    "url": "https://www.lawfaremedia.org/article/11th-circuit-vacates-cannons-order-appoint-special-master-mar-lago-investigation",
+                    "title": "11th Circuit Vacates Cannon's Order to Appoint a Special Master in Mar-a-lago Investigation",
+                    "date": "2022-12-01"
+                },
+                {
+                    "url": "https://news.ballotpedia.org/2020/11/16/u-s-senate-confirms-cannon-to-federal-district-court-judgeship/",
+                    "title": "U.S. Senate confirms Cannon to federal district court judgeship",
+                    "date": "2020-11-16"
+                },
+                {
+                    "url": "https://www.democrats.senate.gov/2020/11/12/roll-call-vote-confirmation-of-the-cannon-nomination-fl-district-judge",
+                    "title": "Roll call vote: Confirmation of the Cannon nomination (FL District Judge)",
+                    "date": "2020-11-12"
+                }
+            ],
+            "media": [
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=VSW3g5CAZw0",
+                    "videoId": "VSW3g5CAZw0",
+                    "title": "Judge blocks release of Jack Smith's report on Trump classified documents case",
+                    "date": "2026-02-23",
+                    "source": "Associated Press"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.nbcnews.com/politics/justice-department/trump-appointee-aileen-cannon-blocks-release-jack-smiths-report-classi-rcna260237",
+                    "title": "Trump appointee Aileen Cannon blocks release of Jack Smith's report on classified documents probe",
+                    "date": "2026-02-23",
+                    "source": "NBC News"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=2yrzCL720Fo",
+                    "videoId": "2yrzCL720Fo",
+                    "title": "Judge dismisses classified documents case against Donald Trump",
+                    "date": "2024-07-15",
+                    "source": "CNN"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.pbs.org/newshour/politics/judge-cannon-dismisses-trumps-federal-classified-documents-case",
+                    "title": "Judge Cannon dismisses Trump's federal classified documents case",
+                    "date": "2024-07-15",
+                    "source": "PBS NewsHour (AP)"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.lawfaremedia.org/article/11th-circuit-vacates-cannons-order-appoint-special-master-mar-lago-investigation",
+                    "title": "11th Circuit Vacates Cannon's Order to Appoint a Special Master in Mar-a-lago Investigation",
+                    "date": "2022-12-01",
+                    "source": "Lawfare"
+                },
+                {
+                    "type": "photo",
+                    "file": "aileen-cannon-1.jpg",
+                    "url": "https://commons.wikimedia.org/wiki/File:Cannon2021_(004).jpg",
+                    "alt": "Official portrait of Judge Aileen Cannon in judicial robe",
+                    "title": "Aileen M. Cannon, United States District Judge, Southern District of Florida",
+                    "date": "",
+                    "source": "Wikimedia Commons",
+                    "credit": "Southern District of Florida",
+                    "license": "public-domain",
+                    "licenseUrl": ""
+                }
+            ],
+            "summary": {
+                "text": "Aileen Mercedes Cannon is a United States district judge for the Southern District of Florida, appointed in 2020 by President Donald Trump and confirmed by the U.S. Senate. Before joining the bench she worked at the law firm Gibson Dunn from 2009 to 2012 and was a federal prosecutor in the Southern District of Florida from 2013 to 2020.",
+                "url": "https://en.wikipedia.org/wiki/Aileen_Cannon",
+                "source": "Wikipedia"
+            },
+            "status": {
+                "value": "active",
+                "date": "2026-02-23",
+                "url": "https://www.nbcnews.com/politics/justice-department/trump-appointee-aileen-cannon-blocks-release-jack-smiths-report-classi-rcna260237"
+            }
+        },
+        {
+            "id": "alvin-bragg",
+            "role": "prosecutors",
+            "name": "Alvin Bragg",
+            "title": "Manhattan District Attorney",
+            "department": "New York County District Attorney's Office (Manhattan)",
+            "departmentUrl": "https://www.manhattanda.org",
+            "state": "NY",
+            "city": "New York",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "Manhattan District Attorney",
+                "Trump hush money case",
+                "falsifying business records",
+                "Stormy Daniels",
+                "34 counts",
+                "conviction",
+                "unconditional discharge",
+                "appeal",
+                "Second Circuit",
+                "removal"
+            ],
+            "details": [],
+            "image": "",
+            "added": "2026-12-05",
+            "events": [
+                {
+                    "date": "2023-03-30",
+                    "type": "other",
+                    "description": "A Manhattan grand jury, in a case brought by Bragg's office, indicted Donald Trump over hush money payments, making him the first former president charged with a crime.",
+                    "url": "https://www.pbs.org/newshour/politics/donald-trump-indicted-lawyer-says"
+                },
+                {
+                    "date": "2024-05-30",
+                    "type": "other",
+                    "description": "A Manhattan jury found Trump guilty on all 34 counts of falsifying business records in the case prosecuted by Bragg's office.",
+                    "url": "https://npr.org/2024/05/30/nx-s1-4977352/trump-trial-verdict"
+                },
+                {
+                    "date": "2025-01-10",
+                    "type": "other",
+                    "description": "Judge Juan Merchan sentenced Trump to an unconditional discharge, leaving the conviction in place with no fine or prison.",
+                    "url": "https://npr.org/2025/01/10/nx-s1-5253927/trump-sentencing-new-york"
+                },
+                {
+                    "date": "2025-11-04",
+                    "type": "elected",
+                    "description": "Bragg was reelected to a second term as Manhattan District Attorney in a three-way race.",
+                    "url": "https://www.amny.com/news/manhattan-da-alvin-bragg-cruises-to-second-term-in-three-way-race"
+                },
+                {
+                    "date": "2026-11-05",
+                    "type": "appeal",
+                    "description": "A five-judge New York appellate panel heard Trump's appeal of his conviction, with Bragg's office arguing the verdict should stand.",
+                    "url": "https://www.cbsnews.com/news/trump-hush-money-conviction-appeal/"
+                },
+                {
+                    "date": "2026-11-23",
+                    "type": "appeal",
+                    "description": "A Second Circuit panel reversed a lower court's refusal to let Trump seek to move the case to federal court and asked that no further state-court proceedings occur while his petition is pending.",
+                    "url": "https://abcnews.com/US/trump-granted-new-chance-potentially-erase-hush-money/story?id=138391922"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://abcnews.com/US/trump-granted-new-chance-potentially-erase-hush-money/story?id=138391922",
+                    "title": "Trump granted new chance to potentially erase his hush money case",
+                    "date": "2026-11-23"
+                },
+                {
+                    "url": "https://www.cbsnews.com/news/trump-hush-money-conviction-appeal/",
+                    "title": "Trump's lawyers argue for his criminal conviction in \"hush money\" case to be overturned",
+                    "date": "2026-11-05"
+                },
+                {
+                    "url": "https://www.amny.com/news/manhattan-da-alvin-bragg-cruises-to-second-term-in-three-way-race",
+                    "title": "Manhattan DA Alvin Bragg cruises to second term in three-way race",
+                    "date": "2025-11-04"
+                },
+                {
+                    "url": "https://npr.org/2025/01/10/nx-s1-5253927/trump-sentencing-new-york",
+                    "title": "Trump is sentenced in hush money case -- but gets no penalty or fine",
+                    "date": "2025-01-10"
+                },
+                {
+                    "url": "https://npr.org/2024/05/30/nx-s1-4977352/trump-trial-verdict",
+                    "title": "Former President Trump is found guilty in historic New York criminal case",
+                    "date": "2024-05-30"
+                },
+                {
+                    "url": "https://www.goodmorningamerica.com/news/story/da-bragg-trump-hush-money-guilty-verdict-110695292",
+                    "title": "Manhattan DA Alvin Bragg speaks out after Trump is convicted: Jury is 'the only voice that matters'",
+                    "date": "2024-05-30"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/politics/donald-trump-indicted-lawyer-says",
+                    "title": "Donald Trump indicted, lawyer says",
+                    "date": "2023-03-30"
+                },
+                {
+                    "url": "https://www.opb.org/article/2023/03/30/lawyer-trump-indicted-1st-ex-president-charged-with-crime/",
+                    "title": "Donald Trump indicted; 1st ex-president charged with crime",
+                    "date": "2023-03-30"
+                }
+            ],
+            "media": [
+                {
+                    "type": "article",
+                    "url": "https://abcnews.com/US/trump-granted-new-chance-potentially-erase-hush-money/story?id=138391922",
+                    "title": "Trump granted new chance to potentially erase his hush money case",
+                    "date": "2026-11-23",
+                    "source": "ABC News"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.cbsnews.com/news/trump-hush-money-conviction-appeal/",
+                    "title": "Trump's lawyers argue for his criminal conviction in \"hush money\" case to be overturned",
+                    "date": "2026-11-05",
+                    "source": "CBS News"
+                },
+                {
+                    "type": "article",
+                    "url": "https://npr.org/2024/05/30/nx-s1-4977352/trump-trial-verdict",
+                    "title": "Former President Trump is found guilty in historic New York criminal case",
+                    "date": "2024-05-30",
+                    "source": "NPR"
+                },
+                {
+                    "type": "photo",
+                    "file": "alvin-bragg-1.jpg",
+                    "url": "https://commons.wikimedia.org/wiki/File:Alvin_Bragg-District_Attorney_for_New_York_County-PXL_20230608_222746789_(cropped).jpg",
+                    "alt": "Alvin Bragg, Manhattan District Attorney, in 2023",
+                    "title": "Alvin Bragg, District Attorney for New York County (cropped)",
+                    "date": "2023-06-08",
+                    "source": "Wikimedia Commons",
+                    "credit": "CmdrDan",
+                    "license": "cc-by-sa-4.0",
+                    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=Sef776C_z7o",
+                    "videoId": "Sef776C_z7o",
+                    "title": "DA Alvin Bragg holds news conference after Trump arraignment | LIVE",
+                    "date": "2023-04-04",
+                    "source": "Associated Press"
+                }
+            ],
+            "summary": {
+                "text": "Alvin Bragg has served as District Attorney of New York County (Manhattan) since January 1, 2022. His office obtained a grand jury indictment of Donald Trump on March 30, 2023, and Trump was arraigned and pleaded not guilty on April 4, 2023. A jury found Trump guilty on all counts on May 30, 2024.",
+                "url": "https://en.wikipedia.org/wiki/Alvin_Bragg",
+                "source": "Wikipedia"
+            },
+            "status": {
+                "value": "active",
+                "date": "2026-12-04",
+                "url": "https://www.manhattanda.org"
+            }
+        },
+        {
+            "id": "bob-menendez",
+            "role": "politicians",
+            "name": "Bob Menendez",
+            "title": "Former U.S. Senator from New Jersey",
+            "department": "U.S. Senate",
+            "departmentUrl": "https://www.senate.gov/",
+            "state": "NJ",
+            "city": "",
+            "district": "",
+            "districtUrl": "",
+            "keywords": [
+                "Senate",
+                "New Jersey",
+                "Bribery",
+                "Gold bars",
+                "Egypt",
+                "Foreign agent",
+                "Qatar",
+                "Nadine Menendez",
+                "Resignation",
+                "11-year sentence",
+                "2017 mistrial"
+            ],
+            "details": [
+                {
+                    "label": "Party",
+                    "value": "Democratic"
+                }
+            ],
+            "image": "",
+            "added": "2026-12-05",
+            "events": [
+                {
+                    "date": "2023-09-22",
+                    "type": "indicted",
+                    "description": "Federal prosecutors in Manhattan unsealed a bribery indictment against Menendez and his wife, Nadine, alleging they accepted cash, gold bars and other benefits in exchange for his influence, including on behalf of Egypt.",
+                    "url": "https://www.nbcnews.com/politics/congress/sen-bob-menendez-indicted-federal-charges-rcna111447"
+                },
+                {
+                    "date": "2024-07-16",
+                    "type": "convicted",
+                    "description": "A federal jury in Manhattan convicted Menendez on all 16 counts, including bribery, extortion, obstruction of justice and acting as a foreign agent for Egypt.",
+                    "url": "https://www.pbs.org/newshour/politics/new-jersey-jury-convicts-sen-bob-menendez-for-accepting-bribes-of-cash-gold-and-a-car"
+                },
+                {
+                    "date": "2024-07-23",
+                    "type": "resigned",
+                    "description": "Menendez submitted a letter resigning from the Senate effective August 20, 2024, while saying he would appeal his conviction.",
+                    "url": "https://www.nbcnews.com/politics/congress/democratic-sen-robert-menendez-will-resign-month-corruption-convction-rcna163285"
+                },
+                {
+                    "date": "2025-01-29",
+                    "type": "sentenced",
+                    "description": "U.S. District Judge Sidney Stein sentenced Menendez to 11 years in prison.",
+                    "url": "https://www.pbs.org/newshour/politics/former-sen-bob-menendez-receives-11-year-prison-sentence-for-bribery-conviction"
+                },
+                {
+                    "date": "2025-06-17",
+                    "type": "other",
+                    "description": "Menendez reported to the federal prison in Schuylkill, Pennsylvania, to begin serving his 11-year sentence.",
+                    "url": "https://www.cbsnews.com/news/bob-menendez-reports-to-prison-for-sentence"
+                }
+            ],
+            "sources": [
+                {
+                    "url": "https://newjerseyglobe.com/congress/trump-isnt-considering-pardon-of-menendez-nyt-report/",
+                    "title": "Trump isn't considering pardon of Menendez: NYT report",
+                    "date": "2026-01-09"
+                },
+                {
+                    "url": "https://www.cbsnews.com/news/bob-menendez-reports-to-prison-for-sentence",
+                    "title": "Former Sen. Bob Menendez reports for 11-year prison sentence in Pennsylvania",
+                    "date": "2025-06-17"
+                },
+                {
+                    "url": "https://www.cnn.com/2025/06/17/politics/bob-menendez-trump-pardon",
+                    "title": "Bob Menendez: Rich in gold bars but poor in Trump pardons",
+                    "date": "2025-06-17"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/politics/former-sen-bob-menendez-receives-11-year-prison-sentence-for-bribery-conviction",
+                    "title": "Former Sen. Bob Menendez receives 11-year prison sentence for bribery conviction",
+                    "date": "2025-01-29"
+                },
+                {
+                    "url": "https://www.youtube.com/watch?v=VOoP8sinkks",
+                    "title": "Menendez sentenced to 11 years for bribery, extortion and other crimes",
+                    "date": "2025-01-29"
+                },
+                {
+                    "url": "https://www.nbcnews.com/politics/congress/democratic-sen-robert-menendez-will-resign-month-corruption-convction-rcna163285",
+                    "title": "Democratic Sen. Bob Menendez will resign next month after corruption conviction",
+                    "date": "2024-07-23"
+                },
+                {
+                    "url": "https://www.pbs.org/newshour/politics/new-jersey-jury-convicts-sen-bob-menendez-for-accepting-bribes-of-cash-gold-and-a-car",
+                    "title": "Jury convicts Sen. Bob Menendez for accepting bribes of cash, gold and a car",
+                    "date": "2024-07-16"
+                },
+                {
+                    "url": "https://www.nbcnews.com/politics/congress/sen-bob-menendez-indicted-federal-charges-rcna111447",
+                    "title": "Sen. Bob Menendez and his wife, Nadine, indicted on bribery charges",
+                    "date": "2023-09-22"
+                }
+            ],
+            "media": [
+                {
+                    "type": "article",
+                    "url": "https://www.cnn.com/2025/06/17/politics/bob-menendez-trump-pardon",
+                    "title": "Bob Menendez: Rich in gold bars but poor in Trump pardons",
+                    "date": "2025-06-17",
+                    "source": "CNN"
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=VOoP8sinkks",
+                    "videoId": "VOoP8sinkks",
+                    "title": "Menendez sentenced to 11 years for bribery, extortion and other crimes",
+                    "date": "2025-01-29",
+                    "source": "NBC News"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.pbs.org/newshour/politics/former-sen-bob-menendez-receives-11-year-prison-sentence-for-bribery-conviction",
+                    "title": "Former Sen. Bob Menendez receives 11-year prison sentence for bribery conviction",
+                    "date": "2025-01-29",
+                    "source": "PBS NewsHour (AP)"
+                },
+                {
+                    "type": "article",
+                    "url": "https://www.pbs.org/newshour/politics/new-jersey-jury-convicts-sen-bob-menendez-for-accepting-bribes-of-cash-gold-and-a-car",
+                    "title": "Jury convicts Sen. Bob Menendez for accepting bribes of cash, gold and a car",
+                    "date": "2024-07-16",
+                    "source": "PBS NewsHour (AP)"
+                },
+                {
+                    "type": "photo",
+                    "file": "bob-menendez-1.jpg",
+                    "url": "https://commons.wikimedia.org/wiki/File:Senator_Bob_Menendez_(2022).jpg",
+                    "alt": "Official 2022 Senate portrait of Bob Menendez",
+                    "title": "Senator Bob Menendez (2022)",
+                    "date": "2022-04-11",
+                    "source": "Wikimedia Commons (United States Senate)",
+                    "credit": "United States Senate",
+                    "license": "public-domain",
+                    "licenseUrl": ""
+                }
+            ],
+            "summary": {
+                "text": "Bob Menendez is a Democrat who represented New Jersey in the U.S. Senate from 2006 until his resignation in 2024, after serving in the House from 1993 to 2006. In July 2024 a federal jury in Manhattan convicted him on all counts in a bribery case involving cash, gold bars and acting as an agent of Egypt, making him the first sitting member of Congress convicted of conspiracy to act as a foreign agent. He was sentenced to 11 years in prison in January 2025 and began serving the sentence in June 2025.",
+                "url": "https://en.wikipedia.org/wiki/Bob_Menendez",
+                "source": "Wikipedia"
+            },
+            "status": {
+                "value": "convicted",
+                "date": "2024-07-16",
+                "url": "https://www.pbs.org/newshour/politics/new-jersey-jury-convicts-sen-bob-menendez-for-accepting-bribes-of-cash-gold-and-a-car"
+            }
+        }
+    ]
+}

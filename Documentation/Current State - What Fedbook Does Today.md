@@ -45,11 +45,11 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 
 ## Media on profiles (2026-12-04, Jade asked)
 
-- `data/media.csv`: photos, YouTube videos, articles and posts on X, shown in a "Photos, video and
+- Media (then `data/media.csv`, now each profile's `media`): photos, YouTube videos, articles and posts on X, shown in a "Photos, video and
   posts" section grouped by kind, with jump links. Groups, not tabs, so it works without
   JavaScript. Column guide in `data/README.md`.
 - Photos are stored in `public/profiles/media/` (no hotlinking) and served through next/image.
-  `pnpm data` refuses a photo without a reuse license (public domain or CC BY / BY-SA), a credit,
+  The checks refuse a photo without a reuse license (public domain or CC BY / BY-SA), a credit,
   alt text, or the file (600 KB at most). Media photos are never recolored, since that
   would be a change to a CC-licensed work.
 - YouTube (here and in "News and video") is play-on-click: a thumbnail through Next's image
@@ -71,8 +71,8 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 - Avatars: until now only `public/profiles/<id>.jpg` was read, so profiles whose only photo was
   in `media.csv` showed the default. Now the first licensed `media.csv` photo is the avatar on
   cards and the profile, in color, with its alt text and its credit and license under the name.
-- `district` and `district_url` in `police.csv`: shown on cards and the profile with the source,
-  and searchable. `pnpm data` refuses a district without its link. 10 of 52 officers have one
+- `district` and its source (then `district_url` in `police.csv`): shown on cards and the profile with the source,
+  and searchable. The checks refuse a district without its link. 10 of 52 officers have one
   (2026-12-05 research, every quote checked on the page): Barry (43rd Precinct), Dial (24th
   District), Sutton (Fourth District Crime Suppression Team), Haley (SCORPION unit), Jenkins (Gun
   Trace Task Force), Mendoza (Criminal Intelligence Unit), Haste (SNEU team), and Mattingly,
@@ -81,27 +81,63 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 - No badge numbers: `data/README.md` rules them out, and AGENTS.md says not to bring the old
   placeholder `badge` column back.
 
-## Profiles in Firestore (2026-12-06, Jade asked)
+## Firestore is the only source, with drafts and an admin dashboard (2026-12-20)
 
-- Pages read profiles from Firestore in the Firebase project `fedbook-93c5f` (Jade: its own
-  project, not Communalists'), one document per profile at `profiles/<id>`, plus an `order` field
-  that keeps the CSVs' order. Read on the server through the REST API without logging in.
-- Cached for an hour (`unstable_cache`, tag `profiles`), and pages revalidate hourly, so visits
-  don't reach Firestore. A profile added to Firestore after a deploy gets its page on first visit.
-- If Firestore fails or returns a malformed profile, pages use the bundled `src/data/profiles.json`
-  and that server instance skips Firestore for 5 minutes. Tested by building against a project
-  that doesn't exist: every page still served.
-- Rules (`firestore.rules`, deployed): anyone may read `profiles`, nobody may write from a client,
-  everything else is closed (checked: unauthenticated writes and other collections get 403).
-- Import: `pnpm import:profiles` copies the JSON to Firestore (replacing each document), then reads
-  it back unauthenticated and compares every field. Auth is the Firebase CLI's login, swapped for a
-  short-lived token in memory; no service account key. `--dry-run` previews, `--prune` deletes
-  documents not in the file. First run 2026-12-06: 75 of 75 match.
-- The CSVs stay the source and the JSON the backup. `/profile/<id>` redirects are still built from
-  the JSON, which is fine since they only serve old links.
-- Firebase config (project id, database, optional API key) is in `src/lib/firebase-config.ts`,
-  overridable with `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `_DATABASE_ID` and `_API_KEY`. No web app is
-  registered in the project yet; the REST reads don't need one.
+Jade (2026-12-17, 2026-12-20): drop the CSVs and `profiles.json`; Firestore is the only source.
+New people are added as drafts that the public can't see, and Jade approves them in an admin
+dashboard, signing in with email and password (he's the only user, created by hand in the console;
+no sign-up).
+
+- **Where data lives:** Firestore in `fedbook-93c5f`. `profiles/<id>` (one per person),
+  `departments/<id>` (the about, place, website and links), `revisions/<id>` (changes waiting on a
+  published profile), `admins/<uid>` (who may use `/admin`). Events, sources and media stay nested
+  in the profile, as before. `data/*.csv`, `src/data/*.json`, `pnpm data` and
+  `pnpm import:profiles` are gone.
+- **Publication fields** on every profile and department: `publishStatus` (`draft`, `published`
+  or `rejected`), `createdAt`, `updatedAt`, `publishedAt` (ISO 8601 strings), and `order` on
+  profiles (newest first). The field is `publishStatus`, not `status`, because a profile's
+  `status` is already where the person stands (fired, convicted). `src/lib/publication.ts`.
+- **States:** draft → Approve → published; published → Unpublish → draft; draft or published →
+  Reject → rejected (hidden, kept as a record); rejected → Move back to drafts; Delete removes a
+  document for good (from any state). Every action asks for confirmation.
+- **Changes to a published person** (like new events for someone already live) never touch the
+  public copy: `pnpm draft:add` writes the whole proposed profile to `revisions/<id>`. Its admin
+  page lists what changes ("events: 2 added"), previews both versions, and Approve replaces the
+  profile in one atomic write; Discard deletes the proposal.
+- **The public site** reads only published profiles and departments, through the REST API with
+  `where publishStatus == 'published'` (the rules refuse any other public list). Cached an hour
+  (tag `profiles`); an approval, edit or unpublish in `/admin` calls `/api/admin/revalidate`,
+  which refreshes it at once. If Firestore fails, Next keeps serving the last good page, and a page
+  never rendered shows an error page; there's no bundled stand-in. Department rows are optional, so
+  if they can't be read, pages show without them for that request. Vercel previews read
+  production's published data, like production.
+- **Until the migration has run** (see the PR's runbook), documents have no `publishStatus`. The
+  public read treats "nothing published, and documents without the field" as the old published set
+  (never drafts). Remove that fallback in `fetchPublishedProfiles` after the migration.
+- **`/admin`** (not linked, `noindex`, disallowed in `robots.txt`): sign in, a list (drafts, then
+  changes waiting, published, rejected) with search, each profile previewed with the public
+  `ProfileView`, an editor for every field (form or JSON) that runs `validateProfile`, the
+  actions above, departments, and "Refresh the live site". Firebase Auth runs in the browser only;
+  reads and writes go over REST with the admin's ID token, so the rules decide.
+- **Rules** (`firestore.rules`): the public reads published profiles and departments only; admins
+  (a document at `admins/<uid>`) read and write profiles, departments and revisions; each user may
+  read only their own `admins` document; no client writes `admins`. Tests in
+  `src/firestore-rules.test.ts` run against the emulator (`pnpm test:rules`, needs Java).
+- **Revalidate route:** checks the ID token's signature against Google's public keys and its
+  claims, then reads `admins/<uid>` with the admin's own token. No server credentials.
+- **Scripts** (Firebase CLI login, short-lived token in memory, no service account key):
+  `pnpm draft:add <file.json>` (refuses to run until drafts are hidden by the new rules),
+  `pnpm admin:add <email>`, `pnpm migrate:firestore` (one-time, `--dry-run`, backs up to
+  `~/fedbook-backups/<time>/` first).
+- **Checks** are the ones `pnpm data` made: `validateProfile` (`src/lib/profile-data.ts`) and
+  `validateDepartment` (`src/lib/department-data.ts`), used by the editor, the draft script and the
+  migration. Field reference: `Documentation/Profile Data - Fields and Sourcing Rules.md`.
+- **Photos** still live in the repo (`public/profiles/`, `public/profiles/media/`), so a headshot
+  arrives in a pull request. The admin page warns when a draft's headshot isn't on the site yet.
+- **Backups:** the migration's copy in `~/fedbook-backups/`, plus Firestore's daily backup schedule
+  (7-day retention) once it's turned on (runbook).
+- **Not built yet:** a web API key for the admin sign-in. No web app is registered in the project,
+  so `NEXT_PUBLIC_FIREBASE_API_KEY` must be set (runbook).
 
 ## Department pages (2026-12-13, Jade asked)
 
@@ -125,30 +161,22 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 
 ## Dropped in the rebuild
 
-- **Dashboard** (`#/dashboard`): a hidden form that printed a profile's JSON to the console. It
-  wrote different field names from the profile page and reused its first entry. Replace it when
-  profiles move to a database.
+- **Dashboard** (`#/dashboard`): a hidden form that printed a profile's JSON to the console.
+  Replaced by `/admin` on 2026-12-20.
 - **Category tiles** (Police, Court, Politicians, Other): not clickable, and every profile is Law
   Enforcement. Role filters replaced them (2026-12-04).
 - **Article thumbnails:** they were images hotlinked from NYT and cleveland.com. Article links stay
   (and `media.csv` articles are text cards, never scraped).
 - **Font Awesome, Sass, the service worker, the GitHub Pages deploy script.**
 
-## Data (`data/*.csv`, since 2026-12-02)
+## Data in CSVs (2026-12-02 to 2026-12-20, replaced)
 
-- Jade asked for one CSV per role so they can gather information in a spreadsheet. Files:
-  `police.csv` (the 9 original profiles), `judges.csv`, `prosecutors.csv`, `politicians.csv`
-  (governors go here, with the office in `title`), and `sources.csv` for every profile's news and
-  video. Column guide: `data/README.md`.
-- `pnpm data` (TypeScript on Node, no dependencies) checks the CSVs and writes
-  `src/data/profiles.json`. `pnpm build` runs it first, so a bad row fails the deploy.
-- Extra columns in a role file show on the profile as details ("Jurisdiction: Ohio") and are searchable.
-- Photos are found by id in `public/profiles/`; there's no image column.
-- Dropped in the move: the placeholder `badge`, `dob`, `zipcode`, `salary`, social links and
-  `charges`, and the old `wiki` fields (empty in both profiles that had them).
-- 2026-12-02: 40 police profiles added from five research agents (one per US region), for 49 in
-  all. Every link was checked (none dead; a few sites block scripts). Not yet reviewed by Jade.
-  Only `police.csv` has rows; the other role files are headers only.
+- From 2026-12-02 profiles were CSVs (one per role, plus `events.csv`, `sources.csv`, `media.csv`
+  and the department files), built into `src/data/profiles.json` by `pnpm data` and copied to
+  Firestore by `pnpm import:profiles`. Replaced by Firestore alone on 2026-12-20 (above). The last
+  copies are in git history (the commit before the removal) and in the migration's backup.
+- Dropped in the move to CSV: the placeholder `badge`, `dob`, `zipcode`, `salary`, social links and
+  `charges`, and the old `wiki` fields. Don't bring them back.
 - Two of the original nine are positive (community service videos).
 
 ## Out of date or unsure
