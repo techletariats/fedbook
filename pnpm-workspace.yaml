@@ -5,3 +5,6 @@ allowBuilds:
   sharp: false
   # Prebuilt binaries are used; no compile step needed.
   unrs-resolver: false
+  # Writes a default web-app config from FIREBASE_WEBAPP_CONFIG (Firebase App Hosting only).
+  # Fedbook passes its config in code (src/lib/firebase-config.ts), so it's not needed.
+  '@firebase/util': false
