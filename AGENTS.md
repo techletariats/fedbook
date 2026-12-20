@@ -85,6 +85,7 @@ React App version is in git history.
 | `src/lib/profile-data.ts`       | What a profile is, and `validateProfile()`: every check. Pure and tested; Node runs it, so no enums       |
 | `src/lib/department-data.ts`    | The same for departments: `validateDepartment()`, the page address. Pure and tested                       |
 | `src/lib/publication.ts`        | Draft → published flow: statuses, actions, the writes they make, revisions. Pure and tested               |
+| `src/lib/profile-diff.ts`       | What a revision changes on a published profile, for the admin review's highlights. Pure and tested        |
 | `src/lib/firestore-rest.ts`     | Firestore REST: values, list, query, get, commit. Pure (takes `fetch`) and tested                         |
 | `src/lib/firestore-profiles.ts` | Profile and department documents, and the published-only public reads. Pure and tested                    |
 | `src/lib/profile-store.ts`      | `getProfiles()` and `getDepartmentRows()`: published data, cached an hour. Pages use these                |

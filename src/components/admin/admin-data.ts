@@ -19,7 +19,13 @@ import {
     listDocuments,
     type RequestOptions,
 } from '@/lib/firestore-rest';
-import type { ProfileRecord, Role } from '@/lib/profile-data';
+import type { CardProfile } from '@/components/profile-card';
+import type {
+    MediaItem,
+    ProfileRecord,
+    Role,
+    StateCode,
+} from '@/lib/profile-data';
 import {
     isPublishStatus,
     type Meta,
@@ -32,12 +38,8 @@ export const target = firebaseConfig;
 export const statusOf = (meta: Partial<Meta>): PublishStatus =>
     meta.publishStatus ?? 'published';
 
-export interface ProfileSummary {
-    id: string;
-    name: string;
-    title: string;
-    role: Role;
-    department: string;
+/** What the list shows of a profile: its card, its status and its dates. */
+export interface ProfileSummary extends CardProfile {
     status: PublishStatus;
     meta: Partial<Meta>;
 }
@@ -47,6 +49,11 @@ const SUMMARY_FIELDS = [
     'title',
     'role',
     'department',
+    'district',
+    'state',
+    'city',
+    'image',
+    'media',
     'publishStatus',
     'createdAt',
     'updatedAt',
@@ -79,6 +86,11 @@ export async function loadProfileSummaries(
             title: String(f.title ?? ''),
             role: f.role as Role,
             department: String(f.department ?? ''),
+            district: String(f.district ?? ''),
+            state: (f.state ?? '') as StateCode | '',
+            city: String(f.city ?? ''),
+            image: String(f.image ?? ''),
+            media: Array.isArray(f.media) ? (f.media as MediaItem[]) : [],
             status: statusOf(meta),
             meta,
         };
@@ -161,4 +173,20 @@ export function useLoad<T>(load: () => Promise<T>) {
     }, [reload]);
 
     return { data, error, loading, reload };
+}
+
+/** Whether a file is on the deployed site, for photos that arrive in a separate pull request. */
+export function useFileMissing(path: string) {
+    const [missing, setMissing] = useState(false);
+    useEffect(() => {
+        if (!path) return;
+        let live = true;
+        fetch(path, { method: 'HEAD' })
+            .then((r) => live && setMissing(!r.ok))
+            .catch(() => {});
+        return () => {
+            live = false;
+        };
+    }, [path]);
+    return path ? missing : false;
 }
