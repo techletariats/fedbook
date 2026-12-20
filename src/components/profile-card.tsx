@@ -78,7 +78,7 @@ function Chip({ children, strong }: { children: string; strong?: boolean }) {
 }
 
 /**
- * One profile in a list: photo, name, the Documented harm badge, role and position, how they left
+ * One profile in a list: a photo panel on the left, then name, the Documented harm badge, role and position, how they left
  * and the case status as chips, then the department and place. The whole card is one link,
  * stretched from the name, so its accessible name is the person's name; nothing else on it is a
  * link (the department is linked on the profile). The photo is decorative here (the name follows
@@ -119,21 +119,20 @@ export function ProfileCard({
     const showBadge = score !== undefined && (score > 0 || showZeroScore);
     const place = profile.state ? locationLabel(profile) : '';
     return (
-        // Even padding on every side (16px, 20px from `sm`), the photo inside it. The photo sits in
-        // a div so Card's first-child image rules (no top padding, rounded top) don't apply.
-        <Card className="relative h-full flex-row items-start px-(--card-spacing) transition-colors hover:bg-muted/40 hover:ring-foreground/25 has-[h3_a:focus-visible]:ring-3 has-[h3_a:focus-visible]:ring-ring sm:[--card-spacing:--spacing(5)]">
-            <div className="shrink-0 self-start">
+        // The photo is a full-height panel on the left, clipped by the card's own rounded corners,
+        // with a fixed width so every card's photo column matches. The text has the padding.
+        <Card className="relative h-full flex-row items-stretch gap-0 p-0 transition-colors hover:bg-muted/40 hover:ring-foreground/25 has-[h3_a:focus-visible]:ring-3 has-[h3_a:focus-visible]:ring-ring">
+            <div className="relative min-h-32 w-26 shrink-0 bg-muted sm:w-40">
                 <Image
                     src={photoSrc(profile)}
                     alt=""
-                    width={88}
-                    height={88}
-                    className="aspect-square size-18 rounded-md object-cover object-[50%_20%] ring-1 ring-foreground/10 sm:size-22"
+                    fill
+                    sizes="(min-width: 640px) 160px, 104px"
+                    className="object-cover object-[50%_20%]"
                 />
             </div>
-            {/* Top-down with even gaps; any spare height stays at the bottom. The small negative
-                margin lines the name's capitals up with the photo's top edge. */}
-            <div className="-mt-1 flex min-w-0 flex-1 flex-col gap-2">
+            {/* Top-down with even gaps; any spare height stays at the bottom. */}
+            <div className="flex min-w-0 flex-1 flex-col gap-2 px-4 py-4 sm:px-5">
                 <div className="flex flex-col gap-0.5">
                     <h3 className="font-heading text-base leading-snug font-semibold">
                         <Link
