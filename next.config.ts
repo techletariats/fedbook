@@ -1,10 +1,4 @@
-import { readFileSync } from 'node:fs';
 import type { NextConfig } from 'next';
-
-// Profiles moved from /profile/<id> to /<role>/<id> on 2026-12-02. Shared links keep working.
-const { profiles } = JSON.parse(
-    readFileSync(new URL('./src/data/profiles.json', import.meta.url), 'utf8')
-) as { profiles: { id: string; role: string }[] };
 
 const nextConfig: NextConfig = {
     // Shown in the footer (src/lib/build-info.ts). VERCEL_GIT_COMMIT_SHA is
@@ -28,11 +22,7 @@ const nextConfig: NextConfig = {
                     '/departments/new-york-state-supreme-court-new-york-county',
                 permanent: true,
             },
-            ...profiles.map((p) => ({
-                source: `/profile/${p.id}`,
-                destination: `/${p.role}/${p.id}`,
-                permanent: true,
-            })),
+            // /profile/<id> → /<role>/<id> is src/app/profile/[id]/page.tsx, from Firestore.
         ];
     },
 };

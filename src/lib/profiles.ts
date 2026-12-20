@@ -1,9 +1,5 @@
 // Profiles and their sources, and helpers for them. Pure: no React or Next imports.
-// Pages read profiles through src/lib/profile-store.ts (Firestore, cached). This file also holds
-// the bundled copy, src/data/profiles.json (built from data/*.csv by `pnpm data`), which is the
-// fallback when Firestore can't be reached and the source the import script copies to Firestore.
-import data from '@/data/profiles.json';
-
+// Pages read profiles through src/lib/profile-store.ts (Firestore, cached).
 import {
     EVENT_TYPES,
     MEDIA_TYPES,
@@ -37,28 +33,7 @@ export {
     youTubeId,
 };
 
-// The JSON's strings are checked against these unions by `pnpm data`.
-const stored = data as unknown as { profiles: Profile[] };
-
-/** The bundled profiles, in the CSVs' order (the order Firestore keeps too). */
-export function bundledProfiles(): Profile[] {
-    return stored.profiles;
-}
-
-/**
- * Firestore's profiles plus any the bundled file has that they don't, at the end like new CSV rows.
- * The site's copy of Firestore can be an hour old, so this is how a new profile shows on every page
- * as soon as its pull request deploys. Firestore wins for a profile that's in both.
- */
-export function withNewlyBundled(
-    stored: Profile[],
-    bundled: Profile[]
-): Profile[] {
-    const ids = new Set(stored.map((p) => p.id));
-    return [...stored, ...bundled.filter((p) => !ids.has(p.id))];
-}
-
-/** Newest first: the last rows of the CSVs come first. */
+/** Newest first: the profiles come oldest first (by `order`), so the last come first. */
 export function newestFirst(profiles: Profile[]): Profile[] {
     return [...profiles].reverse();
 }
@@ -109,14 +84,12 @@ export function statesFor(
 }
 
 /**
- * The profiles added most recently, for the home page (Jade, 2026-12-13). Profiles are stored role
- * by role, so this goes by the `added` date. Takes them as getProfiles() returns them, newest rows
- * first, and keeps that order for people added on the same day. Copies stored before `added` existed
- * use the bundled file's date.
+ * The profiles added most recently, for the home page (Jade, 2026-12-13). Goes by the `added`
+ * date. Takes them as getProfiles() returns them, newest first, and keeps that order for people
+ * added on the same day.
  */
 export function recentlyAdded(profiles: Profile[], count: number): Profile[] {
-    const addedOn = (p: Profile) =>
-        p.added ?? findById(bundledProfiles(), p.id)?.added ?? '';
+    const addedOn = (p: Profile) => p.added ?? '';
     return [...profiles]
         .sort((a, b) => addedOn(b).localeCompare(addedOn(a)))
         .slice(0, count);
@@ -148,7 +121,7 @@ export function searchProfiles(profiles: Profile[], query: string): Profile[] {
 type PhotoItem = Extract<MediaItem, { type: 'photo' }>;
 
 /**
- * The licensed photo from media.csv that stands in for a headshot: the first one the profile's
+ * The licensed photo in a profile's media that stands in for a headshot: the first one the profile's
  * media section shows. Undefined when there's a headshot in public/profiles/ or no photo at all.
  */
 export function avatarPhoto(
@@ -158,7 +131,7 @@ export function avatarPhoto(
     return p.media.find((m): m is PhotoItem => m.type === 'photo');
 }
 
-/** The avatar: the headshot, else the first licensed photo in media.csv, else the default. */
+/** The avatar: the headshot, else the first licensed photo in its media, else the default. */
 export function photoSrc(p: Pick<Profile, 'image' | 'media'>): string {
     if (p.image) return `/profiles/${p.image}`;
     const photo = avatarPhoto(p);

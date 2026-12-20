@@ -7,7 +7,7 @@ import {
     findDepartment,
     listDepartments,
 } from '@/lib/departments';
-import { getProfiles } from '@/lib/profile-store';
+import { getDepartmentRows, getProfiles } from '@/lib/profile-store';
 import { locationLabel } from '@/lib/profiles';
 import { SITE_NAME } from '@/lib/site';
 
@@ -17,14 +17,20 @@ export const dynamicParams = true;
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
-    return listDepartments(await getProfiles()).map(({ id }) => ({ id }));
+    return listDepartments(await getProfiles(), await getDepartmentRows()).map(
+        ({ id }) => ({ id })
+    );
 }
 
 export async function generateMetadata(
     props: PageProps<'/departments/[id]'>
 ): Promise<Metadata> {
     const { id } = await props.params;
-    const department = findDepartment(await getProfiles(), id);
+    const department = findDepartment(
+        await getProfiles(),
+        id,
+        await getDepartmentRows()
+    );
     if (!department) return {};
     const place = locationLabel(department);
     const title = department.name;
@@ -48,7 +54,11 @@ export default async function DepartmentPage(
     props: PageProps<'/departments/[id]'>
 ) {
     const { id } = await props.params;
-    const department = findDepartment(await getProfiles(), id);
+    const department = findDepartment(
+        await getProfiles(),
+        id,
+        await getDepartmentRows()
+    );
     if (!department) notFound();
     return <DepartmentView department={department} />;
 }

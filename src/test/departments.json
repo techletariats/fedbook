@@ -1,0 +1,312 @@
+{
+    "departments": [
+        {
+            "id": "las-vegas-metropolitan-police-department",
+            "name": "Las Vegas Metropolitan Police Department",
+            "state": "NV",
+            "city": "Las Vegas",
+            "website": "https://www.lvmpd.com/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.ktnv.com/news/sheriff-outlines-goals-to-reduce-traffic-deaths-crime-officer-shootings-in-state-of-lvmpd-address",
+                    "title": "Sheriff outlines goals to reduce traffic deaths, crime and officer shootings in State of LVMPD address",
+                    "date": "2025-02-25"
+                },
+                {
+                    "type": "news",
+                    "url": "https://knpr.org/show/knprs-state-of-nevada/2024-08-27/homicides-are-way-down-in-las-vegas-what-changed",
+                    "title": "Violent crime is way down in Las Vegas. Sheriff talks new approach",
+                    "date": "2024-08-27"
+                }
+            ],
+            "about": {
+                "text": "The Las Vegas Metropolitan Police Department is a combined city and county police agency for Las Vegas and Clark County, Nevada. It is headed by the Sheriff of Clark County, who is elected every four years.",
+                "url": "https://en.wikipedia.org/wiki/Las_Vegas_Metropolitan_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "louisville-metro-police-department",
+            "name": "Louisville Metro Police Department",
+            "state": "KY",
+            "city": "Louisville",
+            "website": "https://www.lmpd.gov/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.lmpd.gov/447/ComplimentComplaint-Involving-our-Employ",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://louisvilleky.gov/government/records-management-archives/submit-open-records-request",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/LMPD.ky",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/lmpd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/lmpd.ky/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "tiktok",
+                    "url": "https://www.tiktok.com/@louisvillemetropd",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/channel/UCVOD46fxilD7Az4lJilQ-3w",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.npr.org/2025/05/21/nx-s1-5406342/doj-moves-to-dismiss-police-consent-decrees-in-louisville-and-minneapolis",
+                    "title": "DOJ moves to dismiss police consent decrees in Louisville and Minneapolis",
+                    "date": "2025-05-21"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.lpm.org/news/2024-12-12/louisville-signs-consent-decree-starting-lengthy-police-reform-effort",
+                    "title": "Louisville, Department of Justice sign consent decree for police reforms",
+                    "date": "2024-12-12"
+                }
+            ],
+            "about": {
+                "text": "The Louisville Metro Police Department serves Louisville, Kentucky. It began in January 2003, when the city and county governments merged, by combining the Jefferson County Police Department and the Louisville Division of Police.",
+                "url": "https://en.wikipedia.org/wiki/Louisville_Metro_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "metropolitan-nashville-police-department",
+            "name": "Metropolitan Nashville Police Department",
+            "state": "TN",
+            "city": "Nashville",
+            "website": "https://www.nashville.gov/departments/police",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.nashville.gov/departments/police/chief-police/professional-standards-division/how-make-complaint",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "records",
+                    "url": "https://www.nashville.gov/departments/police/administrative-services/central-records-division",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/MetroNashvillePoliceDepartment",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/MNPDNashville",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/metronashvillepolice/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/report-grand-jury-calls-special-184156010.html",
+                    "title": "Report: Grand Jury calls for special prosecutor to investigate MNPD after testimonies from former employees",
+                    "date": "2025-04-04"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.yahoo.com/news/m-excited-metro-councilmember-believes-044826388.html",
+                    "title": "‘I’m so excited’: Metro Councilmember believes new MNPD shift will help reduce response times on urgent calls",
+                    "date": "2025-02-01"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.newschannel5.com/news/nashvilles-community-oversight-board-recommends-new-hiring-practices-for-mnpd",
+                    "title": "Nashville's Community Oversight Board recommends new hiring practices for MNPD",
+                    "date": "2021-05-13"
+                }
+            ],
+            "about": {
+                "text": "The Metropolitan Nashville Police Department is the main law enforcement agency for Nashville and Davidson County, Tennessee. It covers about 526 square miles.",
+                "url": "https://en.wikipedia.org/wiki/Metropolitan_Nashville_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "minneapolis-police-department",
+            "name": "Minneapolis Police Department",
+            "state": "MN",
+            "city": "Minneapolis",
+            "website": "https://www.minneapolismn.gov/government/departments/police/",
+            "links": [
+                {
+                    "type": "complaints",
+                    "url": "https://www.minneapolismn.gov/resident-services/public-safety/complaints-and-compliments/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/MinneapolisPoliceDepartment",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/MinneapolisPD",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.npr.org/2025/05/21/nx-s1-5406342/doj-moves-to-dismiss-police-consent-decrees-in-louisville-and-minneapolis",
+                    "title": "DOJ moves to dismiss police consent decrees in Louisville and Minneapolis",
+                    "date": "2025-05-21"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.fox9.com/news/minneapolis-city-council-police-settlement",
+                    "title": "Minneapolis City Council approves police plan after human rights investigation",
+                    "date": "2023-03-31"
+                }
+            ],
+            "about": {
+                "text": "The Minneapolis Police Department is the main law enforcement agency in Minneapolis, Minnesota. It was formed in 1867.",
+                "url": "https://en.wikipedia.org/wiki/Minneapolis_Police_Department",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "new-york-county-district-attorneys-office-manhattan",
+            "name": "New York County District Attorney's Office (Manhattan)",
+            "state": "NY",
+            "city": "New York",
+            "website": "https://manhattanda.org/",
+            "links": [
+                {
+                    "type": "records",
+                    "url": "https://a860-openrecords.nyc.gov/",
+                    "title": "Request public records (NYC OpenRecords)",
+                    "date": ""
+                },
+                {
+                    "type": "facebook",
+                    "url": "https://www.facebook.com/ManhattanDistrictAttorney/",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "x",
+                    "url": "https://x.com/ManhattanDA",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "instagram",
+                    "url": "https://www.instagram.com/ManhattanDA",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "linkedin",
+                    "url": "https://www.linkedin.com/company/manhattanda",
+                    "title": "",
+                    "date": ""
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.amny.com/law/manhattan-da-nyc-worker-protection-agency-crack-down-economic-exploitation/",
+                    "title": "Manhattan DA, NYC worker protection agency launch joint effort to crack down on economic exploitation",
+                    "date": "2026-08-20"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.amny.com/law/manhattans-conviction-integrity-unit-is-reimagining-the-role-of-the-prosecutors-office/",
+                    "title": "Manhattan’s conviction integrity unit is reimagining the role of the prosecutor’s office",
+                    "date": "2025-07-23"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.cbsnews.com/newyork/news/great-resignation-extends-to-new-york-citys-district-attorney-offices/",
+                    "title": "'Great Resignation' extends to New York City's district attorney offices",
+                    "date": "2022-04-04"
+                }
+            ],
+            "about": {
+                "text": "This is the office of the elected district attorney for New York County, which is Manhattan. It prosecutes violations of New York state law there; federal cases go to the U.S. Attorney for the Southern District of New York.",
+                "url": "https://en.wikipedia.org/wiki/Manhattan_District_Attorney",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "us-district-court-for-the-southern-district-of-florida",
+            "name": "U.S. District Court for the Southern District of Florida",
+            "state": "FL",
+            "city": "",
+            "website": "https://www.flsd.uscourts.gov/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://ca.news.yahoo.com/senate-confirms-hialeah-native-braman-205616150.html",
+                    "title": "Senate confirms Hialeah native and Braman’s nephew as federal judges in Miami",
+                    "date": "2024-02-27"
+                }
+            ],
+            "about": {
+                "text": "This is the federal trial court for the southern part of Florida. It covers nine counties, including Miami-Dade, Broward and Palm Beach, and its appeals go to the Eleventh Circuit.",
+                "url": "https://en.wikipedia.org/wiki/United_States_District_Court_for_the_Southern_District_of_Florida",
+                "source": "Wikipedia"
+            }
+        },
+        {
+            "id": "us-senate",
+            "name": "U.S. Senate",
+            "state": "DC",
+            "city": "Washington",
+            "website": "https://www.senate.gov/",
+            "links": [
+                {
+                    "type": "news",
+                    "url": "https://www.pbs.org/newshour/politics/how-republicans-are-trying-to-change-senate-rules-to-push-through-trump-nominees",
+                    "title": "A Senate rules change flying under the radar",
+                    "date": "2025-09-10"
+                },
+                {
+                    "type": "news",
+                    "url": "https://www.mprnews.org/story/2013/11/21/senate-democrats-force-historic-change-in-filibuster-rules-allowing-obama-nominees-to-move",
+                    "title": "Senate Democrats force historic change in filibuster rules, allowing Obama nominees to move forward",
+                    "date": "2013-11-21"
+                }
+            ],
+            "about": {
+                "text": "The Senate is the upper chamber of the U.S. Congress. Together with the House of Representatives, it can pass or defeat federal legislation.",
+                "url": "https://en.wikipedia.org/wiki/United_States_Senate",
+                "source": "Wikipedia"
+            }
+        }
+    ]
+}

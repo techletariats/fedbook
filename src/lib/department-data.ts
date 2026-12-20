@@ -1,35 +1,16 @@
-// Turns data/departments.csv and data/department_links.csv into src/data/departments.json.
-// Pure, like profile-data.ts: scripts/build-data.ts does the file reading and writing, and Node
-// runs this file directly, so use only erasable TypeScript (no enums or namespaces).
+// What a department is, its page address, and the checks a department passes before it's stored
+// in Firestore (departments/<id>), from the admin dashboard or the migration.
+// Pure, like profile-data.ts. Node runs this file directly, so use only erasable TypeScript (no
+// enums or namespaces).
 import {
     isHttpUrl,
     isRealDate,
     isStateCode,
-    readTable,
     type StateCode,
 } from './profile-data.ts';
 
-export const DEPARTMENT_COLUMNS = [
-    'id',
-    'name',
-    'state',
-    'city',
-    'website',
-    'about',
-    'about_url',
-    'about_source',
-] as const;
-
-export const DEPARTMENT_LINK_COLUMNS = [
-    'department_id',
-    'type',
-    'url',
-    'title',
-    'date',
-] as const;
-
 /**
- * Kinds of links. The value goes in department_links.csv's `type` column. `hosts` are the only
+ * Kinds of links: a link's `type`. `hosts` are the only
  * sites a social link may point to, so a wrong paste is caught.
  */
 export const DEPARTMENT_LINK_TYPES = {
@@ -97,203 +78,172 @@ const linkKey = (url: string) =>
 
 const siteOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
-export interface DepartmentInput {
-    /** Contents of data/departments.csv. */
-    departments: string;
-    /** Contents of data/department_links.csv. */
-    links: string;
-    /** Every profile's `department`, repeats included. */
-    profileDepartments: string[];
-}
+const DEPARTMENT_KEYS = [
+    'id',
+    'name',
+    'state',
+    'city',
+    'website',
+    'about',
+    'links',
+] as const;
+
+type Loose = Record<string, unknown>;
+const isObject = (value: unknown): value is Loose =>
+    typeof value === 'object' && value !== null && !Array.isArray(value);
+const textOf = (object: Loose, key: string, errors: string[], at = '') => {
+    const value = object[key];
+    if (value === undefined || value === null) return '';
+    if (typeof value !== 'string') {
+        errors.push(`${at}${key} must be text`);
+        return '';
+    }
+    return value.trim();
+};
 
 /**
- * Checks every row and builds the departments. Any error means nothing should be written.
- * `missing` lists departments that profiles use but have no row yet: that's fine (their page
- * shows the profiles alone), so adding a profile never needs a department first.
+ * Checks a department and returns it tidied, with its links in the order of
+ * DEPARTMENT_LINK_TYPES, news last and newest first. `department` is null when there are errors.
+ * The checks are the ones the CSV build made until 2026-12-20: the id is made from the name, an
+ * about needs its link, a social link must be on its own site, news needs a headline and a date,
+ * and the same link can't be listed twice.
  */
-export function buildDepartments(input: DepartmentInput): {
-    departments: DepartmentRecord[];
-    missing: string[];
+export function validateDepartment(input: unknown): {
+    department: DepartmentRecord | null;
     errors: string[];
 } {
     const errors: string[] = [];
-    const departments: DepartmentRecord[] = [];
-    const byId = new Map<string, DepartmentRecord>();
-    /** Ids whose own row failed, so their links don't pile on more errors. */
-    const rejected = new Set<string>();
-    const used = new Set(input.profileDepartments);
+    if (!isObject(input))
+        return { department: null, errors: ['a department must be an object'] };
+    for (const key of Object.keys(input))
+        if (!(DEPARTMENT_KEYS as readonly string[]).includes(key))
+            errors.push(`unknown field "${key}"`);
 
-    // Two spellings with one address would silently share a page.
-    const spelling = new Map<string, string>();
-    for (const name of used) {
-        const id = departmentId(name);
-        const other = spelling.get(id);
-        if (!id)
-            errors.push(`department "${name}" needs letters or numbers in it`);
-        else if (other)
-            errors.push(
-                `profiles spell one department two ways: "${other}" and "${name}". Use one`
-            );
-        else spelling.set(id, name);
-    }
+    const name = textOf(input, 'name', errors);
+    const id = textOf(input, 'id', errors) || departmentId(name);
+    const state = textOf(input, 'state', errors).toUpperCase();
+    const website = textOf(input, 'website', errors);
 
-    const table = readTable(input.departments);
-    const missingColumns = DEPARTMENT_COLUMNS.filter(
-        (c) => !table.header.includes(c)
-    );
-    if (missingColumns.length > 0)
-        return {
-            departments,
-            missing: [],
-            errors: [
-                ...errors,
-                `data/departments.csv: missing column(s) ${missingColumns.join(', ')}`,
-            ],
-        };
+    if (!name) errors.push('name is empty');
+    else if (id !== departmentId(name))
+        errors.push(
+            `id "${id}" must be "${departmentId(name)}", made from the name`
+        );
+    if (name && !departmentId(name))
+        errors.push(`name "${name}" needs letters or numbers in it`);
+    if (state && !isStateCode(state))
+        errors.push(`state "${state}" must be a two-letter code, like OH`);
+    if (website && !isHttpUrl(website))
+        errors.push(`website isn't a web address`);
 
-    for (const { line, values: v } of table.rows) {
-        const problems: string[] = [];
-        const state = v.state.toUpperCase();
-
-        if (!v.name) problems.push('name is empty');
-        else if (!used.has(v.name))
-            problems.push(
-                `no profile has the department "${v.name}" (write it exactly as the profiles do)`
-            );
-        if (v.name && v.id !== departmentId(v.name))
-            problems.push(
-                `id "${v.id}" must be "${departmentId(v.name)}", made from the name`
-            );
-        else if (byId.has(v.id) || rejected.has(v.id))
-            problems.push(`id "${v.id}" is already used`);
-        if (state && !isStateCode(state))
-            problems.push(
-                `state "${v.state}" must be a two-letter code, like OH`
-            );
-        if (v.website && !isHttpUrl(v.website))
-            problems.push(`website isn't a web address`);
-        if (v.about && !v.about_url)
-            problems.push(
-                'about has no about_url (every claim needs a source)'
-            );
-        if (v.about_url && !isHttpUrl(v.about_url))
-            problems.push(`about_url isn't a web address`);
-        if (!v.about && (v.about_url || v.about_source))
-            problems.push('about is empty but its source is set');
-
-        if (problems.length > 0) {
-            rejected.add(v.id);
-            errors.push(
-                ...problems.map(
-                    (p) => `data/departments.csv line ${line}: ${p}`
-                )
-            );
-            continue;
-        }
-
-        const department: DepartmentRecord = {
-            id: v.id,
-            name: v.name,
-            state: state as StateCode | '',
-            city: v.city,
-            website: v.website,
-            links: [],
-        };
-        if (v.about)
-            department.about = {
-                text: v.about,
-                url: v.about_url,
-                source: v.about_source || siteOf(v.about_url),
+    let about: DepartmentRecord['about'];
+    if (input.about !== undefined && input.about !== null) {
+        if (!isObject(input.about)) errors.push('about must be an object');
+        else {
+            const a = {
+                text: textOf(input.about, 'text', errors, 'about.'),
+                url: textOf(input.about, 'url', errors, 'about.'),
+                source: textOf(input.about, 'source', errors, 'about.'),
             };
-        byId.set(v.id, department);
-        departments.push(department);
+            if (a.text || a.url || a.source) {
+                if (!a.text)
+                    errors.push('about is empty but its source is set');
+                if (!a.url)
+                    errors.push(
+                        'about has no url (every claim needs a source)'
+                    );
+                else if (!isHttpUrl(a.url))
+                    errors.push(`about.url isn't a web address`);
+                else about = { ...a, source: a.source || siteOf(a.url) };
+            }
+        }
     }
 
-    errors.push(...readLinks(input.links, byId, rejected));
+    const links: DepartmentLink[] = [];
+    const rawLinks = input.links ?? [];
+    if (!Array.isArray(rawLinks)) errors.push('links must be a list');
+    else
+        rawLinks.forEach((v: unknown, i) => {
+            const at = `links[${i}]`;
+            if (!isObject(v)) return errors.push(`${at} must be an object`);
+            const problems: string[] = [];
+            const link = {
+                type: textOf(v, 'type', problems),
+                url: textOf(v, 'url', problems),
+                title: textOf(v, 'title', problems),
+                date: textOf(v, 'date', problems),
+            };
+            const validUrl = isHttpUrl(link.url);
+            if (!validUrl) problems.push(`url isn't a web address`);
+            if (!Object.hasOwn(DEPARTMENT_LINK_TYPES, link.type))
+                problems.push(
+                    `type "${link.type}" must be one of: ${Object.keys(DEPARTMENT_LINK_TYPES).join(', ')}`
+                );
+            else if (validUrl) {
+                const hosts: readonly string[] =
+                    DEPARTMENT_LINK_TYPES[link.type as DepartmentLinkType]
+                        .hosts;
+                const site = siteOf(link.url);
+                if (
+                    hosts.length > 0 &&
+                    !hosts.some((h) => site === h || site.endsWith(`.${h}`))
+                )
+                    problems.push(`a ${link.type} link must be on ${hosts[0]}`);
+            }
+            if (link.type === 'news') {
+                if (!link.title) problems.push('title is empty (the headline)');
+                if (!isRealDate(link.date))
+                    problems.push(
+                        `date "${link.date}" must be a real date written YYYY-MM-DD`
+                    );
+            } else if (link.date) problems.push('date is only for news');
+            if (
+                validUrl &&
+                [website, ...links.map((l) => l.url)].some(
+                    (u) => u && linkKey(u) === linkKey(link.url)
+                )
+            )
+                problems.push(`${link.url} is listed twice`);
+            errors.push(...problems.map((p) => `${at}: ${p}`));
+            if (problems.length === 0)
+                links.push({ ...link, type: link.type as DepartmentLinkType });
+        });
+
+    if (errors.length > 0) return { department: null, errors };
 
     const order = Object.keys(DEPARTMENT_LINK_TYPES);
-    for (const d of departments)
-        d.links.sort(
-            (a, b) =>
-                order.indexOf(a.type) - order.indexOf(b.type) ||
-                b.date.localeCompare(a.date)
-        );
-
-    const missing = [...used]
-        .filter((n) => !byId.has(departmentId(n)))
-        .sort((a, b) => a.localeCompare(b));
-    return { departments, missing, errors };
+    links.sort(
+        (a, b) =>
+            order.indexOf(a.type) - order.indexOf(b.type) ||
+            b.date.localeCompare(a.date)
+    );
+    const department: DepartmentRecord = {
+        id,
+        name,
+        state: state as StateCode | '',
+        city: textOf(input, 'city', errors),
+        website,
+        links,
+    };
+    if (about) department.about = about;
+    return { department, errors };
 }
 
-/** Checks data/department_links.csv and adds each row to its department. Returns the problems. */
-function readLinks(
-    text: string,
-    byId: Map<string, DepartmentRecord>,
-    rejected: Set<string>
-): string[] {
+/**
+ * Departments whose names differ but share an address ("St. Anthony PD" and "St Anthony PD"):
+ * they'd silently share a page, so one spelling must be used. Returns the problems.
+ */
+export function spellingConflicts(names: Iterable<string>): string[] {
     const errors: string[] = [];
-    const table = readTable(text);
-    const missing = DEPARTMENT_LINK_COLUMNS.filter(
-        (c) => !table.header.includes(c)
-    );
-    if (missing.length > 0)
-        return [
-            `data/department_links.csv: missing column(s) ${missing.join(', ')}`,
-        ];
-
-    for (const { line, values: v } of table.rows) {
-        const problems: string[] = [];
-        const department = byId.get(v.department_id);
-        const validUrl = isHttpUrl(v.url);
-
-        if (!department && !rejected.has(v.department_id))
-            problems.push(
-                `no row in departments.csv has the id "${v.department_id}"`
-            );
-        if (!validUrl) problems.push(`url isn't a web address`);
-        if (!Object.hasOwn(DEPARTMENT_LINK_TYPES, v.type))
-            problems.push(
-                `type "${v.type}" must be one of: ${Object.keys(DEPARTMENT_LINK_TYPES).join(', ')}`
-            );
-        else if (validUrl) {
-            const hosts: readonly string[] =
-                DEPARTMENT_LINK_TYPES[v.type as DepartmentLinkType].hosts;
-            const site = siteOf(v.url);
-            if (
-                hosts.length > 0 &&
-                !hosts.some((h) => site === h || site.endsWith(`.${h}`))
-            )
-                problems.push(`a ${v.type} link must be on ${hosts[0]}`);
-        }
-        if (v.type === 'news') {
-            if (!v.title) problems.push('title is empty (the headline)');
-            if (!isRealDate(v.date))
-                problems.push(
-                    `date "${v.date}" must be a real date written YYYY-MM-DD`
-                );
-        } else if (v.date) problems.push('date is only for news');
-        if (
-            department &&
-            [department.website, ...department.links.map((l) => l.url)].some(
-                (u) => u && linkKey(u) === linkKey(v.url)
-            )
-        )
-            problems.push(`${v.url} is listed twice for ${v.department_id}`);
-
-        if (problems.length > 0) {
+    const spelling = new Map<string, string>();
+    for (const name of new Set(names)) {
+        const id = departmentId(name);
+        const other = spelling.get(id);
+        if (other)
             errors.push(
-                ...problems.map(
-                    (p) => `data/department_links.csv line ${line}: ${p}`
-                )
+                `one department is spelled two ways: "${other}" and "${name}". Use one`
             );
-            continue;
-        }
-        department?.links.push({
-            type: v.type as DepartmentLinkType,
-            url: v.url,
-            title: v.title,
-            date: v.date,
-        });
+        else spelling.set(id, name);
     }
     return errors;
 }

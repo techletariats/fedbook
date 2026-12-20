@@ -166,7 +166,7 @@ const GROUPS = [
 ] as const;
 
 /**
- * A profile's photos, videos, articles and posts (data/media.csv), grouped, with links to jump
+ * A profile's photos, videos, articles and posts (its `media`), grouped, with links to jump
  * between groups. Plain sections rather than tabs, so every group works without JavaScript and
  * reads in order with a screen reader.
  */

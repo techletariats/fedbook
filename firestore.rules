@@ -2,13 +2,52 @@ rules_version = '2';
 
 // Fedbook's Firestore rules (project fedbook-93c5f). Deploy with:
 //   firebase deploy --only firestore:rules --project fedbook-93c5f
-// Profiles are public records: anyone may read them, nobody may write from a client. The import
-// (scripts/import-profiles.ts) writes with a project member's Google login, which these rules
-// don't govern. Everything else is closed.
+// Only after the site that reads with `where publishStatus == 'published'` is live: the code
+// before it listed every profile, which these rules refuse.
+//
+// - Anyone may read a profile or department whose publishStatus is 'published'. A public list
+//   must ask for exactly that (the site does), or it's refused.
+// - Admins may read and write profiles, departments and revisions. An admin is a signed-in user
+//   with a document at admins/<uid>; only `pnpm admin:add` (the project owner's CLI login, which
+//   these rules don't govern) can create one.
+// - Each admin may read their own admins/<uid> document, so the site can check it. Nobody may
+//   write admins from a client. Everything else is closed.
+// Tests: src/firestore.rules.test.ts (`pnpm test:rules`, needs the emulator and Java).
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isPublished() {
+      return resource.data.publishStatus == 'published';
+    }
+
+    function validStatus() {
+      return request.resource.data.publishStatus in ['draft', 'published', 'rejected'];
+    }
+
     match /profiles/{profileId} {
-      allow read: if true;
+      allow read: if isPublished() || isAdmin();
+      allow create, update: if isAdmin() && validStatus()
+        && request.resource.data.id == profileId;
+      allow delete: if isAdmin();
+    }
+
+    match /departments/{departmentId} {
+      allow read: if isPublished() || isAdmin();
+      allow create, update: if isAdmin() && validStatus()
+        && request.resource.data.id == departmentId;
+      allow delete: if isAdmin();
+    }
+
+    match /revisions/{profileId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
     }
 

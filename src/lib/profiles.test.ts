@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { fixtureProfiles } from '@/test/fixtures';
 import {
-    bundledProfiles,
     avatarPhoto,
     findPath,
     findById,
@@ -14,7 +14,6 @@ import {
     profilePath,
     roleCounts,
     statesFor,
-    withNewlyBundled,
     searchProfiles,
     siteName,
     youTubeId,
@@ -42,20 +41,20 @@ const base: Profile = {
 
 describe('stored data', () => {
     it('knows when every profile was added', () => {
-        for (const p of bundledProfiles())
+        for (const p of fixtureProfiles())
             expect(p.added, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     });
 
     it('returns undefined for an unknown id', () => {
-        expect(findById(bundledProfiles(), 'nobody')).toBeUndefined();
+        expect(findById(fixtureProfiles(), 'nobody')).toBeUndefined();
     });
 
     it('gives every profile a hyphenated id, so it never looks like a state', () => {
-        for (const p of bundledProfiles()) expect(p.id).toContain('-');
+        for (const p of fixtureProfiles()) expect(p.id).toContain('-');
     });
 
     it('gives every profile at least one source', () => {
-        for (const p of bundledProfiles()) {
+        for (const p of fixtureProfiles()) {
             const links = [p.summary?.url, ...p.sources.map((s) => s.url)];
             expect(links.filter(Boolean).length, p.id).toBeGreaterThan(0);
         }
@@ -165,7 +164,7 @@ describe('helpers', () => {
         expect(photoSrc({ image: 'a.jpg', media: [] })).toBe('/profiles/a.jpg');
     });
 
-    it('uses the first licensed photo from media.csv when there is no headshot', () => {
+    it('uses the first licensed photo in its media when there is no headshot', () => {
         const photo = {
             type: 'photo' as const,
             file: 'jane-roe-1.jpg',
@@ -198,7 +197,7 @@ describe('helpers', () => {
     });
 
     it('gives every profile with a licensed photo that photo as its avatar', () => {
-        for (const p of bundledProfiles())
+        for (const p of fixtureProfiles())
             if (p.media.some((m) => m.type === 'photo'))
                 expect(photoSrc(p), p.id).not.toBe('/profiles/default.jpg');
     });
@@ -232,34 +231,9 @@ describe('recentlyAdded', () => {
         ]);
     });
 
-    it('uses the bundled date for stored copies that have none yet', () => {
-        const stored = newestFirst(bundledProfiles());
-        const undated = stored.map((x) => ({ ...x, added: undefined }));
-        expect(recentlyAdded(undated, 5).map((x) => x.id)).toEqual(
-            recentlyAdded(stored, 5).map((x) => x.id)
-        );
-    });
-
     it('puts profiles without a date last, and leaves the list it was given alone', () => {
         const list = [p('no-date'), p('dated-one', '2026-12-02')];
         expect(recentlyAdded(list, 5)[0].id).toBe('dated-one');
         expect(list[0].id).toBe('no-date');
-    });
-});
-
-describe('withNewlyBundled', () => {
-    const all = bundledProfiles();
-
-    it('adds profiles the stored copy is missing, as the newest', () => {
-        const merged = withNewlyBundled(all.slice(0, -2), all);
-        expect(merged).toEqual(all);
-        expect(newestFirst(merged)[0].id).toBe(all[all.length - 1].id);
-    });
-
-    it('keeps the stored version of a profile that is in both, and ones only stored', () => {
-        const edited = { ...all[0], title: 'Edited in Firestore' };
-        const onlyStored = { ...all[1], id: 'only-stored' };
-        const merged = withNewlyBundled([edited, onlyStored], [all[0]]);
-        expect(merged).toEqual([edited, onlyStored]);
     });
 });

@@ -1,504 +1,312 @@
 import { describe, expect, it } from 'vitest';
+
+import { fixtureProfiles } from '@/test/fixtures';
 import {
-    buildProfiles,
-    columnLabel,
-    CORE_COLUMNS,
-    MEDIA_COLUMNS,
-    parseCsv,
+    MAX_PHOTO_BYTES,
+    isRealDate,
     postHandle,
-    type BuildInput,
+    validateProfile,
+    youTubeId,
+    type ProfileRecord,
 } from './profile-data';
 
-describe('parseCsv', () => {
-    it('reads quoted commas, quotes and line breaks', () => {
-        const text = 'a,b,c\r\n1,"two, ""2""","three\nlines"\r\n';
-        expect(parseCsv(text)).toEqual([
-            ['a', 'b', 'c'],
-            ['1', 'two, "2"', 'three\nlines'],
-        ]);
-    });
-
-    it('drops a byte-order mark and blank rows', () => {
-        expect(parseCsv('﻿a,b\n,\n\n1,2')).toEqual([
-            ['a', 'b'],
-            ['1', '2'],
-        ]);
-    });
+const base = (): Record<string, unknown> => ({
+    id: 'jane-roe',
+    role: 'police',
+    name: 'Jane Roe',
+    title: 'Police Officer',
+    department: 'Springfield Police Department',
+    departmentUrl: 'https://example.gov',
+    state: 'il',
+    city: 'Springfield',
+    district: '',
+    districtUrl: '',
+    keywords: [' Shooting ', ''],
+    details: [],
+    added: '2026-12-01',
+    image: '',
+    events: [],
+    sources: [
+        { url: 'https://news.example/a', title: 'A', date: '2020-01-01' },
+    ],
+    media: [],
 });
 
-const header = CORE_COLUMNS.join(',');
-const row = (over: Partial<Record<string, string>> = {}) => {
-    const v: Record<string, string> = {
-        id: 'jane-roe',
-        name: 'Jane Roe',
-        title: 'Police Officer',
-        department: 'Springfield PD',
-        department_url: 'https://example.gov',
-        state: 'il',
-        city: 'Springfield',
-        keywords: 'Shooting; Suspension',
-        summary: '',
-        summary_url: '',
-        summary_source: '',
-        status: '',
-        status_date: '',
-        status_url: '',
-        ...over,
-    };
-    return CORE_COLUMNS.map((c) => `"${v[c] ?? ''}"`).join(',');
-};
-const sourcesHeader = 'profile_id,url,title,date';
-const oneSource = `${sourcesHeader}\njane-roe,https://news.example/a,A story,2020-01-02`;
+const errorsFor = (patch: Record<string, unknown>) =>
+    validateProfile({ ...base(), ...patch }).errors;
 
-const eventsHeader = 'profile_id,date,type,description,url,amount';
-
-const build = (over: Partial<BuildInput>) =>
-    buildProfiles({
-        roles: { police: `${header}\n${row()}` },
-        sources: oneSource,
-        events: eventsHeader,
-        imageFor: () => '',
-        ...over,
+describe('validateProfile', () => {
+    it('accepts every stored profile unchanged', () => {
+        for (const p of fixtureProfiles())
+            expect(validateProfile(p), p.id).toEqual({
+                profile: p,
+                errors: [],
+            });
     });
 
-describe('buildProfiles', () => {
-    it('builds a profile with its sources, newest first', () => {
-        const { profiles, errors } = build({
-            sources: `${oneSource}\njane-roe,https://youtu.be/x,B video,2021-05-06`,
-        });
-        expect(errors).toEqual([]);
-        expect(profiles).toHaveLength(1);
-        expect(profiles[0]).toMatchObject({
-            id: 'jane-roe',
-            role: 'police',
+    it('tidies text, the state and keywords', () => {
+        const { profile } = validateProfile({ ...base(), name: ' Jane Roe ' });
+        expect(profile).toMatchObject({
+            name: 'Jane Roe',
             state: 'IL',
-            city: 'Springfield',
-            keywords: ['Shooting', 'Suspension'],
-            details: [],
-        });
-        expect(profiles[0].summary).toBeUndefined();
-        expect(profiles[0].sources.map((s) => s.date)).toEqual([
-            '2021-05-06',
-            '2020-01-02',
-        ]);
-    });
-
-    it('turns extra columns into details and skips empty ones', () => {
-        const { profiles, errors } = build({
-            roles: {
-                judges: `${header},selection,appointed_by\n${row()},Elected,`,
-            },
-        });
-        expect(errors).toEqual([]);
-        expect(profiles[0].role).toBe('judges');
-        expect(profiles[0].details).toEqual([
-            { label: 'Selection', value: 'Elected' },
-        ]);
-    });
-
-    it('reads a district with its source, not as a detail', () => {
-        const { profiles, errors } = build({
-            roles: {
-                police: `${header},district,district_url\n${row()},Third Precinct,https://news.example/p`,
-            },
-        });
-        expect(errors).toEqual([]);
-        expect(profiles[0]).toMatchObject({
-            district: 'Third Precinct',
-            districtUrl: 'https://news.example/p',
-            details: [],
+            keywords: ['Shooting'],
         });
     });
 
-    it.each([
-        ['Third Precinct,', 'district has no district_url'],
-        [',https://news.example/p', 'district is empty'],
-        ['Third Precinct,news', `district_url isn't a web address`],
-    ])('refuses the district "%s"', (cells, message) => {
-        const { errors } = build({
-            roles: {
-                police: `${header},district,district_url\n${row()},${cells}`,
-            },
-        });
-        expect(errors.join('\n')).toContain(message);
+    it('refuses a bad id, role, empty names and unknown fields', () => {
+        const errors = validateProfile({
+            ...base(),
+            id: 'Jane',
+            role: 'sheriffs',
+            name: '',
+            salary: '1',
+        }).errors;
+        expect(errors.join('\n')).toMatch(/id "Jane"/);
+        expect(errors.join('\n')).toMatch(/role "sheriffs"/);
+        expect(errors).toContain('name is empty');
+        expect(errors).toContain('unknown field "salary"');
     });
 
-    it('leaves the district empty when the file has no such column', () => {
-        const { profiles } = build({});
-        expect(profiles[0]).toMatchObject({ district: '', districtUrl: '' });
+    it('needs a source for every claim', () => {
+        expect(errorsFor({ summary: { text: 'Said', url: '' } })).toContain(
+            'summary has no url (every claim needs a source)'
+        );
+        expect(errorsFor({ district: 'Third Precinct' })).toContain(
+            'district has no districtUrl (every claim needs a source)'
+        );
+        expect(
+            errorsFor({ status: { value: 'fired', date: '2020-01-01' } })
+        ).toContain('status needs a url (every claim needs a source)');
+        expect(
+            errorsFor({
+                events: [
+                    { date: '2020-01-01', type: 'fired', description: 'x' },
+                ],
+            })
+        ).toContain('events[0]: url is missing (every event needs a source)');
+    });
+
+    it('refuses a profile with no source at all', () => {
+        expect(errorsFor({ sources: [] })).toContain(
+            'has no summary, source or event (every profile needs a source)'
+        );
     });
 
     it('names a summary after its site when no source name is given', () => {
-        const { profiles } = build({
-            roles: {
-                police: `${header}\n${row({ summary: 'Text', summary_url: 'https://www.wikipedia.org/x' })}`,
-            },
-            sources: sourcesHeader,
+        const { profile } = validateProfile({
+            ...base(),
+            summary: { text: 'Said.', url: 'https://www.wikipedia.org/x' },
         });
-        expect(profiles[0].summary).toEqual({
-            text: 'Text',
-            url: 'https://www.wikipedia.org/x',
-            source: 'wikipedia.org',
-        });
+        expect(profile?.summary?.source).toBe('wikipedia.org');
     });
 
-    it.each([
-        [{ summary: 'A claim' }, 'summary has no summary_url'],
-        [{ summary_url: 'https://x.org' }, 'summary is empty'],
-        [{ id: 'Jane Roe' }, 'must be lowercase words'],
-        [{ id: 'oh' }, 'must be lowercase words'],
-        [{ state: 'Ohio' }, 'two-letter code'],
-        [{ status: 'fired' }, 'status_date'],
-        [
-            { status: 'fired', status_date: '2020-01-01' },
-            'status needs a status_url',
-        ],
-        [
-            {
-                status: 'gone',
-                status_date: '2020-01-01',
-                status_url: 'https://a.org',
-            },
-            'must be one of',
-        ],
-        [{ name: '' }, 'name is empty'],
-        [{ department_url: 'example.gov' }, "department_url isn't"],
-    ])('rejects %o', (over, message) => {
-        const { errors } = build({
-            roles: { police: `${header}\n${row(over)}` },
-        });
-        expect(errors.join('\n')).toContain(message);
-    });
-
-    it('rejects duplicate ids across files', () => {
-        const { errors } = build({
-            roles: {
-                police: `${header}\n${row()}`,
-                judges: `${header}\n${row()}`,
-            },
-        });
-        expect(errors.join('\n')).toContain('already used');
-    });
-
-    it('rejects a missing column', () => {
-        const { errors } = build({ roles: { police: 'id,name\njane-roe,J' } });
-        expect(errors[0]).toContain('missing column(s) title');
-    });
-
-    it.each([
-        ['nobody,https://a.org,T,2020-01-01', 'no profile has the id'],
-        ['jane-roe,a.org,T,2020-01-01', "url isn't"],
-        ['jane-roe,https://a.org,,2020-01-01', 'title is empty'],
-        ['jane-roe,https://a.org,T,Jun 1 2020', 'YYYY-MM-DD'],
-        ['jane-roe,https://a.org,T,2020-02-30', 'YYYY-MM-DD'],
-        ['jane-roe,https://news.example/a,T,2020-01-01', 'listed twice'],
-    ])('rejects the source %s', (line, message) => {
-        const { errors } = build({ sources: `${oneSource}\n${line}` });
-        expect(errors.join('\n')).toContain(message);
-    });
-
-    it('reads status and a dated timeline, oldest first, with amounts', () => {
-        const { profiles, errors } = build({
-            roles: {
-                police: `${header}\n${row({ status: 'fired', status_date: '2021-02-03', status_url: 'https://a.org/s' })}`,
-            },
-            events: `${eventsHeader}
-jane-roe,2022-01-01,settlement,City settled.,https://a.org/2,"$1,500,000"
-jane-roe,2020-05-01,incident,It happened.,https://a.org/1,`,
-        });
-        expect(errors).toEqual([]);
-        expect(profiles[0].status).toEqual({
-            value: 'fired',
-            date: '2021-02-03',
-            url: 'https://a.org/s',
-        });
-        expect(profiles[0].events).toEqual([
-            {
-                date: '2020-05-01',
-                type: 'incident',
-                description: 'It happened.',
-                url: 'https://a.org/1',
-            },
-            {
-                date: '2022-01-01',
-                type: 'settlement',
-                description: 'City settled.',
-                url: 'https://a.org/2',
-                amount: 1500000,
-            },
-        ]);
-    });
-
-    it.each([
-        ['nobody,2020-01-01,fired,D,https://a.org,', 'no profile has the id'],
-        ['jane-roe,2020-01-01,arrested,D,https://a.org,', 'must be one of'],
-        ['jane-roe,2020-01-01,fired,,https://a.org,', 'description is empty'],
-        ['jane-roe,2020-01-01,fired,D,,', 'every event needs a source'],
-        [
-            'jane-roe,2020-01-01,settlement,D,https://a.org,lots',
-            'whole dollars',
-        ],
-    ])('rejects the event %s', (line, message) => {
-        const { errors } = build({ events: `${eventsHeader}\n${line}` });
-        expect(errors.join('\n')).toContain(message);
-    });
-
-    it('rejects a profile with no source at all', () => {
-        const { errors } = build({ sources: sourcesHeader });
-        expect(errors.join('\n')).toContain('every profile needs a source');
-    });
-});
-
-const mediaHeader = MEDIA_COLUMNS.join(',');
-const media = (over: Partial<Record<string, string>> = {}) => {
-    const v: Record<string, string> = {
-        profile_id: 'jane-roe',
-        type: 'photo',
-        url: 'https://commons.wikimedia.org/wiki/File:Jane_Roe.jpg',
-        file: 'jane-roe-2020.jpg',
-        title: '',
-        date: '',
-        source: 'Wikimedia Commons',
-        credit: 'Pat Photographer',
-        license: 'cc-by-4.0',
-        license_url: 'https://creativecommons.org/licenses/by/4.0/',
-        alt: 'Jane Roe at a press conference',
-        text: '',
-        ...over,
-    };
-    return MEDIA_COLUMNS.map((c) => `"${v[c] ?? ''}"`).join(',');
-};
-const withMedia = (
-    rows: string[],
-    sizes: Record<string, number> = { 'jane-roe-2020.jpg': 120_000 }
-) =>
-    build({
-        media: [mediaHeader, ...rows].join('\n'),
-        mediaFileSize: (file) => sizes[file],
-    });
-
-describe('added', () => {
-    const withAdded = (added: string) =>
-        build({ roles: { police: `${header},added\n${row()},${added}` } });
-
-    it('keeps the day a profile was added, without showing it as a detail', () => {
-        const { profiles, errors } = withAdded('2026-12-13');
-        expect(errors).toEqual([]);
-        expect(profiles[0].added).toBe('2026-12-13');
-        expect(profiles[0].details).toEqual([]);
-    });
-
-    it('refuses a row without a real date', () => {
-        expect(withAdded('').errors.join()).toContain('added');
-        expect(withAdded('12/13/2026').errors.join()).toContain('added');
-    });
-});
-
-describe('media.csv', () => {
-    it('is optional, and an empty file gives every profile no media', () => {
-        expect(build({}).profiles[0].media).toEqual([]);
-        const { profiles, errors } = withMedia([]);
-        expect(errors).toEqual([]);
-        expect(profiles[0].media).toEqual([]);
-    });
-
-    it('reads each type, newest first with undated photos last', () => {
-        const { profiles, errors } = withMedia([
-            media(),
-            media({
-                type: 'youtube',
-                url: 'https://www.youtube.com/watch?v=abc_DEF-123',
-                file: '',
-                title: 'Body camera video',
-                date: '2020-06-01',
-                source: 'City of Springfield',
-                credit: '',
-                license: '',
-                license_url: '',
-                alt: '',
-            }),
-            media({
-                type: 'article',
-                url: 'https://www.news.example/story',
-                file: '',
-                title: 'Officer fired',
-                date: '2021-01-02',
-                source: '',
-                credit: '',
-                license: '',
-                license_url: '',
-                alt: '',
-            }),
-            media({
-                type: 'tweet',
-                url: 'https://x.com/SpringfieldPD/status/123456',
-                file: '',
-                date: '2020-06-02',
-                source: '',
-                credit: '',
-                license: '',
-                license_url: '',
-                alt: '',
-                text: 'The officer has been placed on leave.',
-            }),
-        ]);
-        expect(errors).toEqual([]);
-        expect(profiles[0].media).toEqual([
-            {
-                type: 'article',
-                url: 'https://www.news.example/story',
-                title: 'Officer fired',
-                date: '2021-01-02',
-                source: 'news.example',
-            },
-            {
-                type: 'tweet',
-                url: 'https://x.com/SpringfieldPD/status/123456',
-                source: '@SpringfieldPD',
-                date: '2020-06-02',
-                text: 'The officer has been placed on leave.',
-                title: '',
-            },
-            {
-                type: 'youtube',
-                url: 'https://www.youtube.com/watch?v=abc_DEF-123',
-                videoId: 'abc_DEF-123',
-                title: 'Body camera video',
-                date: '2020-06-01',
-                source: 'City of Springfield',
-            },
-            {
-                type: 'photo',
-                file: 'jane-roe-2020.jpg',
-                url: 'https://commons.wikimedia.org/wiki/File:Jane_Roe.jpg',
-                alt: 'Jane Roe at a press conference',
-                title: '',
-                date: '',
-                source: 'Wikimedia Commons',
-                credit: 'Pat Photographer',
-                license: 'cc-by-4.0',
-                licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-            },
-        ]);
-    });
-
-    it('takes a public-domain photo without a license_url', () => {
-        const { errors } = withMedia([
-            media({ license: 'public-domain', license_url: '' }),
-        ]);
-        expect(errors).toEqual([]);
-    });
-
-    it('takes a credited still from a video, and refuses one without a credit', () => {
-        const still = { license: 'video-still', license_url: '' };
-        expect(withMedia([media(still)]).errors).toEqual([]);
+    it('checks the added date and the status', () => {
+        expect(errorsFor({ added: '2026-02-30' }).join()).toMatch(/added/);
         expect(
-            withMedia([media({ ...still, credit: '' })]).errors.join('\n')
-        ).toContain('every photo needs a credit');
+            errorsFor({
+                status: {
+                    value: 'promoted',
+                    date: '2020-01-01',
+                    url: 'https://a.example',
+                },
+            }).join()
+        ).toMatch(/status "promoted"/);
     });
 
-    it.each([
-        [{ license: '' }, 'must be one that allows reuse'],
-        [{ license: 'cc-by-nc-4.0' }, 'must be one that allows reuse'],
-        [{ license: 'all-rights-reserved' }, 'must be one that allows reuse'],
-        [{ license_url: '' }, 'license_url is required'],
-        [{ credit: '' }, 'every photo needs a credit'],
-        [{ alt: '' }, 'alt is empty'],
-        [{ file: '' }, 'must be a lowercase .jpg'],
-        [{ file: '../secret.jpg' }, 'must be a lowercase .jpg'],
-        [{ file: 'https://example.com/a.jpg' }, 'must be a lowercase .jpg'],
-        [{ file: 'missing-photo.jpg' }, "doesn't exist"],
-        [{ file: 'huge-photo.jpg' }, 'resize it'],
-        [{ url: '' }, "url isn't a web address"],
-        [{ date: '2020' }, 'YYYY-MM-DD'],
-        [{ text: 'Words' }, 'text is only for posts'],
-        [{ type: 'gif' }, 'must be one of: photo, youtube, article, tweet'],
-        [{ profile_id: 'nobody' }, 'no profile has the id'],
-    ])('rejects the photo %o', (over, message) => {
-        const { errors } = withMedia([media(over)], {
-            'jane-roe-2020.jpg': 1000,
-            'huge-photo.jpg': 2_000_000,
+    it('sorts events oldest first and sources newest first, and reads amounts', () => {
+        const { profile } = validateProfile({
+            ...base(),
+            sources: [
+                { url: 'https://a.example', title: 'Old', date: '2019-01-01' },
+                { url: 'https://b.example', title: 'New', date: '2021-01-01' },
+            ],
+            events: [
+                {
+                    date: '2021-05-01',
+                    type: 'settlement',
+                    description: 'Settled.',
+                    url: 'https://c.example',
+                    amount: '$1,500,000',
+                },
+                {
+                    date: '2020-05-01',
+                    type: 'incident',
+                    description: 'Happened.',
+                    url: 'https://d.example',
+                },
+            ],
         });
-        expect(errors.join('\n')).toContain(message);
+        expect(profile?.sources.map((s) => s.title)).toEqual(['New', 'Old']);
+        expect(profile?.events.map((e) => e.type)).toEqual([
+            'incident',
+            'settlement',
+        ]);
+        expect(profile?.events[1].amount).toBe(1500000);
     });
 
-    const blank = { file: '', credit: '', license: '', license_url: '' };
-    it.each([
-        [
-            { type: 'youtube', url: 'https://vimeo.com/1', date: '2020-01-01' },
-            "isn't a YouTube video link",
-        ],
-        [
-            {
-                type: 'youtube',
-                url: 'https://youtu.be/abc_DEF-123',
-                date: '2020-01-01',
-                title: '',
-            },
-            'it names the video player',
-        ],
-        [
-            {
-                type: 'youtube',
-                url: 'https://youtu.be/abc_DEF-123',
-                title: 'T',
-            },
-            'YYYY-MM-DD',
-        ],
-        [
-            { type: 'article', url: 'https://a.org/x', date: '2020-01-01' },
-            'title is empty',
-        ],
-        [
-            {
+    it('refuses the same source twice and a bad amount', () => {
+        const s = { url: 'https://a.example', title: 'A', date: '2020-01-01' };
+        expect(errorsFor({ sources: [s, s] }).join()).toMatch(/listed twice/);
+        expect(
+            errorsFor({
+                events: [
+                    {
+                        date: '2020-01-01',
+                        type: 'settlement',
+                        description: 'x',
+                        url: 'https://a.example',
+                        amount: '1.5 million',
+                    },
+                ],
+            }).join()
+        ).toMatch(/whole dollars/);
+    });
+
+    describe('media', () => {
+        const photo = {
+            type: 'photo',
+            file: 'jane-roe-2020.jpg',
+            url: 'https://commons.wikimedia.org/wiki/File:X.jpg',
+            alt: 'Jane Roe at a hearing',
+            title: '',
+            date: '',
+            source: 'Wikimedia Commons',
+            credit: 'A Photographer',
+            license: 'cc-by-4.0',
+            licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+        };
+
+        it('takes each kind, newest first with undated photos last', () => {
+            const { profile, errors } = validateProfile({
+                ...base(),
+                media: [
+                    photo,
+                    {
+                        type: 'youtube',
+                        url: 'https://youtu.be/dQw4w9WgXcQ',
+                        title: 'Video',
+                        date: '2020-01-01',
+                    },
+                    {
+                        type: 'article',
+                        url: 'https://www.news.example/a',
+                        title: 'Story',
+                        date: '2021-01-01',
+                    },
+                    {
+                        type: 'tweet',
+                        url: 'https://x.com/SpringfieldPD/status/1',
+                        date: '2022-01-01',
+                        text: 'Exact words',
+                    },
+                ],
+            });
+            expect(errors).toEqual([]);
+            const media = profile?.media ?? [];
+            expect(media.map((m) => m.type)).toEqual([
+                'tweet',
+                'article',
+                'youtube',
+                'photo',
+            ]);
+            expect(media[0]).toMatchObject({ source: '@SpringfieldPD' });
+            expect(media[1]).toMatchObject({ source: 'news.example' });
+            expect(media[2]).toMatchObject({ videoId: 'dQw4w9WgXcQ' });
+        });
+
+        it('needs a license, credit and alt text on a photo', () => {
+            const errors = errorsFor({
+                media: [
+                    { ...photo, license: 'cc-by-nc-4.0', credit: '', alt: '' },
+                ],
+            }).join('\n');
+            expect(errors).toMatch(/license "cc-by-nc-4.0"/);
+            expect(errors).toMatch(/credit is empty/);
+            expect(errors).toMatch(/alt is empty/);
+        });
+
+        it('needs the license deed for Creative Commons, not public domain', () => {
+            expect(
+                errorsFor({ media: [{ ...photo, licenseUrl: '' }] }).join()
+            ).toMatch(/licenseUrl is required/);
+            expect(
+                errorsFor({
+                    media: [
+                        { ...photo, license: 'public-domain', licenseUrl: '' },
+                    ],
+                })
+            ).toEqual([]);
+        });
+
+        it('checks the photo file when the files can be seen', () => {
+            const sized = (size?: number) =>
+                validateProfile(
+                    { ...base(), media: [photo] },
+                    { mediaFileSize: () => size }
+                ).errors.join();
+            expect(sized(undefined)).toMatch(/doesn't exist/);
+            expect(sized(MAX_PHOTO_BYTES + 1)).toMatch(/resize/);
+            expect(sized(1000)).toBe('');
+        });
+
+        it('refuses the same link twice and fields that belong to another kind', () => {
+            const article = {
                 type: 'article',
-                url: 'https://a.org/x',
+                url: 'https://a.example',
+                title: 'A',
                 date: '2020-01-01',
-                title: 'T',
-                file: 'jane-roe-2020.jpg',
-            },
-            'file is only for photos',
-        ],
-        [
-            {
-                type: 'tweet',
-                url: 'https://x.com/SpringfieldPD',
-                date: '2020-01-01',
-            },
-            'must link to one post',
-        ],
-        [
-            {
-                type: 'tweet',
-                url: 'https://x.com.evil.example/a/status/1',
-                date: '2020-01-01',
-            },
-            'must link to one post',
-        ],
-    ])('rejects %o', (over, message) => {
-        const { errors } = withMedia([media({ ...blank, ...over })]);
-        expect(errors.join('\n')).toContain(message);
-    });
-
-    it('rejects the same link twice on one profile', () => {
-        const { errors } = withMedia([media(), media()]);
-        expect(errors.join('\n')).toContain('listed twice');
-    });
-
-    it('rejects a missing column', () => {
-        const { errors } = withMedia([]);
-        expect(errors).toEqual([]);
-        const missing = build({ media: 'profile_id,type,url\n' });
-        expect(missing.errors[0]).toContain('missing column(s) file');
-    });
-
-    it("does not count media as a profile's source", () => {
-        const { errors } = build({
-            sources: sourcesHeader,
-            media: `${mediaHeader}\n${media()}`,
-            mediaFileSize: () => 1000,
+            };
+            expect(errorsFor({ media: [article, article] }).join()).toMatch(
+                /listed twice/
+            );
+            expect(
+                errorsFor({ media: [{ ...article, file: 'x.jpg' }] }).join()
+            ).toMatch(/file is only for photos/);
         });
-        expect(errors.join('\n')).toContain('every profile needs a source');
+
+        it("doesn't count media as a source", () => {
+            expect(
+                errorsFor({
+                    sources: [],
+                    media: [
+                        {
+                            type: 'article',
+                            url: 'https://a.example',
+                            title: 'A',
+                            date: '2020-01-01',
+                        },
+                    ],
+                }).join()
+            ).toMatch(/every profile needs a source/);
+        });
+    });
+
+    it('returns no profile when anything is wrong', () => {
+        const result = validateProfile({ ...base(), title: '' });
+        expect(result.profile).toBeNull();
+        expect(validateProfile('nope').errors).toEqual([
+            'a profile must be an object',
+        ]);
+    });
+
+    it('keeps its output valid (validating twice changes nothing)', () => {
+        const once = validateProfile(base()).profile as ProfileRecord;
+        expect(validateProfile(once).profile).toEqual(once);
+    });
+});
+
+describe('helpers', () => {
+    it('knows real dates', () => {
+        expect(isRealDate('2024-02-29')).toBe(true);
+        expect(isRealDate('2023-02-29')).toBe(false);
+        expect(isRealDate('2023-2-1')).toBe(false);
+    });
+
+    it('reads YouTube ids', () => {
+        expect(youTubeId('https://www.youtube.com/watch?v=dQw4w9WgXcQ')).toBe(
+            'dQw4w9WgXcQ'
+        );
+        expect(youTubeId('https://example.com/watch?v=dQw4w9WgXcQ')).toBeNull();
     });
 });
 
@@ -512,11 +320,5 @@ describe('postHandle', () => {
         ['nope', null],
     ])('postHandle(%s)', (url, handle) => {
         expect(postHandle(url)).toBe(handle);
-    });
-});
-
-describe('columnLabel', () => {
-    it('makes a header readable', () => {
-        expect(columnLabel('appointed_by')).toBe('Appointed by');
     });
 });
