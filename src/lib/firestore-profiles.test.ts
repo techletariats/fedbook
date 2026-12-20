@@ -93,25 +93,10 @@ describe('the public read', () => {
         });
     });
 
-    it('before the migration, shows documents without publishStatus but never drafts', async () => {
-        const [a, b] = fixtureProfiles();
-        const fetch = fetchSequence(
-            queryRows([]),
-            jsonResponse({
-                documents: [
-                    profileDoc(a),
-                    profileDoc(b, { publishStatus: 'draft' }),
-                ],
-            })
-        );
-        const profiles = await fetchPublishedProfiles(target, { fetch });
-        expect(profiles.map((p) => p.id)).toEqual([a.id]);
-    });
-
     it('throws rather than show an empty or broken site', async () => {
         await expect(
             fetchPublishedProfiles(target, {
-                fetch: fetchSequence(queryRows([]), jsonResponse({})),
+                fetch: fetchSequence(queryRows([])),
             })
         ).rejects.toThrow(/no published/);
         await expect(

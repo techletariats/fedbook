@@ -111,9 +111,6 @@ no sign-up).
   never rendered shows an error page; there's no bundled stand-in. Department rows are optional, so
   if they can't be read, pages show without them for that request. Vercel previews read
   production's published data, like production.
-- **Until the migration has run** (see the PR's runbook), documents have no `publishStatus`. The
-  public read treats "nothing published, and documents without the field" as the old published set
-  (never drafts). Remove that fallback in `fetchPublishedProfiles` after the migration.
 - **`/admin`** (not linked, `noindex`, disallowed in `robots.txt`): sign in, a list (drafts, then
   changes waiting, published, rejected) with search, each profile previewed with the public
   `ProfileView`, an editor for every field (form or JSON) that runs `validateProfile`, the
