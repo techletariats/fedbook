@@ -116,7 +116,8 @@ Optional extras on top of the profiles: a department's page lists whoever has it
 - No home addresses, family members, personal social accounts, salaries, badge numbers or birth
   dates.
 - Headshots: official or press photos, `public/profiles/<id>.jpg`. A caption or credit must name
-  the person; never match by face. Booking photos only while a conviction stands, never for
-  someone acquitted, pardoned or not charged. (PR #52 proposes changing this; Jade hasn't decided.)
+  the person; never match by face. Use whatever photo can be found, booking photos included,
+  even before a conviction (Jade, 2026-12-14): the profile's status and timeline say where the
+  case stands. Take a photo down if its owner asks.
 - Without a headshot, the profile's first photo in `media` is its picture, with its credit and
   license under the name. Without either, the default picture shows.
