@@ -393,8 +393,8 @@ export function ProfileReview({ id }: { id: string }) {
                 />
             </section>
 
-            {/* Admin-only (SHOW_RECORD_SCORE_PUBLICLY is off): the score of what the preview shows. */}
-            <RecordScoreBreakdown profile={shown} />
+            {/* The admin version of the score of what the preview shows (untagged incidents, overrides). */}
+            <RecordScoreBreakdown profile={shown} admin />
 
             {revision && (
                 <section

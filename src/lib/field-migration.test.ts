@@ -434,7 +434,8 @@ describe('planFieldMigration', () => {
             harm: 'death',
             kind: 'violence',
         });
-        expect(plan.rows[0].score?.score).toBe(80);
+        // One killing, established (fired, convicted): 60. Proof adds nothing.
+        expect(plan.rows[0].score?.score).toBe(60);
         // Nothing else (publishStatus, sources…) is in the write.
         expect(Object.keys(f).sort()).toEqual([
             'caseStatus',

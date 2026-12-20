@@ -105,7 +105,7 @@ like "Police · Sergeant · Fired · Convicted". "Former" is never written anywh
 
 ### Events
 
-`[{ date, type, description, url, amount?, harm?, kind? }]`, shown oldest first. `date` is `YYYY-MM-DD`; if a
+`[{ date, type, description, url, amount?, harm?, kind?, confirmation? }]`, shown oldest first. `date` is `YYYY-MM-DD`; if a
 source gives only the month, leave the event out rather than guess a day. `type` is one of
 `incident`, `investigation`, `charged`, `indicted`, `pleaded-guilty`, `pleaded-no-contest`,
 `convicted`, `acquitted`, `charges-dropped`, `mistrial`, `sentenced`, `appeal`, `parole`,
@@ -122,48 +122,73 @@ event's source says:
 - `kind`: `violence`, `abuse-of-power` (false arrest, abuse in custody), `failure-to-protect`
   (neglect of duty, failing to intervene or give aid), `dishonesty` (falsified reports, perjury,
   cover-up), `corruption` (bribery, fraud, theft), `other`.
+- `confirmation` (optional, incidents only): `established` or `alleged`. Overrides what the Record
+  score works out from the whole profile (below). Leave it out unless that default is wrong for
+  this incident, such as an old incident that's established while a newer case is only charged.
+  The checks refuse any other value, and one on an event that isn't an incident.
 
-## Record score (Jade, 2026-12-20; admin-only)
+## Record score, shown as "Documented harm" (Jade, 2026-12-20; incident-based, public)
 
-A number from 0 to 100, **calculated only from the sourced record**: the timeline events, the case
-status and employment. Nobody sets it by hand; to change a score, fix the record. Code:
-`src/lib/record-score.ts` (`recordScore()`), tested in `record-score.test.ts`.
+A number from 0 to 100, **calculated only from the sourced record**. Nobody sets it by hand; to
+change a score, fix the record. Code: `src/lib/record-score.ts` (`recordScore()`), tested in
+`record-score.test.ts`.
 
-**Admin-only for now.** It shows on `/admin/profiles/<id>` with its breakdown, as a badge on the
-admin cards, and on `/admin/scores` (every profile, sortable, with the top reasons). The public
-version is built but off: `SHOW_RECORD_SCORE_PUBLICLY = false` in `src/lib/record-score.ts` is the
-one switch. Only Jade turns it on.
+**Name, band and color.** The UI calls it `SCORE_LABEL` ("Documented harm", Jade's pick; "Harm"
+on cards, `SCORE_SHORT_LABEL`). Code identifiers keep "record score". A word band always shows
+next to the number (`scoreBand()`): 0 None, 1-29 Low, 30-59 Moderate, 60-79 High, 80-100 Severe,
+like "High · 60". The color is a smooth grey (0) → yellow (50) → red (100) scale, defined only in
+`scoreColor()`. It's used for borders, dots, bars and subtle tinted fills, never for text, so the
+text keeps the theme's contrast in light and dark, and the band word means color is never the
+only signal.
 
-The rubric, in five parts, added together and capped at 100:
+**Where it shows.** On `/admin/profiles/<id>` (with the admin breakdown: untagged incidents and
+overrides), as a pill on the admin cards, and on `/admin/scores`. Publicly (Jade turned it on,
+2026-12-20; `SHOW_RECORD_SCORE_PUBLICLY` in `src/lib/record-score.ts` is the one switch): a pill
+on profile cards (left out at 0, so a card only shows a badge when a documented incident adds
+points), and on the profile page under the name, linking to the breakdown with every incident,
+its proof and its source, a "How this is calculated" disclosure, and the line that it counts only
+documented incidents from cited sources and isn't a prediction. At 0 the profile page shows
+"None" in grey.
 
-1. **Conduct, 0-40** (the heaviest): the event with the most points from its `harm` or `kind`,
-   whichever is larger. Harm: death 40, serious injury 32, sexual violence 32, injury 22, threat
-   10, none 0. Kind: abuse of power 20, failure to protect 20, violence 15, dishonesty 15,
-   corruption 15, other 0.
-2. **Outcome, 0-30:** the strongest stage the record reaches, from events or the case status:
-   convicted (or sentenced) 30, pleaded guilty or no contest 26, charged or indicted (or a
-   mistrial) 15, under investigation 5.
-   - **Ended without a conviction:** with no conviction or plea anywhere, when the latest legal
-     step is an acquittal, dropped charges or a clearing (or the case status says so), there are
-     no outcome points and the conduct points are halved (rounded up). The harm is a sourced fact,
-     but they weren't found responsible.
-   - A pardon or commutation doesn't erase a conviction; on its own it adds nothing.
-   - A conviction counts even when other counts were acquitted.
-3. **Repeat incidents, 0-15:** 5 for each further event with conduct points.
-4. **Employment, 0-12:** fired or discharged 10, decertified 12 (the larger of the employment field
-   and any `fired` event). Resigning or retiring adds nothing.
-5. **Civil, 0-15:** each settlement or judgment by amount: under $100,000 3, $100,000+ 6,
-   $1,000,000+ 10, $5,000,000+ 15, no amount 3. A case status of `settled` counts 3 when there's
-   no settlement event. A lawsuit alone adds nothing: it's an allegation, and the record doesn't
-   say whether they were sued or did the suing.
+The rubric (incident-based since 2026-12-20, replacing the outcome-weighted one, which counted a
+single killing twice and scored accountability: a convicted officer scored higher than one never
+charged):
 
-It only goes up with more harm, a stronger outcome, more incidents, a firing or a bigger
-settlement (tested). The breakdown lists every line: the event or field, its date, the points,
-the reason, and the source link. It never says more than the sources do. Incidents without a
-`harm` or `kind` don't count, and the admin pages say how many there are.
+1. **Points come only from incidents**, the events that describe what the person did: every event
+   of type `incident`, and any other event with a `harm` or `kind` set (a conviction whose source
+   describes the act counts as the incident). One incident is one event: set `harm` and `kind`
+   once per incident, never on both the incident and its conviction. An incident's points are
+   the larger of:
+   - harm: death 60, serious injury 45, sexual violence 45, injury 30, threat 15, none 0;
+   - kind: failure to protect 20, abuse of power 20, dishonesty 15, corruption 15, violence 0
+     (its harm says how bad it was), other 0.
+2. **Several incidents add up**, capped at 100.
+3. **Convictions, pleas, sentences, firings, decertification, settlements and lawsuits add no
+   points.** They show as proof labels next to the incidents: "convicted", "fired", "settled
+   $6,000,000", "acquitted". An outcome event goes on the latest incident on or before its date
+   (the first incident when it's earlier); the case status and employment go on the latest
+   incident on or before their date. That placement is an approximation.
+4. **Confirmation weight:** an incident counts in full when established, at half (rounded up) when
+   only alleged. Worked out for the whole profile (an approximation; `profileConfirmation()`):
+   - Established: any conviction, guilty or no-contest plea, sentence, firing or discharge,
+     decertification, settlement (event or case status); or a case that ended without a
+     conviction (acquitted, charges dropped, cleared: the act, such as a fatal shooting, is
+     usually not in dispute, its legality was, so it counts in full and is labelled); or no
+     pending case at all (the facts aren't in dispute). Sustained official findings aren't
+     represented in the data yet.
+   - Alleged: the only outcomes are pending (under investigation, charged, indicted, a mistrial).
+   - An incident's `confirmation` field overrides it (set in the admin editor).
+5. **Breakdown:** one line per tagged incident: its date, points (with "alleged (half weight):
+   60 → 30" when halved), the reason (harm or kind), proof labels and the source link.
 
-Example: a conviction for a killing (death 40, convicted 30) is 70; fired too, 80; with a $10
-million settlement, 95. Charges dropped after a killing: 20. A settlement alone of $500,000: 6.
+Incidents without a `harm` or `kind` add nothing, and the admin pages say how many there are.
+
+Examples: one killing, convicted: 60. One killing, never charged: 60. One killing, charged and
+waiting for trial: 30. One killing, acquitted: 60, labelled acquitted. Two incidents, a serious
+injury and an injury: 75. A settlement, a firing or a conviction with no incident tagged: 0.
+
+The before/after table for every published profile when the rubric changed is outside the repo
+(`~/fedbook-backups/score-rubric-v2-*.md`).
 
 ### Media
 

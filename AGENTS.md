@@ -34,14 +34,20 @@ Every profile is a real, named person, and some are tied to deaths that got nati
 - `title` and `status` were replaced by `position` (rank or office only, never "Former"),
   `employment` (`employed` yes/no/unknown, `separation` with its source) and `caseStatus`. Pages
   show "Police · Sergeant · Fired · Convicted". Never write "Former" in the UI.
-- The **Record score** (0-100) is calculated only from the sourced record (events with `harm` and
-  `kind`, case status, employment) by `src/lib/record-score.ts`. Never set by hand. Rubric:
-  conduct 0-40 (harm or kind), outcome 0-30 (convicted 30, plea 26, charged 15, investigation 5;
-  a case ended without a conviction gets 0 and halves the conduct), repeat incidents 0-15,
-  fired 10 / decertified 12, settlements by amount 0-15; capped at 100. Full rubric:
-  `Documentation/Profile Data - Fields and Sourcing Rules.md`.
-- **Admin-only:** `/admin/profiles/<id>`, the admin cards and `/admin/scores`. The public UI is
-  built but behind `SHOW_RECORD_SCORE_PUBLICLY = false`. Don't turn it on without Jade.
+- The **Record score** (0-100), shown in the UI as `SCORE_LABEL` ("Documented harm"), is
+  calculated only from the sourced record by `src/lib/record-score.ts`. Never set by hand.
+  Incident-based (Jade, 2026-12-20): points come only from incidents (type `incident`, or any
+  event with `harm`/`kind`), each the larger of harm (death 60, serious injury or sexual 45,
+  injury 30, threat 15) and kind (failure to protect or abuse of power 20, dishonesty or
+  corruption 15, violence 0); incidents add up, capped at 100. Convictions, firings, settlements
+  and lawsuits add nothing: they're proof labels, and they decide whether an incident counts in
+  full (established) or at half (alleged: only investigated, charged or indicted). An event's
+  `confirmation` overrides that. Bands (None/Low/Moderate/High/Severe) and the grey → yellow →
+  red color are defined only in `scoreBand()` and `scoreColor()`; color never goes on text. Full
+  rubric: `Documentation/Profile Data - Fields and Sourcing Rules.md`.
+- **Public since 2026-12-20 (Jade):** `SHOW_RECORD_SCORE_PUBLICLY = true` shows the badge on public
+  cards (not at 0) and the profile page, with the breakdown and its sources. The admin pages
+  (`/admin/profiles/<id>`, the admin cards, `/admin/scores`) always show it.
 - TEMPORARY: `withDerivedFields()` (`src/lib/legacy-fields.ts`) derives the new fields from
   `title`/`status` for documents `pnpm migrate:fields` hasn't reached. Remove it once production
   is migrated.
@@ -108,7 +114,7 @@ React App version is in git history.
 | `src/lib/profile-store.ts`      | `getProfiles()` and `getDepartmentRows()`: published data, cached an hour. Pages use these                  |
 | `src/lib/drafts.ts`             | What `pnpm draft:add` writes for a file. Pure and tested                                                    |
 | `src/lib/migration.ts`          | What `pnpm migrate:firestore` writes. Pure and tested                                                       |
-| `src/lib/record-score.ts`       | The Record score: rubric, breakdown, `SHOW_RECORD_SCORE_PUBLICLY`. Pure and tested                          |
+| `src/lib/record-score.ts`       | The Record score: rubric, breakdown, label, bands, colors, the public switch. Pure and tested               |
 | `src/lib/legacy-fields.ts`      | Old `title`/`status` → position, employment, case status (migration and TEMPORARY read path). Tested        |
 | `src/lib/field-migration.ts`    | What `pnpm migrate:fields` writes, harm/kind proposals, the dry-run table. Pure and tested                  |
 | `src/lib/id-token.ts`           | Checks a Firebase ID token against Google's public keys (for `/api/admin/revalidate`). Tested               |

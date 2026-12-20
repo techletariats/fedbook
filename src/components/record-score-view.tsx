@@ -3,17 +3,70 @@ import { cn } from 'cn';
 
 import { formatDate, siteName, type Profile } from '@/lib/profiles';
 import {
+    HARM_POINTS,
+    KIND_POINTS,
     MAX_SCORE,
-    RECORD_SCORE_NAME,
+    SCORE_LABEL,
+    SCORE_SHORT_LABEL,
     recordScore,
+    scoreBand,
+    scoreColor,
+    scoreText,
     type RecordScore,
 } from '@/lib/record-score';
 
 /**
- * The Record score as a small badge: "Record score 72". Admin-only for now (see
- * SHOW_RECORD_SCORE_PUBLICLY in src/lib/record-score.ts).
+ * The score as a small pill tinted on the grey → yellow → red scale, like the admin's status
+ * pills: "Documented harm · High 80" (or "Harm · High 80" with `short`, for cards). The text keeps
+ * the theme's foreground on a subtle tint, so its contrast holds in light and dark; the band word
+ * means color is never the only signal. With `href` it's a link (to the breakdown).
+ * Public cards and pages show it while SHOW_RECORD_SCORE_PUBLICLY is on.
  */
 export function RecordScoreBadge({
+    score,
+    short = false,
+    href,
+    className,
+}: {
+    score: number;
+    short?: boolean;
+    href?: string;
+    className?: string;
+}) {
+    const label = short ? SCORE_SHORT_LABEL : SCORE_LABEL;
+    const props = {
+        className: cn(
+            'inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs font-medium text-foreground tabular-nums',
+            href &&
+                'relative z-10 underline-offset-4 outline-ring hover:underline focus-visible:outline-3',
+            className
+        ),
+        style: {
+            backgroundColor: scoreColor(score, 0.15),
+            borderColor: scoreColor(score),
+        },
+        title: short ? `${SCORE_LABEL}: ${scoreText(score)}` : undefined,
+    };
+    const text = (
+        <>
+            {short && <span className="sr-only">{SCORE_LABEL}</span>}
+            <span aria-hidden={short || undefined}>{label}</span>
+            <span aria-hidden> · </span>
+            <span className="sr-only">: </span>
+            {scoreBand(score)} {score}
+        </>
+    );
+    return href ? (
+        <a href={href} {...props}>
+            {text}
+        </a>
+    ) : (
+        <span {...props}>{text}</span>
+    );
+}
+
+/** A dot in the score's color. Decorative: the band word and number always show beside it. */
+export function ScoreDot({
     score,
     className,
 }: {
@@ -22,27 +75,47 @@ export function RecordScoreBadge({
 }) {
     return (
         <span
+            aria-hidden
             className={cn(
-                'inline-flex items-center gap-1 rounded-full border border-control px-2 py-0.5 text-xs font-medium tabular-nums',
+                'inline-block size-2.5 shrink-0 rounded-full',
                 className
             )}
+            style={{ backgroundColor: scoreColor(score) }}
+        />
+    );
+}
+
+/** A bar filled to the score, in its color. Decorative, like ScoreDot. */
+export function ScoreMeter({ score }: { score: number }) {
+    return (
+        <span
+            aria-hidden
+            className="block h-2 w-full overflow-hidden rounded-full bg-muted"
         >
-            <span className="text-muted-foreground">{RECORD_SCORE_NAME}</span>
-            {score}
+            <span
+                className="block h-full rounded-full"
+                style={{
+                    width: `${(Math.min(score, MAX_SCORE) / MAX_SCORE) * 100}%`,
+                    backgroundColor: scoreColor(score),
+                }}
+            />
         </span>
     );
 }
 
 /**
- * The score with every line that makes it up, each with its date, points, reason and source.
- * Never says more than the sources do: each line is one event, the case status or employment.
+ * The score with one line per incident: its date, points (and the halving when alleged), reason,
+ * proof labels and source. Never says more than the sources do.
  */
 export function RecordScoreBreakdown({
     profile,
     score = recordScore(profile),
+    admin = false,
 }: {
     profile: Pick<Profile, 'events' | 'employment' | 'caseStatus'>;
     score?: RecordScore;
+    /** The admin version: says how to fix untagged incidents, and shows overrides. */
+    admin?: boolean;
 }) {
     return (
         <section
@@ -54,9 +127,11 @@ export function RecordScoreBreakdown({
                     id="record-score"
                     className="font-heading text-lg font-semibold"
                 >
-                    {RECORD_SCORE_NAME}
+                    {SCORE_LABEL}
                 </h2>
-                <p className="font-heading text-3xl font-semibold tabular-nums">
+                <p className="flex items-center gap-2 font-heading text-3xl font-semibold tabular-nums">
+                    <ScoreDot score={score.score} className="size-3.5" />
+                    <span className="text-xl">{scoreBand(score.score)} · </span>
                     {score.score}
                     <span className="text-base font-normal text-muted-foreground">
                         {' '}
@@ -64,13 +139,51 @@ export function RecordScoreBreakdown({
                     </span>
                 </p>
             </div>
+            <ScoreMeter score={score.score} />
+            <p className="text-sm">
+                Counts only documented incidents from the cited sources below.
+                It’s not a prediction.
+            </p>
             <p className="text-sm text-muted-foreground">
-                Calculated only from the sourced record: timeline events, case
-                status and employment.
+                Points come only from incidents (what the person did).
+                Convictions, firings and settlements add none; they show as
+                proof. An incident only alleged so far counts at half weight.
                 {score.raw > MAX_SCORE &&
                     ` The lines add up to ${score.raw}; the score stops at ${MAX_SCORE}.`}
             </p>
-            {score.untagged > 0 && (
+            <details className="text-sm">
+                <summary className="cursor-pointer underline underline-offset-4">
+                    How this is calculated
+                </summary>
+                <ul className="mt-2 flex list-disc flex-col gap-1 ps-5 text-muted-foreground">
+                    <li>
+                        Each incident counts once, by the worst harm its source
+                        describes: death {HARM_POINTS.death}, serious injury or
+                        sexual violence {HARM_POINTS['serious-injury']}, injury{' '}
+                        {HARM_POINTS.injury}, threat {HARM_POINTS.threat}. Or by
+                        its kind when that’s more: failure to protect or abuse
+                        of power {KIND_POINTS['abuse-of-power']}, dishonesty or
+                        corruption {KIND_POINTS.dishonesty}.
+                    </li>
+                    <li>Several incidents add up, to at most {MAX_SCORE}.</li>
+                    <li>
+                        Convictions, pleas, firings, settlements and lawsuits
+                        add nothing. They show next to the incident as proof.
+                    </li>
+                    <li>
+                        An incident counts in full when it’s established (a
+                        conviction, plea, firing, settlement, or no open case)
+                        and at half while it’s only alleged (charged or under
+                        investigation). An acquittal doesn’t lower it: the act
+                        is usually not in dispute, its legality was.
+                    </li>
+                    <li>
+                        Bands: 0 None, 1-29 Low, 30-59 Moderate, 60-79 High,
+                        80-100 Severe.
+                    </li>
+                </ul>
+            </details>
+            {admin && score.untagged > 0 && (
                 <p className="text-sm">
                     {score.untagged === 1
                         ? '1 incident has'
@@ -80,7 +193,9 @@ export function RecordScoreBreakdown({
                 </p>
             )}
             {score.items.length === 0 ? (
-                <p className="text-sm">Nothing in the record adds points.</p>
+                <p className="text-sm">
+                    No documented incident in the record adds points.
+                </p>
             ) : (
                 <ol className="flex flex-col divide-y">
                     {score.items.map((item, i) => (
@@ -105,6 +220,9 @@ export function RecordScoreBreakdown({
                                 )}
                                 <span className="block text-muted-foreground">
                                     {item.reason}
+                                    {admin &&
+                                        item.overridden &&
+                                        ` (confirmation set by hand)`}
                                     {item.url && (
                                         <>
                                             {' · '}
@@ -127,6 +245,19 @@ export function RecordScoreBreakdown({
                                         </>
                                     )}
                                 </span>
+                                {item.proof.length > 0 && (
+                                    <span className="mt-1 flex flex-wrap gap-1">
+                                        <span className="sr-only">Proof: </span>
+                                        {item.proof.map((label) => (
+                                            <span
+                                                key={label}
+                                                className="rounded-full border border-control px-2 py-0.5 text-xs"
+                                            >
+                                                {label}
+                                            </span>
+                                        ))}
+                                    </span>
+                                )}
                             </span>
                         </li>
                     ))}

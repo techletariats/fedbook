@@ -1,10 +1,12 @@
-// The Record score (Jade, 2026-12-20): 0 to 100, calculated only from a profile's sourced record
-// (its timeline events, case status and employment). Never set by hand. Every point comes with a
-// reason and the source link of the event it's from, so the score is explainable line by line.
+// The Record score (Jade, 2026-12-20; incident-based since the same day): 0 to 100, calculated
+// only from a profile's sourced record. Points come only from incidents, what the person did.
+// Convictions, firings and settlements add nothing: they're proof, shown next to the incidents,
+// and they decide whether an incident counts in full (established) or at half (alleged). Every
+// line has its source link, so the score is explainable line by line.
 // The full rubric is in Documentation/Profile Data - Fields and Sourcing Rules.md ("Record score").
 //
-// ADMIN-ONLY for now: the admin pages show it; the public pages show it only when
-// SHOW_RECORD_SCORE_PUBLICLY is true. Pure and dependency-free (Node runs it too), so use only
+// Public since 2026-12-20 (Jade), shown as SCORE_LABEL ("Documented harm"): the admin pages always
+// show it; the public pages show it while SHOW_RECORD_SCORE_PUBLICLY is true. Pure and dependency-free (Node runs it too), so use only
 // erasable TypeScript.
 import {
     CASE_STATUSES,
@@ -13,114 +15,164 @@ import {
     HARMS,
     SEPARATIONS,
     type CaseStatus,
+    type Confirmation,
     type EventKind,
     type Harm,
     type ProfileRecord,
     type TimelineEvent,
 } from './profile-data.ts';
 
-/** The one switch for showing the score on the public site. Off until Jade says otherwise. */
-export const SHOW_RECORD_SCORE_PUBLICLY = false;
+/** The one switch for showing the score on the public site. Jade turned it on, 2026-12-20. */
+export const SHOW_RECORD_SCORE_PUBLICLY = true;
 
-export const RECORD_SCORE_NAME = 'Record score';
+/**
+ * The score's name wherever the UI shows it. One place, so a rename is one line (Jade is choosing
+ * a plainer name than "Record score", 2026-12-20). Code identifiers keep "record score".
+ */
+export const SCORE_LABEL = 'Documented harm';
+/** The short form, for badges on cards, where phone widths are tight. */
+export const SCORE_SHORT_LABEL = 'Harm';
 export const MAX_SCORE = 100;
 
-/** 1. Conduct: the worst harm an event's source describes. Heaviest weight. */
+/** The word for a score, shown next to the number: "High · 60". */
+export type ScoreBand = 'None' | 'Low' | 'Moderate' | 'High' | 'Severe';
+
+/** 0 None, 1-29 Low, 30-59 Moderate, 60-79 High, 80-100 Severe. The only place bands are defined. */
+export function scoreBand(score: number): ScoreBand {
+    if (score >= 80) return 'Severe';
+    if (score >= 60) return 'High';
+    if (score >= 30) return 'Moderate';
+    if (score >= 1) return 'Low';
+    return 'None';
+}
+
+/**
+ * The score's color, a smooth grey (0) → yellow (50) → red (100) scale (Jade, 2026-12-20): the
+ * only place it's defined. Use it for a dot, a bar, a border or (with `alpha`) a subtle tinted
+ * fill, never for text: text stays the theme's foreground, so it keeps its contrast in light and
+ * dark. The band word always shows too, so color is never the only signal. OKLCH at a middle
+ * lightness, visible on both the light and the dark background: the first half adds color (grey to
+ * yellow), the second turns the hue (yellow to red).
+ */
+export function scoreColor(score: number, alpha = 1): string {
+    const t = Math.min(1, Math.max(0, score / MAX_SCORE));
+    const chroma = 0.17 * Math.min(1, t * 2);
+    // Hue 95 is yellow, 29 red.
+    const hue = t <= 0.5 ? 95 : 95 - 132 * (t - 0.5);
+    return `oklch(0.7 ${chroma.toFixed(3)} ${Math.round(hue)}${alpha < 1 ? ` / ${alpha}` : ''})`;
+}
+
+/** "High · 60". */
+export const scoreText = (score: number) => `${scoreBand(score)} · ${score}`;
+
+/** An incident's points by the worst harm its source describes. */
 export const HARM_POINTS: Record<Harm, number> = {
-    death: 40,
-    'serious-injury': 32,
-    sexual: 32,
-    injury: 22,
-    threat: 10,
+    death: 60,
+    'serious-injury': 45,
+    sexual: 45,
+    injury: 30,
+    threat: 15,
     none: 0,
 };
 
 /**
- * 1. Conduct, by kind, for conduct without physical harm (or more than its harm): failing to
- * protect the public and abusing power weigh next, then dishonesty and corruption. An event's
- * conduct points are the larger of its harm and its kind.
+ * An incident's points by its kind, for conduct without physical harm. Violence adds nothing on
+ * its own: its harm says how bad it was. An incident's points are the larger of harm and kind.
  */
 export const KIND_POINTS: Record<EventKind, number> = {
-    violence: 15,
-    'abuse-of-power': 20,
     'failure-to-protect': 20,
+    'abuse-of-power': 20,
     dishonesty: 15,
     corruption: 15,
+    violence: 0,
     other: 0,
 };
 
-/** 2. The strongest outcome the record reaches. */
-export const OUTCOME_POINTS = {
-    convicted: 30,
-    pleaded: 26,
-    charged: 15,
-    investigation: 5,
-} as const;
+/** An alleged incident counts at this share, rounded up. */
+export const ALLEGED_SHARE = 0.5;
 
-type Outcome = keyof typeof OUTCOME_POINTS;
+/** Event types that establish the conduct on a profile, and their proof label. */
+const ESTABLISHING_EVENTS: Partial<Record<string, string>> = {
+    convicted: 'convicted',
+    'pleaded-guilty': 'pleaded guilty',
+    'pleaded-no-contest': 'pleaded no contest',
+    sentenced: 'sentenced',
+    fired: 'fired',
+    settlement: 'settled',
+};
 
-/** 3. Repeat incidents: each conduct event after the worst one. */
-export const REPEAT_POINTS = 5;
-export const REPEAT_MAX = 15;
+/** Case statuses that establish the conduct. */
+const ESTABLISHING_CASE = new Set<CaseStatus>([
+    'convicted',
+    'pleaded-guilty',
+    'pleaded-no-contest',
+    'settled',
+]);
 
-/** 4. How they left the job. Resigning or retiring doesn't count. */
-export const SEPARATION_POINTS = {
-    fired: 10,
-    discharged: 10,
-    decertified: 12,
-} as const;
+/** Separations that establish the conduct. Resigning or retiring doesn't. */
+const ESTABLISHING_SEPARATIONS = new Set([
+    'fired',
+    'discharged',
+    'decertified',
+]);
+
+/** Pending steps: with only these (and nothing establishing or ending the case), it's alleged. */
+const PENDING_EVENTS = new Set([
+    'investigation',
+    'charged',
+    'indicted',
+    'mistrial',
+]);
+const PENDING_CASE = new Set<CaseStatus>([
+    'under-investigation',
+    'charged',
+    'indicted',
+    'mistrial',
+]);
 
 /**
- * 5. Civil cases: settlements and judgments by amount, all of them together at most CIVIL_MAX.
- * A lawsuit alone adds nothing: it's an allegation, and the record doesn't say whether they're
- * the one sued or the one suing (a governor suing the federal government).
+ * Steps that end a case without a conviction. The act itself (a fatal shooting) is usually not in
+ * dispute; its legality was. So the incident still counts in full, labelled.
  */
-export const CIVIL_MAX = 15;
+const CLEARING_EVENTS = new Set(['acquitted', 'charges-dropped', 'cleared']);
+const CLEARING_CASE = new Set<CaseStatus>([
+    'acquitted',
+    'charges-dropped',
+    'cleared',
+]);
 
-/** Points for one settlement or judgment, by its amount in dollars. */
-export function settlementPoints(amount: number | undefined): number {
-    if (amount === undefined) return 3;
-    if (amount >= 5_000_000) return 15;
-    if (amount >= 1_000_000) return 10;
-    if (amount >= 100_000) return 6;
-    return 3;
-}
+/** Other outcome events shown as proof labels, adding nothing and deciding nothing. */
+const OTHER_PROOF_EVENTS = new Set([
+    'lawsuit',
+    'suspended',
+    'pardoned',
+    'clemency',
+    'appeal',
+]);
 
-const OUTCOME_OF: Partial<Record<string, Outcome>> = {
-    convicted: 'convicted',
-    'pleaded-guilty': 'pleaded',
-    'pleaded-no-contest': 'pleaded',
-    sentenced: 'convicted',
-    charged: 'charged',
-    indicted: 'charged',
-    investigation: 'investigation',
-};
-
-const CASE_OUTCOME: Partial<Record<CaseStatus, Outcome>> = {
-    convicted: 'convicted',
-    'pleaded-guilty': 'pleaded',
-    'pleaded-no-contest': 'pleaded',
-    charged: 'charged',
-    indicted: 'charged',
-    mistrial: 'charged',
-    'under-investigation': 'investigation',
-};
-
-/** Outcomes that end a case without a conviction. */
-const CLEARING = new Set(['acquitted', 'charges-dropped', 'cleared']);
-
-const RANK: Outcome[] = ['investigation', 'charged', 'pleaded', 'convicted'];
+/** An event that describes what the person did: an `incident`, or any event with a harm or kind. */
+export const isIncident = (e: TimelineEvent) =>
+    e.type === 'incident' || !!e.harm || !!e.kind;
 
 export interface ScoreItem {
-    /** YYYY-MM-DD of the event, or of the case status or employment; "" when there's none. */
+    /** YYYY-MM-DD of the incident, or "" when there's none. */
     date: string;
-    /** What it's for: "Incident", "Case status: Convicted". */
+    /** "Incident", or the event's type when another event carries the harm or kind. */
     label: string;
+    /** What it adds: full points when established, half (rounded up) when alleged. */
     points: number;
+    /** Before halving. */
+    fullPoints: number;
+    /** "Harm: Death", "Kind: Abuse of power…", with the halving when alleged. */
     reason: string;
-    /** The source of the fact, when there is one. */
+    confirmation: Confirmation;
+    /** Whether `confirmation` comes from the event's override rather than the profile. */
+    overridden: boolean;
+    /** What backs it up, adding no points: "convicted", "fired", "settled $6,000,000", "acquitted". */
+    proof: string[];
+    /** The incident's source. */
     url?: string;
-    /** The event's place in profile.events, when it's from an event. */
+    /** The event's place in profile.events. */
     event?: number;
 }
 
@@ -128,213 +180,155 @@ export interface RecordScore {
     score: number;
     /** Before the cap at 100. */
     raw: number;
-    /** Every line that added (or took away) points, biggest first. */
+    /** One line per tagged incident, biggest first. */
     items: ScoreItem[];
-    /** Conduct events without a harm or kind: the score can't see them until they're tagged. */
+    /** The profile-wide default for incidents without an override. */
+    confirmation: Confirmation;
+    /** Incidents without a harm or kind: the score can't see them until they're tagged. */
     untagged: number;
 }
 
-const conductPoints = (e: TimelineEvent) =>
-    Math.max(
-        e.harm ? HARM_POINTS[e.harm] : 0,
-        e.kind ? KIND_POINTS[e.kind] : 0
-    );
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
-const conductReason = (e: TimelineEvent) =>
-    [
-        e.harm && `harm: ${HARMS[e.harm]}`,
-        e.kind && `kind: ${EVENT_KINDS[e.kind]}`,
-    ]
-        .filter(Boolean)
-        .join(', ');
+function eventProof(e: TimelineEvent): string | undefined {
+    if (e.type === 'settlement')
+        return e.amount !== undefined
+            ? `settled ${money(e.amount)}`
+            : 'settled';
+    if (ESTABLISHING_EVENTS[e.type]) return ESTABLISHING_EVENTS[e.type];
+    if (
+        PENDING_EVENTS.has(e.type) ||
+        CLEARING_EVENTS.has(e.type) ||
+        OTHER_PROOF_EVENTS.has(e.type)
+    )
+        return (EVENT_TYPES[e.type] ?? e.type).toLowerCase();
+    return undefined;
+}
 
-/** Event types whose descriptions describe conduct, for counting what's still untagged. */
-const CONDUCT_TYPES = new Set(['incident']);
+/**
+ * The profile-wide confirmation. Established: a conviction, plea, sentence, firing,
+ * decertification or settlement anywhere on the profile; or a case that ended without a
+ * conviction (the act is usually undisputed, its legality wasn't); or no pending case at all.
+ * Alleged: the only outcomes are pending (investigation, charged, indicted, a mistrial).
+ * Profile-level evidence: an approximation, which an incident's `confirmation` overrides.
+ */
+export function profileConfirmation(
+    p: Pick<ProfileRecord, 'events' | 'employment' | 'caseStatus'>
+): Confirmation {
+    const events = p.events ?? [];
+    const cs = p.caseStatus?.value;
+    const sep = p.employment?.employed === 'no' && p.employment.separation;
+    const established =
+        events.some((e) => ESTABLISHING_EVENTS[e.type]) ||
+        (cs !== undefined && ESTABLISHING_CASE.has(cs)) ||
+        (!!sep && ESTABLISHING_SEPARATIONS.has(sep));
+    if (established) return 'established';
+    const cleared =
+        events.some((e) => CLEARING_EVENTS.has(e.type)) ||
+        (cs !== undefined && CLEARING_CASE.has(cs));
+    if (cleared) return 'established';
+    const pending =
+        events.some((e) => PENDING_EVENTS.has(e.type)) ||
+        (cs !== undefined && PENDING_CASE.has(cs));
+    return pending ? 'alleged' : 'established';
+}
+
+function incidentPoints(e: TimelineEvent): { points: number; reason: string } {
+    const harm = e.harm ? HARM_POINTS[e.harm] : 0;
+    const kind = e.kind ? KIND_POINTS[e.kind] : 0;
+    if (e.harm && harm >= kind)
+        return { points: harm, reason: `Harm: ${HARMS[e.harm]}` };
+    if (e.kind && kind > 0)
+        return { points: kind, reason: `Kind: ${EVENT_KINDS[e.kind]}` };
+    return {
+        points: 0,
+        reason: e.harm
+            ? `Harm: ${HARMS[e.harm]}`
+            : `Kind: ${EVENT_KINDS[e.kind!]}`,
+    };
+}
 
 /**
  * The Record score for a profile, with its breakdown. Rubric:
- *   1. Conduct (0-40): the event with the most points from its `harm` or `kind`.
- *   2. Outcome (0-30): the strongest stage the record reaches: convicted (30, a sentence counts as
- *      a conviction), pleaded guilty or no contest (26), charged or indicted (15), under
- *      investigation (5). From events and the case status, whichever is stronger.
- *      Cleared: with no conviction or plea anywhere, a case whose latest step is an acquittal,
- *      dropped charges or a clearing (or a case status saying so) gets no outcome points, and its
- *      conduct points are halved. A pardon or commutation doesn't erase a conviction; on its own
- *      it adds nothing.
- *   3. Repeat incidents (0-15): 5 for each further conduct event with points.
- *   4. Employment (0-12): fired or discharged 10, decertified 12 (the larger of the employment
- *      field and any fired event). Resigned and retired add nothing.
- *   5. Civil (0-15): each settlement or judgment by amount (under $100k 3, $100k+ 6, $1M+ 10,
- *      $5M+ 15; no amount 3), a case status of settled counts 3 when there's no
- *      settlement event. Lawsuits alone add nothing.
- * The total is capped at 100. More harm, a stronger outcome, more incidents, a firing or a bigger
- * settlement never lowers it.
+ *   1. Points come only from incidents (events of type `incident`, or any event with a `harm` or
+ *      `kind`), one event per incident: the larger of its harm points (death 60, serious injury
+ *      45, sexual violence 45, injury 30, threat 15, none 0) and its kind points (failure to
+ *      protect 20, abuse of power 20, dishonesty 15, corruption 15, violence 0, other 0).
+ *   2. Several incidents add up; the total is capped at 100.
+ *   3. Convictions, pleas, sentences, firings, decertification, settlements and lawsuits add
+ *      nothing. They show as proof labels on the incidents.
+ *   4. An incident counts in full when established, at half (rounded up) when alleged; see
+ *      profileConfirmation(). An event's `confirmation` overrides that default.
+ * Proof labels: an outcome event goes on the latest incident on or before its date (the first
+ * incident when it's earlier than all of them); the case status and employment go on the latest
+ * incident on or before their date (or the latest incident when they have none).
  */
 export function recordScore(
     p: Pick<ProfileRecord, 'events' | 'employment' | 'caseStatus'>
 ): RecordScore {
-    const items: ScoreItem[] = [];
     const events = p.events ?? [];
-    const label = (e: TimelineEvent) => EVENT_TYPES[e.type] ?? e.type;
+    const confirmation = profileConfirmation(p);
+    const incidents = events
+        .map((e, i) => ({ e, i }))
+        .filter(({ e }) => isIncident(e))
+        .sort((a, b) => a.e.date.localeCompare(b.e.date) || a.i - b.i);
+    const tagged = incidents.filter(({ e }) => e.harm || e.kind);
+    const proof = new Map<number, string[]>(tagged.map(({ i }) => [i, []]));
 
-    // 2 first: whether the case ended without a conviction changes the conduct points.
-    let outcome: { outcome: Outcome; item: ScoreItem } | undefined;
-    const consider = (o: Outcome, item: Omit<ScoreItem, 'points'>) => {
-        if (!outcome || RANK.indexOf(o) > RANK.indexOf(outcome.outcome))
-            outcome = { outcome: o, item: { ...item, points: 0 } };
+    /** The tagged incident a dated fact belongs to. */
+    const owner = (date: string | undefined) => {
+        if (tagged.length === 0) return undefined;
+        if (!date) return tagged[tagged.length - 1].i;
+        const before = tagged.filter(({ e }) => e.date <= date);
+        return (before.length > 0 ? before[before.length - 1] : tagged[0]).i;
     };
+    const addProof = (date: string | undefined, text: string) => {
+        const at = owner(date);
+        if (at === undefined) return;
+        const list = proof.get(at)!;
+        if (!list.includes(text)) list.push(text);
+    };
+
     events.forEach((e, i) => {
-        const o = OUTCOME_OF[e.type];
-        if (o)
-            consider(o, {
-                date: e.date,
-                label: label(e),
-                reason: '',
-                url: e.url,
-                event: i,
-            });
+        const text = eventProof(e);
+        if (!text) return;
+        // An outcome event that carries the harm or kind (a conviction describing the act) is
+        // its own incident, and its own proof.
+        if (proof.has(i)) proof.get(i)!.push(text);
+        else if (!isIncident(e)) addProof(e.date, text);
     });
     const cs = p.caseStatus;
-    if (cs && CASE_OUTCOME[cs.value])
-        consider(CASE_OUTCOME[cs.value] as Outcome, {
-            date: cs.date,
-            label: `Case status: ${CASE_STATUSES[cs.value]}`,
-            reason: '',
-            url: cs.url,
-        });
-
-    const resolved =
-        outcome?.outcome === 'convicted' || outcome?.outcome === 'pleaded';
-    const legal = events.filter(
-        (e) =>
-            OUTCOME_OF[e.type] || CLEARING.has(e.type) || e.type === 'mistrial'
-    );
-    const last = legal.reduce<TimelineEvent | undefined>(
-        (a, e) => (!a || e.date >= a.date ? e : a),
-        undefined
-    );
-    const clearedBy =
-        !resolved && cs && CLEARING.has(cs.value)
-            ? {
-                  date: cs.date,
-                  label: `Case status: ${CASE_STATUSES[cs.value]}`,
-                  url: cs.url,
-              }
-            : !resolved && last && CLEARING.has(last.type)
-              ? {
-                    date: last.date,
-                    label: label(last),
-                    url: last.url,
-                    event: events.indexOf(last),
-                }
-              : undefined;
-
-    // 1 and 3: conduct.
-    const conduct = events
-        .map((e, i) => ({ e, i, points: conductPoints(e) }))
-        .filter((c) => c.points > 0)
-        .sort(
-            (a, b) => b.points - a.points || a.e.date.localeCompare(b.e.date)
-        );
-    if (conduct.length > 0) {
-        const worst = conduct[0];
-        const points = clearedBy ? Math.ceil(worst.points / 2) : worst.points;
-        items.push({
-            date: worst.e.date,
-            label: label(worst.e),
-            points,
-            reason: `Conduct (${conductReason(worst.e)})${clearedBy ? ', halved because the case ended without a conviction' : ''}`,
-            url: worst.e.url,
-            event: worst.i,
-        });
-        let repeat = 0;
-        for (const c of conduct.slice(1)) {
-            const add = Math.min(REPEAT_POINTS, REPEAT_MAX - repeat);
-            if (add <= 0) break;
-            repeat += add;
-            items.push({
-                date: c.e.date,
-                label: label(c.e),
-                points: add,
-                reason: `Repeat incident (${conductReason(c.e)})`,
-                url: c.e.url,
-                event: c.i,
-            });
-        }
-    }
-
-    // 2: outcome.
-    if (clearedBy)
-        items.push({
-            ...clearedBy,
-            points: 0,
-            reason: 'Case ended without a conviction: no outcome points',
-        });
-    else if (outcome)
-        items.push({
-            ...outcome.item,
-            points: OUTCOME_POINTS[outcome.outcome],
-            reason: `Outcome: ${OUTCOME_REASON[outcome.outcome]}`,
-        });
-
-    // 4: employment.
+    if (cs && cs.value !== 'none')
+        addProof(cs.date, CASE_STATUSES[cs.value].toLowerCase());
     const emp = p.employment;
-    const firedEvent = events.findIndex((e) => e.type === 'fired');
-    const fromField =
+    if (
         emp?.employed === 'no' &&
         emp.separation &&
-        emp.separation in SEPARATION_POINTS
-            ? SEPARATION_POINTS[
-                  emp.separation as keyof typeof SEPARATION_POINTS
-              ]
-            : 0;
-    const fromEvent = firedEvent >= 0 ? SEPARATION_POINTS.fired : 0;
-    if (fromField > 0 && fromField >= fromEvent)
-        items.push({
-            date: emp.date ?? '',
-            label: `Employment: ${SEPARATIONS[emp.separation!]}`,
-            points: fromField,
-            reason: `Left the job: ${SEPARATIONS[emp.separation!].toLowerCase()}`,
-            url: emp.url,
-        });
-    else if (fromEvent > 0) {
-        const e = events[firedEvent];
-        items.push({
-            date: e.date,
-            label: label(e),
-            points: fromEvent,
-            reason: 'Left the job: fired',
-            url: e.url,
-            event: firedEvent,
-        });
-    }
+        ESTABLISHING_SEPARATIONS.has(emp.separation)
+    )
+        addProof(emp.date, SEPARATIONS[emp.separation].toLowerCase());
 
-    // 5: civil.
-    let civil = 0;
-    let settlements = 0;
-    events.forEach((e, i) => {
-        if (e.type !== 'settlement') return;
-        settlements++;
-        const add = Math.min(settlementPoints(e.amount), CIVIL_MAX - civil);
-        if (add <= 0) return;
-        civil += add;
-        items.push({
+    const items: ScoreItem[] = tagged.map(({ e, i }) => {
+        const { points: full, reason } = incidentPoints(e);
+        const confirmed = e.confirmation ?? confirmation;
+        const points =
+            confirmed === 'alleged' ? Math.ceil(full * ALLEGED_SHARE) : full;
+        return {
             date: e.date,
-            label: label(e),
-            points: add,
-            reason: `Civil: settlement or judgment${e.amount !== undefined ? ` of $${e.amount.toLocaleString('en-US')}` : ' (amount not given)'}`,
+            label: EVENT_TYPES[e.type] ?? e.type,
+            points,
+            fullPoints: full,
+            reason:
+                confirmed === 'alleged' && full > 0
+                    ? `${reason}, alleged (half weight): ${full} → ${points}`
+                    : reason,
+            confirmation: confirmed,
+            overridden: e.confirmation !== undefined,
+            proof: proof.get(i) ?? [],
             url: e.url,
             event: i,
-        });
+        };
     });
-    if (settlements === 0 && cs?.value === 'settled')
-        items.push({
-            date: cs.date,
-            label: `Case status: ${CASE_STATUSES[cs.value]}`,
-            points: settlementPoints(undefined),
-            reason: 'Civil: settled (amount not given)',
-            url: cs.url,
-        });
 
     const raw = items.reduce((n, i) => n + i.points, 0);
     items.sort((a, b) => b.points - a.points || a.date.localeCompare(b.date));
@@ -342,22 +336,17 @@ export function recordScore(
         score: Math.min(MAX_SCORE, raw),
         raw,
         items,
-        untagged: events.filter(
-            (e) => CONDUCT_TYPES.has(e.type) && !e.harm && !e.kind
-        ).length,
+        confirmation,
+        untagged: incidents.length - tagged.length,
     };
 }
 
-const OUTCOME_REASON: Record<Outcome, string> = {
-    convicted: 'convicted',
-    pleaded: 'pleaded guilty or no contest',
-    charged: 'charged or indicted',
-    investigation: 'under investigation',
-};
-
-/** The top reasons, for a list: "Conduct (harm: Death) 40 · Outcome: convicted 30". */
+/** The top lines, for a list: "Harm: Death +60 (convicted, fired)". */
 export const topReasons = (s: RecordScore, count = 3) =>
     s.items
         .filter((i) => i.points > 0)
         .slice(0, count)
-        .map((i) => `${i.reason} +${i.points}`);
+        .map(
+            (i) =>
+                `${i.reason} +${i.points}${i.proof.length > 0 ? ` (${i.proof.join(', ')})` : ''}`
+        );

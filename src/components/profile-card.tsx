@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { Card } from '@/components/atoms/card';
+import { RecordScoreBadge } from '@/components/record-score-view';
 import { departmentPath } from '@/lib/department-data';
 import {
     avatarPhoto,
@@ -12,6 +13,7 @@ import {
     standingParts,
     type Profile,
 } from '@/lib/profiles';
+import { SHOW_RECORD_SCORE_PUBLICLY, recordScore } from '@/lib/record-score';
 
 /** "Police · Sergeant · Fired · Convicted", with commas for screen readers. */
 export function StandingLine({
@@ -65,17 +67,24 @@ export type CardProfile = Pick<
  * is decorative here (the name follows it); its credit is on the profile.
  *
  * The admin list reuses it with `href` (its own page for the profile) and `children` (status
- * badges and dates, under the place). The public lists pass neither.
+ * badges and dates, under the place). The public lists pass neither, only `score`.
  */
 export function ProfileCard({
     profile,
     linkDepartment = true,
     href,
+    score,
     children,
 }: {
     profile: CardProfile;
     linkDepartment?: boolean;
     href?: string;
+    /**
+     * The Documented harm badge, on public cards while SHOW_RECORD_SCORE_PUBLICLY is on. Left
+     * out at 0: a card shows it only when a documented incident adds points; the profile page
+     * shows "None" in grey.
+     */
+    score?: number;
     children?: ReactNode;
 }) {
     // Licensed photos are rarely cropped to the face, so they're positioned toward the top.
@@ -128,6 +137,11 @@ export function ProfileCard({
                         {locationLabel(profile)}
                     </p>
                 )}
+                {score !== undefined && score > 0 && (
+                    <p className="mt-1.5">
+                        <RecordScoreBadge score={score} short />
+                    </p>
+                )}
                 {children}
             </div>
         </Card>
@@ -145,7 +159,15 @@ export function ProfileList({
         <ul className="grid gap-3 sm:grid-cols-2">
             {profiles.map((p) => (
                 <li key={p.id}>
-                    <ProfileCard profile={p} linkDepartment={linkDepartment} />
+                    <ProfileCard
+                        profile={p}
+                        linkDepartment={linkDepartment}
+                        score={
+                            SHOW_RECORD_SCORE_PUBLICLY
+                                ? recordScore(p).score
+                                : undefined
+                        }
+                    />
                 </li>
             ))}
         </ul>

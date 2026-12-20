@@ -6,7 +6,10 @@ import { ChangeTag, Marked, Was, marked } from '@/components/change-mark';
 import { LiteYouTube } from '@/components/lite-youtube';
 import { MediaSection, PhotoCredit } from '@/components/media-section';
 import { StandingLine } from '@/components/profile-card';
-import { RecordScoreBreakdown } from '@/components/record-score-view';
+import {
+    RecordScoreBadge,
+    RecordScoreBreakdown,
+} from '@/components/record-score-view';
 import { departmentPath } from '@/lib/department-data';
 import {
     fieldAnchor,
@@ -31,7 +34,7 @@ import {
     youTubeId,
     type Profile,
 } from '@/lib/profiles';
-import { SHOW_RECORD_SCORE_PUBLICLY } from '@/lib/record-score';
+import { SHOW_RECORD_SCORE_PUBLICLY, recordScore } from '@/lib/record-score';
 
 const external = (
     <>
@@ -79,8 +82,8 @@ export function ProfileView({
     profile: Profile;
     changes?: ProfileDiff;
     /**
-     * The Record score and its breakdown. Admin-only for now: the public pages leave this out, so
-     * it follows SHOW_RECORD_SCORE_PUBLICLY (false). The admin review passes true.
+     * The Documented harm badge under the name, linking to its breakdown with sources. Follows
+     * SHOW_RECORD_SCORE_PUBLICLY. The admin review's preview shows what the public sees.
      */
     showScore?: boolean;
 }) {
@@ -180,6 +183,14 @@ export function ProfileView({
                     <Marked {...field('position')}>
                         <StandingLine profile={profile} />
                     </Marked>
+                    {showScore && (
+                        <p>
+                            <RecordScoreBadge
+                                score={recordScore(profile).score}
+                                href="#record-score"
+                            />
+                        </p>
+                    )}
                     <Marked {...field('department')}>
                         <p className="flex items-center gap-1.5">
                             <Building2

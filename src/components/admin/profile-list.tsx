@@ -53,7 +53,7 @@ function Row({
                     {noPhoto && (
                         <StatusBadge status="draft" label="Headshot missing" />
                     )}
-                    <RecordScoreBadge score={profile.score.score} />
+                    <RecordScoreBadge score={profile.score.score} short />
                 </p>
                 {note && (
                     <p className="mt-1 text-xs text-muted-foreground">{note}</p>
