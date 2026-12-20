@@ -6,7 +6,6 @@ import type { DepartmentRecord } from './department-data.ts';
 import {
     documentId,
     fromFields,
-    listDocuments,
     queryEqual,
     toFields,
     type Fields,
@@ -126,27 +125,18 @@ const byOrder = (a: { meta: Partial<Meta> }, b: { meta: Partial<Meta> }) =>
 /**
  * Every published profile, oldest first. Throws if there are none or any is malformed, so a
  * failed read is never cached as an empty site.
- *
- * TEMPORARY until `pnpm migrate:firestore` has run in production (remove after, see the PR's
- * runbook): when no document has `publishStatus` yet, the documents without one are the published
- * profiles of the old site. Drafts always have the field, so they're never shown. The old rules
- * allow that unfiltered read; the new ones refuse it, which only matters if nothing is published.
  */
 export async function fetchPublishedProfiles(
     target: FirestoreTarget,
     options: RequestOptions = {}
 ): Promise<ProfileRecord[]> {
-    let docs = await queryEqual(
+    const docs = await queryEqual(
         target,
         PROFILES,
         PUBLISH_FIELD,
         'published',
         options
     );
-    if (docs.length === 0)
-        docs = (await listDocuments(target, PROFILES, options)).filter(
-            (d) => !d.fields?.[PUBLISH_FIELD]
-        );
     if (docs.length === 0)
         throw new Error(`Firestore has no published ${PROFILES}`);
     return docs
