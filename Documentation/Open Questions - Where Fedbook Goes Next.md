@@ -7,7 +7,7 @@ Started 2026-12-02. Update this as things are decided.
 - **Purpose:** an accountability index of police and other government employees, where people can
   also leave reviews.
 - **Stack:** rebuild with Next.js and pnpm. Node `v24.22.3` (`.nvmrc`).
-- **Profile data in CSVs (2026-12-02):** one file per role (police, judges, prosecutors,
+- **Profile data in CSVs (2026-12-02, replaced 2026-12-20 by Firestore):** one file per role (police, judges, prosecutors,
   politicians including governors) plus one `sources.csv`, converted to JSON by a TypeScript
   script in pnpm. Jade first suggested Python; picked TypeScript after Claude pointed out it would
   be a second toolchain that Vercel's build wouldn't run. Jade will gather the information.
@@ -20,6 +20,11 @@ Started 2026-12-02. Update this as things are decided.
   checks every link and merges into `data/`, and Jade reviews it before it's pushed.
 - **Agreed with Claude's suggestions:** fix the data model, review the legal and safety risk before
   publishing more, and fix accessibility. (Next.js replaced the Vite suggestion.)
+
+- **Firestore only, with drafts (2026-12-17, 2026-12-20):** the CSVs and `profiles.json` were
+  dropped; Firestore is the only source. New people are added as drafts, invisible to the public,
+  and Jade approves them in `/admin` (email and password, Jade the only user, no sign-up). See
+  "Firestore is the only source" in `Current State - What Fedbook Does Today.md`.
 
 - **Filters and media (2026-12-04):** Jade asked for role, state, status and topic filters on
   the home page and browse, and for photos, YouTube videos, articles and posts on profiles. Claude

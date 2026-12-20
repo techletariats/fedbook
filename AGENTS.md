@@ -19,14 +19,15 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   should show that link.
 - Don't add home addresses, family members, or personal social accounts. Ask Jade before adding
   any new kind of personal detail.
-- `pnpm data` refuses a summary, status or timeline event without its link, and a profile with no
-  source at all. Don't weaken those checks.
-- Media (`data/media.csv`) follows the same rules: photos only with a reuse license (public
-  domain or Creative Commons with attribution) or, when Jade approves it, a credited `video-still`
-  (see `data/README.md`), with a credit and alt text, saved in
-  `public/profiles/media/`, never hotlinked. Post text is quoted exactly or left out.
-- Research by agents goes to the scratchpad first, and gets its links checked, before it's merged
-  into `data/`. Jade reviews it before it's pushed.
+- `validateProfile()` (`src/lib/profile-data.ts`) refuses a summary, status, district or timeline
+  event without its link, and a profile with no source at all. The admin editor, `pnpm draft:add`
+  and the migration all use it. Don't weaken those checks.
+- Media follows the same rules: photos only with a reuse license (public domain or Creative
+  Commons with attribution) or, when Jade approves it, a credited `video-still`, with a credit and
+  alt text, saved in `public/profiles/media/`, never hotlinked. Post text is quoted exactly or left
+  out. Fields and rules: `Documentation/Profile Data - Fields and Sourcing Rules.md`.
+- Research by agents goes to the scratchpad first, and gets its links checked, before it becomes a
+  draft. Nothing is public until Jade publishes it in `/admin`.
 
 ## URLs (Jade, 2026-12-02)
 
@@ -34,7 +35,7 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   people move departments (Loehmann was rehired elsewhere), and the link must not change.
 - `/<role>/<state>` lists a state's profiles. It shares the segment with profile ids, which is why
   every id needs a hyphen.
-- `/profile/<id>` 308-redirects to the new address (`next.config.ts`, built from the JSON).
+- `/profile/<id>` 308-redirects to the new address (`src/app/profile/[id]/page.tsx`, from Firestore).
 - Search is `/find` (everyone) and `/find/<role>` (one role), with the same filters (Jade,
   2026-12-05). `/browse` 308-redirects to `/find`, keeping the query.
 - Departments live at `/departments/<id>`, with an index at `/departments` (Jade asked,
@@ -42,15 +43,15 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   address when someone adds its row. The folder wins over `[role]`, so no role may be called
   `departments`.
 - The old `snapshot.json` had placeholder `salary`, `badge`, `dob` and `zipcode` values. They were
-  dropped when profiles moved to CSV (2026-12-02). Don't bring them back as columns.
+  dropped when profiles moved to CSV (2026-12-02). Don't bring them back as fields.
+- `/admin` is the admin dashboard: not linked anywhere, `noindex`, disallowed in `robots.txt`.
 
 ## Departments
 
-- `data/departments.csv` and `data/department_links.csv` are optional extras on top of the
-  profiles: adding a profile never needs them, and `pnpm data` prints the departments without a
-  row. When you add a profile from a new department, add the row too if you can source it.
-- They ship in the build (`src/data/departments.json`), not in Firestore. The people on a page come
-  from `getProfiles()`.
+- Department rows (`departments/<id>` in Firestore) are optional extras on top of the profiles:
+  adding a profile never needs one. When you add a profile from a new department, put the row in
+  the draft file too if you can source it (`{ "profile": …, "department": … }`). The people on a
+  page come from `getProfiles()`; a row whose people aren't published has no page.
 - The same sourcing rules apply: an about needs its link, socials must be linked from the official
   site, and news is about the agency, balanced.
 - `department` is the agency at the time of what someone is known for. Don't word a list as
@@ -81,52 +82,76 @@ React App version is in git history.
 
 | Path                            | What                                                                                                      |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `data/*.csv`                    | Profiles (one file per role), `events.csv`, `sources.csv`, `media.csv`, departments. See its README       |
-| `scripts/build-data.ts`         | `pnpm data`: checks the CSVs and writes the JSON in `src/data/`                                           |
-| `src/lib/profile-data.ts`       | CSV parsing and the checks. Pure and tested; Node runs it, so no enums                                    |
-| `src/lib/department-data.ts`    | The same for departments: their CSVs, the checks and the page address. Pure and tested                    |
+| `src/lib/profile-data.ts`       | What a profile is, and `validateProfile()`: every check. Pure and tested; Node runs it, so no enums       |
+| `src/lib/department-data.ts`    | The same for departments: `validateDepartment()`, the page address. Pure and tested                       |
+| `src/lib/publication.ts`        | Draft → published flow: statuses, actions, the writes they make, revisions. Pure and tested               |
+| `src/lib/firestore-rest.ts`     | Firestore REST: values, list, query, get, commit. Pure (takes `fetch`) and tested                         |
+| `src/lib/firestore-profiles.ts` | Profile and department documents, and the published-only public reads. Pure and tested                    |
+| `src/lib/profile-store.ts`      | `getProfiles()` and `getDepartmentRows()`: published data, cached an hour. Pages use these                |
+| `src/lib/drafts.ts`             | What `pnpm draft:add` writes for a file. Pure and tested                                                  |
+| `src/lib/migration.ts`          | What `pnpm migrate:firestore` writes. Pure and tested                                                     |
+| `src/lib/id-token.ts`           | Checks a Firebase ID token against Google's public keys (for `/api/admin/revalidate`). Tested             |
 | `src/lib/departments.ts`        | Department rows joined with the profiles, for the pages. Pure and tested                                  |
-| `src/data/*.json`               | Generated. Never edit by hand; committed so dev and tests work                                            |
-| `src/lib/profiles.ts`           | The bundled JSON, search, and helpers. Pure and tested; no React or Next                                  |
-| `src/lib/profile-store.ts`      | `getProfiles()`: Firestore, cached an hour, bundled JSON if it fails. Pages use this                      |
-| `src/lib/firestore-profiles.ts` | Profile ↔ Firestore REST document mapping, listing, fallback. Pure and tested                             |
+| `src/lib/profiles.ts`           | Search and helpers. Pure and tested; no React or Next                                                     |
 | `src/lib/firebase-config.ts`    | Firebase project (`fedbook-93c5f`), public, with `NEXT_PUBLIC_FIREBASE_*` overrides                       |
-| `scripts/import-profiles.ts`    | `pnpm import:profiles`: copies `profiles.json` to Firestore and checks it                                 |
-| `firestore.rules`               | Anyone reads `profiles`, no client writes, everything else closed                                         |
+| `firestore.rules`               | Public reads published only; admins read and write; nobody writes `admins`                                |
+| `src/firestore-rules.test.ts`   | Rules tests against the emulator (`pnpm test:rules`); skipped in `pnpm test`                              |
+| `src/test/`                     | Fixtures: a few real profiles and departments as stored on 2026-12-20                                     |
+| `scripts/`                      | `draft-add.ts`, `admin-add.ts`, `migrate-firestore.ts`; `lib/cli-auth.ts` is the Firebase CLI login       |
+| `drafts/`                       | Gitignored. Draft JSON files for `pnpm draft:add`                                                         |
 | `src/lib/filters.ts`            | Role, state, status and topic filters: URL parsing, matching, counts. Pure and tested                     |
 | `src/lib/legacy-hash.ts`        | Sends the old `#/profile/<id>` links to `/profile/<id>`                                                   |
 | `src/lib/site.ts`               | Name, URL, description, and the Google Form for suggesting a profile                                      |
 | `src/app/`                      | Home, `/find?q=`, `/find/<role>`, `/<role>` lists, `/<role>/<state>`, `/<role>/<id>`, `/departments/<id>` |
+| `src/app/admin/`                | The admin dashboard: sign in, profiles, one profile, departments                                          |
+| `src/app/api/admin/revalidate/` | Refreshes the site's cached copy of Firestore. Admins only                                                |
 | `src/components/`               | Header, footer, profile cards, search, filter panel, media; `atoms/` from Communalists                    |
+| `src/components/admin/`         | The admin pages: session (Firebase Auth), list, review, editor, departments                               |
 | `og/share.html`                 | Source for `src/app/opengraph-image.jpg`, the link preview. Render command inside                         |
-| `public/profiles/`              | Headshots, named after the id. Else the first `media.csv` photo, else `default.jpg`                       |
-| `public/profiles/media/`        | Photos listed in `data/media.csv` (licensed for reuse, 600 KB at most)                                    |
+| `public/profiles/`              | Headshots, named after the id. Else the profile's first media photo, else `default.jpg`                   |
+| `public/profiles/media/`        | Photos in profiles' media (licensed for reuse, 600 KB at most)                                            |
 
 ## Commands
 
-| Command                                                            | What it does                                |
-| ------------------------------------------------------------------ | ------------------------------------------- |
-| `pnpm dev`                                                         | Dev server                                  |
-| `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm format:check` | Run all four before calling a change done   |
-| `pnpm format`                                                      | Prettier                                    |
-| `pnpm data` / `pnpm data:check`                                    | Rebuild the JSON / check it's current       |
-| `pnpm import:profiles` (`--dry-run`, `--prune`)                    | Copy `profiles.json` to Firestore, verify   |
-| `pnpm build`                                                       | Runs `pnpm data`, then the production build |
+| Command                                                            | What it does                                                              |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `pnpm dev`                                                         | Dev server                                                                |
+| `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm format:check` | Run all four, and `pnpm build`, before calling a change done              |
+| `pnpm format`                                                      | Prettier                                                                  |
+| `pnpm build`                                                       | Production build. Reads production's published profiles                   |
+| `pnpm draft:add <file.json>` (`--dry-run`, `--force`)              | Add a profile as a draft, or propose changes to a published one           |
+| `pnpm admin:add <email>` (`--dry-run`)                             | Make an existing Auth user an admin (`admins/<uid>`)                      |
+| `pnpm migrate:firestore` (`--dry-run`, `--ref=`)                   | One-time: back up, mark every profile published, import departments       |
+| `pnpm test:rules`                                                  | Rules tests in the Firestore emulator (needs `firebase` on PATH and Java) |
 
-## Firestore (Jade, 2026-12-06)
+## Firestore (Jade, 2026-12-06; the only source since 2026-12-20)
 
-- Profiles live in Firestore, project `fedbook-93c5f` (its own project, not Communalists'), one
-  document per profile at `profiles/<id>`. Visitors don't log in; profiles are public data.
-- The CSVs and `src/data/profiles.json` stay the source and the backup. After `pnpm data`, run
-  `pnpm import:profiles`. The site keeps a copy of Firestore for an hour, so an edited profile can take
-  that long to change. A new one shows as soon as the site deploys: `getProfiles()` adds any bundled
-  profile the copy doesn't have yet. To remove someone, take them out of the CSVs too, then
-  `pnpm import:profiles --prune`.
-- Vercel previews read the branch's `profiles.json`, not Firestore, so a PR shows its new profiles
-  before they're imported (`VERCEL_ENV` in `src/lib/profile-store.ts`).
-- The import authenticates as the account logged in to the Firebase CLI, with a short-lived token
+- Everything lives in Firestore, project `fedbook-93c5f` (its own project, not Communalists'):
+  `profiles/<id>`, `departments/<id>`, `revisions/<id>` and `admins/<uid>`. There's no copy in the
+  repo; Firestore's daily backups and the migration's backup (`~/fedbook-backups/`) are the
+  backups. Photos still live in `public/profiles/`.
+- **Drafts (Jade, 2026-12-20):** every profile and department has `publishStatus` (`draft`,
+  `published`, `rejected`), `createdAt`, `updatedAt`, `publishedAt`. Only published documents are
+  public. Add people with `pnpm draft:add`; Jade publishes in `/admin`. Changes to a published
+  person go to `revisions/<id>` and wait for Jade. Never write a profile as published yourself.
+- The public site reads with `where publishStatus == 'published'` (the rules refuse anything else),
+  cached an hour; `/admin` refreshes the cache after each change. No bundled fallback: on a
+  failure, the last good page or the error page, never stand-in data.
+- Vercel previews read production's published data, like production. A PR can't preview a draft;
+  `/admin/profiles/<id>` on the live site does.
+- **Admin:** Firebase Auth, email and password, one user (Jade, created by hand in the console; no
+  sign-up). An admin is a user with a document at `admins/<uid>` (`{ role, addedAt, addedBy }`;
+  only its presence counts), created by `pnpm admin:add`. The browser signs in with the Firebase
+  SDK and reads and writes over REST with the user's ID token, so the rules decide. The web API key
+  is public by design and comes from `NEXT_PUBLIC_FIREBASE_API_KEY`.
+- **Server credentials: none.** The public reads are unauthenticated REST. `/api/admin/revalidate`
+  checks the ID token against Google's public keys and reads `admins/<uid>` with that token.
+- The scripts authenticate as the account logged in to the Firebase CLI, with a short-lived token
   kept in memory. Never create or commit a service account key, and never print the token.
 - Rules: `firebase deploy --only firestore:rules --project fedbook-93c5f`.
+- Locally, point everything at the emulators with `NEXT_PUBLIC_FIRESTORE_EMULATOR_HOST`,
+  `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST` (and `FIREBASE_AUTH_EMULATOR_HOST` for the server), and
+  for scripts `FIRESTORE_EMULATOR_HOST`, `FIREBASE_AUTH_EMULATOR_HOST` and `FIREBASE_PROJECT`.
 - "Login with Communalists" for comments is a later idea, not built.
 
 ## Repo
