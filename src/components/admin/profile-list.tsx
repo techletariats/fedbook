@@ -5,6 +5,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Button } from '@/components/atoms/button';
 import { ProfileCard } from '@/components/profile-card';
+import { RecordScoreBadge } from '@/components/record-score-view';
 import { ROLES } from '@/lib/profile-data';
 import { useAdmin } from './admin-session';
 import {
@@ -52,6 +53,7 @@ function Row({
                     {noPhoto && (
                         <StatusBadge status="draft" label="Headshot missing" />
                     )}
+                    <RecordScoreBadge score={profile.score.score} />
                 </p>
                 {note && (
                     <p className="mt-1 text-xs text-muted-foreground">{note}</p>
@@ -93,7 +95,7 @@ function Section({
 
 const matches = (p: ProfileSummary, query: string) => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const hay = [p.name, p.id, p.title, p.department, ROLES[p.role]?.label]
+    const hay = [p.name, p.id, p.position, p.department, ROLES[p.role]?.label]
         .join(' ')
         .toLowerCase();
     return words.every((w) => hay.includes(w));
@@ -178,7 +180,7 @@ export function ProfileList() {
                     type="search"
                     value={query}
                     onChange={setQuery}
-                    hint="Name, id, title or department"
+                    hint="Name, id, position or department"
                     className="max-w-md"
                 />
             </div>

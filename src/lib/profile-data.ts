@@ -6,10 +6,18 @@
 
 /** The roles. The role is also the URL: /police/<id>. */
 export const ROLES = {
-    police: { label: 'Police', singular: 'police officer' },
-    judges: { label: 'Judges', singular: 'judge' },
-    prosecutors: { label: 'Prosecutors', singular: 'prosecutor' },
-    politicians: { label: 'Politicians', singular: 'politician' },
+    police: { label: 'Police', singular: 'police officer', display: 'Police' },
+    judges: { label: 'Judges', singular: 'judge', display: 'Judge' },
+    prosecutors: {
+        label: 'Prosecutors',
+        singular: 'prosecutor',
+        display: 'Prosecutor',
+    },
+    politicians: {
+        label: 'Politicians',
+        singular: 'politician',
+        display: 'Politician',
+    },
 } as const;
 
 export type Role = keyof typeof ROLES;
@@ -56,22 +64,132 @@ export const MEDIA_DIR = 'public/profiles/media';
 export const MAX_PHOTO_BYTES = 600_000;
 const PHOTO_FILE = /^[a-z0-9]+(-[a-z0-9]+)*\.(jpg|jpeg|png|webp)$/;
 
-/** Where someone stands now: `status.value`. */
-export const STATUSES = {
-    active: 'Active',
-    suspended: 'Suspended',
+/**
+ * Suggested positions: the rank or office only, never "Former" (Jade, 2026-12-20). `position` is
+ * free text, so an office that isn't here (Speaker of the House) is still allowed; the editor
+ * offers these, and the migration maps old titles onto them. Grouped by the role they usually go
+ * with, most common first.
+ */
+export const POSITIONS = {
+    police: [
+        'Officer',
+        'Deputy',
+        'Trooper',
+        'Corporal',
+        'Sergeant',
+        'Detective',
+        'Lieutenant',
+        'Captain',
+        'Major',
+        'Commander',
+        'Deputy Chief',
+        'Chief',
+        'Sheriff',
+        'Agent',
+    ],
+    judges: [
+        'Judge',
+        'Justice',
+        'Acting Justice',
+        'Magistrate',
+        'U.S. District Judge',
+    ],
+    prosecutors: [
+        'District Attorney',
+        'Prosecutor',
+        'State Attorney',
+        "State's Attorney",
+        'Attorney General',
+        'U.S. Attorney',
+        'U.S. Attorney General',
+    ],
+    politicians: [
+        'President',
+        'Governor',
+        'Lieutenant Governor',
+        'Mayor',
+        'U.S. Senator',
+        'U.S. Representative',
+        'State Senator',
+        'State Representative',
+        'Secretary',
+        'Council Member',
+        'County Commissioner',
+    ],
+} as const satisfies Record<keyof typeof ROLES, readonly string[]>;
+
+/** `employment.employed`: whether they still hold the job, as far as a source says. */
+export const EMPLOYED = {
+    yes: 'Employed',
+    no: 'Not employed',
+    unknown: 'Unknown',
+} as const;
+
+export type Employed = keyof typeof EMPLOYED;
+
+/** `employment.separation`: how they left. Only with employed "no", and always with a source. */
+export const SEPARATIONS = {
     fired: 'Fired',
     resigned: 'Resigned',
     retired: 'Retired',
-    charged: 'Charged',
-    convicted: 'Convicted',
-    acquitted: 'Acquitted',
-    pardoned: 'Pardoned',
-    cleared: 'Cleared',
-    'left-office': 'Left office',
+    discharged: 'Discharged',
+    decertified: 'Decertified',
+    other: 'Left',
 } as const;
 
-export type Status = keyof typeof STATUSES;
+export type Separation = keyof typeof SEPARATIONS;
+
+/**
+ * `caseStatus.value`: where the legal case about what they're known for stands. Criminal stages,
+ * then civil ones. `none` means a source says there's no case; leave caseStatus out when unknown.
+ */
+export const CASE_STATUSES = {
+    none: 'No case',
+    'under-investigation': 'Under investigation',
+    charged: 'Charged',
+    indicted: 'Indicted',
+    'pleaded-guilty': 'Pleaded guilty',
+    'pleaded-no-contest': 'Pleaded no contest',
+    convicted: 'Convicted',
+    mistrial: 'Mistrial',
+    acquitted: 'Acquitted',
+    'charges-dropped': 'Charges dropped',
+    cleared: 'Cleared',
+    pardoned: 'Pardoned',
+    commuted: 'Sentence commuted',
+    sued: 'Sued',
+    settled: 'Settled',
+} as const;
+
+export type CaseStatus = keyof typeof CASE_STATUSES;
+
+/**
+ * An event's `harm`: the worst harm to a person the event's source describes. Set it on the event
+ * that describes the conduct (usually the incident), once per incident. The Record score uses it.
+ */
+export const HARMS = {
+    death: 'Death',
+    'serious-injury': 'Serious injury (shooting, hospitalization)',
+    sexual: 'Sexual violence',
+    injury: 'Injury',
+    threat: 'Threat or intimidation',
+    none: 'No physical harm',
+} as const;
+
+export type Harm = keyof typeof HARMS;
+
+/** An event's `kind`: what sort of conduct its source describes. The Record score uses it. */
+export const EVENT_KINDS = {
+    violence: 'Violence',
+    'abuse-of-power': 'Abuse of power (false arrest, abuse in custody)',
+    'failure-to-protect':
+        'Failure to protect (neglect of duty, failing to intervene or give aid)',
+    dishonesty: 'Dishonesty (falsified reports, perjury, cover-up)',
+    corruption: 'Corruption (bribery, fraud, theft)',
+    other: 'Other',
+} as const;
+
+export type EventKind = keyof typeof EVENT_KINDS;
 
 /** Kinds of timeline events: an event's `type`. */
 export const EVENT_TYPES = {
@@ -187,6 +305,20 @@ export interface TimelineEvent {
     url: string;
     /** Whole US dollars, such as a settlement. */
     amount?: number;
+    /** The worst harm the source describes, on the event about the conduct. For the Record score. */
+    harm?: Harm;
+    /** What sort of conduct the source describes. For the Record score. */
+    kind?: EventKind;
+}
+
+/** Whether they still hold the job, and how they left, with its source. */
+export interface Employment {
+    employed: Employed;
+    /** How they left. Only when employed is "no", and then `url` is required. */
+    separation?: Separation;
+    /** YYYY-MM-DD: when they left, or when the source says they're employed. */
+    date?: string;
+    url?: string;
 }
 
 export interface PhotoMedia {
@@ -245,7 +377,8 @@ export interface ProfileRecord {
     id: string;
     role: Role;
     name: string;
-    title: string;
+    /** The rank or office only, never "Former": Sergeant, Judge, Governor. */
+    position: string;
     department: string;
     departmentUrl: string;
     /** Postal code, or empty. */
@@ -255,8 +388,10 @@ export interface ProfileRecord {
     keywords: string[];
     /** A summary and where it came from. Never present without its link. */
     summary?: { text: string; url: string; source: string };
-    /** Where they stand now, as of a date, with its source. */
-    status?: { value: Status; date: string; url: string };
+    /** Whether they still hold the job (replaced the old `status`, 2026-12-20). */
+    employment: Employment;
+    /** Where the legal case stands, as of a date, with its source. Absent when unknown. */
+    caseStatus?: { value: CaseStatus; date: string; url: string };
     /** Precinct, district or division, such as "Third Precinct", or empty. */
     district: string;
     /** The source that states the district, or empty when there's none. */
@@ -337,6 +472,52 @@ function parseAmount(value: unknown): number | undefined {
 
 const list = (o: object) => Object.keys(o).join(', ');
 
+/** "Police · Sergeant": the role as one person, then the position, once if they're the same. */
+export function roleAndPosition(
+    p: Pick<ProfileRecord, 'role' | 'position'>
+): string[] {
+    const role = ROLES[p.role]?.display ?? p.role;
+    const position = (p.position ?? '').trim();
+    if (!position || position.toLowerCase() === role.toLowerCase())
+        return [role];
+    return [role, position];
+}
+
+/**
+ * What the profile line says about the job: "Fired", "Left office", or nothing while they're
+ * employed or it's unknown. Never "Former" (Jade, 2026-12-20).
+ */
+export function employmentLabel(
+    p: Pick<ProfileRecord, 'role' | 'employment'>
+): string {
+    const e = p.employment;
+    if (!e || e.employed !== 'no') return '';
+    if (e.separation && e.separation !== 'other')
+        return SEPARATIONS[e.separation];
+    return LEFT[p.role] ?? 'Left the job';
+}
+
+const LEFT: Record<string, string> = {
+    police: 'Left the force',
+    judges: 'Left the bench',
+    prosecutors: 'Left office',
+    politicians: 'Left office',
+};
+
+/** The case status for the profile line, or "" when there's none to show. */
+export const caseStatusLabel = (p: Pick<ProfileRecord, 'caseStatus'>) =>
+    p.caseStatus && p.caseStatus.value !== 'none'
+        ? (CASE_STATUSES[p.caseStatus.value] ?? '')
+        : '';
+
+/** The whole line: "Police · Sergeant · Fired · Convicted". */
+export const standingParts = (
+    p: Pick<ProfileRecord, 'role' | 'position' | 'employment' | 'caseStatus'>
+) =>
+    [...roleAndPosition(p), employmentLabel(p), caseStatusLabel(p)].filter(
+        Boolean
+    );
+
 /** The site a link points to, without "www.". */
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
@@ -345,14 +526,15 @@ const PROFILE_KEYS = [
     'id',
     'role',
     'name',
-    'title',
+    'position',
     'department',
     'departmentUrl',
     'state',
     'city',
     'keywords',
     'summary',
-    'status',
+    'employment',
+    'caseStatus',
     'district',
     'districtUrl',
     'details',
@@ -423,7 +605,15 @@ export function validateProfile(
     const text = reader(errors, '');
 
     for (const key of Object.keys(input))
-        if (!(PROFILE_KEYS as readonly string[]).includes(key))
+        if (key === 'title')
+            errors.push(
+                'title was replaced by position (the rank or office only, like Sergeant) and employment (2026-12-20)'
+            );
+        else if (key === 'status')
+            errors.push(
+                'status was replaced by employment and caseStatus (2026-12-20)'
+            );
+        else if (!(PROFILE_KEYS as readonly string[]).includes(key))
             errors.push(`unknown field "${key}"`);
 
     const id = text(input, 'id');
@@ -441,8 +631,12 @@ export function validateProfile(
         );
     if (!isRole(role))
         errors.push(`role "${role}" must be one of: ${list(ROLES)}`);
-    for (const key of ['name', 'title', 'department'])
+    for (const key of ['name', 'position', 'department'])
         if (!text(input, key)) errors.push(`${key} is empty`);
+    if (/^(former|ex-|retired)\b/i.test(text(input, 'position')))
+        errors.push(
+            'position is the rank or office only, without "Former" or "Retired": employment says whether they still hold it'
+        );
     if (departmentUrl && !isHttpUrl(departmentUrl))
         errors.push(`departmentUrl isn't a web address`);
     if (state && !isStateCode(state))
@@ -492,30 +686,33 @@ export function validateProfile(
         }
     }
 
-    let status: ProfileRecord['status'];
-    if (input.status !== undefined && input.status !== null) {
-        if (!isObject(input.status)) errors.push('status must be an object');
+    const employment = readEmployment(input.employment, errors);
+
+    let caseStatus: ProfileRecord['caseStatus'];
+    if (input.caseStatus !== undefined && input.caseStatus !== null) {
+        if (!isObject(input.caseStatus))
+            errors.push('caseStatus must be an object');
         else {
-            const t = reader(errors, 'status.');
+            const t = reader(errors, 'caseStatus.');
             const s = {
-                value: t(input.status, 'value'),
-                date: t(input.status, 'date'),
-                url: t(input.status, 'url'),
+                value: t(input.caseStatus, 'value'),
+                date: t(input.caseStatus, 'date'),
+                url: t(input.caseStatus, 'url'),
             };
             if (s.value || s.date || s.url) {
-                if (!Object.hasOwn(STATUSES, s.value))
+                if (!Object.hasOwn(CASE_STATUSES, s.value))
                     errors.push(
-                        `status "${s.value}" must be one of: ${list(STATUSES)}`
+                        `caseStatus "${s.value}" must be one of: ${list(CASE_STATUSES)}`
                     );
                 if (!isRealDate(s.date))
                     errors.push(
-                        `status.date "${s.date}" must be a real date written YYYY-MM-DD`
+                        `caseStatus.date "${s.date}" must be a real date written YYYY-MM-DD`
                     );
                 if (!isHttpUrl(s.url))
                     errors.push(
-                        'status needs a url (every claim needs a source)'
+                        'caseStatus needs a url (every claim needs a source)'
                     );
-                status = { ...s, value: s.value as Status };
+                caseStatus = { ...s, value: s.value as CaseStatus };
             }
         }
     }
@@ -565,6 +762,8 @@ export function validateProfile(
             description: t(v, 'description'),
             url: t(v, 'url'),
         };
+        const harm = t(v, 'harm');
+        const kind = t(v, 'kind');
         const amount = parseAmount(v.amount);
         const problems: string[] = [];
         if (!isRealDate(e.date))
@@ -582,10 +781,21 @@ export function validateProfile(
             problems.push(
                 `amount "${String(v.amount)}" must be whole dollars, like 1500000`
             );
+        if (harm && !Object.hasOwn(HARMS, harm))
+            problems.push(`harm "${harm}" must be one of: ${list(HARMS)}`);
+        if (kind && !Object.hasOwn(EVENT_KINDS, kind))
+            problems.push(
+                `kind "${kind}" must be one of: ${list(EVENT_KINDS)}`
+            );
+        for (const key of Object.keys(v))
+            if (!EVENT_KEYS.includes(key))
+                problems.push(`unknown field "${key}"`);
         errors.push(...problems.map((p) => `${at}: ${p}`));
         if (problems.length > 0) return;
         const event: TimelineEvent = { ...e, type: e.type as EventType };
         if (amount !== undefined) event.amount = amount;
+        if (harm) event.harm = harm as Harm;
+        if (kind) event.kind = kind as EventKind;
         events.push(event);
     });
 
@@ -619,12 +829,13 @@ export function validateProfile(
         id,
         role: role as Role,
         name: text(input, 'name'),
-        title: text(input, 'title'),
+        position: text(input, 'position'),
         department: text(input, 'department'),
         departmentUrl,
         state: state as StateCode | '',
         city: text(input, 'city'),
         keywords,
+        employment,
         district,
         districtUrl,
         details,
@@ -635,8 +846,72 @@ export function validateProfile(
         media,
     };
     if (summary) profile.summary = summary;
-    if (status) profile.status = status;
+    if (caseStatus) profile.caseStatus = caseStatus;
     return { profile, errors };
+}
+
+/** Keys an event may have. */
+const EVENT_KEYS = [
+    'date',
+    'type',
+    'description',
+    'url',
+    'amount',
+    'harm',
+    'kind',
+];
+
+/**
+ * Checks `employment`. Missing means unknown. A separation (fired, resigned…) needs employed "no"
+ * and a source; a date or link, when given, must be real.
+ */
+function readEmployment(value: unknown, errors: string[]): Employment {
+    if (value === undefined || value === null) return { employed: 'unknown' };
+    if (!isObject(value)) {
+        errors.push('employment must be an object');
+        return { employed: 'unknown' };
+    }
+    const t = reader(errors, 'employment.');
+    for (const key of Object.keys(value))
+        if (!['employed', 'separation', 'date', 'url'].includes(key))
+            errors.push(`employment: unknown field "${key}"`);
+    const employed = t(value, 'employed') || 'unknown';
+    const separation = t(value, 'separation');
+    const date = t(value, 'date');
+    const url = t(value, 'url');
+    if (!Object.hasOwn(EMPLOYED, employed))
+        errors.push(
+            `employment.employed "${employed}" must be one of: ${list(EMPLOYED)}`
+        );
+    if (separation) {
+        if (!Object.hasOwn(SEPARATIONS, separation))
+            errors.push(
+                `employment.separation "${separation}" must be one of: ${list(SEPARATIONS)}`
+            );
+        if (employed !== 'no')
+            errors.push(
+                'employment.separation needs employed "no" (they left the job)'
+            );
+        if (!url)
+            errors.push(
+                'employment.separation needs a url (every claim needs a source)'
+            );
+    }
+    if (date && !isRealDate(date))
+        errors.push(
+            `employment.date "${date}" must be a real date written YYYY-MM-DD`
+        );
+    if (url && !isHttpUrl(url))
+        errors.push(`employment.url isn't a web address`);
+    if ((date || url) && employed === 'unknown')
+        errors.push(
+            'employment has a date or link but employed is "unknown": say yes or no'
+        );
+    const out: Employment = { employed: employed as Employed };
+    if (separation) out.separation = separation as Separation;
+    if (date) out.date = date;
+    if (url) out.url = url;
+    return out;
 }
 
 /** Newest first, keeping the given order for ties; undated items go last. */

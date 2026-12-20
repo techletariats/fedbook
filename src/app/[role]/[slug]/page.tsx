@@ -6,7 +6,9 @@ import { RoleList } from '@/components/role-list';
 import {
     ROLES,
     STATES,
-    STATUSES,
+    caseStatusLabel,
+    employmentLabel,
+    roleAndPosition,
     isRole,
     isStateCode,
     listPath,
@@ -77,8 +79,9 @@ export async function generateMetadata(
 
     const p = page.profile;
     // Link previews (Messages, Slack) show the title alone, so it says who, what and where.
-    const title = `${p.name} · ${p.title}, ${p.department}${p.state ? `, ${p.state}` : ''}`;
-    const status = p.status ? ` Status: ${STATUSES[p.status.value]}.` : '';
+    const title = `${p.name} · ${roleAndPosition(p).join(' · ')}, ${p.department}${p.state ? `, ${p.state}` : ''}`;
+    const standing = [employmentLabel(p), caseStatusLabel(p)].filter(Boolean);
+    const status = standing.length ? ` ${standing.join('. ')}.` : '';
     const description = `${ROLES[p.role].label} profile on Fedbook.${status} Sources and records for ${p.name}.`;
     return {
         title,

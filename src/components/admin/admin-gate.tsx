@@ -90,6 +90,7 @@ function Centered({ children }: { children: ReactNode }) {
 const tabs = [
     { href: '/admin', label: 'Profiles' },
     { href: '/admin/departments', label: 'Departments' },
+    { href: '/admin/scores', label: 'Scores' },
 ];
 
 function AdminBar() {
@@ -107,7 +108,7 @@ function AdminBar() {
                                       pathname.startsWith('/admin/profiles')
                                     : pathname.startsWith(t.href);
                             return (
-                                <li key={t.href}>
+                                <li key={t.href} className="shrink-0">
                                     <Link
                                         href={t.href}
                                         aria-current={

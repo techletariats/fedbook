@@ -15,6 +15,7 @@ import {
     fetchPublishedDepartments,
     fetchPublishedProfiles,
 } from './firestore-profiles';
+import { withDerivedFields } from './legacy-fields';
 import { findById, newestFirst, type Profile } from './profiles';
 
 /** Seconds a cached copy of Firestore is used before it's fetched again. */
@@ -26,7 +27,9 @@ const key = [firebaseConfig.projectId, firebaseConfig.databaseId];
 
 const publishedProfiles = unstable_cache(
     () => fetchPublishedProfiles(firebaseConfig),
-    ['published-profiles', ...key],
+    // v2: profiles gained position/employment/caseStatus (2026-12-20); a new key so a copy cached
+    // in the old shape is never served.
+    ['published-profiles-v2', ...key],
     { revalidate: PROFILES_REVALIDATE, tags: [PROFILES_TAG] }
 );
 
@@ -38,7 +41,15 @@ const publishedDepartments = unstable_cache(
 
 /** Every published profile, newest first. Throws when Firestore can't be read. */
 export const getProfiles = cache(async (): Promise<Profile[]> =>
-    newestFirst(await publishedProfiles())
+    newestFirst(
+        // TEMPORARY (with the derivation in documentToProfile): a cached copy from before
+        // `pnpm migrate:fields` gets the new fields too. Remove once production is migrated.
+        (await publishedProfiles()).map((p) => {
+            const record = { ...p } as Record<string, unknown>;
+            withDerivedFields(record);
+            return record as unknown as Profile;
+        })
+    )
 );
 
 export async function getProfile(id: string): Promise<Profile | undefined> {

@@ -1,6 +1,6 @@
 'use client';
 
-// Edits every field of a profile: the basics, summary, status, details, events, sources and
+// Edits every field of a profile: the basics, summary, employment, case status, details, events, sources and
 // media. Saving runs the same checks as the draft script (validateProfile), so nothing is stored
 // that the site's rules for real people would refuse. "Edit as JSON" covers anything unusual.
 import { useRef, useState, type ReactNode } from 'react';
@@ -12,8 +12,14 @@ import {
     MEDIA_TYPES,
     PHOTO_LICENSES,
     ROLES,
+    CASE_STATUSES,
+    EMPLOYED,
+    EVENT_KINDS,
+    HARMS,
+    POSITIONS,
+    SEPARATIONS,
     STATES,
-    STATUSES,
+    isRole,
     validateProfile,
     type ProfileRecord,
 } from '@/lib/profile-data';
@@ -39,7 +45,7 @@ interface Form {
     id: string;
     role: string;
     name: string;
-    title: string;
+    position: string;
     department: string;
     departmentUrl: string;
     state: string;
@@ -50,7 +56,13 @@ interface Form {
     image: string;
     keywords: string;
     summary: { text: string; url: string; source: string };
-    status: { value: string; date: string; url: string };
+    employment: {
+        employed: string;
+        separation: string;
+        date: string;
+        url: string;
+    };
+    caseStatus: { value: string; date: string; url: string };
     details: { label: string; value: string }[];
     events: Str<{
         date: 0;
@@ -58,6 +70,8 @@ interface Form {
         description: 0;
         url: 0;
         amount: 0;
+        harm: 0;
+        kind: 0;
     }>[];
     sources: { url: string; title: string; date: string }[];
     media: MediaForm[];
@@ -82,7 +96,7 @@ export function toForm(p: ProfileRecord): Form {
         id: p.id,
         role: p.role,
         name: p.name,
-        title: p.title,
+        position: p.position,
         department: p.department,
         departmentUrl: p.departmentUrl,
         state: p.state,
@@ -93,7 +107,13 @@ export function toForm(p: ProfileRecord): Form {
         image: p.image,
         keywords: p.keywords.join('; '),
         summary: p.summary ?? { text: '', url: '', source: '' },
-        status: p.status ?? { value: '', date: '', url: '' },
+        employment: {
+            employed: p.employment?.employed ?? 'unknown',
+            separation: p.employment?.separation ?? '',
+            date: p.employment?.date ?? '',
+            url: p.employment?.url ?? '',
+        },
+        caseStatus: p.caseStatus ?? { value: '', date: '', url: '' },
         details: p.details.map((d) => ({ ...d })),
         events: p.events.map((e) => ({
             date: e.date,
@@ -101,6 +121,8 @@ export function toForm(p: ProfileRecord): Form {
             description: e.description,
             url: e.url,
             amount: e.amount === undefined ? '' : String(e.amount),
+            harm: e.harm ?? '',
+            kind: e.kind ?? '',
         })),
         sources: p.sources.map((s) => ({ ...s })),
         media: p.media.map((m) => ({ ...blankMedia, ...m })),
@@ -131,7 +153,7 @@ export function fromForm(f: Form): Record<string, unknown> {
         id: f.id,
         role: f.role,
         name: f.name,
-        title: f.title,
+        position: f.position,
         department: f.department,
         departmentUrl: f.departmentUrl,
         state: f.state,
@@ -142,11 +164,18 @@ export function fromForm(f: Form): Record<string, unknown> {
         image: f.image,
         keywords: f.keywords.split(/[;\n]/),
         ...(anyOf(f.summary) ? { summary: f.summary } : {}),
-        ...(anyOf(f.status) ? { status: f.status } : {}),
-        details: f.details,
-        events: f.events.map(({ amount, ...e }) =>
-            amount.trim() ? { ...e, amount } : e
+        // Empty parts are left out, so "unknown" with nothing else stays plain.
+        employment: Object.fromEntries(
+            Object.entries(f.employment).filter(([, v]) => v.trim())
         ),
+        ...(anyOf(f.caseStatus) ? { caseStatus: f.caseStatus } : {}),
+        details: f.details,
+        events: f.events.map(({ amount, harm, kind, ...e }) => ({
+            ...e,
+            ...(amount.trim() ? { amount } : {}),
+            ...(harm ? { harm } : {}),
+            ...(kind ? { kind } : {}),
+        })),
         sources: f.sources,
         media: f.media.map((m) =>
             Object.fromEntries([
@@ -368,6 +397,14 @@ export function ProfileEditor({
     }
 
     const listId = `departments-${profile.id}`;
+    const positionList = `positions-${profile.id}`;
+    // The role's positions first, then the rest.
+    const positionOptions = [
+        ...new Set([
+            ...(isRole(form.role) ? POSITIONS[form.role] : []),
+            ...Object.values(POSITIONS).flat(),
+        ]),
+    ];
 
     return (
         <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
@@ -439,13 +476,41 @@ export function ProfileEditor({
                                 onChange={(name) => set({ name })}
                                 required
                             />
-                            <TextField
-                                label="Title"
-                                value={form.title}
-                                onChange={(title) => set({ title })}
-                                hint="Their role now, like Former Police Officer"
-                                required
-                            />
+                            <div className="flex min-w-0 flex-col gap-1.5">
+                                <label
+                                    htmlFor={`${positionList}-input`}
+                                    className="text-sm font-medium"
+                                >
+                                    Position
+                                    <span className="text-muted-foreground">
+                                        {' '}
+                                        (required)
+                                    </span>
+                                </label>
+                                <input
+                                    id={`${positionList}-input`}
+                                    list={positionList}
+                                    value={form.position}
+                                    onChange={(e) =>
+                                        set({ position: e.target.value })
+                                    }
+                                    autoComplete="off"
+                                    aria-describedby={`${positionList}-hint`}
+                                    className="h-10 w-full min-w-0 rounded-lg border border-control bg-transparent px-2.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring md:h-9 md:text-sm dark:bg-input/30"
+                                />
+                                <datalist id={positionList}>
+                                    {positionOptions.map((d) => (
+                                        <option key={d} value={d} />
+                                    ))}
+                                </datalist>
+                                <p
+                                    id={`${positionList}-hint`}
+                                    className="text-xs text-muted-foreground"
+                                >
+                                    The rank or office only, like Sergeant or
+                                    Governor. No “Former”: Employment says that.
+                                </p>
+                            </div>
                             <div className="flex min-w-0 flex-col gap-1.5">
                                 <label
                                     htmlFor={`${listId}-input`}
@@ -568,32 +633,110 @@ export function ProfileEditor({
                     </Group>
 
                     <Group
-                        legend="Status"
-                        description="Where they stand now, as of a date, with its source. Leave empty when unknown."
+                        legend="Employment"
+                        description="Whether they still hold the job. How they left needs its source."
                     >
-                        <div className="grid gap-4 sm:grid-cols-3">
+                        <div className={grid}>
                             <SelectField
-                                label="Status"
-                                value={form.status.value}
-                                onChange={(value) =>
-                                    set({ status: { ...form.status, value } })
+                                label="Employed"
+                                value={form.employment.employed}
+                                onChange={(employed) =>
+                                    set({
+                                        employment: {
+                                            ...form.employment,
+                                            employed,
+                                            separation:
+                                                employed === 'no'
+                                                    ? form.employment.separation
+                                                    : '',
+                                        },
+                                    })
                                 }
-                                options={options(STATUSES, 'None')}
+                                options={options(EMPLOYED)}
+                            />
+                            <SelectField
+                                label="How they left"
+                                value={form.employment.separation}
+                                onChange={(separation) =>
+                                    set({
+                                        employment: {
+                                            ...form.employment,
+                                            separation,
+                                            employed: separation
+                                                ? 'no'
+                                                : form.employment.employed,
+                                        },
+                                    })
+                                }
+                                options={options(SEPARATIONS, 'Not given')}
+                                hint="Only when they’re not employed"
                             />
                             <TextField
                                 label="As of"
                                 type="date"
-                                value={form.status.date}
+                                value={form.employment.date}
                                 onChange={(date) =>
-                                    set({ status: { ...form.status, date } })
+                                    set({
+                                        employment: {
+                                            ...form.employment,
+                                            date,
+                                        },
+                                    })
                                 }
                             />
                             <TextField
-                                label="Status source link"
+                                label="Employment source link"
                                 type="url"
-                                value={form.status.url}
+                                value={form.employment.url}
                                 onChange={(url) =>
-                                    set({ status: { ...form.status, url } })
+                                    set({
+                                        employment: { ...form.employment, url },
+                                    })
+                                }
+                                hint="Required with how they left"
+                            />
+                        </div>
+                    </Group>
+
+                    <Group
+                        legend="Case status"
+                        description="Where the legal case stands, as of a date, with its source. Leave empty when unknown."
+                    >
+                        <div className="grid gap-4 sm:grid-cols-3">
+                            <SelectField
+                                label="Case status"
+                                value={form.caseStatus.value}
+                                onChange={(value) =>
+                                    set({
+                                        caseStatus: {
+                                            ...form.caseStatus,
+                                            value,
+                                        },
+                                    })
+                                }
+                                options={options(CASE_STATUSES, 'Unknown')}
+                            />
+                            <TextField
+                                label="As of"
+                                type="date"
+                                value={form.caseStatus.date}
+                                onChange={(date) =>
+                                    set({
+                                        caseStatus: {
+                                            ...form.caseStatus,
+                                            date,
+                                        },
+                                    })
+                                }
+                            />
+                            <TextField
+                                label="Case status source link"
+                                type="url"
+                                value={form.caseStatus.url}
+                                onChange={(url) =>
+                                    set({
+                                        caseStatus: { ...form.caseStatus, url },
+                                    })
                                 }
                             />
                         </div>
@@ -638,6 +781,8 @@ export function ProfileEditor({
                                 description: '',
                                 url: '',
                                 amount: '',
+                                harm: '',
+                                kind: '',
                             }}
                             noun="Event"
                             render={(e, update) => (
@@ -685,6 +830,27 @@ export function ProfileEditor({
                                                 update({ amount })
                                             }
                                             hint="Settlements and judgments only"
+                                        />
+                                        <SelectField
+                                            label="Harm"
+                                            value={e.harm}
+                                            onChange={(harm) =>
+                                                update({ harm })
+                                            }
+                                            options={options(HARMS, 'Not set')}
+                                            hint="The worst harm the source describes. Set it once per incident; the Record score uses it"
+                                        />
+                                        <SelectField
+                                            label="Kind of conduct"
+                                            value={e.kind}
+                                            onChange={(kind) =>
+                                                update({ kind })
+                                            }
+                                            options={options(
+                                                EVENT_KINDS,
+                                                'Not set'
+                                            )}
+                                            hint="For the Record score. Admins only see it"
                                         />
                                     </div>
                                 </>

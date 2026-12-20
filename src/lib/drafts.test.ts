@@ -53,7 +53,7 @@ describe('pnpm draft:add', () => {
 
     it('replaces a draft', () => {
         const p = plan(
-            { profile: { ...person, title: 'New title' } },
+            { profile: { ...person, position: 'Sergeant' } },
             {
                 profile: {
                     profile: person,
@@ -65,7 +65,7 @@ describe('pnpm draft:add', () => {
         expect(
             'update' in p.writes[0] && fromFields(p.writes[0].update.fields)
         ).toMatchObject({
-            title: 'New title',
+            position: 'Sergeant',
             publishStatus: 'draft',
             createdAt: 'c',
         });
@@ -103,7 +103,7 @@ describe('pnpm draft:add', () => {
 
     it('treats a document from before the migration as published', () => {
         const p = plan(
-            { profile: { ...person, title: 'x' } },
+            { profile: { ...person, position: 'Sergeant' } },
             { profile: { profile: person, meta: {} } }
         );
         expect(p.kind).toBe('revision');

@@ -13,6 +13,7 @@ import {
     type FirestoreTarget,
     type RequestOptions,
 } from './firestore-rest.ts';
+import { withDerivedFields } from './legacy-fields.ts';
 import { isRole, type ProfileRecord } from './profile-data.ts';
 import {
     META_FIELDS,
@@ -53,7 +54,7 @@ function split(fields: Fields = {}): {
 const STRING_FIELDS = [
     'id',
     'name',
-    'title',
+    'position',
     'department',
     'departmentUrl',
     'state',
@@ -81,6 +82,9 @@ export function documentToProfile(doc: FirestoreDocument): {
 } {
     const id = documentId(doc);
     const { record, meta } = split(doc.fields);
+    // TEMPORARY: documents from before `pnpm migrate:fields` have title/status instead of
+    // position/employment/caseStatus. Derive the new ones so pages never break in between.
+    withDerivedFields(record);
     for (const key of STRING_FIELDS)
         if (typeof record[key] !== 'string')
             throw new Error(`profiles/${id}: ${key} isn't a string`);

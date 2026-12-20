@@ -2,10 +2,12 @@
 // review page: it highlights the changes in the preview and lists them. Pure and tested; the
 // public pages never use it.
 import {
+    CASE_STATUSES,
+    EMPLOYED,
     EVENT_TYPES,
     MEDIA_TYPES,
     ROLES,
-    STATUSES,
+    SEPARATIONS,
     type MediaItem,
     type ProfileRecord,
     type Source,
@@ -16,14 +18,14 @@ import { formatDate, siteName } from './profiles';
 
 export type ChangeKind = 'added' | 'removed' | 'changed';
 
-/** A field that's one value on the page, such as the title or the status. */
+/** A field that's one value on the page, such as the position or the case status. */
 export interface FieldChange {
     kind: ChangeKind;
     /** What it was, as shown, or empty when it's new. */
     before: string;
     /** What it is now, as shown, or empty when it's removed. */
     after: string;
-    /** For a field with parts (summary, status): the parts that changed, like `['text']`. */
+    /** For a field with parts (summary, case status): the parts that changed, like `['text']`. */
     parts: string[];
 }
 
@@ -43,7 +45,7 @@ export interface ItemChange<T> {
 
 export const FIELDS = [
     'name',
-    'title',
+    'position',
     'role',
     'department',
     'departmentUrl',
@@ -51,7 +53,8 @@ export const FIELDS = [
     'districtUrl',
     'location',
     'image',
-    'status',
+    'employment',
+    'caseStatus',
     'summary',
     'added',
 ] as const;
@@ -80,8 +83,20 @@ const same = (a: unknown, b: unknown) => stableJson(a) === stableJson(b);
 const location = (p: ProfileRecord) =>
     [p.city, p.state].filter(Boolean).join(', ');
 
-const statusText = (s: ProfileRecord['status']) =>
-    s ? `${STATUSES[s.value] ?? s.value}, as of ${formatDate(s.date)}` : '';
+const caseText = (s: ProfileRecord['caseStatus']) =>
+    s
+        ? `${CASE_STATUSES[s.value] ?? s.value}, as of ${formatDate(s.date)}`
+        : '';
+
+/** "Fired, Jun 1, 2020", "Employed", or "" when unknown (nothing to show). */
+const employmentText = (e: ProfileRecord['employment'] | undefined) => {
+    if (!e || e.employed === 'unknown') return '';
+    const what =
+        e.employed === 'no' && e.separation
+            ? SEPARATIONS[e.separation]
+            : EMPLOYED[e.employed];
+    return e.date ? `${what}, as of ${formatDate(e.date)}` : what;
+};
 
 /** Each field as the page shows it, and its parts for the ones made of several. */
 const VALUES: Record<
@@ -89,7 +104,7 @@ const VALUES: Record<
     (p: ProfileRecord) => { shown: string; parts?: Record<string, unknown> }
 > = {
     name: (p) => ({ shown: p.name }),
-    title: (p) => ({ shown: p.title }),
+    position: (p) => ({ shown: p.position }),
     role: (p) => ({ shown: ROLES[p.role]?.label ?? p.role }),
     department: (p) => ({ shown: p.department }),
     departmentUrl: (p) => ({ shown: p.departmentUrl }),
@@ -100,12 +115,21 @@ const VALUES: Record<
         parts: { city: p.city, state: p.state },
     }),
     image: (p) => ({ shown: p.image }),
-    status: (p) => ({
-        shown: statusText(p.status),
-        parts: p.status && {
-            value: p.status.value,
-            date: p.status.date,
-            url: p.status.url,
+    employment: (p) => ({
+        shown: employmentText(p.employment),
+        parts: p.employment && {
+            employed: p.employment.employed,
+            separation: p.employment.separation ?? '',
+            date: p.employment.date ?? '',
+            url: p.employment.url ?? '',
+        },
+    }),
+    caseStatus: (p) => ({
+        shown: caseText(p.caseStatus),
+        parts: p.caseStatus && {
+            value: p.caseStatus.value,
+            date: p.caseStatus.date,
+            url: p.caseStatus.url,
         },
     }),
     summary: (p) => ({
@@ -265,7 +289,7 @@ export const fieldAnchor = (field: Field) => `change-field-${field}`;
 
 const LABELS: Record<Field, string> = {
     name: 'Name',
-    title: 'Title',
+    position: 'Position',
     role: 'Role',
     department: 'Department',
     departmentUrl: 'Department website',
@@ -273,7 +297,8 @@ const LABELS: Record<Field, string> = {
     districtUrl: 'District source',
     location: 'Location',
     image: 'Headshot',
-    status: 'Status',
+    employment: 'Employment',
+    caseStatus: 'Case status',
     summary: 'Summary',
     added: 'Date added',
 };
@@ -283,6 +308,10 @@ const PART_LABELS: Record<string, string> = {
     source: 'source name',
     url: 'source link',
     value: 'status',
+    employed: 'employed',
+    separation: 'how they left',
+    harm: 'harm',
+    kind: 'kind of conduct',
     date: 'date',
     city: 'city',
     state: 'state',
@@ -323,12 +352,17 @@ function fieldLine(field: Field, c: FieldChange): string {
             ? 'Summary edited'
             : `Summary edited (${partList(c.parts)})`;
     }
-    if (field === 'status' && c.kind === 'changed') {
-        const only = c.parts.filter((p) => p !== 'value');
+    if (
+        (field === 'caseStatus' || field === 'employment') &&
+        c.kind === 'changed'
+    ) {
+        const main =
+            field === 'caseStatus' ? ['value'] : ['employed', 'separation'];
+        const only = c.parts.filter((p) => !main.includes(p));
         const [from, to] = [c.before, c.after].map((s) => s.split(',')[0]);
-        if (c.parts.includes('value'))
-            return `Status: ${from} → ${to}${only.length ? ` (and its ${partList(only)})` : ''}`;
-        return `Status ${partList(c.parts)} changed`;
+        if (c.parts.some((p) => main.includes(p)))
+            return `${label}: ${from} → ${to}${only.length ? ` (and its ${partList(only)})` : ''}`;
+        return `${label} ${partList(c.parts)} changed`;
     }
     if (c.kind === 'added') return `${label} added: ${clip(c.after)}`;
     if (c.kind === 'removed') return `${label} removed (was ${clip(c.before)})`;
@@ -339,7 +373,7 @@ function fieldLine(field: Field, c: FieldChange): string {
 const SPOT: Partial<Record<Field, Field>> = {
     name: 'name',
     image: 'image',
-    title: 'title',
+    position: 'position',
     department: 'department',
     district: 'district',
     districtUrl: 'district',
@@ -352,7 +386,7 @@ export function describeDiff(diff: ProfileDiff): ChangeLine[] {
     const header: Field[] = [
         'name',
         'image',
-        'title',
+        'position',
         'role',
         'department',
         'departmentUrl',
@@ -380,7 +414,7 @@ export function describeDiff(diff: ProfileDiff): ChangeLine[] {
                         ? `${d.item.label}: ${d.before.value} → ${d.item.value}`
                         : `${WORD[d.kind]} detail: ${d.item.label}: ${d.item.value}`,
             });
-    for (const field of ['status'] as const) {
+    for (const field of ['employment', 'caseStatus'] as const) {
         const c = diff.fields[field];
         if (c)
             lines.push({

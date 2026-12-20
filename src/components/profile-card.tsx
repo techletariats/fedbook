@@ -9,8 +9,35 @@ import {
     locationLabel,
     photoSrc,
     profilePath,
+    standingParts,
     type Profile,
 } from '@/lib/profiles';
+
+/** "Police · Sergeant · Fired · Convicted", with commas for screen readers. */
+export function StandingLine({
+    profile,
+    className = 'text-muted-foreground',
+}: {
+    profile: Pick<Profile, 'role' | 'position' | 'employment' | 'caseStatus'>;
+    className?: string;
+}) {
+    const parts = standingParts(profile);
+    return (
+        <p className={className}>
+            {parts.map((part, i) => (
+                <span key={part}>
+                    {i > 0 && (
+                        <>
+                            <span aria-hidden> · </span>
+                            <span className="sr-only">, </span>
+                        </>
+                    )}
+                    {part}
+                </span>
+            ))}
+        </p>
+    );
+}
 
 /** What a card shows: enough of a profile for the admin list, which doesn't load all of it. */
 export type CardProfile = Pick<
@@ -18,7 +45,9 @@ export type CardProfile = Pick<
     | 'id'
     | 'role'
     | 'name'
-    | 'title'
+    | 'position'
+    | 'employment'
+    | 'caseStatus'
     | 'department'
     | 'district'
     | 'state'
@@ -28,7 +57,8 @@ export type CardProfile = Pick<
 >;
 
 /**
- * One profile in a list: photo, name, title, department, district and place. The whole card is
+ * One profile in a list: photo, name, role and position (with how they left and the case status),
+ * department, district and place. The whole card is
  * the link, stretched from the name. The department is its own link, beside the name's in the
  * markup (never inside it) and above the stretched area, so both work by mouse, touch and
  * keyboard. `linkDepartment={false}` leaves it as text, for the department's own page. The photo
@@ -71,7 +101,7 @@ export function ProfileCard({
                         {profile.name}
                     </Link>
                 </h3>
-                <p className="text-muted-foreground">{profile.title}</p>
+                <StandingLine profile={profile} />
                 <p className="text-muted-foreground">
                     {linkDepartment ? (
                         <Link

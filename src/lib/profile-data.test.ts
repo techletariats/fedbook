@@ -14,7 +14,7 @@ const base = (): Record<string, unknown> => ({
     id: 'jane-roe',
     role: 'police',
     name: 'Jane Roe',
-    title: 'Police Officer',
+    position: 'Officer',
     department: 'Springfield Police Department',
     departmentUrl: 'https://example.gov',
     state: 'il',
@@ -75,8 +75,15 @@ describe('validateProfile', () => {
             'district has no districtUrl (every claim needs a source)'
         );
         expect(
-            errorsFor({ status: { value: 'fired', date: '2020-01-01' } })
-        ).toContain('status needs a url (every claim needs a source)');
+            errorsFor({
+                caseStatus: { value: 'convicted', date: '2020-01-01' },
+            })
+        ).toContain('caseStatus needs a url (every claim needs a source)');
+        expect(
+            errorsFor({ employment: { employed: 'no', separation: 'fired' } })
+        ).toContain(
+            'employment.separation needs a url (every claim needs a source)'
+        );
         expect(
             errorsFor({
                 events: [
@@ -100,17 +107,99 @@ describe('validateProfile', () => {
         expect(profile?.summary?.source).toBe('wikipedia.org');
     });
 
-    it('checks the added date and the status', () => {
+    it('checks the added date and the case status', () => {
         expect(errorsFor({ added: '2026-02-30' }).join()).toMatch(/added/);
         expect(
             errorsFor({
-                status: {
+                caseStatus: {
                     value: 'promoted',
                     date: '2020-01-01',
                     url: 'https://a.example',
                 },
             }).join()
-        ).toMatch(/status "promoted"/);
+        ).toMatch(/caseStatus "promoted"/);
+    });
+
+    it('checks position and employment', () => {
+        expect(errorsFor({ position: '' })).toContain('position is empty');
+        expect(errorsFor({ position: 'Former Officer' }).join()).toMatch(
+            /without "Former"/
+        );
+        // A separation needs employed "no" and its source.
+        expect(
+            errorsFor({
+                employment: {
+                    employed: 'yes',
+                    separation: 'fired',
+                    url: 'https://a.example',
+                },
+            })
+        ).toContain(
+            'employment.separation needs employed "no" (they left the job)'
+        );
+        expect(errorsFor({ employment: { employed: 'maybe' } }).join()).toMatch(
+            /employment.employed "maybe"/
+        );
+        expect(
+            errorsFor({
+                employment: { employed: 'no', date: '2020-02-30' },
+            }).join()
+        ).toMatch(/employment.date/);
+        const { profile } = validateProfile({
+            ...base(),
+            employment: {
+                employed: 'no',
+                separation: 'fired',
+                date: '2020-01-02',
+                url: 'https://a.example',
+            },
+        });
+        expect(profile?.employment).toEqual({
+            employed: 'no',
+            separation: 'fired',
+            date: '2020-01-02',
+            url: 'https://a.example',
+        });
+        // Missing employment means unknown.
+        expect(validateProfile(base()).profile?.employment).toEqual({
+            employed: 'unknown',
+        });
+    });
+
+    it('points old fields to their replacements', () => {
+        expect(errorsFor({ title: 'Police Officer' }).join()).toMatch(
+            /title was replaced by position/
+        );
+        expect(
+            errorsFor({
+                status: {
+                    value: 'fired',
+                    date: '2020-01-01',
+                    url: 'https://a',
+                },
+            }).join()
+        ).toMatch(/status was replaced by employment and caseStatus/);
+    });
+
+    it('checks an event’s harm and kind', () => {
+        const event = {
+            date: '2020-01-01',
+            type: 'incident',
+            description: 'x',
+            url: 'https://a.example/e',
+        };
+        expect(
+            validateProfile({
+                ...base(),
+                events: [{ ...event, harm: 'death', kind: 'violence' }],
+            }).profile?.events[0]
+        ).toMatchObject({ harm: 'death', kind: 'violence' });
+        const errors = errorsFor({
+            events: [{ ...event, harm: 'bad', kind: 'worse', extra: 1 }],
+        }).join('\n');
+        expect(errors).toMatch(/harm "bad"/);
+        expect(errors).toMatch(/kind "worse"/);
+        expect(errors).toMatch(/events\[0\]: unknown field "extra"/);
     });
 
     it('sorts events oldest first and sources newest first, and reads amounts', () => {
@@ -282,7 +371,7 @@ describe('validateProfile', () => {
     });
 
     it('returns no profile when anything is wrong', () => {
-        const result = validateProfile({ ...base(), title: '' });
+        const result = validateProfile({ ...base(), position: '' });
         expect(result.profile).toBeNull();
         expect(validateProfile('nope').errors).toEqual([
             'a profile must be an object',

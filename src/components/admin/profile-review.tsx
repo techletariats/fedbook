@@ -11,12 +11,17 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 
 import { Button } from '@/components/atoms/button';
 import { ProfileView } from '@/components/profile-view';
+import {
+    RecordScoreBadge,
+    RecordScoreBreakdown,
+} from '@/components/record-score-view';
 import { departmentId } from '@/lib/department-data';
 import { DEPARTMENTS, PROFILES } from '@/lib/firestore-profiles';
 import { getDocument } from '@/lib/firestore-rest';
 import { validateProfile, type ProfileRecord } from '@/lib/profile-data';
 import { describeDiff, diffProfile } from '@/lib/profile-diff';
 import { profilePath } from '@/lib/profiles';
+import { recordScore } from '@/lib/record-score';
 import {
     ACTIONS,
     actionsFor,
@@ -221,6 +226,7 @@ export function ProfileReview({ id }: { id: string }) {
                     {revision && (
                         <StatusBadge status="draft" label="Changes waiting" />
                     )}
+                    <RecordScoreBadge score={recordScore(shown).score} />
                 </div>
                 <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
                     {meta.createdAt && (
@@ -386,6 +392,9 @@ export function ProfileReview({ id }: { id: string }) {
                     }}
                 />
             </section>
+
+            {/* Admin-only (SHOW_RECORD_SCORE_PUBLICLY is off): the score of what the preview shows. */}
+            <RecordScoreBreakdown profile={shown} />
 
             {revision && (
                 <section
