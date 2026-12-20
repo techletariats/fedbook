@@ -2,17 +2,57 @@
 // (?q=). All of it lives in the URL query (?role=police&state=mn&topic=Shooting), so a filtered
 // list can be shared and works with back and forward. Pure: no React or Next imports.
 import {
+    CASE_STATUSES,
     ROLES,
+    SEPARATIONS,
     STATES,
-    STATUSES,
     isRole,
     isStateCode,
     searchProfiles,
     type Profile,
     type Role,
     type StateCode,
-    type Status,
 } from './profiles';
+
+/**
+ * The status filter (?status=): where someone stands, from employment and the case status (the
+ * old single `status` was split in two on 2026-12-20). A profile can match several: fired and
+ * convicted. Employment first, then the case, in CASE_STATUSES order.
+ */
+export const STANDINGS = {
+    employed: 'Still employed',
+    fired: SEPARATIONS.fired,
+    resigned: SEPARATIONS.resigned,
+    retired: SEPARATIONS.retired,
+    discharged: SEPARATIONS.discharged,
+    decertified: SEPARATIONS.decertified,
+    left: 'Left the job',
+    ...Object.fromEntries(
+        Object.entries(CASE_STATUSES).filter(([k]) => k !== 'none')
+    ),
+} as Record<string, string>;
+
+export type Status = string;
+
+/** Old ?status= values that still work in shared links. */
+const OLD_STATUS: Record<string, string> = {
+    active: 'employed',
+    'left-office': 'left',
+};
+
+/** The standings a profile has, for the status filter. */
+export function standingsOf(p: Profile): string[] {
+    const out: string[] = [];
+    const e = p.employment;
+    if (e?.employed === 'yes') out.push('employed');
+    if (e?.employed === 'no')
+        out.push(
+            e.separation && e.separation !== 'other' ? e.separation : 'left'
+        );
+    if (p.caseStatus && p.caseStatus.value !== 'none')
+        out.push(p.caseStatus.value);
+    return out;
+}
 
 export interface Filters {
     /** The search words, trimmed. */
@@ -65,7 +105,7 @@ function unique(list: string[]): string[] {
 }
 
 const isStatus = (value: string): value is Status =>
-    Object.hasOwn(STATUSES, value);
+    Object.hasOwn(STANDINGS, value);
 
 /** Reads the filters from a page's searchParams. Unknown values are dropped, never an error. */
 export function parseFilters(params: SearchParams): Filters {
@@ -76,9 +116,11 @@ export function parseFilters(params: SearchParams): Filters {
         states: unique(
             values(params, FILTER_PARAMS.states).map((s) => s.toUpperCase())
         ).filter(isStateCode),
-        statuses: unique(values(params, FILTER_PARAMS.statuses)).filter(
-            isStatus
-        ),
+        statuses: unique(
+            values(params, FILTER_PARAMS.statuses).map(
+                (s) => OLD_STATUS[s] ?? s
+            )
+        ).filter(isStatus),
         // Long values can't be real keywords; cap them so a URL can't make the page do much work.
         topics: unique(values(params, FILTER_PARAMS.topics))
             .filter((t) => t.length <= 100)
@@ -144,7 +186,7 @@ function matchesGroup(p: Profile, group: FilterGroup, f: Filters): boolean {
         case 'statuses':
             return (
                 f.statuses.length === 0 ||
-                (!!p.status && f.statuses.includes(p.status.value))
+                standingsOf(p).some((s) => f.statuses.includes(s))
             );
         case 'topics': {
             if (f.topics.length === 0) return true;
@@ -219,18 +261,16 @@ export function filterOptions(
             checked: filters.states.includes(s),
         }));
 
-    const statusCounts = countBy('statuses', (p) =>
-        p.status ? [p.status.value] : []
-    );
+    const statusCounts = countBy('statuses', standingsOf);
     const statusesInData = new Set<Status>([
-        ...profiles.flatMap((p) => (p.status ? [p.status.value] : [])),
+        ...profiles.flatMap(standingsOf),
         ...filters.statuses,
     ]);
-    const statuses = (Object.keys(STATUSES) as Status[])
+    const statuses = Object.keys(STANDINGS)
         .filter((s) => statusesInData.has(s))
         .map((s) => ({
             value: s,
-            label: STATUSES[s],
+            label: STANDINGS[s],
             count: statusCounts.get(s) ?? 0,
             checked: filters.statuses.includes(s),
         }));
@@ -279,7 +319,7 @@ export function chosenFilters(
                     : group === 'states'
                       ? STATES[value as StateCode]
                       : group === 'statuses'
-                        ? STATUSES[value as Status]
+                        ? STANDINGS[value]
                         : value,
         }))
     );

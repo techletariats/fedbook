@@ -5,6 +5,8 @@ import { Building2, ExternalLink, MapPin, Signpost } from 'lucide-react';
 import { ChangeTag, Marked, Was, marked } from '@/components/change-mark';
 import { LiteYouTube } from '@/components/lite-youtube';
 import { MediaSection, PhotoCredit } from '@/components/media-section';
+import { StandingLine } from '@/components/profile-card';
+import { RecordScoreBreakdown } from '@/components/record-score-view';
 import { departmentPath } from '@/lib/department-data';
 import {
     fieldAnchor,
@@ -17,7 +19,9 @@ import {
     ROLES,
     avatarPhoto,
     STATES,
-    STATUSES,
+    CASE_STATUSES,
+    SEPARATIONS,
+    employmentLabel,
     formatDate,
     formatMoney,
     listPath,
@@ -27,6 +31,7 @@ import {
     youTubeId,
     type Profile,
 } from '@/lib/profiles';
+import { SHOW_RECORD_SCORE_PUBLICLY } from '@/lib/record-score';
 
 const external = (
     <>
@@ -69,9 +74,15 @@ const EVENT_FIELDS: Record<string, string> = {
 export function ProfileView({
     profile,
     changes,
+    showScore = SHOW_RECORD_SCORE_PUBLICLY,
 }: {
     profile: Profile;
     changes?: ProfileDiff;
+    /**
+     * The Record score and its breakdown. Admin-only for now: the public pages leave this out, so
+     * it follows SHOW_RECORD_SCORE_PUBLICLY (false). The admin review passes true.
+     */
+    showScore?: boolean;
 }) {
     const role = ROLES[profile.role];
     const place = locationLabel(profile);
@@ -100,6 +111,9 @@ export function ProfileView({
     const sources = changes?.sources ?? plain(profile.sources);
     const keywords = changes?.keywords ?? plain(profile.keywords);
     const details = changes?.details ?? plain(profile.details);
+    const employment = profile.employment ?? { employed: 'unknown' };
+    // "Unknown" isn't shown: there's nothing sourced to say.
+    const hasEmployment = employment.employed !== 'unknown';
 
     return (
         <article className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-12">
@@ -163,8 +177,8 @@ export function ProfileView({
                             {profile.name}
                         </h1>
                     </Marked>
-                    <Marked {...field('title')}>
-                        <p className="text-muted-foreground">{profile.title}</p>
+                    <Marked {...field('position')}>
+                        <StandingLine profile={profile} />
                     </Marked>
                     <Marked {...field('department')}>
                         <p className="flex items-center gap-1.5">
@@ -265,35 +279,83 @@ export function ProfileView({
                 </div>
             </header>
 
-            {removed('status') && (
-                <Marked kind="removed" anchor={fieldAnchor('status')}>
-                    <p>Status: {removed('status')?.before}</p>
-                </Marked>
+            {(['employment', 'caseStatus'] as const).map(
+                (f) =>
+                    removed(f) && (
+                        <Marked key={f} kind="removed" anchor={fieldAnchor(f)}>
+                            <p>
+                                {f === 'employment'
+                                    ? 'Employment'
+                                    : 'Case status'}
+                                : {removed(f)?.before}
+                            </p>
+                        </Marked>
+                    )
             )}
-            <Marked {...field('status')}>
-                {profile.status && (
-                    <section
-                        aria-labelledby="status"
-                        className="flex flex-col gap-1 rounded-xl border p-4"
-                    >
-                        <h2
-                            id="status"
-                            className="text-sm font-medium text-muted-foreground"
-                        >
-                            Status as of {formatDate(profile.status.date)}
-                        </h2>
-                        <p className="font-heading text-xl font-semibold">
-                            {STATUSES[profile.status.value]}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                            Source:{' '}
-                            <SourceLink href={profile.status.url}>
-                                {siteName(profile.status.url)}
-                            </SourceLink>
-                        </p>
-                    </section>
-                )}
-            </Marked>
+            {(hasEmployment || profile.caseStatus) && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                    <Marked {...field('employment')}>
+                        {hasEmployment && (
+                            <section
+                                aria-labelledby="employment"
+                                className="flex flex-col gap-1 rounded-xl border p-4"
+                            >
+                                <h2
+                                    id="employment"
+                                    className="text-sm font-medium text-muted-foreground"
+                                >
+                                    Employment
+                                    {employment.date &&
+                                        ` as of ${formatDate(employment.date)}`}
+                                </h2>
+                                <p className="font-heading text-xl font-semibold">
+                                    {employment.employed === 'yes'
+                                        ? 'Employed'
+                                        : employment.separation &&
+                                            employment.separation !== 'other'
+                                          ? SEPARATIONS[employment.separation]
+                                          : employmentLabel(profile)}
+                                </p>
+                                {employment.url && (
+                                    <p className="text-sm text-muted-foreground">
+                                        Source:{' '}
+                                        <SourceLink href={employment.url}>
+                                            {siteName(employment.url)}
+                                        </SourceLink>
+                                    </p>
+                                )}
+                            </section>
+                        )}
+                    </Marked>
+                    <Marked {...field('caseStatus')}>
+                        {profile.caseStatus && (
+                            <section
+                                aria-labelledby="case-status"
+                                className="flex flex-col gap-1 rounded-xl border p-4"
+                            >
+                                <h2
+                                    id="case-status"
+                                    className="text-sm font-medium text-muted-foreground"
+                                >
+                                    Case status as of{' '}
+                                    {formatDate(profile.caseStatus.date)}
+                                </h2>
+                                <p className="font-heading text-xl font-semibold">
+                                    {CASE_STATUSES[profile.caseStatus.value]}
+                                </p>
+                                <p className="text-sm text-muted-foreground">
+                                    Source:{' '}
+                                    <SourceLink href={profile.caseStatus.url}>
+                                        {siteName(profile.caseStatus.url)}
+                                    </SourceLink>
+                                </p>
+                            </section>
+                        )}
+                    </Marked>
+                </div>
+            )}
+
+            {showScore && <RecordScoreBreakdown profile={profile} />}
 
             {keywords.length > 0 && (
                 <section aria-labelledby="related">

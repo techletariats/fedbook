@@ -111,12 +111,12 @@ describe('writes', () => {
         const w = saveWrite(
             target,
             'profiles',
-            { ...person, title: 'Former Officer' },
+            { ...person, position: 'Sergeant' },
             { publishStatus: 'published', createdAt: 'c', order: 3 },
             NOW
         );
         expect(fieldsOf(w)).toMatchObject({
-            title: 'Former Officer',
+            position: 'Sergeant',
             publishStatus: 'published',
             createdAt: 'c',
             updatedAt: NOW,
@@ -155,7 +155,7 @@ describe('describeChanges', () => {
     it('says what a revision changes', () => {
         const after = {
             ...person,
-            title: 'Changed',
+            position: 'Changed',
             events: [
                 ...person.events,
                 {
@@ -168,7 +168,7 @@ describe('describeChanges', () => {
             summary: undefined,
         };
         const changes = describeChanges(person, after);
-        expect(changes).toContain('title changed');
+        expect(changes).toContain('position changed');
         expect(changes).toContain('events: 1 added');
         if (person.summary) expect(changes).toContain('summary removed');
         expect(describeChanges(person, person)).toEqual([]);

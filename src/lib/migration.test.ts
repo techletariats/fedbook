@@ -89,7 +89,7 @@ describe('pnpm migrate:firestore (the plan a dry run prints)', () => {
 
     it('keeps Firestore’s copy where it differs from profiles.json, and says so', () => {
         const edited = profileDoc(
-            { ...profiles[0], title: 'Edited in Firestore' },
+            { ...profiles[0], position: 'Edited in Firestore' },
             { order: 0 }
         );
         const plan = planMigration({ ...base, profileDocs: [edited] });

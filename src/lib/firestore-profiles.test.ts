@@ -139,3 +139,26 @@ describe('the public read', () => {
         ).toEqual([]);
     });
 });
+
+describe('documents from before pnpm migrate:fields (TEMPORARY)', () => {
+    it('derive position, employment and case status from title and status', () => {
+        const p = fixtureProfiles().find((x) => x.id === 'tou-thao')!;
+        const legacy: Record<string, unknown> = {
+            ...p,
+            title: 'Former Police Officer',
+            status: { value: 'convicted', ...p.caseStatus },
+        };
+        delete legacy.position;
+        delete legacy.employment;
+        delete legacy.caseStatus;
+        const doc = {
+            name: documentName(target, `profiles/${p.id}`),
+            fields: Object.fromEntries(
+                Object.entries(legacy).map(([k, v]) => [k, toValue(v)])
+            ),
+        };
+        const { profile } = documentToProfile(doc);
+        expect(profile).toEqual(p);
+        expect(profile).not.toHaveProperty('title');
+    });
+});

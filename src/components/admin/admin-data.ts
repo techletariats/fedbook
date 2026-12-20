@@ -20,12 +20,16 @@ import {
     type RequestOptions,
 } from '@/lib/firestore-rest';
 import type { CardProfile } from '@/components/profile-card';
+import { withDerivedFields } from '@/lib/legacy-fields';
 import type {
+    Employment,
     MediaItem,
     ProfileRecord,
     Role,
     StateCode,
+    TimelineEvent,
 } from '@/lib/profile-data';
+import { recordScore, type RecordScore } from '@/lib/record-score';
 import {
     isPublishStatus,
     type Meta,
@@ -38,15 +42,22 @@ export const target = firebaseConfig;
 export const statusOf = (meta: Partial<Meta>): PublishStatus =>
     meta.publishStatus ?? 'published';
 
-/** What the list shows of a profile: its card, its status and its dates. */
+/** What the list shows of a profile: its card, its status, its dates and its Record score. */
 export interface ProfileSummary extends CardProfile {
     status: PublishStatus;
     meta: Partial<Meta>;
+    score: RecordScore;
 }
 
 const SUMMARY_FIELDS = [
     'name',
+    'position',
+    'employment',
+    'caseStatus',
+    'events',
+    // TEMPORARY: the old fields, until `pnpm migrate:fields` has run (src/lib/legacy-fields.ts).
     'title',
+    'status',
     'role',
     'department',
     'district',
@@ -71,6 +82,11 @@ export async function loadProfileSummaries(
     });
     return docs.map((doc) => {
         const f = fromFields(doc.fields ?? {});
+        if (!Array.isArray(f.events)) f.events = [];
+        withDerivedFields(f);
+        const events = f.events as TimelineEvent[];
+        const employment = f.employment as Employment;
+        const caseStatus = f.caseStatus as ProfileRecord['caseStatus'];
         const meta: Partial<Meta> = {
             publishStatus: isPublishStatus(f.publishStatus)
                 ? f.publishStatus
@@ -83,7 +99,9 @@ export async function loadProfileSummaries(
         return {
             id: documentId(doc),
             name: String(f.name ?? ''),
-            title: String(f.title ?? ''),
+            position: String(f.position ?? ''),
+            employment,
+            caseStatus,
             role: f.role as Role,
             department: String(f.department ?? ''),
             district: String(f.district ?? ''),
@@ -93,6 +111,7 @@ export async function loadProfileSummaries(
             media: Array.isArray(f.media) ? (f.media as MediaItem[]) : [],
             status: statusOf(meta),
             meta,
+            score: recordScore({ events, employment, caseStatus }),
         };
     });
 }
@@ -131,6 +150,7 @@ export async function loadProfile(
             rev.fields ?? {}
         );
         void updatedAt;
+        withDerivedFields(proposed); // TEMPORARY, as in documentToProfile.
         revision = {
             profile: proposed as unknown as ProfileRecord,
             createdAt: String(createdAt ?? ''),

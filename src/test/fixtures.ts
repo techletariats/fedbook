@@ -1,4 +1,5 @@
-// A few real profiles and departments as they were stored on 2026-12-20, for tests. The site's data
+// A few real profiles and departments as they were stored on 2026-12-20 (profiles in the shape
+// after `pnpm migrate:fields`: position, employment, caseStatus), for tests. The site's data
 // lives only in Firestore now, so tests use these instead.
 import type { DepartmentRecord } from '@/lib/department-data';
 import type { ProfileRecord } from '@/lib/profile-data';

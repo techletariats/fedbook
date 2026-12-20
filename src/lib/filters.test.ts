@@ -20,7 +20,8 @@ const base: Profile = {
     id: 'jane-roe',
     role: 'police',
     name: 'Jane Roe',
-    title: 'Police Officer',
+    position: 'Officer',
+    employment: { employed: 'unknown' },
     department: 'Springfield Police Department',
     departmentUrl: '',
     state: 'IL',
@@ -38,7 +39,12 @@ const base: Profile = {
 const profiles: Profile[] = [
     {
         ...base,
-        status: { value: 'fired', date: '2020-01-01', url: 'https://a.org' },
+        employment: {
+            employed: 'no',
+            separation: 'fired',
+            date: '2020-01-01',
+            url: 'https://a.org',
+        },
     },
     {
         ...base,
@@ -46,7 +52,7 @@ const profiles: Profile[] = [
         name: 'John Doe',
         keywords: ['Restraint', 'shooting'],
         state: 'MN',
-        status: {
+        caseStatus: {
             value: 'convicted',
             date: '2021-01-01',
             url: 'https://a.org',
@@ -57,7 +63,7 @@ const profiles: Profile[] = [
         id: 'ann-lee',
         name: 'Ann Lee',
         role: 'judges',
-        title: 'Judge',
+        position: 'Judge',
         state: 'MN',
         keywords: ['Bail'],
     },
@@ -252,5 +258,21 @@ describe('helpers', () => {
         ],
     ])('summarizes %i results for %o', (count, over, text) => {
         expect(resultsSummary(count, 4, f(over))).toBe(text);
+    });
+});
+
+describe('the status filter, from employment and case status', () => {
+    it('matches either, and keeps old links working', () => {
+        expect(
+            parseFilters({
+                status: ['active', 'left-office', 'suspended', 'fired'],
+            }).statuses
+        ).toEqual(['employed', 'left', 'fired']);
+        expect(
+            ids(filterProfiles(profiles, f({ statuses: ['convicted'] })))
+        ).toEqual(['john-doe']);
+        expect(
+            ids(filterProfiles(profiles, f({ statuses: ['fired'] })))
+        ).toEqual(['jane-roe']);
     });
 });

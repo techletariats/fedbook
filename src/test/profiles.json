@@ -4,7 +4,7 @@
             "id": "derek-chauvin",
             "role": "police",
             "name": "Derek Chauvin",
-            "title": "Police Officer",
+            "position": "Officer",
             "department": "Minneapolis Police Department",
             "departmentUrl": "http://ci.minneapolis.mn.us/police/",
             "state": "MN",
@@ -28,13 +28,16 @@
                 "text": "Derek Michael Chauvin is an American former police officer involved in the killing of George Floyd in Minneapolis, Minnesota on May 25, 2020. During an arrest made by Chauvin and three other officers, he knelt on George Floyd's neck for seven minutes and 46 seconds while Floyd was handcuffed and lying face down on a street.",
                 "url": "https://en.wikipedia.org/wiki/Derek_Chauvin",
                 "source": "Wikipedia"
+            },
+            "employment": {
+                "employed": "unknown"
             }
         },
         {
             "id": "jonathan-mattingly",
             "role": "police",
             "name": "Jonathan Mattingly",
-            "title": "Police Officer",
+            "position": "Officer",
             "department": "Louisville Metro Police Department",
             "departmentUrl": "https://www.louisville-police.org",
             "state": "KY",
@@ -58,13 +61,16 @@
                 "text": "Breonna Taylor, a 26-year-old African-American emergency medical technician, was fatally shot by Louisville Metro Police Department officers on March 13, 2020. Three plainclothes LMPD officers executing a no-knock search warrant entered her apartment in Louisville, Kentucky.",
                 "url": "https://en.wikipedia.org/wiki/Death_of_Breonna_Taylor",
                 "source": "Wikipedia"
+            },
+            "employment": {
+                "employed": "unknown"
             }
         },
         {
             "id": "richard-nelson",
             "role": "police",
             "name": "Richard Nelson",
-            "title": "Police Officer",
+            "position": "Officer",
             "department": "Las Vegas Metropolitan Police Department",
             "departmentUrl": "https://www.lvmpd.com/en-us/Pages/default.aspx",
             "state": "NV",
@@ -83,13 +89,16 @@
                     "date": "2017-08-07"
                 }
             ],
-            "media": []
+            "media": [],
+            "employment": {
+                "employed": "unknown"
+            }
         },
         {
             "id": "tou-thao",
             "role": "police",
             "name": "Tou Thao",
-            "title": "Former Police Officer",
+            "position": "Officer",
             "department": "Minneapolis Police Department",
             "departmentUrl": "https://www.minneapolismn.gov/government/departments/police/",
             "state": "MN",
@@ -178,7 +187,13 @@
                 "url": "https://www.cbsnews.com/minnesota/news/tou-thao-scheduled-prison-release",
                 "source": "CBS News Minnesota"
             },
-            "status": {
+            "employment": {
+                "employed": "no",
+                "separation": "fired",
+                "date": "2020-05-26",
+                "url": "https://www.cbsnews.com/minnesota/news/mpd-chief-arradondo-4-police-officers-fired-following-death-of-george-floyd/"
+            },
+            "caseStatus": {
                 "value": "convicted",
                 "date": "2025-11-03",
                 "url": "https://www.cbsnews.com/minnesota/news/tou-thao-scheduled-prison-release"
@@ -188,7 +203,7 @@
             "id": "michael-collazo",
             "role": "police",
             "name": "Michael Collazo",
-            "title": "Detective, Metropolitan Nashville Police Department",
+            "position": "Detective",
             "department": "Metropolitan Nashville Police Department",
             "departmentUrl": "https://www.nashville.gov/departments/police",
             "state": "TN",
@@ -309,8 +324,8 @@
                 "url": "https://www.bja.ojp.gov/program/medalofvalor/recipients/Sergeant-Jeffrey-Mathes-Detective-Michael-Collazo-Detective-Ryan-Cagle-Detective-Zachary-Plese-and-Officer-Rex-Engelbert",
                 "source": "U.S. Bureau of Justice Assistance (Medal of Valor recipients)"
             },
-            "status": {
-                "value": "active",
+            "employment": {
+                "employed": "yes",
                 "date": "2025-01-03",
                 "url": "https://www.wsmv.com/2025/01/03/president-biden-awards-medal-valor-responding-officers-covenant-school-shooting/"
             }
@@ -319,7 +334,7 @@
             "id": "jeff-lubey",
             "role": "police",
             "name": "Jeff Lubey",
-            "title": "Officer, Metropolitan Nashville Police Department",
+            "position": "Officer",
             "department": "Metropolitan Nashville Police Department",
             "departmentUrl": "https://www.nashville.gov/departments/police",
             "state": "TN",
@@ -417,13 +432,16 @@
                 "text": "On October 30, 2026, Officer Jeff Lubey gave a parking ticket to George Harrell, who says he had spent several days cleaning up trash near Briley Parkway and Brick Church Pike in Nashville and accepts tips for the work. On video, Lubey accused Harrell of trying to scam people and declined to look at footage of the cleanup. Police say Lubey was answering a call about a man scamming drivers and that Harrell's truck was parked illegally, which Harrell disputes. The department's Office of Professional Accountability is reviewing the encounter.",
                 "url": "https://fox17.com/news/local/bagging-not-begging-nashville-mans-cleanup-mission-prompts-police-review",
                 "source": "FOX 17 News"
+            },
+            "employment": {
+                "employed": "unknown"
             }
         },
         {
             "id": "aileen-cannon",
             "role": "judges",
             "name": "Aileen Cannon",
-            "title": "U.S. District Judge, Southern District of Florida",
+            "position": "U.S. District Judge",
             "department": "U.S. District Court for the Southern District of Florida",
             "departmentUrl": "https://www.flsd.uscourts.gov/",
             "state": "FL",
@@ -557,8 +575,8 @@
                 "url": "https://en.wikipedia.org/wiki/Aileen_Cannon",
                 "source": "Wikipedia"
             },
-            "status": {
-                "value": "active",
+            "employment": {
+                "employed": "yes",
                 "date": "2026-02-23",
                 "url": "https://www.nbcnews.com/politics/justice-department/trump-appointee-aileen-cannon-blocks-release-jack-smiths-report-classi-rcna260237"
             }
@@ -567,7 +585,7 @@
             "id": "alvin-bragg",
             "role": "prosecutors",
             "name": "Alvin Bragg",
-            "title": "Manhattan District Attorney",
+            "position": "District Attorney",
             "department": "New York County District Attorney's Office (Manhattan)",
             "departmentUrl": "https://www.manhattanda.org",
             "state": "NY",
@@ -717,8 +735,8 @@
                 "url": "https://en.wikipedia.org/wiki/Alvin_Bragg",
                 "source": "Wikipedia"
             },
-            "status": {
-                "value": "active",
+            "employment": {
+                "employed": "yes",
                 "date": "2026-12-04",
                 "url": "https://www.manhattanda.org"
             }
@@ -727,7 +745,7 @@
             "id": "bob-menendez",
             "role": "politicians",
             "name": "Bob Menendez",
-            "title": "Former U.S. Senator from New Jersey",
+            "position": "U.S. Senator",
             "department": "U.S. Senate",
             "departmentUrl": "https://www.senate.gov/",
             "state": "NJ",
@@ -877,7 +895,13 @@
                 "url": "https://en.wikipedia.org/wiki/Bob_Menendez",
                 "source": "Wikipedia"
             },
-            "status": {
+            "employment": {
+                "employed": "no",
+                "separation": "resigned",
+                "date": "2024-07-23",
+                "url": "https://www.nbcnews.com/politics/congress/democratic-sen-robert-menendez-will-resign-month-corruption-convction-rcna163285"
+            },
+            "caseStatus": {
                 "value": "convicted",
                 "date": "2024-07-16",
                 "url": "https://www.pbs.org/newshour/politics/new-jersey-jury-convicts-sen-bob-menendez-for-accepting-bribes-of-cash-gold-and-a-car"

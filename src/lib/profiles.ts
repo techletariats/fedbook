@@ -6,7 +6,12 @@ import {
     PHOTO_LICENSES,
     ROLES,
     STATES,
-    STATUSES,
+    CASE_STATUSES,
+    SEPARATIONS,
+    caseStatusLabel,
+    employmentLabel,
+    roleAndPosition,
+    standingParts,
     isRole,
     isStateCode,
     youTubeId,
@@ -15,19 +20,23 @@ import {
     type Role,
     type Source,
     type StateCode,
-    type Status,
     type TimelineEvent,
 } from './profile-data';
 
 export type Profile = ProfileRecord;
-export type { MediaItem, Role, Source, StateCode, Status, TimelineEvent };
+export type { MediaItem, Role, Source, StateCode, TimelineEvent };
 export {
     EVENT_TYPES,
     MEDIA_TYPES,
     PHOTO_LICENSES,
     ROLES,
     STATES,
-    STATUSES,
+    CASE_STATUSES,
+    SEPARATIONS,
+    caseStatusLabel,
+    employmentLabel,
+    roleAndPosition,
+    standingParts,
     isRole,
     isStateCode,
     youTubeId,
@@ -95,14 +104,14 @@ export function recentlyAdded(profiles: Profile[], count: number): Profile[] {
         .slice(0, count);
 }
 
-/** Matches every word of the query against name, title, role, department, district, place, keywords and details. */
+/** Matches every word of the query against name, role, position, employment, case status, department, district, place, keywords and details. */
 export function searchProfiles(profiles: Profile[], query: string): Profile[] {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     if (words.length === 0) return profiles;
     return profiles.filter((p) => {
         const haystack = [
             p.name,
-            p.title,
+            ...standingParts(p),
             ROLES[p.role].label,
             p.department,
             p.district,

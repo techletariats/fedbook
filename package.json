@@ -13,6 +13,7 @@
         "draft:add": "node scripts/draft-add.ts",
         "admin:add": "node scripts/admin-add.ts",
         "migrate:firestore": "node scripts/migrate-firestore.ts",
+        "migrate:fields": "node scripts/migrate-fields.ts",
         "build": "next build",
         "start": "next start",
         "lint": "eslint",

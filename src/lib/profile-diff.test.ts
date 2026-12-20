@@ -108,21 +108,26 @@ describe('diffProfile', () => {
         });
     });
 
-    it('says what changed in the status, title and summary', () => {
+    it('says what changed in the case status, position, employment and summary', () => {
         const before = thao();
         const after = structuredClone(before);
-        after.status = {
-            ...before.status!,
+        after.caseStatus = {
+            ...before.caseStatus!,
             value: 'pardoned',
             date: '2026-12-17',
         };
-        after.title = 'Sergeant';
+        after.position = 'Sergeant';
+        after.employment = { ...before.employment, separation: 'decertified' };
         after.summary = { ...before.summary!, text: 'A new summary.' };
         after.keywords = [...before.keywords, 'Pardon'];
         const diff = diffProfile(before, after);
-        expect(diff.fields.status).toMatchObject({
+        expect(diff.fields.caseStatus).toMatchObject({
             kind: 'changed',
             parts: ['value', 'date'],
+        });
+        expect(diff.fields.employment).toMatchObject({
+            kind: 'changed',
+            parts: ['separation'],
         });
         expect(diff.fields.summary).toMatchObject({
             kind: 'changed',
@@ -130,8 +135,9 @@ describe('diffProfile', () => {
             after: 'A new summary.',
         });
         expect(texts(before, after)).toEqual([
-            `Title: ${before.title} → Sergeant`,
-            'Status: Convicted → Pardoned (and its date)',
+            `Position: ${before.position} → Sergeant`,
+            'Employment: Fired → Decertified',
+            'Case status: Convicted → Pardoned (and its date)',
             'Tag added: Pardon',
             'Summary edited',
         ]);
@@ -140,13 +146,17 @@ describe('diffProfile', () => {
     it('says when a field is added or removed', () => {
         const before = thao();
         const after = structuredClone(before);
-        delete after.status;
+        delete after.caseStatus;
+        after.employment = { employed: 'unknown' };
         after.district = 'Third Precinct';
         after.districtUrl = 'https://news.example/precinct';
         const lines = texts(before, after);
         expect(lines).toContain('District added: Third Precinct');
         expect(lines).toContain(
-            'Status removed (was Convicted, as of Nov 3, 2025)'
+            'Case status removed (was Convicted, as of Nov 3, 2025)'
+        );
+        expect(lines).toContain(
+            'Employment removed (was Fired, as of May 26, 2020)'
         );
     });
 
@@ -203,5 +213,20 @@ describe('diffList', () => {
             ['b', ''],
         ]);
         expect(rows[1].anchor).toBe('a-0');
+    });
+});
+
+describe('harm and kind', () => {
+    it('show as a changed event', () => {
+        const before = thao();
+        const after = structuredClone(before);
+        after.events[0] = {
+            ...after.events[0],
+            harm: 'death',
+            kind: 'violence',
+        };
+        expect(texts(before, after).join()).toMatch(
+            /Changed event, .*\(harm, kind of conduct\)/
+        );
     });
 });
