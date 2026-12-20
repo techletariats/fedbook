@@ -1,7 +1,9 @@
 import Image from 'next/image';
 import { ExternalLink } from 'lucide-react';
 
+import { ChangeTag, Was, marked } from '@/components/change-mark';
 import { LiteYouTube } from '@/components/lite-youtube';
+import type { ItemChange } from '@/lib/profile-diff';
 import {
     PHOTO_LICENSES,
     formatDate,
@@ -170,10 +172,22 @@ const GROUPS = [
  * between groups. Plain sections rather than tabs, so every group works without JavaScript and
  * reads in order with a screen reader.
  */
-export function MediaSection({ profile }: { profile: Profile }) {
+export function MediaSection({
+    profile,
+    changes,
+}: {
+    profile: Profile;
+    /** Admin review only: the media with what a revision adds, changes and removes. */
+    changes?: ItemChange<MediaItem>[];
+}) {
+    const rows: ItemChange<MediaItem>[] =
+        changes ?? profile.media.map((item) => ({ item, fields: [] }));
     const groups = GROUPS.map((g) => ({
         ...g,
-        items: profile.media.filter((m) => m.type === g.type),
+        items: rows.filter((m) => m.item.type === g.type),
+        count: rows.filter(
+            (m) => m.item.type === g.type && m.kind !== 'removed'
+        ).length,
     })).filter((g) => g.items.length > 0);
     if (groups.length === 0) return null;
 
@@ -191,7 +205,7 @@ export function MediaSection({ profile }: { profile: Profile }) {
                                     href={`#${g.id}`}
                                     className="inline-flex min-h-8 items-center rounded-full border border-control px-3 py-1 text-sm underline underline-offset-4 hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
                                 >
-                                    {g.label} ({g.items.length})
+                                    {g.label} ({g.count})
                                 </a>
                             </li>
                         ))}
@@ -217,21 +231,59 @@ export function MediaSection({ profile }: { profile: Profile }) {
                                 : 'flex flex-col gap-3'
                         }
                     >
-                        {g.items.map((item) => (
-                            <li key={item.url}>
-                                {item.type === 'photo' && <Photo item={item} />}
-                                {item.type === 'youtube' && (
-                                    <Video item={item} />
-                                )}
-                                {item.type === 'article' && (
-                                    <Article item={item} />
-                                )}
-                                {item.type === 'tweet' && <Post item={item} />}
-                            </li>
-                        ))}
+                        {g.items.map(
+                            ({ item, kind, anchor, before, fields }) => (
+                                <li
+                                    key={`${kind ?? ''}${item.url}`}
+                                    id={anchor}
+                                    tabIndex={kind && -1}
+                                    data-change={kind}
+                                    className={
+                                        kind &&
+                                        marked('flex flex-col gap-2', kind)
+                                    }
+                                >
+                                    {kind && <ChangeTag kind={kind} />}
+                                    {kind ? (
+                                        <div className="change-text">
+                                            <Item item={item} />
+                                        </div>
+                                    ) : (
+                                        <Item item={item} />
+                                    )}
+                                    {before && fields.length > 0 && (
+                                        <Was label={fields.join(', ')}>
+                                            {fields
+                                                .map((f) =>
+                                                    String(
+                                                        (
+                                                            before as unknown as Record<
+                                                                string,
+                                                                unknown
+                                                            >
+                                                        )[f] ?? ''
+                                                    )
+                                                )
+                                                .join(' · ')}
+                                        </Was>
+                                    )}
+                                </li>
+                            )
+                        )}
                     </ul>
                 </section>
             ))}
         </section>
+    );
+}
+
+function Item({ item }: { item: MediaItem }) {
+    return (
+        <>
+            {item.type === 'photo' && <Photo item={item} />}
+            {item.type === 'youtube' && <Video item={item} />}
+            {item.type === 'article' && <Article item={item} />}
+            {item.type === 'tweet' && <Post item={item} />}
+        </>
     );
 }

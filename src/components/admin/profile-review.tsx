@@ -4,7 +4,7 @@
 // same ProfileView as the profile page, with the actions that apply: edit, approve and publish,
 // unpublish, reject, move back to drafts, delete. Changes waiting on a published profile are
 // shown here too, with what they change, to approve or discard.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
@@ -15,13 +15,13 @@ import { departmentId } from '@/lib/department-data';
 import { DEPARTMENTS, PROFILES } from '@/lib/firestore-profiles';
 import { getDocument } from '@/lib/firestore-rest';
 import { validateProfile, type ProfileRecord } from '@/lib/profile-data';
+import { describeDiff, diffProfile } from '@/lib/profile-diff';
 import { profilePath } from '@/lib/profiles';
 import {
     ACTIONS,
     actionsFor,
     approveRevisionWrites,
     deleteWrite,
-    describeChanges,
     isPublishStatus,
     nextOrder,
     saveWrite,
@@ -34,6 +34,7 @@ import {
     loadProfileSummaries,
     statusOf,
     target,
+    useFileMissing,
     useLoad,
 } from './admin-data';
 import { ProfileEditor } from './profile-editor';
@@ -67,22 +68,6 @@ const confirmText: Record<
     },
 };
 
-/** Whether a file is on the deployed site, for photos that arrive in a separate pull request. */
-function useFileMissing(path: string) {
-    const [missing, setMissing] = useState(false);
-    useEffect(() => {
-        if (!path) return;
-        let live = true;
-        fetch(path, { method: 'HEAD' })
-            .then((r) => live && setMissing(!r.ok))
-            .catch(() => {});
-        return () => {
-            live = false;
-        };
-    }, [path]);
-    return path ? missing : false;
-}
-
 export function ProfileReview({ id }: { id: string }) {
     const admin = useAdmin();
     const router = useRouter();
@@ -114,7 +99,8 @@ export function ProfileReview({ id }: { id: string }) {
     }, [admin, id]);
     const { data, error, loading, reload } = useLoad(load);
     const [editing, setEditing] = useState(false);
-    const [view, setView] = useState<'current' | 'proposed'>('current');
+    // With changes waiting, the preview opens on them, highlighted.
+    const [view, setView] = useState<'current' | 'proposed'>('proposed');
     const [message, setMessage] = useState<{
         tone: 'success' | 'error' | 'warning';
         text: string;
@@ -176,9 +162,20 @@ export function ProfileReview({ id }: { id: string }) {
     const { profile, meta, revision } = data;
     const status = statusOf(meta);
     const problems = validateProfile(profile).errors;
-    const changes = revision ? describeChanges(profile, revision.profile) : [];
-    const shown: ProfileRecord =
-        revision && view === 'proposed' ? revision.profile : profile;
+    const diff = revision ? diffProfile(profile, revision.profile) : undefined;
+    const changes = diff ? describeDiff(diff) : [];
+    const withChanges = !!revision && view === 'proposed';
+    const shown: ProfileRecord = withChanges ? revision.profile : profile;
+
+    /** Shows the changes in the preview and moves to the one a line points to. */
+    function showChange(anchor: string) {
+        setView('proposed');
+        requestAnimationFrame(() => {
+            const spot = document.getElementById(anchor);
+            spot?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            spot?.focus({ preventScroll: true });
+        });
+    }
 
     if (editing)
         return (
@@ -405,9 +402,26 @@ export function ProfileReview({ id }: { id: string }) {
                         Proposed {formatWhen(revision.createdAt)}. The public
                         profile stays as it is until you approve.
                     </p>
-                    <ul className="list-disc ps-5 text-sm">
+                    <ul className="flex list-disc flex-col gap-1 ps-5 text-sm">
                         {changes.length > 0 ? (
-                            changes.map((c) => <li key={c}>{c}</li>)
+                            changes.map((c, i) => (
+                                <li key={`${i}-${c.text}`}>
+                                    {c.anchor ? (
+                                        <a
+                                            href={`#${c.anchor}`}
+                                            className="underline underline-offset-4"
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                showChange(c.anchor!);
+                                            }}
+                                        >
+                                            {c.text}
+                                        </a>
+                                    ) : (
+                                        c.text
+                                    )}
+                                </li>
+                            ))
                         ) : (
                             <li>No differences from the live profile.</li>
                         )}
@@ -481,8 +495,17 @@ export function ProfileReview({ id }: { id: string }) {
                         </div>
                     )}
                 </div>
+                {withChanges && changes.length > 0 && (
+                    <p className="text-sm text-muted-foreground">
+                        What’s new, changed or removed is marked with a colored
+                        edge and a label. Removed items are struck through.
+                    </p>
+                )}
                 <div className="overflow-hidden rounded-xl ring-1 ring-foreground/15 [&_article]:py-6">
-                    <ProfileView profile={shown} />
+                    <ProfileView
+                        profile={shown}
+                        changes={withChanges ? diff : undefined}
+                    />
                 </div>
             </section>
         </Page>

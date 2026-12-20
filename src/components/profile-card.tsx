@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -11,19 +12,41 @@ import {
     type Profile,
 } from '@/lib/profiles';
 
+/** What a card shows: enough of a profile for the admin list, which doesn't load all of it. */
+export type CardProfile = Pick<
+    Profile,
+    | 'id'
+    | 'role'
+    | 'name'
+    | 'title'
+    | 'department'
+    | 'district'
+    | 'state'
+    | 'city'
+    | 'image'
+    | 'media'
+>;
+
 /**
  * One profile in a list: photo, name, title, department, district and place. The whole card is
  * the link, stretched from the name. The department is its own link, beside the name's in the
  * markup (never inside it) and above the stretched area, so both work by mouse, touch and
  * keyboard. `linkDepartment={false}` leaves it as text, for the department's own page. The photo
  * is decorative here (the name follows it); its credit is on the profile.
+ *
+ * The admin list reuses it with `href` (its own page for the profile) and `children` (status
+ * badges and dates, under the place). The public lists pass neither.
  */
 export function ProfileCard({
     profile,
     linkDepartment = true,
+    href,
+    children,
 }: {
-    profile: Profile;
+    profile: CardProfile;
     linkDepartment?: boolean;
+    href?: string;
+    children?: ReactNode;
 }) {
     // Licensed photos are rarely cropped to the face, so they're positioned toward the top.
     const licensed = !!avatarPhoto(profile);
@@ -42,7 +65,7 @@ export function ProfileCard({
             <div className="min-w-0">
                 <h3 className="font-heading text-base font-medium">
                     <Link
-                        href={profilePath(profile)}
+                        href={href ?? profilePath(profile)}
                         className="outline-none after:absolute after:inset-0"
                     >
                         {profile.name}
@@ -75,6 +98,7 @@ export function ProfileCard({
                         {locationLabel(profile)}
                     </p>
                 )}
+                {children}
             </div>
         </Card>
     );

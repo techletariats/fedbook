@@ -3,20 +3,23 @@
 // /admin: every profile, drafts first, then changes waiting on published profiles, then the
 // published ones and the rejected ones, with a search.
 import { useCallback, useMemo, useState } from 'react';
-import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
-
 import { Button } from '@/components/atoms/button';
+import { ProfileCard } from '@/components/profile-card';
 import { ROLES } from '@/lib/profile-data';
 import { useAdmin } from './admin-session';
 import {
     loadProfileSummaries,
     loadRevisionIds,
+    useFileMissing,
     useLoad,
     type ProfileSummary,
 } from './admin-data';
 import { Notice, StatusBadge, TextField, formatWhen } from './ui';
 
+/**
+ * One profile as a card, like the home page's "Recently added", linking to its admin page, with
+ * its status, any changes waiting, its date, and a warning when its headshot isn't on the site.
+ */
 function Row({
     profile,
     note,
@@ -26,45 +29,34 @@ function Row({
     note: string;
     pending?: boolean;
 }) {
+    const noPhoto = useFileMissing(
+        profile.image ? `/profiles/${profile.image}` : ''
+    );
     return (
         <li>
-            <Link
+            <ProfileCard
+                profile={{
+                    ...profile,
+                    name: profile.name || profile.id,
+                    // A headshot that isn't merged yet shows as the default picture.
+                    image: noPhoto ? '' : profile.image,
+                }}
                 href={`/admin/profiles/${profile.id}`}
-                className="group flex min-h-14 items-center gap-3 rounded-xl bg-card px-4 py-3 ring-1 ring-foreground/10 hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                linkDepartment={false}
             >
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="flex flex-wrap items-center gap-2">
-                        <span className="font-medium underline underline-offset-4">
-                            {profile.name || profile.id}
-                        </span>
-                        <StatusBadge status={profile.status} />
-                        {pending && (
-                            <StatusBadge
-                                status="draft"
-                                label="Changes waiting"
-                            />
-                        )}
-                    </span>
-                    <span className="text-sm text-muted-foreground">
-                        {[
-                            ROLES[profile.role]?.label,
-                            profile.title,
-                            profile.department,
-                        ]
-                            .filter(Boolean)
-                            .join(' · ')}
-                    </span>
-                    {note && (
-                        <span className="text-xs text-muted-foreground">
-                            {note}
-                        </span>
+                <p className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                    <StatusBadge status={profile.status} />
+                    {pending && (
+                        <StatusBadge status="draft" label="Changes waiting" />
                     )}
-                </span>
-                <ChevronRight
-                    aria-hidden
-                    className="size-5 shrink-0 text-muted-foreground group-hover:text-foreground"
-                />
-            </Link>
+                    {noPhoto && (
+                        <StatusBadge status="draft" label="Headshot missing" />
+                    )}
+                </p>
+                {note && (
+                    <p className="mt-1 text-xs text-muted-foreground">{note}</p>
+                )}
+            </ProfileCard>
         </li>
     );
 }
@@ -93,7 +85,7 @@ function Section({
             {count === 0 ? (
                 <p className="text-sm text-muted-foreground">{empty}</p>
             ) : (
-                <ul className="flex flex-col gap-2">{children}</ul>
+                <ul className="grid gap-3 sm:grid-cols-2">{children}</ul>
             )}
         </section>
     );
@@ -252,7 +244,11 @@ export function ProfileList() {
                                 key={p.id}
                                 profile={p}
                                 pending={groups.pending.has(p.id)}
-                                note=""
+                                note={
+                                    p.meta.updatedAt
+                                        ? `Updated ${formatWhen(p.meta.updatedAt)}`
+                                        : ''
+                                }
                             />
                         ))}
                     </Section>

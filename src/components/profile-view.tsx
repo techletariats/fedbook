@@ -2,9 +2,16 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Building2, ExternalLink, MapPin, Signpost } from 'lucide-react';
 
+import { ChangeTag, Marked, Was, marked } from '@/components/change-mark';
 import { LiteYouTube } from '@/components/lite-youtube';
 import { MediaSection, PhotoCredit } from '@/components/media-section';
 import { departmentPath } from '@/lib/department-data';
+import {
+    fieldAnchor,
+    type Field,
+    type ItemChange,
+    type ProfileDiff,
+} from '@/lib/profile-diff';
 import {
     EVENT_TYPES,
     ROLES,
@@ -42,11 +49,57 @@ function SourceLink({ href, children }: { href: string; children: string }) {
     );
 }
 
-/** The whole profile page: who, where, where they stand now, what happened, and every source. */
-export function ProfileView({ profile }: { profile: Profile }) {
+/** Every item of a list, unchanged, when there's no diff to show. */
+const plain = <T,>(items: T[]): ItemChange<T>[] =>
+    items.map((item) => ({ item, fields: [] }));
+
+const EVENT_FIELDS: Record<string, string> = {
+    date: 'date',
+    type: 'type',
+    description: 'description',
+    url: 'source',
+    amount: 'amount',
+};
+
+/**
+ * The whole profile page: who, where, where they stand now, what happened, and every source.
+ * `changes` is for the admin review page only: it highlights what a revision adds, changes and
+ * removes. The public pages never pass it, and without it nothing here is marked.
+ */
+export function ProfileView({
+    profile,
+    changes,
+}: {
+    profile: Profile;
+    changes?: ProfileDiff;
+}) {
     const role = ROLES[profile.role];
     const place = locationLabel(profile);
     const licensed = avatarPhoto(profile);
+    const field = (f: Field) => {
+        const c = changes?.fields[f];
+        return {
+            kind: c?.kind === 'removed' ? undefined : c?.kind,
+            anchor: fieldAnchor(f),
+            was:
+                c?.kind === 'changed' && c.before ? (
+                    <Was>{c.before}</Was>
+                ) : undefined,
+        };
+    };
+    // The district shows with its source, so a new source marks it too.
+    const district = {
+        ...field('district'),
+        kind:
+            field('district').kind ??
+            (changes?.fields.districtUrl ? ('changed' as const) : undefined),
+    };
+    const removed = (f: Field) =>
+        changes?.fields[f]?.kind === 'removed' ? changes.fields[f] : undefined;
+    const events = changes?.events ?? plain(profile.events);
+    const sources = changes?.sources ?? plain(profile.sources);
+    const keywords = changes?.keywords ?? plain(profile.keywords);
+    const details = changes?.details ?? plain(profile.details);
 
     return (
         <article className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-12">
@@ -80,73 +133,128 @@ export function ProfileView({ profile }: { profile: Profile }) {
             </nav>
 
             <header className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                {licensed ? (
-                    <Image
-                        src={photoSrc(profile)}
-                        alt={licensed.alt}
-                        width={128}
-                        height={128}
-                        priority
-                        className="size-32 shrink-0 rounded-xl object-cover object-[50%_20%]"
-                    />
-                ) : (
-                    <Image
-                        src={photoSrc(profile)}
-                        // The default picture is a placeholder, not a photo of them.
-                        alt={profile.image ? `Photo of ${profile.name}` : ''}
-                        width={128}
-                        height={128}
-                        priority
-                        className="size-32 shrink-0 rounded-xl object-cover"
-                    />
-                )}
+                <Marked {...field('image')} was={undefined}>
+                    {licensed ? (
+                        <Image
+                            src={photoSrc(profile)}
+                            alt={licensed.alt}
+                            width={128}
+                            height={128}
+                            priority
+                            className="size-32 shrink-0 rounded-xl object-cover object-[50%_20%]"
+                        />
+                    ) : (
+                        <Image
+                            src={photoSrc(profile)}
+                            // The default picture is a placeholder, not a photo of them.
+                            alt={
+                                profile.image ? `Photo of ${profile.name}` : ''
+                            }
+                            width={128}
+                            height={128}
+                            priority
+                            className="size-32 shrink-0 rounded-xl object-cover"
+                        />
+                    )}
+                </Marked>
                 <div className="flex flex-col gap-1">
-                    <h1 className="font-heading text-3xl font-semibold tracking-tight">
-                        {profile.name}
-                    </h1>
-                    <p className="text-muted-foreground">{profile.title}</p>
-                    <p className="flex items-center gap-1.5">
-                        <Building2 aria-hidden className="size-4 shrink-0" />
-                        <span className="sr-only">Department: </span>
-                        {/* The department's own website is on its page. */}
-                        <Link
-                            href={departmentPath(profile.department)}
-                            className="underline underline-offset-4"
-                        >
-                            {profile.department}
-                        </Link>
-                    </p>
-                    {profile.district && (
-                        <p className="flex flex-wrap items-center gap-x-1.5">
-                            <Signpost aria-hidden className="size-4 shrink-0" />
-                            <span className="sr-only">District: </span>
-                            {profile.district}
-                            <span className="text-sm text-muted-foreground">
-                                (source:{' '}
-                                <SourceLink href={profile.districtUrl}>
-                                    {siteName(profile.districtUrl)}
-                                </SourceLink>
-                                )
-                            </span>
-                        </p>
-                    )}
-                    {place && (
+                    <Marked {...field('name')}>
+                        <h1 className="font-heading text-3xl font-semibold tracking-tight">
+                            {profile.name}
+                        </h1>
+                    </Marked>
+                    <Marked {...field('title')}>
+                        <p className="text-muted-foreground">{profile.title}</p>
+                    </Marked>
+                    <Marked {...field('department')}>
                         <p className="flex items-center gap-1.5">
-                            <MapPin aria-hidden className="size-4 shrink-0" />
-                            <span className="sr-only">Location: </span>
-                            {place}
+                            <Building2
+                                aria-hidden
+                                className="size-4 shrink-0"
+                            />
+                            <span className="sr-only">Department: </span>
+                            {/* The department's own website is on its page. */}
+                            <Link
+                                href={departmentPath(profile.department)}
+                                className="underline underline-offset-4"
+                            >
+                                {profile.department}
+                            </Link>
                         </p>
+                    </Marked>
+                    {removed('district') && (
+                        <Marked kind="removed" anchor={fieldAnchor('district')}>
+                            <p>District: {removed('district')?.before}</p>
+                        </Marked>
                     )}
-                    {profile.details.length > 0 && (
+                    <Marked {...district}>
+                        {profile.district && (
+                            <p className="flex flex-wrap items-center gap-x-1.5">
+                                <Signpost
+                                    aria-hidden
+                                    className="size-4 shrink-0"
+                                />
+                                <span className="sr-only">District: </span>
+                                {profile.district}
+                                <span className="text-sm text-muted-foreground">
+                                    (source:{' '}
+                                    <SourceLink href={profile.districtUrl}>
+                                        {siteName(profile.districtUrl)}
+                                    </SourceLink>
+                                    )
+                                </span>
+                            </p>
+                        )}
+                    </Marked>
+                    {removed('location') && (
+                        <Marked kind="removed" anchor={fieldAnchor('location')}>
+                            <p>Location: {removed('location')?.before}</p>
+                        </Marked>
+                    )}
+                    <Marked {...field('location')}>
+                        {place && (
+                            <p className="flex items-center gap-1.5">
+                                <MapPin
+                                    aria-hidden
+                                    className="size-4 shrink-0"
+                                />
+                                <span className="sr-only">Location: </span>
+                                {place}
+                            </p>
+                        )}
+                    </Marked>
+                    {details.length > 0 && (
                         <dl className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                            {profile.details.map((d) => (
-                                <div key={d.label} className="flex gap-1">
-                                    <dt className="text-muted-foreground">
-                                        {d.label}:
-                                    </dt>
-                                    <dd>{d.value}</dd>
-                                </div>
-                            ))}
+                            {details.map(
+                                ({ item: d, kind, anchor, before }) => (
+                                    <div
+                                        key={`${kind ?? ''}${d.label}`}
+                                        id={anchor}
+                                        data-change={kind}
+                                        className={
+                                            kind
+                                                ? marked(
+                                                      'flex flex-wrap items-center gap-1',
+                                                      kind
+                                                  )
+                                                : 'flex gap-1'
+                                        }
+                                    >
+                                        {kind && <ChangeTag kind={kind} />}
+                                        <dt className="text-muted-foreground">
+                                            {d.label}:
+                                        </dt>
+                                        <dd className={kind && 'change-text'}>
+                                            {d.value}
+                                        </dd>
+                                        {before && (
+                                            <dd className="text-muted-foreground">
+                                                (was <s>{before.value}</s>)
+                                            </dd>
+                                        )}
+                                    </div>
+                                )
+                            )}
                         </dl>
                     )}
                     {licensed && (
@@ -157,69 +265,114 @@ export function ProfileView({ profile }: { profile: Profile }) {
                 </div>
             </header>
 
-            {profile.status && (
-                <section
-                    aria-labelledby="status"
-                    className="flex flex-col gap-1 rounded-xl border p-4"
-                >
-                    <h2
-                        id="status"
-                        className="text-sm font-medium text-muted-foreground"
-                    >
-                        Status as of {formatDate(profile.status.date)}
-                    </h2>
-                    <p className="font-heading text-xl font-semibold">
-                        {STATUSES[profile.status.value]}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                        Source:{' '}
-                        <SourceLink href={profile.status.url}>
-                            {siteName(profile.status.url)}
-                        </SourceLink>
-                    </p>
-                </section>
+            {removed('status') && (
+                <Marked kind="removed" anchor={fieldAnchor('status')}>
+                    <p>Status: {removed('status')?.before}</p>
+                </Marked>
             )}
+            <Marked {...field('status')}>
+                {profile.status && (
+                    <section
+                        aria-labelledby="status"
+                        className="flex flex-col gap-1 rounded-xl border p-4"
+                    >
+                        <h2
+                            id="status"
+                            className="text-sm font-medium text-muted-foreground"
+                        >
+                            Status as of {formatDate(profile.status.date)}
+                        </h2>
+                        <p className="font-heading text-xl font-semibold">
+                            {STATUSES[profile.status.value]}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                            Source:{' '}
+                            <SourceLink href={profile.status.url}>
+                                {siteName(profile.status.url)}
+                            </SourceLink>
+                        </p>
+                    </section>
+                )}
+            </Marked>
 
-            {profile.keywords.length > 0 && (
+            {keywords.length > 0 && (
                 <section aria-labelledby="related">
                     <h2 id="related" className="sr-only">
                         Related to
                     </h2>
                     <ul className="flex flex-wrap gap-2">
-                        {profile.keywords.map((k) => (
+                        {keywords.map(({ item: k, kind, anchor }) => (
                             <li
-                                key={k}
-                                className="rounded-full border border-control px-3 py-1 text-sm"
+                                key={`${kind ?? ''}${k}`}
+                                id={anchor}
+                                data-change={kind}
+                                className={
+                                    kind
+                                        ? marked(
+                                              'flex items-center gap-2 text-sm',
+                                              kind
+                                          )
+                                        : 'rounded-full border border-control px-3 py-1 text-sm'
+                                }
                             >
-                                {k}
+                                {kind && <ChangeTag kind={kind} />}
+                                {kind ? (
+                                    <span className="change-text">{k}</span>
+                                ) : (
+                                    k
+                                )}
                             </li>
                         ))}
                     </ul>
                 </section>
             )}
 
-            {profile.summary && (
-                <section
-                    aria-labelledby="summary"
-                    className="flex flex-col gap-2"
-                >
-                    <h2
-                        id="summary"
-                        className="font-heading text-xl font-semibold"
-                    >
-                        Summary
-                    </h2>
-                    <p className="leading-relaxed">{profile.summary.text}</p>
-                    <p className="text-sm text-muted-foreground">
-                        Source:{' '}
-                        <SourceLink href={profile.summary.url}>
-                            {profile.summary.source}
-                        </SourceLink>
-                    </p>
-                </section>
+            {removed('summary') && (
+                <Marked kind="removed" anchor={fieldAnchor('summary')}>
+                    <p>Summary: {removed('summary')?.before}</p>
+                </Marked>
             )}
+            <Marked
+                {...field('summary')}
+                was={
+                    changes?.fields.summary?.kind === 'changed' &&
+                    changes.fields.summary.parts.includes('text') ? (
+                        <details className="text-sm text-muted-foreground">
+                            <summary className="cursor-pointer underline underline-offset-4">
+                                Show the old summary
+                            </summary>
+                            <p className="mt-1 leading-relaxed">
+                                {changes.fields.summary.before}
+                            </p>
+                        </details>
+                    ) : undefined
+                }
+            >
+                {profile.summary && (
+                    <section
+                        aria-labelledby="summary"
+                        className="flex flex-col gap-2"
+                    >
+                        <h2
+                            id="summary"
+                            className="font-heading text-xl font-semibold"
+                        >
+                            Summary
+                        </h2>
+                        <p className="leading-relaxed">
+                            {profile.summary.text}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                            Source:{' '}
+                            <SourceLink href={profile.summary.url}>
+                                {profile.summary.source}
+                            </SourceLink>
+                        </p>
+                    </section>
+                )}
+            </Marked>
 
-            {profile.events.length > 0 && (
+            {events.length > 0 && (
                 <section
                     aria-labelledby="timeline"
                     className="flex flex-col gap-4"
@@ -231,38 +384,83 @@ export function ProfileView({ profile }: { profile: Profile }) {
                         Timeline
                     </h2>
                     <ol className="flex flex-col gap-4 border-s ps-4">
-                        {profile.events.map((e) => (
-                            <li
-                                key={`${e.date}-${e.type}-${e.url}`}
-                                className="flex flex-col gap-1"
-                            >
-                                <p className="text-sm text-muted-foreground">
-                                    <time dateTime={e.date}>
-                                        {formatDate(e.date)}
-                                    </time>{' '}
-                                    ·{' '}
-                                    <span className="font-medium text-foreground">
-                                        {EVENT_TYPES[e.type]}
-                                    </span>
-                                    {e.amount !== undefined &&
-                                        ` · ${formatMoney(e.amount)}`}
-                                </p>
-                                <p>{e.description}</p>
-                                <p className="text-sm text-muted-foreground">
-                                    Source:{' '}
-                                    <SourceLink href={e.url}>
-                                        {siteName(e.url)}
-                                    </SourceLink>
-                                </p>
-                            </li>
-                        ))}
+                        {events.map(
+                            ({ item: e, kind, anchor, before, fields }) => (
+                                <li
+                                    key={`${kind ?? ''}${e.date}-${e.type}-${e.url}`}
+                                    id={anchor}
+                                    tabIndex={kind && -1}
+                                    data-change={kind}
+                                    className={marked(
+                                        'flex flex-col gap-1',
+                                        kind
+                                    )}
+                                >
+                                    {kind && <ChangeTag kind={kind} />}
+                                    <p
+                                        className={
+                                            kind
+                                                ? 'change-text text-sm text-muted-foreground'
+                                                : 'text-sm text-muted-foreground'
+                                        }
+                                    >
+                                        <time dateTime={e.date}>
+                                            {formatDate(e.date)}
+                                        </time>{' '}
+                                        ·{' '}
+                                        <span className="font-medium text-foreground">
+                                            {EVENT_TYPES[e.type]}
+                                        </span>
+                                        {e.amount !== undefined &&
+                                            ` · ${formatMoney(e.amount)}`}
+                                    </p>
+                                    <p className={kind && 'change-text'}>
+                                        {e.description}
+                                    </p>
+                                    <p className="text-sm text-muted-foreground">
+                                        Source:{' '}
+                                        <SourceLink href={e.url}>
+                                            {siteName(e.url)}
+                                        </SourceLink>
+                                    </p>
+                                    {before &&
+                                        fields
+                                            .filter((f) => f in EVENT_FIELDS)
+                                            .map((f) => (
+                                                <Was
+                                                    key={f}
+                                                    label={EVENT_FIELDS[f]}
+                                                >
+                                                    {f === 'date'
+                                                        ? formatDate(
+                                                              before.date
+                                                          )
+                                                        : f === 'type'
+                                                          ? EVENT_TYPES[
+                                                                before.type
+                                                            ]
+                                                          : f === 'amount'
+                                                            ? before.amount ===
+                                                              undefined
+                                                                ? 'none'
+                                                                : formatMoney(
+                                                                      before.amount
+                                                                  )
+                                                            : f === 'url'
+                                                              ? before.url
+                                                              : before.description}
+                                                </Was>
+                                            ))}
+                                </li>
+                            )
+                        )}
                     </ol>
                 </section>
             )}
 
-            <MediaSection profile={profile} />
+            <MediaSection profile={profile} changes={changes?.media} />
 
-            {profile.sources.length > 0 && (
+            {sources.length > 0 && (
                 <section
                     aria-labelledby="sources"
                     className="flex flex-col gap-4"
@@ -274,38 +472,72 @@ export function ProfileView({ profile }: { profile: Profile }) {
                         News and video
                     </h2>
                     <ul className="flex flex-col gap-4">
-                        {profile.sources.map((r) => {
-                            const videoId = youTubeId(r.url);
-                            return (
-                                <li
-                                    key={r.url}
-                                    className="flex flex-col overflow-hidden rounded-xl ring-1 ring-foreground/10"
-                                >
-                                    {videoId && (
-                                        <LiteYouTube
-                                            videoId={videoId}
-                                            title={r.title}
-                                            url={r.url}
-                                        />
-                                    )}
-                                    <div className="flex flex-col gap-1 p-4">
-                                        <p className="text-sm text-muted-foreground">
-                                            {siteName(r.url)} ·{' '}
-                                            {formatDate(r.date)}
-                                        </p>
-                                        <a
-                                            href={r.url}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            className="font-medium underline underline-offset-4"
+                        {sources.map(
+                            ({ item: r, kind, anchor, before, fields }) => {
+                                const videoId = youTubeId(r.url);
+                                return (
+                                    <li
+                                        key={`${kind ?? ''}${r.url}`}
+                                        id={anchor}
+                                        tabIndex={kind && -1}
+                                        data-change={kind}
+                                        className={marked(
+                                            'flex flex-col overflow-hidden rounded-xl ring-1 ring-foreground/10',
+                                            kind
+                                        )}
+                                    >
+                                        {kind && <ChangeTag kind={kind} />}
+                                        {videoId && (
+                                            <LiteYouTube
+                                                videoId={videoId}
+                                                title={r.title}
+                                                url={r.url}
+                                            />
+                                        )}
+                                        <div
+                                            className={
+                                                kind
+                                                    ? 'change-text flex flex-col gap-1 p-4'
+                                                    : 'flex flex-col gap-1 p-4'
+                                            }
                                         >
-                                            {r.title}
-                                            {external}
-                                        </a>
-                                    </div>
-                                </li>
-                            );
-                        })}
+                                            <p className="text-sm text-muted-foreground">
+                                                {siteName(r.url)} ·{' '}
+                                                {formatDate(r.date)}
+                                            </p>
+                                            <a
+                                                href={r.url}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="font-medium underline underline-offset-4"
+                                            >
+                                                {r.title}
+                                                {external}
+                                            </a>
+                                            {before &&
+                                                fields.map((f) => (
+                                                    <Was
+                                                        key={f}
+                                                        label={
+                                                            f === 'url'
+                                                                ? 'link'
+                                                                : f
+                                                        }
+                                                    >
+                                                        {f === 'date'
+                                                            ? formatDate(
+                                                                  before.date
+                                                              )
+                                                            : f === 'url'
+                                                              ? before.url
+                                                              : before.title}
+                                                    </Was>
+                                                ))}
+                                        </div>
+                                    </li>
+                                );
+                            }
+                        )}
                     </ul>
                 </section>
             )}
