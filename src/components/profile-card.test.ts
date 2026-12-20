@@ -68,6 +68,14 @@ describe('ProfileCard', () => {
 });
 
 describe('ProfileList', () => {
+    it('makes every row the same height and keeps each card’s lines in place', () => {
+        const html = renderToStaticMarkup(
+            createElement(ProfileList, { profiles: fixtureProfiles() })
+        );
+        expect(html).toContain('sm:auto-rows-fr');
+        expect(html).toContain('sm:min-h-[1.375rem]');
+    });
+
     it('renders every profile with its score', () => {
         const profiles = fixtureProfiles();
         const html = renderToStaticMarkup(
