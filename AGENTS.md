@@ -143,7 +143,6 @@ React App version is in git history.
 | Command                                                            | What it does                                                              |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
 | `pnpm dev`                                                         | Dev server                                                                |
-| `FEDBOOK_PROFILES_FIXTURE=<file.json> pnpm dev`                    | Dev server from a local profiles snapshot, no Firestore reads (dev only)  |
 | `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm format:check` | Run all four, and `pnpm build`, before calling a change done              |
 | `pnpm format`                                                      | Prettier                                                                  |
 | `pnpm build`                                                       | Production build. Reads production's published profiles                   |
