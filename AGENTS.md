@@ -79,7 +79,7 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   site, and news is about the agency, balanced.
 - `department` is the agency at the time of what someone is known for. Don't word a list as
   current staff.
-- On profile cards the department link sits beside the name's stretched link, never inside it.
+- Every profile card (home, `/find`, role and state lists, department pages, admin) is `ProfileCard` in a `ProfileGrid` (`src/components/profile-card.tsx`). The whole card is one link, named by the person; the department is plain text there (it's linked on the profile). Status chips stay neutral, never verdict colors.
 
 ## Stack
 
