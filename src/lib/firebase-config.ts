@@ -39,7 +39,12 @@ const authEmulator = env(
 export const firebaseConfig: FirebaseConfig = {
     projectId,
     databaseId: env(process.env.NEXT_PUBLIC_FIREBASE_DATABASE_ID, '(default)'),
-    apiKey: env(process.env.NEXT_PUBLIC_FIREBASE_API_KEY, ''),
+    // The browser API key of the "Fedbook" web app (registered 2026-12-20). Firebase web keys
+    // are public identifiers, not secrets: access is controlled by firestore.rules and Auth.
+    apiKey: env(
+        process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+        'AIzaSyC-LpLiE6ONuoNYSIgofSD9Nc2l_MDM1Xo'
+    ),
     authDomain: env(
         process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
         `${projectId}.firebaseapp.com`
