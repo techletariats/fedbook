@@ -19,8 +19,8 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   should show that link.
 - Don't add home addresses, family members, or personal social accounts. Ask Jade before adding
   any new kind of personal detail.
-- `validateProfile()` (`src/lib/profile-data.ts`) refuses a summary, status, district or timeline
-  event without its link, and a profile with no source at all. The admin editor, `pnpm draft:add`
+- `validateProfile()` (`src/lib/profile-data.ts`) refuses a summary, case status, separation,
+  district or timeline event without its link, and a profile with no source at all. The admin editor, `pnpm draft:add`
   and the migration all use it. Don't weaken those checks.
 - Media follows the same rules: photos only with a reuse license (public domain or Creative
   Commons with attribution) or, when Jade approves it, a credited `video-still`, with a credit and
@@ -28,6 +28,23 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   out. Fields and rules: `Documentation/Profile Data - Fields and Sourcing Rules.md`.
 - Research by agents goes to the scratchpad first, and gets its links checked, before it becomes a
   draft. Nothing is public until Jade publishes it in `/admin`.
+
+## Profile line and Record score (Jade, 2026-12-20)
+
+- `title` and `status` were replaced by `position` (rank or office only, never "Former"),
+  `employment` (`employed` yes/no/unknown, `separation` with its source) and `caseStatus`. Pages
+  show "Police · Sergeant · Fired · Convicted". Never write "Former" in the UI.
+- The **Record score** (0-100) is calculated only from the sourced record (events with `harm` and
+  `kind`, case status, employment) by `src/lib/record-score.ts`. Never set by hand. Rubric:
+  conduct 0-40 (harm or kind), outcome 0-30 (convicted 30, plea 26, charged 15, investigation 5;
+  a case ended without a conviction gets 0 and halves the conduct), repeat incidents 0-15,
+  fired 10 / decertified 12, settlements by amount 0-15; capped at 100. Full rubric:
+  `Documentation/Profile Data - Fields and Sourcing Rules.md`.
+- **Admin-only:** `/admin/profiles/<id>`, the admin cards and `/admin/scores`. The public UI is
+  built but behind `SHOW_RECORD_SCORE_PUBLICLY = false`. Don't turn it on without Jade.
+- TEMPORARY: `withDerivedFields()` (`src/lib/legacy-fields.ts`) derives the new fields from
+  `title`/`status` for documents `pnpm migrate:fields` hasn't reached. Remove it once production
+  is migrated.
 
 ## URLs (Jade, 2026-12-02)
 
@@ -80,37 +97,40 @@ React App version is in git history.
 
 ## Layout
 
-| Path                            | What                                                                                                      |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `src/lib/profile-data.ts`       | What a profile is, and `validateProfile()`: every check. Pure and tested; Node runs it, so no enums       |
-| `src/lib/department-data.ts`    | The same for departments: `validateDepartment()`, the page address. Pure and tested                       |
-| `src/lib/publication.ts`        | Draft → published flow: statuses, actions, the writes they make, revisions. Pure and tested               |
-| `src/lib/profile-diff.ts`       | What a revision changes on a published profile, for the admin review's highlights. Pure and tested        |
-| `src/lib/firestore-rest.ts`     | Firestore REST: values, list, query, get, commit. Pure (takes `fetch`) and tested                         |
-| `src/lib/firestore-profiles.ts` | Profile and department documents, and the published-only public reads. Pure and tested                    |
-| `src/lib/profile-store.ts`      | `getProfiles()` and `getDepartmentRows()`: published data, cached an hour. Pages use these                |
-| `src/lib/drafts.ts`             | What `pnpm draft:add` writes for a file. Pure and tested                                                  |
-| `src/lib/migration.ts`          | What `pnpm migrate:firestore` writes. Pure and tested                                                     |
-| `src/lib/id-token.ts`           | Checks a Firebase ID token against Google's public keys (for `/api/admin/revalidate`). Tested             |
-| `src/lib/departments.ts`        | Department rows joined with the profiles, for the pages. Pure and tested                                  |
-| `src/lib/profiles.ts`           | Search and helpers. Pure and tested; no React or Next                                                     |
-| `src/lib/firebase-config.ts`    | Firebase project (`fedbook-93c5f`), public, with `NEXT_PUBLIC_FIREBASE_*` overrides                       |
-| `firestore.rules`               | Public reads published only; admins read and write; nobody writes `admins`                                |
-| `src/firestore-rules.test.ts`   | Rules tests against the emulator (`pnpm test:rules`); skipped in `pnpm test`                              |
-| `src/test/`                     | Fixtures: a few real profiles and departments as stored on 2026-12-20                                     |
-| `scripts/`                      | `draft-add.ts`, `admin-add.ts`, `migrate-firestore.ts`; `lib/cli-auth.ts` is the Firebase CLI login       |
-| `drafts/`                       | Gitignored. Draft JSON files for `pnpm draft:add`                                                         |
-| `src/lib/filters.ts`            | Role, state, status and topic filters: URL parsing, matching, counts. Pure and tested                     |
-| `src/lib/legacy-hash.ts`        | Sends the old `#/profile/<id>` links to `/profile/<id>`                                                   |
-| `src/lib/site.ts`               | Name, URL, description, and the Google Form for suggesting a profile                                      |
-| `src/app/`                      | Home, `/find?q=`, `/find/<role>`, `/<role>` lists, `/<role>/<state>`, `/<role>/<id>`, `/departments/<id>` |
-| `src/app/admin/`                | The admin dashboard: sign in, profiles, one profile, departments                                          |
-| `src/app/api/admin/revalidate/` | Refreshes the site's cached copy of Firestore. Admins only                                                |
-| `src/components/`               | Header, footer, profile cards, search, filter panel, media; `atoms/` from Communalists                    |
-| `src/components/admin/`         | The admin pages: session (Firebase Auth), list, review, editor, departments                               |
-| `og/share.html`                 | Source for `src/app/opengraph-image.jpg`, the link preview. Render command inside                         |
-| `public/profiles/`              | Headshots, named after the id. Else the profile's first media photo, else `default.jpg`                   |
-| `public/profiles/media/`        | Photos in profiles' media (licensed for reuse, 600 KB at most)                                            |
+| Path                            | What                                                                                                        |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `src/lib/profile-data.ts`       | What a profile is, and `validateProfile()`: every check. Pure and tested; Node runs it, so no enums         |
+| `src/lib/department-data.ts`    | The same for departments: `validateDepartment()`, the page address. Pure and tested                         |
+| `src/lib/publication.ts`        | Draft → published flow: statuses, actions, the writes they make, revisions. Pure and tested                 |
+| `src/lib/profile-diff.ts`       | What a revision changes on a published profile, for the admin review's highlights. Pure and tested          |
+| `src/lib/firestore-rest.ts`     | Firestore REST: values, list, query, get, commit. Pure (takes `fetch`) and tested                           |
+| `src/lib/firestore-profiles.ts` | Profile and department documents, and the published-only public reads. Pure and tested                      |
+| `src/lib/profile-store.ts`      | `getProfiles()` and `getDepartmentRows()`: published data, cached an hour. Pages use these                  |
+| `src/lib/drafts.ts`             | What `pnpm draft:add` writes for a file. Pure and tested                                                    |
+| `src/lib/migration.ts`          | What `pnpm migrate:firestore` writes. Pure and tested                                                       |
+| `src/lib/record-score.ts`       | The Record score: rubric, breakdown, `SHOW_RECORD_SCORE_PUBLICLY`. Pure and tested                          |
+| `src/lib/legacy-fields.ts`      | Old `title`/`status` → position, employment, case status (migration and TEMPORARY read path). Tested        |
+| `src/lib/field-migration.ts`    | What `pnpm migrate:fields` writes, harm/kind proposals, the dry-run table. Pure and tested                  |
+| `src/lib/id-token.ts`           | Checks a Firebase ID token against Google's public keys (for `/api/admin/revalidate`). Tested               |
+| `src/lib/departments.ts`        | Department rows joined with the profiles, for the pages. Pure and tested                                    |
+| `src/lib/profiles.ts`           | Search and helpers. Pure and tested; no React or Next                                                       |
+| `src/lib/firebase-config.ts`    | Firebase project (`fedbook-93c5f`), public, with `NEXT_PUBLIC_FIREBASE_*` overrides                         |
+| `firestore.rules`               | Public reads published only; admins read and write; nobody writes `admins`                                  |
+| `src/firestore-rules.test.ts`   | Rules tests against the emulator (`pnpm test:rules`); skipped in `pnpm test`                                |
+| `src/test/`                     | Fixtures: a few real profiles and departments as stored on 2026-12-20                                       |
+| `scripts/`                      | `draft-add.ts`, `admin-add.ts`, `migrate-firestore.ts`, `migrate-fields.ts`; `lib/cli-auth.ts` is the login |
+| `drafts/`                       | Gitignored. Draft JSON files for `pnpm draft:add`                                                           |
+| `src/lib/filters.ts`            | Role, state, status and topic filters: URL parsing, matching, counts. Pure and tested                       |
+| `src/lib/legacy-hash.ts`        | Sends the old `#/profile/<id>` links to `/profile/<id>`                                                     |
+| `src/lib/site.ts`               | Name, URL, description, and the Google Form for suggesting a profile                                        |
+| `src/app/`                      | Home, `/find?q=`, `/find/<role>`, `/<role>` lists, `/<role>/<state>`, `/<role>/<id>`, `/departments/<id>`   |
+| `src/app/admin/`                | The admin dashboard: sign in, profiles, one profile, departments, Record scores                             |
+| `src/app/api/admin/revalidate/` | Refreshes the site's cached copy of Firestore. Admins only                                                  |
+| `src/components/`               | Header, footer, profile cards, search, filter panel, media; `atoms/` from Communalists                      |
+| `src/components/admin/`         | The admin pages: session (Firebase Auth), list, review, editor, departments                                 |
+| `og/share.html`                 | Source for `src/app/opengraph-image.jpg`, the link preview. Render command inside                           |
+| `public/profiles/`              | Headshots, named after the id. Else the profile's first media photo, else `default.jpg`                     |
+| `public/profiles/media/`        | Photos in profiles' media (licensed for reuse, 600 KB at most)                                              |
 
 ## Commands
 
@@ -123,6 +143,7 @@ React App version is in git history.
 | `pnpm draft:add <file.json>` (`--dry-run`, `--force`)              | Add a profile as a draft, or propose changes to a published one           |
 | `pnpm admin:add <email>` (`--dry-run`)                             | Make an existing Auth user an admin (`admins/<uid>`)                      |
 | `pnpm migrate:firestore` (`--dry-run`, `--ref=`)                   | One-time: back up, mark every profile published, import departments       |
+| `pnpm migrate:fields` (`--dry-run`, `--yes`)                       | One-time: back up, title/status → position, employment, caseStatus        |
 | `pnpm test:rules`                                                  | Rules tests in the Firestore emulator (needs `firebase` on PATH and Java) |
 
 ## Firestore (Jade, 2026-12-06; the only source since 2026-12-20)
