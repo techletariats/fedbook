@@ -9,6 +9,8 @@ import {
     formatMoney,
     newestFirst,
     recentlyAdded,
+    featuredProfiles,
+    hasPhoto,
     listPath,
     locationLabel,
     photoSrc,
@@ -256,5 +258,33 @@ describe('publicProfiles', () => {
             { ...base, id: 'a-da', role: 'prosecutors' as const },
         ];
         expect(publicProfiles(list).map((p) => p.id)).toEqual([base.id]);
+    });
+});
+
+describe('featuredProfiles', () => {
+    const p = (id: string, added: string, image?: string): Profile => ({
+        ...base,
+        id,
+        added,
+        image: image ?? '',
+    });
+
+    it('puts the newest with a photo first, then fills with the newest without', () => {
+        const list = newestFirst([
+            p('new-no-photo', '2026-12-21'),
+            p('old-photo', '2020-06-23', 'old-photo.jpg'),
+            p('mid-photo', '2026-12-05', 'mid-photo.jpg'),
+            p('mid-no-photo', '2026-12-04'),
+        ]);
+        expect(featuredProfiles(list, 3).map((x) => x.id)).toEqual([
+            'mid-photo',
+            'old-photo',
+            'new-no-photo',
+        ]);
+    });
+
+    it('counts a licensed media photo as a photo', () => {
+        expect(hasPhoto({ ...base, image: '', media: [] })).toBe(false);
+        expect(hasPhoto({ ...base, image: 'jane-roe.jpg' })).toBe(true);
     });
 });
