@@ -6,10 +6,7 @@ import { LiteYouTube } from '@/components/lite-youtube';
 import { MediaSection, PhotoCredit } from '@/components/media-section';
 import { StandingLine } from '@/components/profile-card';
 import { ProfilePhoto } from '@/components/profile-photo';
-import {
-    RecordScoreBadge,
-    RecordScoreBreakdown,
-} from '@/components/record-score-view';
+import { RecordScoreBreakdown } from '@/components/record-score-view';
 import { departmentPath } from '@/lib/department-data';
 import {
     fieldAnchor,
@@ -34,7 +31,7 @@ import {
     youTubeId,
     type Profile,
 } from '@/lib/profiles';
-import { SHOW_RECORD_SCORE_PUBLICLY, recordScore } from '@/lib/record-score';
+import { SHOW_RECORD_SCORE_PUBLICLY } from '@/lib/record-score';
 
 const external = (
     <>
@@ -189,14 +186,6 @@ export function ProfileView({
                                 className="text-lg text-muted-foreground"
                             />
                         </Marked>
-                        {showScore && (
-                            <p>
-                                <RecordScoreBadge
-                                    score={recordScore(profile).score}
-                                    href="#record-score"
-                                />
-                            </p>
-                        )}
                         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
                             <Marked {...field('department')}>
                                 <p className="flex items-center gap-1.5">

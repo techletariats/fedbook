@@ -71,11 +71,11 @@ describe('Documented harm on the public page', () => {
             );
     });
 
-    it('shows the badge and the breakdown with every source', () => {
+    it('shows the breakdown with every source, and no badge in the header (Jade, 2026-12-20)', () => {
         for (const profile of fixtureProfiles()) {
             const html = render({ profile });
             expect(html, profile.id).toContain(SCORE_LABEL);
-            expect(html, profile.id).toContain('href="#record-score"');
+            expect(html, profile.id).not.toContain('href="#record-score"');
             expect(html, profile.id).toContain('How this is calculated');
             expect(html, profile.id).toContain('It’s not a prediction');
             for (const item of recordScore(profile).items)
