@@ -29,7 +29,7 @@ export async function RoleList({
         : ROLES[role].label;
 
     return (
-        <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-12">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-12 [&>*]:max-w-3xl">
             <h1 className="font-heading text-3xl font-semibold tracking-tight">
                 {heading}
             </h1>

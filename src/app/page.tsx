@@ -19,9 +19,12 @@ export default async function HomePage() {
     const newest = recentlyAdded(everyone, 5);
 
     return (
-        <div className="mx-auto flex max-w-3xl flex-col gap-12 px-4 py-12">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-12">
             <LegacyHashRedirect />
-            <section aria-labelledby="intro" className="flex flex-col gap-4">
+            <section
+                aria-labelledby="intro"
+                className="flex max-w-3xl flex-col gap-4"
+            >
                 <h1
                     id="intro"
                     className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
@@ -70,6 +73,7 @@ export default async function HomePage() {
                     </Link>
                 </div>
                 <ProfileList
+                    wide
                     profiles={newest}
                     after={
                         <BrowseAllCard

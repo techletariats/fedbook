@@ -119,7 +119,7 @@ export function ProfileView({
     const hasEmployment = employment.employed !== 'unknown';
 
     return (
-        <article className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-12">
+        <article className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-12">
             <nav aria-label="Breadcrumb">
                 <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
                     <li>
@@ -290,330 +290,383 @@ export function ProfileView({
                 </div>
             </header>
 
-            {(['employment', 'caseStatus'] as const).map(
-                (f) =>
-                    removed(f) && (
-                        <Marked key={f} kind="removed" anchor={fieldAnchor(f)}>
-                            <p>
-                                {f === 'employment'
-                                    ? 'Employment'
-                                    : 'Case status'}
-                                : {removed(f)?.before}
-                            </p>
-                        </Marked>
-                    )
-            )}
-            {(hasEmployment || profile.caseStatus) && (
-                <div className="grid gap-3 sm:grid-cols-2">
-                    <Marked {...field('employment')}>
-                        {hasEmployment && (
-                            <section
-                                aria-labelledby="employment"
-                                className="flex flex-col gap-1 rounded-xl border p-4"
-                            >
-                                <h2
-                                    id="employment"
-                                    className="text-sm font-medium text-muted-foreground"
+            {/* Desktop: the record on the left, status and score beside it. Phones keep this order. */}
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+                <aside className="flex min-w-0 flex-col gap-8 lg:order-last">
+                    {(['employment', 'caseStatus'] as const).map(
+                        (f) =>
+                            removed(f) && (
+                                <Marked
+                                    key={f}
+                                    kind="removed"
+                                    anchor={fieldAnchor(f)}
                                 >
-                                    Employment
-                                    {employment.date &&
-                                        ` as of ${formatDate(employment.date)}`}
-                                </h2>
-                                <p className="font-heading text-xl font-semibold">
-                                    {employment.employed === 'yes'
-                                        ? 'Employed'
-                                        : employment.separation &&
-                                            employment.separation !== 'other'
-                                          ? SEPARATIONS[employment.separation]
-                                          : employmentLabel(profile)}
-                                </p>
-                                {employment.url && (
-                                    <p className="text-sm text-muted-foreground">
-                                        Source:{' '}
-                                        <SourceLink href={employment.url}>
-                                            {siteName(employment.url)}
-                                        </SourceLink>
+                                    <p>
+                                        {f === 'employment'
+                                            ? 'Employment'
+                                            : 'Case status'}
+                                        : {removed(f)?.before}
                                     </p>
+                                </Marked>
+                            )
+                    )}
+                    {(hasEmployment || profile.caseStatus) && (
+                        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                            <Marked {...field('employment')}>
+                                {hasEmployment && (
+                                    <section
+                                        aria-labelledby="employment"
+                                        className="flex flex-col gap-1 rounded-xl border p-4"
+                                    >
+                                        <h2
+                                            id="employment"
+                                            className="text-sm font-medium text-muted-foreground"
+                                        >
+                                            Employment
+                                            {employment.date &&
+                                                ` as of ${formatDate(employment.date)}`}
+                                        </h2>
+                                        <p className="font-heading text-xl font-semibold">
+                                            {employment.employed === 'yes'
+                                                ? 'Employed'
+                                                : employment.separation &&
+                                                    employment.separation !==
+                                                        'other'
+                                                  ? SEPARATIONS[
+                                                        employment.separation
+                                                    ]
+                                                  : employmentLabel(profile)}
+                                        </p>
+                                        {employment.url && (
+                                            <p className="text-sm text-muted-foreground">
+                                                Source:{' '}
+                                                <SourceLink
+                                                    href={employment.url}
+                                                >
+                                                    {siteName(employment.url)}
+                                                </SourceLink>
+                                            </p>
+                                        )}
+                                    </section>
                                 )}
-                            </section>
-                        )}
-                    </Marked>
-                    <Marked {...field('caseStatus')}>
-                        {profile.caseStatus && (
+                            </Marked>
+                            <Marked {...field('caseStatus')}>
+                                {profile.caseStatus && (
+                                    <section
+                                        aria-labelledby="case-status"
+                                        className="flex flex-col gap-1 rounded-xl border p-4"
+                                    >
+                                        <h2
+                                            id="case-status"
+                                            className="text-sm font-medium text-muted-foreground"
+                                        >
+                                            Case status as of{' '}
+                                            {formatDate(
+                                                profile.caseStatus.date
+                                            )}
+                                        </h2>
+                                        <p className="font-heading text-xl font-semibold">
+                                            {
+                                                CASE_STATUSES[
+                                                    profile.caseStatus.value
+                                                ]
+                                            }
+                                        </p>
+                                        <p className="text-sm text-muted-foreground">
+                                            Source:{' '}
+                                            <SourceLink
+                                                href={profile.caseStatus.url}
+                                            >
+                                                {siteName(
+                                                    profile.caseStatus.url
+                                                )}
+                                            </SourceLink>
+                                        </p>
+                                    </section>
+                                )}
+                            </Marked>
+                        </div>
+                    )}
+
+                    {showScore && <RecordScoreBreakdown profile={profile} />}
+
+                    {keywords.length > 0 && (
+                        <section aria-labelledby="related">
+                            <h2 id="related" className="sr-only">
+                                Related to
+                            </h2>
+                            <ul className="flex flex-wrap gap-2">
+                                {keywords.map(({ item: k, kind, anchor }) => (
+                                    <li
+                                        key={`${kind ?? ''}${k}`}
+                                        id={anchor}
+                                        data-change={kind}
+                                        className={
+                                            kind
+                                                ? marked(
+                                                      'flex items-center gap-2 text-sm',
+                                                      kind
+                                                  )
+                                                : 'rounded-full border border-control px-3 py-1 text-sm'
+                                        }
+                                    >
+                                        {kind && <ChangeTag kind={kind} />}
+                                        {kind ? (
+                                            <span className="change-text">
+                                                {k}
+                                            </span>
+                                        ) : (
+                                            k
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                    )}
+                </aside>
+                <div className="flex min-w-0 flex-col gap-8">
+                    {removed('summary') && (
+                        <Marked kind="removed" anchor={fieldAnchor('summary')}>
+                            <p>Summary: {removed('summary')?.before}</p>
+                        </Marked>
+                    )}
+                    <Marked
+                        {...field('summary')}
+                        was={
+                            changes?.fields.summary?.kind === 'changed' &&
+                            changes.fields.summary.parts.includes('text') ? (
+                                <details className="text-sm text-muted-foreground">
+                                    <summary className="cursor-pointer underline underline-offset-4">
+                                        Show the old summary
+                                    </summary>
+                                    <p className="mt-1 leading-relaxed">
+                                        {changes.fields.summary.before}
+                                    </p>
+                                </details>
+                            ) : undefined
+                        }
+                    >
+                        {profile.summary && (
                             <section
-                                aria-labelledby="case-status"
-                                className="flex flex-col gap-1 rounded-xl border p-4"
+                                aria-labelledby="summary"
+                                className="flex flex-col gap-2"
                             >
                                 <h2
-                                    id="case-status"
-                                    className="text-sm font-medium text-muted-foreground"
+                                    id="summary"
+                                    className="font-heading text-xl font-semibold"
                                 >
-                                    Case status as of{' '}
-                                    {formatDate(profile.caseStatus.date)}
+                                    Summary
                                 </h2>
-                                <p className="font-heading text-xl font-semibold">
-                                    {CASE_STATUSES[profile.caseStatus.value]}
+                                <p className="leading-relaxed">
+                                    {profile.summary.text}
                                 </p>
                                 <p className="text-sm text-muted-foreground">
                                     Source:{' '}
-                                    <SourceLink href={profile.caseStatus.url}>
-                                        {siteName(profile.caseStatus.url)}
+                                    <SourceLink href={profile.summary.url}>
+                                        {profile.summary.source}
                                     </SourceLink>
                                 </p>
                             </section>
                         )}
                     </Marked>
-                </div>
-            )}
 
-            {showScore && <RecordScoreBreakdown profile={profile} />}
-
-            {keywords.length > 0 && (
-                <section aria-labelledby="related">
-                    <h2 id="related" className="sr-only">
-                        Related to
-                    </h2>
-                    <ul className="flex flex-wrap gap-2">
-                        {keywords.map(({ item: k, kind, anchor }) => (
-                            <li
-                                key={`${kind ?? ''}${k}`}
-                                id={anchor}
-                                data-change={kind}
-                                className={
-                                    kind
-                                        ? marked(
-                                              'flex items-center gap-2 text-sm',
-                                              kind
-                                          )
-                                        : 'rounded-full border border-control px-3 py-1 text-sm'
-                                }
-                            >
-                                {kind && <ChangeTag kind={kind} />}
-                                {kind ? (
-                                    <span className="change-text">{k}</span>
-                                ) : (
-                                    k
-                                )}
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            )}
-
-            {removed('summary') && (
-                <Marked kind="removed" anchor={fieldAnchor('summary')}>
-                    <p>Summary: {removed('summary')?.before}</p>
-                </Marked>
-            )}
-            <Marked
-                {...field('summary')}
-                was={
-                    changes?.fields.summary?.kind === 'changed' &&
-                    changes.fields.summary.parts.includes('text') ? (
-                        <details className="text-sm text-muted-foreground">
-                            <summary className="cursor-pointer underline underline-offset-4">
-                                Show the old summary
-                            </summary>
-                            <p className="mt-1 leading-relaxed">
-                                {changes.fields.summary.before}
-                            </p>
-                        </details>
-                    ) : undefined
-                }
-            >
-                {profile.summary && (
-                    <section
-                        aria-labelledby="summary"
-                        className="flex flex-col gap-2"
-                    >
-                        <h2
-                            id="summary"
-                            className="font-heading text-xl font-semibold"
+                    {events.length > 0 && (
+                        <section
+                            aria-labelledby="timeline"
+                            className="flex flex-col gap-4"
                         >
-                            Summary
-                        </h2>
-                        <p className="leading-relaxed">
-                            {profile.summary.text}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                            Source:{' '}
-                            <SourceLink href={profile.summary.url}>
-                                {profile.summary.source}
-                            </SourceLink>
-                        </p>
-                    </section>
-                )}
-            </Marked>
-
-            {events.length > 0 && (
-                <section
-                    aria-labelledby="timeline"
-                    className="flex flex-col gap-4"
-                >
-                    <h2
-                        id="timeline"
-                        className="font-heading text-xl font-semibold"
-                    >
-                        Timeline
-                    </h2>
-                    <ol className="flex flex-col gap-4 border-s ps-4">
-                        {events.map(
-                            ({ item: e, kind, anchor, before, fields }) => (
-                                <li
-                                    key={`${kind ?? ''}${e.date}-${e.type}-${e.url}`}
-                                    id={anchor}
-                                    tabIndex={kind && -1}
-                                    data-change={kind}
-                                    className={marked(
-                                        'flex flex-col gap-1',
-                                        kind
-                                    )}
-                                >
-                                    {kind && <ChangeTag kind={kind} />}
-                                    <p
-                                        className={
-                                            kind
-                                                ? 'change-text text-sm text-muted-foreground'
-                                                : 'text-sm text-muted-foreground'
-                                        }
-                                    >
-                                        <time dateTime={e.date}>
-                                            {formatDate(e.date)}
-                                        </time>{' '}
-                                        ·{' '}
-                                        <span className="font-medium text-foreground">
-                                            {EVENT_TYPES[e.type]}
-                                        </span>
-                                        {e.amount !== undefined &&
-                                            ` · ${formatMoney(e.amount)}`}
-                                    </p>
-                                    <p className={kind && 'change-text'}>
-                                        {e.description}
-                                    </p>
-                                    <p className="text-sm text-muted-foreground">
-                                        Source:{' '}
-                                        <SourceLink href={e.url}>
-                                            {siteName(e.url)}
-                                        </SourceLink>
-                                    </p>
-                                    {before &&
-                                        fields
-                                            .filter((f) => f in EVENT_FIELDS)
-                                            .map((f) => (
-                                                <Was
-                                                    key={f}
-                                                    label={EVENT_FIELDS[f]}
-                                                >
-                                                    {f === 'date'
-                                                        ? formatDate(
-                                                              before.date
-                                                          )
-                                                        : f === 'type'
-                                                          ? EVENT_TYPES[
-                                                                before.type
-                                                            ]
-                                                          : f === 'amount'
-                                                            ? before.amount ===
-                                                              undefined
-                                                                ? 'none'
-                                                                : formatMoney(
-                                                                      before.amount
-                                                                  )
-                                                            : f === 'url'
-                                                              ? before.url
-                                                              : before.description}
-                                                </Was>
-                                            ))}
-                                </li>
-                            )
-                        )}
-                    </ol>
-                </section>
-            )}
-
-            <MediaSection profile={profile} changes={changes?.media} />
-
-            {sources.length > 0 && (
-                <section
-                    aria-labelledby="sources"
-                    className="flex flex-col gap-4"
-                >
-                    <h2
-                        id="sources"
-                        className="font-heading text-xl font-semibold"
-                    >
-                        News and video
-                    </h2>
-                    <ul className="flex flex-col gap-4">
-                        {sources.map(
-                            ({ item: r, kind, anchor, before, fields }) => {
-                                const videoId = youTubeId(r.url);
-                                return (
-                                    <li
-                                        key={`${kind ?? ''}${r.url}`}
-                                        id={anchor}
-                                        tabIndex={kind && -1}
-                                        data-change={kind}
-                                        className={marked(
-                                            'flex flex-col overflow-hidden rounded-xl ring-1 ring-foreground/10',
-                                            kind
-                                        )}
-                                    >
-                                        {kind && <ChangeTag kind={kind} />}
-                                        {videoId && (
-                                            <LiteYouTube
-                                                videoId={videoId}
-                                                title={r.title}
-                                                url={r.url}
-                                            />
-                                        )}
-                                        <div
-                                            className={
+                            <h2
+                                id="timeline"
+                                className="font-heading text-xl font-semibold"
+                            >
+                                Timeline
+                            </h2>
+                            <ol className="flex flex-col gap-4 border-s ps-4">
+                                {events.map(
+                                    ({
+                                        item: e,
+                                        kind,
+                                        anchor,
+                                        before,
+                                        fields,
+                                    }) => (
+                                        <li
+                                            key={`${kind ?? ''}${e.date}-${e.type}-${e.url}`}
+                                            id={anchor}
+                                            tabIndex={kind && -1}
+                                            data-change={kind}
+                                            className={marked(
+                                                'flex flex-col gap-1',
                                                 kind
-                                                    ? 'change-text flex flex-col gap-1 p-4'
-                                                    : 'flex flex-col gap-1 p-4'
-                                            }
+                                            )}
                                         >
-                                            <p className="text-sm text-muted-foreground">
-                                                {siteName(r.url)} ·{' '}
-                                                {formatDate(r.date)}
-                                            </p>
-                                            <a
-                                                href={r.url}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                className="font-medium underline underline-offset-4"
+                                            {kind && <ChangeTag kind={kind} />}
+                                            <p
+                                                className={
+                                                    kind
+                                                        ? 'change-text text-sm text-muted-foreground'
+                                                        : 'text-sm text-muted-foreground'
+                                                }
                                             >
-                                                {r.title}
-                                                {external}
-                                            </a>
+                                                <time dateTime={e.date}>
+                                                    {formatDate(e.date)}
+                                                </time>{' '}
+                                                ·{' '}
+                                                <span className="font-medium text-foreground">
+                                                    {EVENT_TYPES[e.type]}
+                                                </span>
+                                                {e.amount !== undefined &&
+                                                    ` · ${formatMoney(e.amount)}`}
+                                            </p>
+                                            <p
+                                                className={
+                                                    kind && 'change-text'
+                                                }
+                                            >
+                                                {e.description}
+                                            </p>
+                                            <p className="text-sm text-muted-foreground">
+                                                Source:{' '}
+                                                <SourceLink href={e.url}>
+                                                    {siteName(e.url)}
+                                                </SourceLink>
+                                            </p>
                                             {before &&
-                                                fields.map((f) => (
-                                                    <Was
-                                                        key={f}
-                                                        label={
-                                                            f === 'url'
-                                                                ? 'link'
-                                                                : f
-                                                        }
+                                                fields
+                                                    .filter(
+                                                        (f) => f in EVENT_FIELDS
+                                                    )
+                                                    .map((f) => (
+                                                        <Was
+                                                            key={f}
+                                                            label={
+                                                                EVENT_FIELDS[f]
+                                                            }
+                                                        >
+                                                            {f === 'date'
+                                                                ? formatDate(
+                                                                      before.date
+                                                                  )
+                                                                : f === 'type'
+                                                                  ? EVENT_TYPES[
+                                                                        before
+                                                                            .type
+                                                                    ]
+                                                                  : f ===
+                                                                      'amount'
+                                                                    ? before.amount ===
+                                                                      undefined
+                                                                        ? 'none'
+                                                                        : formatMoney(
+                                                                              before.amount
+                                                                          )
+                                                                    : f ===
+                                                                        'url'
+                                                                      ? before.url
+                                                                      : before.description}
+                                                        </Was>
+                                                    ))}
+                                        </li>
+                                    )
+                                )}
+                            </ol>
+                        </section>
+                    )}
+
+                    <MediaSection profile={profile} changes={changes?.media} />
+
+                    {sources.length > 0 && (
+                        <section
+                            aria-labelledby="sources"
+                            className="flex flex-col gap-4"
+                        >
+                            <h2
+                                id="sources"
+                                className="font-heading text-xl font-semibold"
+                            >
+                                News and video
+                            </h2>
+                            <ul className="flex flex-col gap-4">
+                                {sources.map(
+                                    ({
+                                        item: r,
+                                        kind,
+                                        anchor,
+                                        before,
+                                        fields,
+                                    }) => {
+                                        const videoId = youTubeId(r.url);
+                                        return (
+                                            <li
+                                                key={`${kind ?? ''}${r.url}`}
+                                                id={anchor}
+                                                tabIndex={kind && -1}
+                                                data-change={kind}
+                                                className={marked(
+                                                    'flex flex-col overflow-hidden rounded-xl ring-1 ring-foreground/10',
+                                                    kind
+                                                )}
+                                            >
+                                                {kind && (
+                                                    <ChangeTag kind={kind} />
+                                                )}
+                                                {videoId && (
+                                                    <LiteYouTube
+                                                        videoId={videoId}
+                                                        title={r.title}
+                                                        url={r.url}
+                                                    />
+                                                )}
+                                                <div
+                                                    className={
+                                                        kind
+                                                            ? 'change-text flex flex-col gap-1 p-4'
+                                                            : 'flex flex-col gap-1 p-4'
+                                                    }
+                                                >
+                                                    <p className="text-sm text-muted-foreground">
+                                                        {siteName(r.url)} ·{' '}
+                                                        {formatDate(r.date)}
+                                                    </p>
+                                                    <a
+                                                        href={r.url}
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                        className="font-medium underline underline-offset-4"
                                                     >
-                                                        {f === 'date'
-                                                            ? formatDate(
-                                                                  before.date
-                                                              )
-                                                            : f === 'url'
-                                                              ? before.url
-                                                              : before.title}
-                                                    </Was>
-                                                ))}
-                                        </div>
-                                    </li>
-                                );
-                            }
-                        )}
-                    </ul>
-                </section>
-            )}
+                                                        {r.title}
+                                                        {external}
+                                                    </a>
+                                                    {before &&
+                                                        fields.map((f) => (
+                                                            <Was
+                                                                key={f}
+                                                                label={
+                                                                    f === 'url'
+                                                                        ? 'link'
+                                                                        : f
+                                                                }
+                                                            >
+                                                                {f === 'date'
+                                                                    ? formatDate(
+                                                                          before.date
+                                                                      )
+                                                                    : f ===
+                                                                        'url'
+                                                                      ? before.url
+                                                                      : before.title}
+                                                            </Was>
+                                                        ))}
+                                                </div>
+                                            </li>
+                                        );
+                                    }
+                                )}
+                            </ul>
+                        </section>
+                    )}
+                </div>
+            </div>
         </article>
     );
 }

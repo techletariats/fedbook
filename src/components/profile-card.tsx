@@ -243,15 +243,19 @@ export function ProfileCard({
 export function ProfileGrid({
     children,
     equalRows = false,
+    wide = false,
 }: {
     children: ReactNode;
     equalRows?: boolean;
+    /** Three columns on desktop, for a list that spans the full page width. */
+    wide?: boolean;
 }) {
     return (
         <ul
             className={cn(
                 'grid gap-3 sm:grid-cols-2',
-                equalRows && 'sm:auto-rows-fr'
+                equalRows && 'sm:auto-rows-fr',
+                wide && 'lg:grid-cols-3'
             )}
         >
             {children}
@@ -284,12 +288,14 @@ export function BrowseAllCard({
 export function ProfileList({
     profiles,
     after,
+    wide = false,
 }: {
     profiles: Profile[];
     after?: ReactNode;
+    wide?: boolean;
 }) {
     return (
-        <ProfileGrid equalRows>
+        <ProfileGrid equalRows wide={wide}>
             {profiles.map((p) => (
                 <li key={p.id}>
                     <ProfileCard
