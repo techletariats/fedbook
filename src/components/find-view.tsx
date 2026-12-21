@@ -1,9 +1,9 @@
+import Form from 'next/form';
 import Link from 'next/link';
 import { X } from 'lucide-react';
 
 import { FilterPanel } from '@/components/filter-panel';
 import { ProfileList } from '@/components/profile-card';
-import { SearchForm } from '@/components/search-form';
 import {
     activeFilterCount,
     chosenFilters,
@@ -16,11 +16,13 @@ import {
     resultsSummary,
     withoutFilter,
 } from '@/lib/filters';
+import { parseLocation } from '@/lib/location';
 import { getProfiles } from '@/lib/profile-store';
 import {
     PUBLIC_ROLES,
     ROLE_CHOICE,
     ROLES,
+    STATES,
     findPath,
     type Role,
 } from '@/lib/profiles';
@@ -67,20 +69,25 @@ export async function FindView({
             count: beyondRole.filter((p) => p.role === r).length,
         })),
     ];
-    const heading = role ? `Find ${ROLES[role].label.toLowerCase()}` : 'Find';
+    // Says what the page is, for people and search engines (Jade, 2026-12-20: "not just Find").
+    const place = parseLocation(filters.location);
+    const heading = `${role ? ROLES[role].label : 'Police'} accountability records${place ? ` in ${STATES[place]}` : ''}`;
 
     return (
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12">
-            <h1 className="font-heading text-3xl font-semibold tracking-tight">
-                {heading}
-            </h1>
-            <div className="flex max-w-3xl flex-col gap-4">
-                <SearchForm
-                    id={FORM_ID}
-                    action={findPath(role)}
-                    defaultValue={filters.q}
-                    keepScroll
-                />
+            <div className="flex max-w-3xl flex-col gap-2">
+                <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+                    {heading}
+                </h1>
+                <p className="text-lg text-muted-foreground">
+                    Search {pool.length} police officers by name, location or
+                    status, with the news, video and court records behind each
+                    profile.
+                </p>
+            </div>
+            {/* The fields live in the filter panel and join this form through their form attribute. */}
+            <Form id={FORM_ID} action={findPath(role)} scroll={false} />
+            <div className="flex max-w-3xl flex-col gap-4 empty:hidden">
                 {ROLE_CHOICE && (
                     <nav aria-label="Categories">
                         <ul className="flex flex-wrap gap-2">
@@ -120,9 +127,11 @@ export async function FindView({
                         options={options}
                         params={FILTER_PARAMS}
                         location={filters.location}
+                        query={filters.q}
+                        submitLabel="Apply"
+                        title="Search and filters"
                         activeCount={active}
                         resetHref={href(resetFilters(filters))}
-                        autoSubmit
                         resultsCount={results.length}
                         openOnWide
                     />

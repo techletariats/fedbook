@@ -44,6 +44,7 @@ export function FilterPanel({
     options,
     params,
     location = '',
+    query,
     activeCount,
     resetHref,
     autoSubmit = false,
@@ -58,6 +59,8 @@ export function FilterPanel({
     params: Record<CheckGroup | 'location', string>;
     /** The location text in the URL. */
     location?: string;
+    /** The search text in the URL. Given, the panel has a name box at the top (on /find). */
+    query?: string;
     activeCount: number;
     resetHref: string;
     autoSubmit?: boolean;
@@ -159,6 +162,27 @@ export function FilterPanel({
         );
     };
 
+    const queryId = `${formId}-q`;
+    const queryBox = query !== undefined && (
+        <div className="flex flex-col gap-1.5 px-1">
+            <label htmlFor={queryId} className="text-sm font-semibold">
+                Name or keyword
+            </label>
+            <Input
+                // Follows the URL: a new search (back, forward, a "remove" link) resets it.
+                key={query}
+                id={queryId}
+                form={formId}
+                name="q"
+                type="search"
+                autoComplete="off"
+                placeholder="Name, department or keyword"
+                defaultValue={query}
+                className="h-10"
+            />
+        </div>
+    );
+
     const locationId = `${formId}-${params.location}`;
     const locationBox = (
         <div className="flex flex-col gap-1.5 px-1">
@@ -218,6 +242,7 @@ export function FilterPanel({
                 />
             </summary>
             <div className="flex flex-col gap-5 border-t px-3 py-4">
+                {queryBox}
                 {group('roles')}
                 {locationBox}
                 {group('statuses')}
