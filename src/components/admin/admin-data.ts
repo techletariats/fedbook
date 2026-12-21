@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 import type { DepartmentRecord } from '@/lib/department-data';
 import { firebaseConfig } from '@/lib/firebase-config';
+import { storageObjectUrl } from '@/lib/photos';
 import {
     DEPARTMENTS,
     PROFILES,
@@ -197,12 +198,16 @@ export function useLoad<T>(load: () => Promise<T>) {
 }
 
 /** Whether a file is on the deployed site, for photos that arrive in a separate pull request. */
-export function useFileMissing(path: string) {
+/**
+ * Whether a photo isn't in Cloud Storage, by its path in the bucket (profiles/jane-doe.jpg).
+ * Asks for the object's metadata, which the rules let anyone read. False while unknown.
+ */
+export function usePhotoMissing(path: string) {
     const [missing, setMissing] = useState(false);
     useEffect(() => {
         if (!path) return;
         let live = true;
-        fetch(path, { method: 'HEAD' })
+        fetch(storageObjectUrl(path))
             .then((r) => live && setMissing(!r.ok))
             .catch(() => {});
         return () => {

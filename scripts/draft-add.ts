@@ -6,16 +6,16 @@
 // The file is a profile (the shape of ProfileRecord in src/lib/profile-data.ts), or
 // { "profile": {...}, "department": {...} } to add its department as a draft too. Keep these files
 // out of the repo (drafts/ is gitignored). The same checks as the admin editor run first:
-// every claim needs its link, and photos need their file in public/profiles/media/ in this
-// checkout.
+// every claim needs its link, and photos need their file in profiles/media/ in Cloud Storage
+// (upload it in /admin, in the profile's editor).
 //   - A new id becomes a draft. Nobody but admins sees it.
 //   - An id that's still a draft is replaced.
 //   - An id that's published isn't touched: the file's version waits at revisions/<id>, and Jade
 //     approves or discards it from the profile's admin page.
 //
 // Auth: the Firebase CLI login (scripts/lib/cli-auth.ts). Runs on Node's TypeScript support.
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 import { departmentId } from '../src/lib/department-data.ts';
 import { planDraft, readDraftFile } from '../src/lib/drafts.ts';
@@ -32,11 +32,11 @@ import {
     getDocument,
     listDocuments,
 } from '../src/lib/firestore-rest.ts';
-import { MEDIA_DIR } from '../src/lib/profile-data.ts';
+import { HEADSHOT_PREFIX, MEDIA_PREFIX } from '../src/lib/photos.ts';
 import type { Meta } from '../src/lib/publication.ts';
 import { connect, parseArgs } from './lib/cli-auth.ts';
+import { bucketFor, listObjects } from './lib/storage.ts';
 
-const root = join(import.meta.dirname, '..');
 const { flags, rest: files } = parseArgs(process.argv.slice(2));
 const dryRun = flags.has('dry-run');
 if (files.length === 0) {
@@ -44,7 +44,10 @@ if (files.length === 0) {
     process.exit(1);
 }
 
-const { target, options, label } = await connect();
+const connection = await connect();
+const { target, options, label } = connection;
+// The photos in Cloud Storage, for the size check and the missing-headshot note.
+const photos = await listObjects(bucketFor(connection), HEADSHOT_PREFIX);
 console.log(`${dryRun ? 'Dry run against' : 'Writing to'} ${label}.`);
 
 // A draft is only hidden once the new rules are live (they refuse the public an unfiltered list,
@@ -118,10 +121,7 @@ for (const file of files) {
             now: new Date().toISOString(),
             force: flags.has('force'),
             validate: {
-                mediaFileSize: (name) => {
-                    const path = join(root, MEDIA_DIR, name);
-                    return existsSync(path) ? statSync(path).size : undefined;
-                },
+                mediaFileSize: (name) => photos.get(MEDIA_PREFIX + name)?.size,
             },
         }
     );
@@ -134,9 +134,9 @@ for (const file of files) {
     }
     for (const n of plan.notes) console.log(n);
     const p = plan.profile;
-    if (p?.image && !existsSync(join(root, 'public/profiles', p.image)))
+    if (p?.image && !photos.has(HEADSHOT_PREFIX + p.image))
         console.warn(
-            `Note: public/profiles/${p.image} isn't in this checkout. Merge it (in a pull request) before Jade publishes, or the default picture shows.`
+            `Note: ${HEADSHOT_PREFIX}${p.image} isn't in photo storage. Upload it in the profile's editor in /admin before Jade publishes, or the default picture shows.`
         );
     if (plan.writes.length === 0) continue;
     if (dryRun) {

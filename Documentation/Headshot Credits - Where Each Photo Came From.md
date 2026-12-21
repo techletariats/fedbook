@@ -1,6 +1,7 @@
 # Headshot credits
 
-Where the photos in `public/profiles/` came from. Photos in `data/media.csv` carry their own credit.
+Where the headshots came from (in Cloud Storage at `profiles/<file>` since 2026-12-21; they were in
+`public/profiles/` before). When you upload one in the admin editor, add its row here. Photos in `data/media.csv` carry their own credit.
 Headshots show no credit on the page, so it's kept here. Each caption was checked against the page it
 came from. Take a photo down if its owner asks. Headshots added before 2026-12-14 aren't listed.
 

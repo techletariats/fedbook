@@ -5,12 +5,13 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Button } from '@/components/atoms/button';
 import { ProfileCard, ProfileGrid } from '@/components/profile-card';
+import { HEADSHOT_PREFIX } from '@/lib/photos';
 import { ROLES } from '@/lib/profile-data';
 import { useAdmin } from './admin-session';
 import {
     loadProfileSummaries,
     loadRevisionIds,
-    useFileMissing,
+    usePhotoMissing,
     useLoad,
     type ProfileSummary,
 } from './admin-data';
@@ -29,8 +30,8 @@ function Row({
     note: string;
     pending?: boolean;
 }) {
-    const noPhoto = useFileMissing(
-        profile.image ? `/profiles/${profile.image}` : ''
+    const noPhoto = usePhotoMissing(
+        profile.image ? HEADSHOT_PREFIX + profile.image : ''
     );
     return (
         <li>

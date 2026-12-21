@@ -3,7 +3,8 @@
 // Who's signed in to /admin, and the requests they make. Firebase Auth (email and password, one
 // user: Jade, created by hand in the console) runs in the browser only. Firestore is read and
 // written over REST with the admin's ID token, so the rules decide what's allowed: an admin is
-// anyone with a document at admins/<uid>, which only `pnpm admin:add` can create.
+// anyone with a document at admins/<uid>, which only `pnpm admin:add` can create. Photos are
+// uploaded to Cloud Storage with the Firebase SDK, as the same user, so storage.rules decide.
 import {
     createContext,
     useCallback,
@@ -23,6 +24,13 @@ import {
     type Auth,
     type User,
 } from '@firebase/auth';
+import {
+    connectStorageEmulator,
+    getStorage,
+    ref,
+    uploadBytes,
+    type FirebaseStorage,
+} from '@firebase/storage';
 
 import { firebaseConfig } from '@/lib/firebase-config';
 import {
@@ -32,19 +40,34 @@ import {
     type Write,
 } from '@/lib/firestore-rest';
 import { ADMINS } from '@/lib/firestore-profiles';
+import { PHOTO_CACHE_CONTROL } from '@/lib/photos';
 
 let auth: Auth | null = null;
+let storage: FirebaseStorage | null = null;
+
+const firebaseApp = () =>
+    getApps()[0] ??
+    initializeApp({
+        apiKey: firebaseConfig.apiKey,
+        authDomain: firebaseConfig.authDomain,
+        projectId: firebaseConfig.projectId,
+        storageBucket: firebaseConfig.storageBucket,
+    });
+
+function adminStorage(): FirebaseStorage {
+    if (storage) return storage;
+    storage = getStorage(firebaseApp(), `gs://${firebaseConfig.storageBucket}`);
+    const emulator = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_HOST;
+    if (emulator) {
+        const [host, port] = emulator.split(':');
+        connectStorageEmulator(storage, host, Number(port));
+    }
+    return storage;
+}
 
 function adminAuth(): Auth {
     if (auth) return auth;
-    const app =
-        getApps()[0] ??
-        initializeApp({
-            apiKey: firebaseConfig.apiKey,
-            authDomain: firebaseConfig.authDomain,
-            projectId: firebaseConfig.projectId,
-        });
-    auth = getAuth(app);
+    auth = getAuth(firebaseApp());
     if (firebaseConfig.authEmulator)
         connectAuthEmulator(auth, firebaseConfig.authEmulator, {
             disableWarnings: true,
@@ -70,6 +93,11 @@ export interface AdminSession {
     save: (writes: Write[]) => Promise<string | null>;
     /** Asks the site to drop its cached copy of Firestore. True when it worked. */
     refresh: () => Promise<boolean>;
+    /**
+     * Uploads a photo to Cloud Storage at path (profiles/<file> or profiles/media/<file>), cached
+     * for a year. The rules refuse a name that's taken, so give it a new one (uploadName()).
+     */
+    upload: (path: string, file: Blob, contentType: string) => Promise<void>;
     signOut: () => Promise<void>;
 }
 
@@ -148,6 +176,13 @@ export function AdminSessionProvider({ children }: { children: ReactNode }) {
             authorized,
             refresh,
             signOut,
+            upload: async (path, file, contentType) => {
+                adminAuth();
+                await uploadBytes(ref(adminStorage(), path), file, {
+                    contentType,
+                    cacheControl: PHOTO_CACHE_CONTROL,
+                });
+            },
             save: async (writes) => {
                 await commit(firebaseConfig, writes, await authorized());
                 return (await refresh())

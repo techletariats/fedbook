@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fixtureProfiles } from '@/test/fixtures';
+import { defaultPhotoUrl } from './photos';
 import {
     avatarPhoto,
     findPath,
@@ -163,9 +164,11 @@ describe('helpers', () => {
 
     it('falls back to the default photo', () => {
         expect(photoSrc({ image: '', media: [] })).toBe(
-            '/profiles/default.jpg'
+            'https://firebasestorage.googleapis.com/v0/b/fedbook-93c5f.firebasestorage.app/o/profiles%2Fdefault.jpg?alt=media'
         );
-        expect(photoSrc({ image: 'a.jpg', media: [] })).toBe('/profiles/a.jpg');
+        expect(photoSrc({ image: 'a.jpg', media: [] })).toBe(
+            'https://firebasestorage.googleapis.com/v0/b/fedbook-93c5f.firebasestorage.app/o/profiles%2Fa.jpg?alt=media'
+        );
     });
 
     it('uses the first licensed photo in its media when there is no headshot', () => {
@@ -190,12 +193,12 @@ describe('helpers', () => {
             source: '',
         };
         expect(photoSrc({ image: '', media: [video, photo] })).toBe(
-            '/profiles/media/jane-roe-1.jpg'
+            'https://firebasestorage.googleapis.com/v0/b/fedbook-93c5f.firebasestorage.app/o/profiles%2Fmedia%2Fjane-roe-1.jpg?alt=media'
         );
         expect(avatarPhoto({ image: '', media: [video, photo] })).toBe(photo);
         // A headshot wins, and then the media photo isn't the avatar.
         expect(photoSrc({ image: 'a.jpg', media: [photo] })).toBe(
-            '/profiles/a.jpg'
+            'https://firebasestorage.googleapis.com/v0/b/fedbook-93c5f.firebasestorage.app/o/profiles%2Fa.jpg?alt=media'
         );
         expect(avatarPhoto({ image: 'a.jpg', media: [photo] })).toBeUndefined();
     });
@@ -203,7 +206,7 @@ describe('helpers', () => {
     it('gives every profile with a licensed photo that photo as its avatar', () => {
         for (const p of fixtureProfiles())
             if (p.media.some((m) => m.type === 'photo'))
-                expect(photoSrc(p), p.id).not.toBe('/profiles/default.jpg');
+                expect(photoSrc(p), p.id).not.toBe(defaultPhotoUrl());
     });
 
     it('counts profiles per role and builds find paths', () => {

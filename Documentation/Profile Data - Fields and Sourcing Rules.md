@@ -11,8 +11,10 @@ and `validateDepartment()` (`src/lib/department-data.ts`) enforce them in the ad
 1. Research in the scratchpad and check every link. Write the profile as JSON in `drafts/`
    (gitignored), the shape below: a profile, or `{ "profile": {...}, "department": {...} }` to
    add the department's row too.
-2. A headshot or media photo goes in `public/profiles/` or `public/profiles/media/` through a pull
-   request (photos still live in the repo). Add the credit to
+2. Upload a headshot or media photo to Cloud Storage: put it in a scratchpad folder (headshots at
+   the top, media photos in `media/`), with a name no other photo has, and run
+   `pnpm migrate:photos --from=<folder>`, then with `--yes`. (Jade uploads in the admin editor.)
+   No pull request. Add a headshot's credit to
    `Documentation/Headshot Credits - Where Each Photo Came From.md`.
 3. `pnpm draft:add drafts/<id>.json --dry-run`, then without `--dry-run`. It runs every check and
    writes the profile as a draft, which only admins see. A department in the file becomes a draft
@@ -68,7 +70,7 @@ stops there. Without it, it asks before writing. Safe to run again.
 | `caseStatus`    |                       | `{ value, date, url }`: where the legal case stands (below), the day it's known true, its source. Leave it out when unknown                                                                           |
 | `details`       |                       | `[{ label, value }]`: role-specific facts, like a judge's `Selection` or a politician's `Party`                                                                                                       |
 | `added`         | Yes                   | The day the profile joined, `YYYY-MM-DD`. The home page shows the five newest                                                                                                                         |
-| `image`         |                       | Headshot file name in `public/profiles/`, like `jane-doe.jpg`, or empty                                                                                                                               |
+| `image`         |                       | Headshot file name in `profiles/` in Cloud Storage, like `jane-doe.jpg`, or empty                                                                                                                     |
 | `events`        |                       | The timeline, below                                                                                                                                                                                   |
 | `sources`       |                       | `[{ url, title, date }]`: news and video behind the facts. YouTube links play on the page                                                                                                             |
 | `media`         |                       | Photos, videos, articles and posts, below                                                                                                                                                             |
@@ -251,7 +253,8 @@ Each item has a `type`:
 | `alt`        | Required              |                   |                     |                                      |
 | `text`       |                       |                   |                     | The post's words, exactly, optional  |
 
-- **Photos:** `file` is in `public/profiles/media/`: lowercase, hyphens, `.jpg`, `.png` or
+- **Photos:** `file` is in `profiles/media/` in Cloud Storage (uploaded in the admin editor or
+  with `pnpm migrate:photos`): lowercase, hyphens, `.jpg`, `.png` or
   `.webp`, 600 KB at most, about 1600 px on the long side. Never hotlink. `license` must allow
   reuse: `public-domain`, `cc0-1.0`, `cc-by-2.0`, `cc-by-2.5`, `cc-by-3.0`, `cc-by-4.0`,
   `cc-by-sa-2.0`, `cc-by-sa-2.5`, `cc-by-sa-3.0`, `cc-by-sa-4.0`. No NC or ND licenses. Creative
@@ -290,7 +293,8 @@ Optional extras on top of the profiles: a department's page lists whoever has it
   outlets. Keep outcomes current (charges, verdicts, firings, reinstatements), with a source.
 - No home addresses, family members, personal social accounts, salaries, badge numbers or birth
   dates.
-- Headshots: official or press photos, `public/profiles/<id>.jpg`. A caption or credit must name
+- Headshots: official or press photos, `profiles/<id>.jpg` in Cloud Storage (an upload from the
+  editor is `<id>-<random>.jpg`). A caption or credit must name
   the person; never match by face. Use whatever photo can be found, booking photos included,
   even before a conviction (Jade, 2026-12-14): the profile's status and timeline say where the
   case stands. Take a photo down if its owner asks.

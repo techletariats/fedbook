@@ -25,6 +25,8 @@ import {
     validateProfile,
     type ProfileRecord,
 } from '@/lib/profile-data';
+import { HEADSHOT_PREFIX, MEDIA_PREFIX } from '@/lib/photos';
+import { PhotoUpload } from './photo-upload';
 import { Notice, SelectField, TextAreaField, TextField } from './ui';
 
 type Str<T> = { [K in keyof T]: string };
@@ -629,11 +631,14 @@ export function ProfileEditor({
                                 hint="The day the profile joined Fedbook"
                                 required
                             />
-                            <TextField
+                            <PhotoUpload
                                 label="Headshot file"
+                                noun="headshot"
                                 value={form.image}
                                 onChange={(image) => set({ image })}
-                                hint="In public/profiles/, like jane-doe.jpg. Empty for none"
+                                prefix={HEADSHOT_PREFIX}
+                                profileId={form.id}
+                                hint="JPEG, PNG or WebP, 600 KB at most. Credit it in Documentation/Headshot Credits. Empty for none"
                             />
                         </div>
                         <TextField
@@ -971,7 +976,7 @@ export function ProfileEditor({
 
                     <Group
                         legend="Photos, video and posts"
-                        description="Photos need a reuse license, a credit and alt text, and their file in public/profiles/media/."
+                        description="Photos need a reuse license, a credit and alt text. Upload the file here (JPEG, PNG or WebP, 600 KB at most)."
                     >
                         <Repeat
                             items={form.media}
@@ -1004,13 +1009,15 @@ export function ProfileEditor({
                                             required
                                         />
                                         {has('file') && (
-                                            <TextField
+                                            <PhotoUpload
                                                 label="File"
+                                                noun="photo"
                                                 value={m.file}
                                                 onChange={(file) =>
                                                     update({ file })
                                                 }
-                                                hint="In public/profiles/media/"
+                                                prefix={MEDIA_PREFIX}
+                                                profileId={form.id}
                                                 required
                                             />
                                         )}
