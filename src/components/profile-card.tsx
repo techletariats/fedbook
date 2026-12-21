@@ -18,9 +18,10 @@ import {
     SCORE_LABEL,
     SCORE_SHORT_LABEL,
     SHOW_RECORD_SCORE_PUBLICLY,
+    hasCommendation,
     recordScore,
-    scoreBand,
     scoreColor,
+    scoreWord,
 } from '@/lib/record-score';
 
 /** "Police · Sergeant · Fired · Convicted", with commas for screen readers. */
@@ -71,11 +72,18 @@ export type CardProfile = Pick<
  * The Documented harm score as a bar along the bottom of a card: "Harm level · 30 Moderate", on
  * one solid tint of the score's color across the full width (not a progress bar, Jade), with a
  * top border in the color. The text stays the theme's foreground, so contrast holds in light and dark, and the
- * band word means color is never the only signal. Every card has it: at 0 it reads "0 None",
- * in the scale's grey.
+ * band word means color is never the only signal. Every card has it: at 0 it reads "0 Neutral",
+ * in the scale's grey, or "0 Commended" in green when the record has a commendation (`commended`,
+ * Jade 2026-12-20). A commendation never changes a score above 0.
  */
-export function ScoreBar({ score }: { score: number }) {
-    const band = scoreBand(score);
+export function ScoreBar({
+    score,
+    commended = false,
+}: {
+    score: number;
+    commended?: boolean;
+}) {
+    const band = scoreWord(score, commended);
     const label = `${SCORE_LABEL}: ${band}, ${score} out of ${MAX_SCORE}`;
     return (
         <div
@@ -84,8 +92,8 @@ export function ScoreBar({ score }: { score: number }) {
             title={label}
             className="flex h-9 shrink-0 items-center gap-1.5 border-t px-4 text-xs text-foreground sm:px-5"
             style={{
-                backgroundColor: scoreColor(score, 0.32),
-                borderTopColor: scoreColor(score, 0.7),
+                backgroundColor: scoreColor(score, 0.32, commended),
+                borderTopColor: scoreColor(score, 0.7, commended),
             }}
         >
             <span>{SCORE_SHORT_LABEL}</span>
@@ -118,7 +126,7 @@ export function ProfileCard({
     profile: CardProfile;
     href?: string;
     /**
-     * The Documented harm bar along the card's bottom, at 0 too ("0 None"), so every card in a
+     * The Documented harm bar along the card's bottom, at 0 too ("0 Neutral"), so every card in a
      * list has the same footer. Public lists pass it while SHOW_RECORD_SCORE_PUBLICLY is on.
      */
     score?: number;
@@ -231,7 +239,9 @@ export function ProfileCard({
                     {children}
                 </div>
             </div>
-            {score !== undefined && <ScoreBar score={score} />}
+            {score !== undefined && (
+                <ScoreBar score={score} commended={hasCommendation(profile)} />
+            )}
         </Card>
     );
 }
@@ -278,7 +288,7 @@ export function BrowseAllCard({
                 className="flex items-center gap-2 font-heading text-lg font-semibold outline-none after:absolute after:inset-0"
             >
                 {label}
-                <ArrowRight aria-hidden className="size-5" />
+                <ArrowRight aria-hidden className="size-5 shrink-0" />
             </Link>
         </Card>
     );

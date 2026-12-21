@@ -122,8 +122,14 @@ source gives only the month, leave the event out rather than guess a day. `type`
 `incident`, `investigation`, `charged`, `indicted`, `pleaded-guilty`, `pleaded-no-contest`,
 `convicted`, `acquitted`, `charges-dropped`, `mistrial`, `sentenced`, `appeal`, `parole`,
 `released`, `clemency`, `pardoned`, `suspended`, `fired`, `resigned`, `retired`, `reinstated`,
-`rehired`, `cleared`, `lawsuit`, `settlement`, `appointed`, `elected`, `other`. One factual sentence
+`rehired`, `cleared`, `lawsuit`, `settlement`, `appointed`, `elected`, `commendation`, `other`. One factual sentence
 in `description`; `url` is required. `amount` is whole dollars, for settlements and judgments.
+
+`commendation` (Jade, 2026-12-20; "Commended" on the timeline): the officer was highlighted for
+exceptional work, community service or another honorable mention, such as a department award or
+a news story about a rescue. The source must say so; never infer it. It adds nothing to the
+Record score and can't have `harm`, `kind`, `confirmation`, `incident` or `amount`. At a score of
+0 it turns the harm bar green ("0 Commended", below).
 
 `harm` and `kind` are for the Record score and only admins see them. Set them on the event that
 describes the conduct (usually the `incident`), once per incident, and only as far as that
@@ -156,20 +162,23 @@ change a score, fix the record. Code: `src/lib/record-score.ts` (`recordScore()`
 
 **Name, band and color.** The UI calls it `SCORE_LABEL` ("Documented harm", Jade's pick; "Harm level"
 on cards, `SCORE_SHORT_LABEL`). Code identifiers keep "record score". A word band always shows
-next to the number (`scoreBand()`): 0 None, 1-29 Low, 30-59 Moderate, 60-79 High, 80-100 Severe,
-like "High · 60". The color is one of three flat tones, so the levels are easy to tell apart (Jade,
-2026-12-20): grey at 0 (None), yellow for 1-59 (Low, Moderate), red for 60-100 (High, Severe),
-set only in `scoreTone()` and `scoreColor()`. It's used for borders, dots, bars and subtle tinted fills, never for text, so the
+next to the number (`scoreBand()`): 0 Neutral, 1-29 Low, 30-59 Moderate, 60-79 High, 80-100 Severe,
+like "High · 60" (0 reads "Neutral", not "None"; Jade, 2026-12-20). The color is a flat tone, so the levels are easy to tell apart (Jade,
+2026-12-20): grey at 0 (Neutral), yellow for 1-59 (Low, Moderate), red for 60-100 (High, Severe),
+and green at 0 when the record has a `commendation` event, where the word is "Commended"
+(`scoreWord()`: "0 Commended" on cards). Above 0 a commendation changes nothing. Set only in
+`scoreTone()` and `scoreColor()`. It's used for borders, dots, bars and subtle tinted fills, never for text, so the
 text keeps the theme's contrast in light and dark, and the band word means color is never the
 only signal.
 
 **Where it shows.** On `/admin/profiles/<id>` (with the admin breakdown: untagged incidents and
 overrides), as the "Harm level" bar on the admin cards, and on `/admin/scores`. Publicly (Jade turned it on,
 2026-12-20; `SHOW_RECORD_SCORE_PUBLICLY` in `src/lib/record-score.ts` is the one switch): a "Harm level"
-bar along the bottom of every profile card ("0 None" in grey at 0), and on the profile page under the name, linking to the breakdown with every incident,
+bar along the bottom of every profile card ("0 Neutral" in grey at 0, "0 Commended" in green), and on the profile page under the name, linking to the breakdown with every incident,
 its proof and its source, a "How this is calculated" disclosure, and the line that it counts only
 documented incidents from cited sources and isn't a prediction. At 0 the profile page shows
-"None" in grey.
+"Neutral" in grey, or "Commended" with a green dot and track when there's a commendation. The
+public filters can narrow by it (`?harm=10-60`, steps of 5).
 
 The rubric (incident-based since 2026-12-20, replacing the outcome-weighted one, which counted a
 single killing twice and scored accountability: a convicted officer scored higher than one never

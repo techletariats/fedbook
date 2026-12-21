@@ -911,20 +911,21 @@ export function ProfileEditor({
                                             )}
                                             hint="Incidents only. Leave on default unless the incident’s outcomes give the wrong answer: alleged counts at half"
                                         />
-                                        {!isIncident(e) && (
-                                            <SelectField
-                                                label="Linked incident"
-                                                value={e.incident}
-                                                onChange={(incident) =>
-                                                    update({ incident })
-                                                }
-                                                options={incidentOptions(
-                                                    form.events,
-                                                    e.incident
-                                                )}
-                                                hint="Outcomes only: the incident this charge, verdict, firing or settlement is about. Its proof shows only there. Needed when the profile has several incidents"
-                                            />
-                                        )}
+                                        {!isIncident(e) &&
+                                            e.type !== 'commendation' && (
+                                                <SelectField
+                                                    label="Linked incident"
+                                                    value={e.incident}
+                                                    onChange={(incident) =>
+                                                        update({ incident })
+                                                    }
+                                                    options={incidentOptions(
+                                                        form.events,
+                                                        e.incident
+                                                    )}
+                                                    hint="Outcomes only: the incident this charge, verdict, firing or settlement is about. Its proof shows only there. Needed when the profile has several incidents"
+                                                />
+                                            )}
                                     </div>
                                 </>
                             )}

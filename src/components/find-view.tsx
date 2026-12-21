@@ -126,6 +126,7 @@ export async function FindView({
                         options={options}
                         params={FILTER_PARAMS}
                         location={filters.location}
+                        harm={filters.harm}
                         query={filters.q}
                         submitLabel="Apply filters"
                         applyWhenChanged

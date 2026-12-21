@@ -9,9 +9,9 @@ import Link from 'next/link';
 import { ROLES, standingParts } from '@/lib/profile-data';
 import {
     SCORE_LABEL,
-    scoreBand,
+    hasCommendation,
     scoreColor,
-    scoreText,
+    scoreWord,
     topReasons,
 } from '@/lib/record-score';
 import { useAdmin } from './admin-session';
@@ -117,6 +117,8 @@ export function ScoreOverview() {
                     <ol className="flex flex-col gap-2">
                         {rows.map((p) => {
                             const reasons = topReasons(p.score);
+                            const commended = hasCommendation(p);
+                            const word = scoreWord(p.score.score, commended);
                             return (
                                 <li
                                     key={p.id}
@@ -127,17 +129,20 @@ export function ScoreOverview() {
                                         style={{
                                             backgroundColor: scoreColor(
                                                 p.score.score,
-                                                0.15
+                                                0.15,
+                                                commended
                                             ),
                                             borderColor: scoreColor(
-                                                p.score.score
+                                                p.score.score,
+                                                1,
+                                                commended
                                             ),
                                         }}
-                                        aria-label={`${SCORE_LABEL} ${scoreText(p.score.score)}`}
+                                        aria-label={`${SCORE_LABEL} ${word} · ${p.score.score}`}
                                     >
                                         {p.score.score}
                                         <span className="font-sans text-xs font-medium">
-                                            {scoreBand(p.score.score)}
+                                            {word}
                                         </span>
                                     </span>
                                     <div className="flex min-w-0 flex-1 flex-col gap-1">

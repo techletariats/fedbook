@@ -1,4 +1,5 @@
-// Filters for the home page and /find: role, location (a state, from "City, ST") and status, on
+// Filters for the home page and /find: role, location (a state, from "City, ST"), status, harm
+// level (?harm=10-60, the public Record score) and commended (?commended=1), on
 // top of the search (?q=). All of it lives in the URL query (?location=Nashville%2C+TN), so a filtered
 // list can be shared and works with back and forward. Pure: no React or Next imports.
 import {
@@ -15,6 +16,79 @@ import {
     type StateCode,
 } from './profiles';
 import { parseLocation } from './location';
+import {
+    MAX_SCORE,
+    SCORE_SHORT_LABEL,
+    SHOW_RECORD_SCORE_PUBLICLY,
+    hasCommendation,
+    recordScore,
+} from './record-score';
+
+/** The harm level filter moves in steps of 5 (Jade, 2026-12-20). */
+export const HARM_STEP = 5;
+
+/** A harm level range, both ends included: [min, max], 0-100 in steps of HARM_STEP. */
+export type HarmRange = readonly [number, number];
+
+/** The whole scale: no harm filter. */
+export const FULL_HARM: HarmRange = [0, MAX_SCORE];
+
+export const isFullHarm = (r: HarmRange) =>
+    r[0] === FULL_HARM[0] && r[1] === FULL_HARM[1];
+
+/** A number from the URL, snapped to the nearest step and kept on the scale; NaN when it isn't one. */
+function harmValue(text: string): number {
+    if (!/^\d{1,3}$/.test(text.trim())) return NaN;
+    const n = Math.round(Number(text) / HARM_STEP) * HARM_STEP;
+    return Math.min(MAX_SCORE, Math.max(0, n));
+}
+
+/**
+ * Reads ?harm=MIN-MAX ("10-60"). Without JavaScript the form sends the two sliders as
+ * ?harmMin=10&harmMax=60 instead, so those are read too. Values snap to steps of 5 and stay in
+ * 0-100; ends given the wrong way round are swapped; anything else is the full scale.
+ */
+export function parseHarm(
+    harm?: string,
+    min?: string,
+    max?: string
+): HarmRange {
+    let lo: number;
+    let hi: number;
+    const range = harm?.trim().match(/^(\d{1,3})-(\d{1,3})$/);
+    if (range) {
+        lo = harmValue(range[1]);
+        hi = harmValue(range[2]);
+    } else if (min !== undefined || max !== undefined) {
+        lo = min === undefined || min.trim() === '' ? 0 : harmValue(min);
+        hi =
+            max === undefined || max.trim() === '' ? MAX_SCORE : harmValue(max);
+    } else return FULL_HARM;
+    if (Number.isNaN(lo) || Number.isNaN(hi)) return FULL_HARM;
+    return lo <= hi ? [lo, hi] : [hi, lo];
+}
+
+/** "10-60" for the URL. */
+export const harmToParam = (r: HarmRange) => `${r[0]}-${r[1]}`;
+
+/** "Harm level 10–60" (or "Harm level 30" when both ends meet), for the panel and the chips. */
+export const harmLabel = (r: HarmRange) =>
+    `${SCORE_SHORT_LABEL} ${r[0] === r[1] ? r[0] : `${r[0]}–${r[1]}`}`;
+
+/** Each profile's public score, worked out once per profile object. */
+const scores = new WeakMap<object, number>();
+export function publicScore(p: Profile): number {
+    let s = scores.get(p);
+    if (s === undefined) {
+        s = recordScore(p).score;
+        scores.set(p, s);
+    }
+    return s;
+}
+
+/** Whether a profile's public score (recordScore) is in the range. */
+export const inHarmRange = (p: Profile, r: HarmRange) =>
+    isFullHarm(r) || (publicScore(p) >= r[0] && publicScore(p) <= r[1]);
 
 /**
  * The status filter (?status=): where someone stands, from employment and the case status (the
@@ -63,9 +137,17 @@ export interface Filters {
     /** What was typed in "City or state", trimmed. Only its state filters, for now. */
     location: string;
     statuses: Status[];
+    /**
+     * The harm level range (?harm=10-60), FULL_HARM when not filtered. Only while the score is
+     * public (SHOW_RECORD_SCORE_PUBLICLY); otherwise always FULL_HARM.
+     */
+    harm: HarmRange;
+    /** Only profiles with a commendation event (?commended=1). */
+    commended: boolean;
 }
 
-export type FilterGroup = 'roles' | 'location' | 'statuses';
+export type FilterGroup =
+    'roles' | 'location' | 'statuses' | 'harm' | 'commended';
 
 /** The state in the location text, if it names one. */
 export const locationState = (filters: Filters): StateCode | null =>
@@ -76,7 +158,18 @@ export const FILTER_PARAMS: Record<FilterGroup, string> = {
     roles: 'role',
     location: 'location',
     statuses: 'status',
+    harm: 'harm',
+    commended: 'commended',
 };
+
+/** The commended filter's value in the URL: ?commended=1. */
+export const COMMENDED_VALUE = '1';
+
+/** The label for the commended filter, its checkbox and its chip. */
+export const COMMENDED_FILTER_LABEL = 'Commended only';
+
+/** The two sliders' names, sent only without JavaScript (with it, one ?harm=MIN-MAX is sent). */
+export const HARM_PARAMS = { min: 'harmMin', max: 'harmMax' } as const;
 
 export const FILTER_GROUPS = Object.keys(FILTER_PARAMS) as FilterGroup[];
 
@@ -85,6 +178,8 @@ export const EMPTY_FILTERS: Filters = {
     roles: [],
     location: '',
     statuses: [],
+    harm: FULL_HARM,
+    commended: false,
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -130,6 +225,17 @@ export function parseFilters(params: SearchParams): Filters {
                 (s) => OLD_STATUS[s] ?? s
             )
         ).filter(isStatus),
+        harm: SHOW_RECORD_SCORE_PUBLICLY
+            ? parseHarm(
+                  values(params, FILTER_PARAMS.harm)[0],
+                  values(params, HARM_PARAMS.min)[0],
+                  values(params, HARM_PARAMS.max)[0]
+              )
+            : FULL_HARM,
+        // Any of 1, true, on (a checkbox without a value sends "on").
+        commended: ['1', 'true', 'on'].includes(
+            (values(params, FILTER_PARAMS.commended)[0] ?? '').toLowerCase()
+        ),
     };
 }
 
@@ -141,6 +247,9 @@ export function filtersToQuery(filters: Filters): string {
     for (const group of ['roles', 'statuses'] as const)
         for (const value of filters[group])
             params.append(FILTER_PARAMS[group], value);
+    if (!isFullHarm(filters.harm))
+        params.set(FILTER_PARAMS.harm, harmToParam(filters.harm));
+    if (filters.commended) params.set(FILTER_PARAMS.commended, COMMENDED_VALUE);
     return params.toString();
 }
 
@@ -158,7 +267,9 @@ export function findHref(filters: Filters, role?: Role): string {
 export const activeFilterCount = (filters: Filters) =>
     filters.roles.length +
     filters.statuses.length +
-    (locationState(filters) ? 1 : 0);
+    (locationState(filters) ? 1 : 0) +
+    (isFullHarm(filters.harm) ? 0 : 1) +
+    (filters.commended ? 1 : 0);
 
 /** The same filters with one value taken out, for "remove this filter" links. */
 export function withoutFilter(
@@ -167,6 +278,8 @@ export function withoutFilter(
     value: string
 ): Filters {
     if (group === 'location') return { ...filters, location: '' };
+    if (group === 'harm') return { ...filters, harm: FULL_HARM };
+    if (group === 'commended') return { ...filters, commended: false };
     return {
         ...filters,
         [group]: filters[group].filter((v) => v !== value),
@@ -193,6 +306,10 @@ function matchesGroup(p: Profile, group: FilterGroup, f: Filters): boolean {
                 f.statuses.length === 0 ||
                 standingsOf(p).some((s) => f.statuses.includes(s))
             );
+        case 'harm':
+            return inHarmRange(p, f.harm);
+        case 'commended':
+            return !f.commended || hasCommendation(p);
     }
 }
 
@@ -219,7 +336,14 @@ export interface FilterOption {
     checked: boolean;
 }
 
-export type FilterOptions = Record<'roles' | 'statuses', FilterOption[]>;
+/**
+ * `commended` is one option ("Commended only") when a profile has a commendation or the filter is
+ * on, and empty otherwise, so the panel leaves it out.
+ */
+export type FilterOptions = Record<
+    'roles' | 'statuses' | 'commended',
+    FilterOption[]
+>;
 
 /**
  * Every option of every group, with counts. A group's counts apply the search and the other
@@ -262,7 +386,24 @@ export function filterOptions(
             checked: filters.statuses.includes(s),
         }));
 
-    return { roles, statuses };
+    const commendedCount = filterProfiles(
+        profiles,
+        filters,
+        'commended'
+    ).filter(hasCommendation).length;
+    const commended =
+        filters.commended || profiles.some(hasCommendation)
+            ? [
+                  {
+                      value: COMMENDED_VALUE,
+                      label: COMMENDED_FILTER_LABEL,
+                      count: commendedCount,
+                      checked: filters.commended,
+                  },
+              ]
+            : [];
+
+    return { roles, statuses, commended };
 }
 
 /** Labels of the chosen filters, for the summary and the "remove" links. */
@@ -285,6 +426,18 @@ export function chosenFilters(
         });
     for (const v of filters.statuses)
         out.push({ group: 'statuses', value: v, label: STANDINGS[v] });
+    if (!isFullHarm(filters.harm))
+        out.push({
+            group: 'harm',
+            value: harmToParam(filters.harm),
+            label: harmLabel(filters.harm),
+        });
+    if (filters.commended)
+        out.push({
+            group: 'commended',
+            value: COMMENDED_VALUE,
+            label: 'Commended',
+        });
     return out;
 }
 
@@ -303,3 +456,14 @@ export function resultsSummary(
         : 'your filters';
     return `${count} of ${total} ${noun(total)} ${verb} ${what}`;
 }
+
+/** "Above 50" on the home page (Jade, 2026-12-20): the range its section and link use. */
+export const HIGH_HARM: HarmRange = [50, MAX_SCORE];
+
+/**
+ * The home page's "Recently added" sections: profiles with high harm (HIGH_HARM) and commended
+ * ones, each as the /find filters behind its "Browse all" link, so the section, its count and the
+ * link always agree.
+ */
+export const HIGH_HARM_FILTERS: Filters = { ...EMPTY_FILTERS, harm: HIGH_HARM };
+export const COMMENDED_FILTERS: Filters = { ...EMPTY_FILTERS, commended: true };

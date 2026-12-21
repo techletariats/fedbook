@@ -36,42 +36,69 @@ export const SCORE_SHORT_LABEL = 'Harm level';
 export const MAX_SCORE = 100;
 
 /** The word for a score, shown next to the number: "High · 60". */
-export type ScoreBand = 'None' | 'Low' | 'Moderate' | 'High' | 'Severe';
+export type ScoreBand = 'Neutral' | 'Low' | 'Moderate' | 'High' | 'Severe';
 
-/** 0 None, 1-29 Low, 30-59 Moderate, 60-79 High, 80-100 Severe. The only place bands are defined. */
+/**
+ * 0 Neutral, 1-29 Low, 30-59 Moderate, 60-79 High, 80-100 Severe. The only place bands are
+ * defined. 0 reads "Neutral", not "None" (Jade, 2026-12-20): no documented harm isn't a verdict.
+ */
 export function scoreBand(score: number): ScoreBand {
     if (score >= 80) return 'Severe';
     if (score >= 60) return 'High';
     if (score >= 30) return 'Moderate';
     if (score >= 1) return 'Low';
-    return 'None';
+    return 'Neutral';
 }
 
-/** The three colors a score can have (Jade, 2026-12-20: easier to tell apart than a scale). */
-export type ScoreTone = 'neutral' | 'yellow' | 'red';
+/**
+ * Whether the record has a commendation: a sourced `commendation` event (exceptional work,
+ * community service or another honorable mention; Jade, 2026-12-20). It adds nothing to the score.
+ */
+export const hasCommendation = (p: { events?: readonly { type: string }[] }) =>
+    (p.events ?? []).some((e) => e.type === 'commendation');
 
-/** 0 grey (None), 1-59 yellow (Low, Moderate), 60-100 red (High, Severe). The only place it's set. */
-export function scoreTone(score: number): ScoreTone {
+/**
+ * The word shown with the score on the bars: the band, or "Commended" when the score is 0 and the
+ * record has a commendation (Jade, 2026-12-20), the only case that turns the bar green. A
+ * commendation never changes the word for a score above 0.
+ */
+export const COMMENDED_LABEL = 'Commended';
+export const scoreWord = (score: number, commended = false) =>
+    commended && score === 0 ? COMMENDED_LABEL : scoreBand(score);
+
+/** The colors a score can have (Jade, 2026-12-20: easier to tell apart than a scale). */
+export type ScoreTone = 'neutral' | 'yellow' | 'red' | 'green';
+
+/**
+ * 0 grey (Neutral), 1-59 yellow (Low, Moderate), 60-100 red (High, Severe), and green at 0 when
+ * the record has a commendation (`commended`, from hasCommendation()). The only place it's set.
+ */
+export function scoreTone(score: number, commended = false): ScoreTone {
     if (score >= 60) return 'red';
     if (score >= 1) return 'yellow';
-    return 'neutral';
+    return commended ? 'green' : 'neutral';
 }
 
-/** Each tone in OKLCH: a clear yellow and a clear red, visible on the light and dark background. */
+/** Each tone in OKLCH: clear on the light and dark background. */
 const TONES: Record<ScoreTone, [number, number, number]> = {
     neutral: [0.7, 0, 0],
     yellow: [0.87, 0.17, 100],
     red: [0.63, 0.22, 25],
+    green: [0.72, 0.17, 150],
 };
 
 /**
  * The score's color, by its tone (`scoreTone()`): the only place it's defined. Use it for a dot,
  * a bar, a border or (with `alpha`) a subtle tinted fill, never for text: text stays the theme's
- * foreground, so it keeps its contrast in light and dark. The band word always shows too, so
- * color is never the only signal.
+ * foreground, so it keeps its contrast in light and dark. The band word (or "Commended") always
+ * shows too, so color is never the only signal.
  */
-export function scoreColor(score: number, alpha = 1): string {
-    const [l, c, h] = TONES[scoreTone(score)];
+export function scoreColor(
+    score: number,
+    alpha = 1,
+    commended = false
+): string {
+    const [l, c, h] = TONES[scoreTone(score, commended)];
     return `oklch(${l} ${c} ${h}${alpha < 1 ? ` / ${alpha}` : ''})`;
 }
 
