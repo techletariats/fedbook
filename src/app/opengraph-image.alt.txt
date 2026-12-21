@@ -1,1 +1,1 @@
-Fedbook: Name and badge number. The record of police officers, every source linked, above a search box that reads Name or badge number.
+Fedbook: Know who’s policing you. The record of police officers, every source linked, above a search box that reads Name, department or keyword.

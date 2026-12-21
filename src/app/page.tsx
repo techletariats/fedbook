@@ -29,15 +29,17 @@ export default async function HomePage() {
                     id="intro"
                     className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
                 >
-                    Name and badge number.
+                    Know who’s policing you.
                 </h1>
                 <p className="max-w-2xl text-lg text-balance text-muted-foreground">
-                    Ask an officer for it, then look them up. Fedbook collects
-                    the news, video and court records on police officers, with
-                    every source linked.
+                    Fedbook collects the news, video and court records on police
+                    officers, with every source linked.
                 </p>
                 <div className="mt-4 flex w-full max-w-2xl flex-col gap-3 text-left">
-                    <SearchForm id={FORM_ID} placeholder="Name or badge number">
+                    <SearchForm
+                        id={FORM_ID}
+                        placeholder="Name, department or keyword"
+                    >
                         <Button
                             asChild
                             variant="outline"
