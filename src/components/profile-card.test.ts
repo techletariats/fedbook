@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { caseStatusLabel, employmentLabel } from '@/lib/profile-data';
+import { NO_RECORD_LABEL, recordLineParts } from '@/lib/profile-data';
 import { profilePath } from '@/lib/profiles';
 import {
     SCORE_LABEL,
@@ -42,23 +42,64 @@ describe('ProfileCard', () => {
         expect(html).not.toContain('/departments/');
     });
 
-    it('shows the case status, then how they left, on one status line, with no pills', () => {
+    it('shows the record on one truncated line, with the full text as its title, and no pills', () => {
         for (const profile of fixtureProfiles()) {
             const html = card({ profile });
-            const parts = [
-                caseStatusLabel(profile),
-                employmentLabel(profile),
-            ].filter(Boolean);
+            const parts = recordLineParts(profile);
             expect(html, profile.id).not.toContain('rounded-full');
             if (parts.length === 0) {
-                expect(html, profile.id).not.toContain('Status: ');
+                expect(html, profile.id).not.toContain('Record: ');
                 continue;
             }
-            expect(html, profile.id).toContain('Status: </span>');
+            expect(html, profile.id).toContain('Record: </span>');
+            expect(html, profile.id).toContain(
+                `class="line-clamp-1 min-w-0" title="${parts.join(' · ')}"`
+            );
             const at = parts.map((p) => html.indexOf(`${p}</span>`));
             expect(at.every((i) => i > 0)).toBe(true);
             expect([...at].sort((a, b) => a - b)).toEqual(at);
         }
+    });
+
+    it('shows a lawsuit; NO_RECORD_LABEL only for a sourced "no case"; and an empty line of the same height with no data', () => {
+        const base = fixtureProfiles()[0];
+        const empty = {
+            ...base,
+            caseStatus: undefined,
+            employment: { employed: 'unknown' as const },
+            events: [],
+        };
+        const blank = card({ profile: empty });
+        expect(blank).not.toContain(NO_RECORD_LABEL);
+        expect(blank).not.toContain('Record: ');
+        expect(blank).toContain('<p aria-hidden="true" class="invisible">');
+        const noCase = card({
+            profile: {
+                ...empty,
+                caseStatus: {
+                    value: 'none',
+                    date: '2024-01-01',
+                    url: 'https://example.com',
+                },
+            },
+        });
+        expect(noCase).toContain(`title="${NO_RECORD_LABEL}"`);
+        expect(noCase).not.toContain('class="invisible"');
+        const sued = card({
+            profile: {
+                ...empty,
+                events: [
+                    {
+                        type: 'lawsuit',
+                        date: '2020-03-04',
+                        description: 'Sued',
+                        url: 'https://example.com',
+                    },
+                ],
+            },
+        });
+        expect(sued).toContain('title="Lawsuit"');
+        expect(sued).not.toContain(NO_RECORD_LABEL);
     });
 
     it('shows the score bar on every card, with its accessible label, "0 None" at 0', () => {
