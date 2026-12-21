@@ -203,6 +203,47 @@ export function FilterPanel({
         </div>
     );
 
+    // Status is one choice from a dropdown (Jade, 2026-12-20). An old link with several keeps the first.
+    const statusId = `${formId}-${params.statuses}`;
+    const statusBox = options.statuses.length > 0 && (
+        <div className="flex flex-col gap-1.5 px-1">
+            <label htmlFor={statusId} className="text-sm font-semibold">
+                {LEGENDS.statuses}
+            </label>
+            <div className="relative">
+                <select
+                    id={statusId}
+                    form={formId}
+                    name={params.statuses}
+                    value={state.selected.statuses[0] ?? ''}
+                    onChange={(e) => {
+                        const value = e.currentTarget.value;
+                        setState((s) => ({
+                            ...s,
+                            selected: {
+                                ...s.selected,
+                                statuses: value ? [value] : [],
+                            },
+                        }));
+                        if (autoSubmit) e.currentTarget.form?.requestSubmit();
+                    }}
+                    className="h-10 w-full min-w-0 cursor-pointer appearance-none rounded-lg border border-control bg-transparent ps-2.5 pe-9 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring md:text-sm dark:bg-input/30"
+                >
+                    <option value="">Any status</option>
+                    {options.statuses.map((o) => (
+                        <option key={o.value} value={o.value}>
+                            {o.label} ({o.count})
+                        </option>
+                    ))}
+                </select>
+                <ChevronDown
+                    aria-hidden
+                    className="pointer-events-none absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                />
+            </div>
+        </div>
+    );
+
     const locationId = `${formId}-${params.location}`;
     const locationBox = (
         <div className="flex flex-col gap-1.5 px-1">
@@ -265,7 +306,7 @@ export function FilterPanel({
                 {queryBox}
                 {group('roles')}
                 {locationBox}
-                {group('statuses')}
+                {statusBox}
                 <div
                     className={
                         applyWhenChanged
