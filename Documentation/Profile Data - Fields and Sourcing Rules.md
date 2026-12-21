@@ -99,6 +99,16 @@ like "Police · Sergeant · Fired · Convicted". "Former" is never written anywh
 - **Case status values:** `none` (a source says there's no case), `under-investigation`,
   `charged`, `indicted`, `pleaded-guilty`, `pleaded-no-contest`, `convicted`, `mistrial`,
   `acquitted`, `charges-dropped`, `cleared`, `pardoned`, `commuted`, `sued`, `settled`.
+- **Card record line (Jade, 2026-12-20):** the gavel line on every card (public and admin) is
+  `recordLineParts()` in `src/lib/profile-data.ts`, in this order: the case status (with no
+  `caseStatus`, the latest event that is one, such as `acquitted`); "Investigated"
+  when there's an `investigation` event and no later event closes it (charged, indicted, a plea,
+  convicted, acquitted, charges dropped, mistrial, sentenced, cleared, pardoned, fired), and the
+  case status isn't already "Under investigation"; "Settled" when there's a `settlement` event,
+  else "Lawsuit" or "2 lawsuits" (left out when the case status is Sued or Settled); then how they
+  left. With none of these it reads `NO_RECORD_LABEL` ("No charges or lawsuits", Jade's wording;
+  change it there). Always one line, truncated, with the full text as its tooltip, so cards keep
+  equal heights.
 - **Filters:** `?status=` matches either: `employed`, `fired`, `resigned`, `retired`,
   `discharged`, `decertified`, `left`, and every case status. Old links keep working
   (`active` → `employed`, `left-office` → `left`).

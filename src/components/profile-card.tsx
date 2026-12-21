@@ -5,11 +5,7 @@ import { Building2, Gavel, MapPin } from 'lucide-react';
 import { cn } from 'cn';
 
 import { Card } from '@/components/atoms/card';
-import {
-    caseStatusLabel,
-    employmentLabel,
-    roleAndPosition,
-} from '@/lib/profile-data';
+import { recordLineParts, roleAndPosition } from '@/lib/profile-data';
 import {
     locationLabel,
     photoSrc,
@@ -62,6 +58,7 @@ export type CardProfile = Pick<
     | 'position'
     | 'employment'
     | 'caseStatus'
+    | 'events'
     | 'department'
     | 'district'
     | 'state'
@@ -102,7 +99,8 @@ export function ScoreBar({ score }: { score: number }) {
 
 /**
  * One profile in a list: a photo panel on the left, then name, role and position, then
- * department, place and status (the case, then how they left) on icon lines, and the
+ * department, place and the record (`recordLineParts`: the case, an open investigation, a lawsuit
+ * or settlement, then how they left; NO_RECORD_LABEL when there's none) on icon lines, and the
  * Documented harm bar along the bottom. The whole card is one link,
  * stretched from the name, so its accessible name is the person's name; nothing else on it is a
  * link (the department is linked on the profile). The photo is decorative here (the name follows
@@ -126,10 +124,11 @@ export function ProfileCard({
     score?: number;
     children?: ReactNode;
 }) {
-    // Case status first, then how they left: "Convicted · Fired".
-    const status = [caseStatusLabel(profile), employmentLabel(profile)].filter(
-        Boolean
-    );
+    // Case status, investigation, lawsuit, then how they left: "Convicted · Lawsuit · Fired".
+    // Always one line, so every card in a row keeps the same height.
+    const status = recordLineParts(profile);
+    // With nothing on record it reads NO_RECORD_LABEL, with the same neutral gavel (not a
+    // "cleared" mark: no record found isn't a verdict).
     const place = profile.state ? locationLabel(profile) : '';
     return (
         // The photo is a full-height panel on the left, clipped by the card's own rounded corners,
@@ -195,30 +194,31 @@ export function ProfileCard({
                                 {place}
                             </p>
                         )}
-                        {status.length > 0 && (
-                            <p className="flex items-start gap-1.5">
-                                <Gavel
-                                    aria-hidden
-                                    className="mt-px size-3.5 shrink-0"
-                                />
-                                <span className="sr-only">Status: </span>
-                                <span className="line-clamp-1">
-                                    {status.map((part, i) => (
-                                        <span key={part}>
-                                            {i > 0 && (
-                                                <>
-                                                    <span aria-hidden> · </span>
-                                                    <span className="sr-only">
-                                                        ,{' '}
-                                                    </span>
-                                                </>
-                                            )}
-                                            {part}
-                                        </span>
-                                    ))}
-                                </span>
-                            </p>
-                        )}
+                        <p className="flex min-w-0 items-start gap-1.5">
+                            <Gavel
+                                aria-hidden
+                                className="mt-px size-3.5 shrink-0"
+                            />
+                            <span className="sr-only">Record: </span>
+                            <span
+                                className="line-clamp-1 min-w-0"
+                                title={status.join(' · ')}
+                            >
+                                {status.map((part, i) => (
+                                    <span key={part}>
+                                        {i > 0 && (
+                                            <>
+                                                <span aria-hidden> · </span>
+                                                <span className="sr-only">
+                                                    ,{' '}
+                                                </span>
+                                            </>
+                                        )}
+                                        {part}
+                                    </span>
+                                ))}
+                            </span>
+                        </p>
                     </div>
                     {children}
                 </div>

@@ -102,6 +102,7 @@ export async function loadProfileSummaries(
             position: String(f.position ?? ''),
             employment,
             caseStatus,
+            events,
             role: f.role as Role,
             department: String(f.department ?? ''),
             district: String(f.district ?? ''),

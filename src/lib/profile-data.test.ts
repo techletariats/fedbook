@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { fixtureProfiles } from '@/test/fixtures';
 import {
     MAX_PHOTO_BYTES,
+    NO_RECORD_LABEL,
     isRealDate,
+    recordLineParts,
     postHandle,
     validateProfile,
     youTubeId,
@@ -396,6 +398,136 @@ describe('helpers', () => {
             'dQw4w9WgXcQ'
         );
         expect(youTubeId('https://example.com/watch?v=dQw4w9WgXcQ')).toBeNull();
+    });
+});
+
+describe('recordLineParts', () => {
+    type Line = Parameters<typeof recordLineParts>[0];
+    const ev = (type: string, date = '2024-01-01') =>
+        ({ type, date }) as NonNullable<Line['events']>[number];
+    const line = (p: Partial<Line>) =>
+        recordLineParts({ role: 'police', ...p } as Line);
+
+    it('says NO_RECORD_LABEL when there is nothing on record', () => {
+        expect(NO_RECORD_LABEL).toBe('No charges or lawsuits');
+        expect(line({})).toEqual([NO_RECORD_LABEL]);
+        expect(
+            line({
+                employment: { employed: 'unknown' },
+                caseStatus: {
+                    value: 'none',
+                    date: '2024-01-01',
+                    url: 'https://example.com',
+                },
+                events: [ev('incident'), ev('other')],
+            } as Partial<Line>)
+        ).toEqual([NO_RECORD_LABEL]);
+    });
+
+    it('shows a lawsuit, and counts several', () => {
+        expect(line({ events: [ev('lawsuit')] })).toEqual(['Lawsuit']);
+        expect(line({ events: [ev('lawsuit'), ev('lawsuit')] })).toEqual([
+            '2 lawsuits',
+        ]);
+    });
+
+    it('says Settled instead of Lawsuit when there is a settlement', () => {
+        expect(line({ events: [ev('lawsuit'), ev('settlement')] })).toEqual([
+            'Settled',
+        ]);
+        expect(line({ events: [ev('settlement')] })).toEqual(['Settled']);
+    });
+
+    it('shows an open investigation, and drops it once a later outcome closes it', () => {
+        expect(line({ events: [ev('investigation')] })).toEqual([
+            'Investigated',
+        ]);
+        expect(
+            line({
+                events: [
+                    ev('investigation', '2024-01-01'),
+                    ev('cleared', '2024-06-01'),
+                ],
+            })
+        ).toEqual(['Cleared']);
+        // An outcome from before the investigation doesn't close it.
+        expect(
+            line({
+                events: [
+                    ev('charged', '2023-01-01'),
+                    ev('investigation', '2024-01-01'),
+                ],
+            })
+        ).toEqual(['Charged', 'Investigated']);
+    });
+
+    it('orders case status, investigation, lawsuit, then employment', () => {
+        expect(
+            line({
+                caseStatus: {
+                    value: 'convicted',
+                    date: '2024-01-01',
+                    url: 'https://example.com',
+                },
+                employment: {
+                    employed: 'no',
+                    separation: 'fired',
+                    date: '2024-01-01',
+                    url: 'https://example.com',
+                },
+                events: [
+                    ev('lawsuit'),
+                    ev('investigation', '2025-01-01'),
+                    ev('convicted', '2024-01-01'),
+                ],
+            } as Partial<Line>)
+        ).toEqual(['Convicted', 'Investigated', 'Lawsuit', 'Fired']);
+    });
+
+    it('uses the latest case event when there is no case status', () => {
+        expect(
+            line({
+                events: [
+                    ev('charged', '2016-01-01'),
+                    ev('acquitted', '2017-05-17'),
+                    ev('rehired', '2017-08-10'),
+                ],
+            })
+        ).toEqual(['Acquitted']);
+        // A case status, when set, wins over the events.
+        expect(
+            line({
+                caseStatus: {
+                    value: 'convicted',
+                    date: '2024-01-01',
+                    url: 'https://example.com',
+                },
+                events: [ev('charged', '2025-01-01')],
+            } as Partial<Line>)
+        ).toEqual(['Convicted']);
+    });
+
+    it('does not repeat what the case status already says', () => {
+        expect(
+            line({
+                caseStatus: {
+                    value: 'under-investigation',
+                    date: '2024-01-01',
+                    url: 'https://example.com',
+                },
+                events: [ev('investigation'), ev('lawsuit')],
+            } as Partial<Line>)
+        ).toEqual(['Under investigation', 'Lawsuit']);
+        expect(
+            line({
+                caseStatus: {
+                    value: 'settled',
+                    date: '2024-01-01',
+                    url: 'https://example.com',
+                },
+                events: [ev('lawsuit'), ev('settlement')],
+            } as Partial<Line>)
+        ).toEqual(['Settled']);
     });
 });
 

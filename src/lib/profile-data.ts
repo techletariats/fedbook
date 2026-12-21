@@ -555,6 +555,97 @@ export const caseStatusLabel = (p: Pick<ProfileRecord, 'caseStatus'>) =>
         ? (CASE_STATUSES[p.caseStatus.value] ?? '')
         : '';
 
+/**
+ * What a card's status line says when the profile has no case status, no separation, no open
+ * investigation and no lawsuit. One constant so the wording is easy to change (Jade, 2026-12-20).
+ */
+export const NO_RECORD_LABEL = 'No charges or lawsuits';
+
+/**
+ * Event types that close an investigation when they come after it (a later date): the case moved
+ * on (charged, cleared, convicted…) or the job ended. The newer outcome then speaks for itself,
+ * through the case status or employment, so "Investigated" is dropped.
+ */
+const CLOSES_INVESTIGATION: ReadonlySet<EventType> = new Set<EventType>([
+    'charged',
+    'indicted',
+    'pleaded-guilty',
+    'pleaded-no-contest',
+    'convicted',
+    'acquitted',
+    'charges-dropped',
+    'mistrial',
+    'sentenced',
+    'cleared',
+    'pardoned',
+    'fired',
+]);
+
+/**
+ * Event types that are also case statuses. When a profile has no `caseStatus` at all, the latest of
+ * these events stands in for it, so a profile with an `acquitted` event never reads as having no
+ * charges.
+ */
+const CASE_EVENTS: ReadonlySet<string> = new Set(
+    Object.keys(CASE_STATUSES).filter((k) => Object.hasOwn(EVENT_TYPES, k))
+);
+
+/**
+ * The card's status line (Jade, 2026-12-20), in this order:
+ * 1. the case status ("Convicted"), or with no `caseStatus` the latest event that is one
+ *    (CASE_EVENTS),
+ * 2. "Investigated" when there's an `investigation` event and no later event closes it
+ *    (CLOSES_INVESTIGATION), unless the case status already says "Under investigation",
+ * 3. "Settled" when there's a `settlement` event, otherwise "Lawsuit" for one `lawsuit` event or
+ *    "2 lawsuits" for more; left out when the case status is already "Sued" or "Settled",
+ * 4. how they left the job ("Fired").
+ * Nothing at all gives `[NO_RECORD_LABEL]`. Each part shows once.
+ */
+export function recordLineParts(
+    p: Pick<ProfileRecord, 'role' | 'employment' | 'caseStatus'> & {
+        events?: readonly Pick<TimelineEvent, 'type' | 'date'>[];
+    }
+): string[] {
+    const events = p.events ?? [];
+    const status = p.caseStatus?.value;
+    const caseEvent = p.caseStatus
+        ? undefined
+        : events
+              .filter((e) => CASE_EVENTS.has(e.type))
+              .reduce<Pick<TimelineEvent, 'type' | 'date'> | undefined>(
+                  (a, e) => (!a || e.date >= a.date ? e : a),
+                  undefined
+              );
+    const parts = [
+        caseEvent
+            ? CASE_STATUSES[caseEvent.type as CaseStatus]
+            : caseStatusLabel(p),
+    ];
+
+    const investigations = events.filter((e) => e.type === 'investigation');
+    if (investigations.length > 0 && status !== 'under-investigation') {
+        const latest = investigations.reduce(
+            (a, e) => (e.date > a ? e.date : a),
+            ''
+        );
+        const closed = events.some(
+            (e) => CLOSES_INVESTIGATION.has(e.type) && e.date > latest
+        );
+        if (!closed) parts.push('Investigated');
+    }
+
+    if (status !== 'sued' && status !== 'settled') {
+        const lawsuits = events.filter((e) => e.type === 'lawsuit').length;
+        if (events.some((e) => e.type === 'settlement')) parts.push('Settled');
+        else if (lawsuits === 1) parts.push('Lawsuit');
+        else if (lawsuits > 1) parts.push(`${lawsuits} lawsuits`);
+    }
+
+    parts.push(employmentLabel(p));
+    const shown = [...new Set(parts.filter(Boolean))];
+    return shown.length > 0 ? shown : [NO_RECORD_LABEL];
+}
+
 /** The whole line: "Police · Sergeant · Fired · Convicted". */
 export const standingParts = (
     p: Pick<ProfileRecord, 'role' | 'position' | 'employment' | 'caseStatus'>
