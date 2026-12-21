@@ -9,6 +9,7 @@ import {
     SCORE_SHORT_LABEL,
     recordScore,
     scoreBand,
+    scoreColor,
 } from '@/lib/record-score';
 import { fixtureProfiles } from '@/test/fixtures';
 import { ProfileCard, ProfileList } from './profile-card';
@@ -68,7 +69,9 @@ describe('ProfileCard', () => {
         expect(html).toContain(scoreLabel(30));
         expect(html).toContain(`>${SCORE_SHORT_LABEL}</span>`);
         expect(html).toContain('>30 Moderate</span>');
-        expect(html).toContain('width:30%');
+        // One solid tint across the bar, no fill to the score.
+        expect(html).not.toContain('width:30%');
+        expect(html).toContain(`background-color:${scoreColor(30, 0.16)}`);
         const zero = card({ profile, score: 0 });
         expect(zero).toContain(scoreLabel(0));
         expect(zero).toContain('>0 None</span>');

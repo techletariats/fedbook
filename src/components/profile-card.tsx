@@ -71,9 +71,9 @@ export type CardProfile = Pick<
 >;
 
 /**
- * The Documented harm score as a bar along the bottom of a card: "Harm level · 30 Moderate", on a
- * light tint of the score's color with a stronger tint filled to the score, and a top border in
- * the color. The text stays the theme's foreground, so contrast holds in light and dark, and the
+ * The Documented harm score as a bar along the bottom of a card: "Harm level · 30 Moderate", on
+ * one solid tint of the score's color across the full width (not a progress bar, Jade), with a
+ * top border in the color. The text stays the theme's foreground, so contrast holds in light and dark, and the
  * band word means color is never the only signal. Every card has it: at 0 it reads "0 None",
  * in the scale's grey.
  */
@@ -85,25 +85,15 @@ export function ScoreBar({ score }: { score: number }) {
             role="img"
             aria-label={label}
             title={label}
-            className="relative flex h-9 shrink-0 items-center gap-1.5 overflow-hidden border-t px-4 text-xs text-foreground sm:px-5"
+            className="flex h-9 shrink-0 items-center gap-1.5 border-t px-4 text-xs text-foreground sm:px-5"
             style={{
-                backgroundColor: scoreColor(score, 0.08),
+                backgroundColor: scoreColor(score, 0.16),
                 borderTopColor: scoreColor(score, 0.7),
             }}
         >
-            <span
-                aria-hidden
-                className="absolute inset-y-0 left-0"
-                style={{
-                    width: `${(Math.min(score, MAX_SCORE) / MAX_SCORE) * 100}%`,
-                    backgroundColor: scoreColor(score, 0.16),
-                }}
-            />
-            <span className="relative">{SCORE_SHORT_LABEL}</span>
-            <span aria-hidden className="relative">
-                ·
-            </span>
-            <span className="relative font-semibold tabular-nums">
+            <span>{SCORE_SHORT_LABEL}</span>
+            <span aria-hidden>·</span>
+            <span className="font-semibold tabular-nums">
                 {score} {band}
             </span>
         </div>
