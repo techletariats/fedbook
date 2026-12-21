@@ -42,8 +42,12 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   injury 30, threat 15) and kind (failure to protect or abuse of power 20, dishonesty or
   corruption 15, violence 0); incidents add up, capped at 100. Convictions, firings, settlements
   and lawsuits add nothing: they're proof labels, and they decide whether an incident counts in
-  full (established) or at half (alleged: only investigated, charged or indicted). An event's
-  `confirmation` overrides that. Bands (None/Low/Moderate/High/Severe) and three flat colors (grey at
+  full (established) or at half (alleged: only investigated, charged or indicted), per incident.
+  An outcome belongs to an incident only when they're clearly the same matter: linked with the
+  outcome's `incident` (the incident's date, validated, "Linked incident" in the admin editor), or
+  the profile has exactly one incident and nothing is linked. Unlinked outcomes show no proof and
+  can't establish an incident (only pending ones keep it alleged), so never place proof by date.
+  An event's `confirmation` overrides all of that. Bands (None/Low/Moderate/High/Severe) and three flat colors (grey at
   0, yellow for Low and Moderate, red for High and Severe; Jade, 2026-12-20) are defined only in
   `scoreBand()` and `scoreTone()`/`scoreColor()`; color never goes on text. Full
   rubric: `Documentation/Profile Data - Fields and Sourcing Rules.md`.

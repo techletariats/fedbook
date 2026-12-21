@@ -18,6 +18,7 @@ import {
     type Confirmation,
     type EventKind,
     type Harm,
+    isIncident,
     type ProfileRecord,
     type TimelineEvent,
 } from './profile-data.ts';
@@ -163,8 +164,7 @@ const OTHER_PROOF_EVENTS = new Set([
 ]);
 
 /** An event that describes what the person did: an `incident`, or any event with a harm or kind. */
-export const isIncident = (e: TimelineEvent) =>
-    e.type === 'incident' || !!e.harm || !!e.kind;
+export { isIncident };
 
 export interface ScoreItem {
     /** YYYY-MM-DD of the incident, or "" when there's none. */
@@ -194,10 +194,14 @@ export interface RecordScore {
     raw: number;
     /** One line per tagged incident, biggest first. */
     items: ScoreItem[];
-    /** The profile-wide default for incidents without an override. */
-    confirmation: Confirmation;
     /** Incidents without a harm or kind: the score can't see them until they're tagged. */
     untagged: number;
+    /**
+     * Outcomes (events, case status, employment) not tied to an incident: on a profile with
+     * several incidents, the ones without an `incident` link. Not shown as proof; link them in
+     * the admin editor.
+     */
+    unlinked: number;
 }
 
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -217,32 +221,40 @@ function eventProof(e: TimelineEvent): string | undefined {
     return undefined;
 }
 
+/** One outcome as evidence: an event's type, a case status or a separation. */
+type Evidence = string;
+
 /**
- * The profile-wide confirmation. Established: a conviction, plea, sentence, firing,
- * decertification or settlement anywhere on the profile; or a case that ended without a
- * conviction (the act is usually undisputed, its legality wasn't); or no pending case at all.
- * Alleged: the only outcomes are pending (investigation, charged, indicted, a mistrial).
- * Profile-level evidence: an approximation, which an incident's `confirmation` overrides.
+ * What a set of outcomes says. Established: a conviction, plea, sentence, firing,
+ * decertification or settlement; or a case that ended without a conviction (the act is usually
+ * undisputed, its legality wasn't). Alleged: the only outcomes are pending (investigation,
+ * charged, indicted, a mistrial). Undefined: no outcome that decides anything.
  */
-export function profileConfirmation(
-    p: Pick<ProfileRecord, 'events' | 'employment' | 'caseStatus'>
-): Confirmation {
-    const events = p.events ?? [];
-    const cs = p.caseStatus?.value;
-    const sep = p.employment?.employed === 'no' && p.employment.separation;
-    const established =
-        events.some((e) => ESTABLISHING_EVENTS[e.type]) ||
-        (cs !== undefined && ESTABLISHING_CASE.has(cs)) ||
-        (!!sep && ESTABLISHING_SEPARATIONS.has(sep));
-    if (established) return 'established';
-    const cleared =
-        events.some((e) => CLEARING_EVENTS.has(e.type)) ||
-        (cs !== undefined && CLEARING_CASE.has(cs));
-    if (cleared) return 'established';
-    const pending =
-        events.some((e) => PENDING_EVENTS.has(e.type)) ||
-        (cs !== undefined && PENDING_CASE.has(cs));
-    return pending ? 'alleged' : 'established';
+export function confirmationFrom(
+    evidence: Evidence[]
+): Confirmation | undefined {
+    if (
+        evidence.some(
+            (x) =>
+                ESTABLISHING_EVENTS[x] ||
+                ESTABLISHING_CASE.has(x as CaseStatus) ||
+                ESTABLISHING_SEPARATIONS.has(x)
+        )
+    )
+        return 'established';
+    if (
+        evidence.some(
+            (x) => CLEARING_EVENTS.has(x) || CLEARING_CASE.has(x as CaseStatus)
+        )
+    )
+        return 'established';
+    if (
+        evidence.some(
+            (x) => PENDING_EVENTS.has(x) || PENDING_CASE.has(x as CaseStatus)
+        )
+    )
+        return 'alleged';
+    return undefined;
 }
 
 function incidentPoints(e: TimelineEvent): { points: number; reason: string } {
@@ -268,61 +280,83 @@ function incidentPoints(e: TimelineEvent): { points: number; reason: string } {
  *      protect 20, abuse of power 20, dishonesty 15, corruption 15, violence 0, other 0).
  *   2. Several incidents add up; the total is capped at 100.
  *   3. Convictions, pleas, sentences, firings, decertification, settlements and lawsuits add
- *      nothing. They show as proof labels on the incidents.
- *   4. An incident counts in full when established, at half (rounded up) when alleged; see
- *      profileConfirmation(). An event's `confirmation` overrides that default.
- * Proof labels: an outcome event goes on the latest incident on or before its date (the first
- * incident when it's earlier than all of them); the case status and employment go on the latest
- * incident on or before their date (or the latest incident when they have none).
+ *      nothing. They show as proof labels on the incident they belong to.
+ *   4. An incident counts in full when established, at half (rounded up) when alleged, from its
+ *      own outcomes (confirmationFrom()). An event's `confirmation` overrides that.
+ * Which outcomes are an incident's own (a public page about a real person must never put one
+ * matter's acquittal next to another matter's incident):
+ *   - an outcome event linked to it with `incident` (the incident's date);
+ *   - when the profile has exactly one incident and no outcome is linked: every outcome event;
+ *   - when the profile has exactly one incident: the case status and employment (they can't be
+ *     linked);
+ *   - an outcome event that carries the harm or kind is its own incident, and its own proof.
+ * Any other outcome is unlinked: it's no proof label and can't establish an incident. When the
+ * unlinked outcomes are only pending (nothing resolved), an incident with no outcomes of its own
+ * counts as alleged, as it did before links existed, so a missing link never raises a score.
  */
 export function recordScore(
     p: Pick<ProfileRecord, 'events' | 'employment' | 'caseStatus'>
 ): RecordScore {
     const events = p.events ?? [];
-    const confirmation = profileConfirmation(p);
     const incidents = events
         .map((e, i) => ({ e, i }))
         .filter(({ e }) => isIncident(e))
         .sort((a, b) => a.e.date.localeCompare(b.e.date) || a.i - b.i);
     const tagged = incidents.filter(({ e }) => e.harm || e.kind);
-    const proof = new Map<number, string[]>(tagged.map(({ i }) => [i, []]));
+    const single = incidents.length === 1 ? incidents[0].i : undefined;
+    const anyLinked = events.some((e) => !isIncident(e) && e.incident);
 
-    /** The tagged incident a dated fact belongs to. */
-    const owner = (date: string | undefined) => {
-        if (tagged.length === 0) return undefined;
-        if (!date) return tagged[tagged.length - 1].i;
-        const before = tagged.filter(({ e }) => e.date <= date);
-        return (before.length > 0 ? before[before.length - 1] : tagged[0]).i;
-    };
-    const addProof = (date: string | undefined, text: string) => {
-        const at = owner(date);
-        if (at === undefined) return;
+    const proof = new Map<number, string[]>(tagged.map(({ i }) => [i, []]));
+    const evidence = new Map<number, Evidence[]>(
+        tagged.map(({ i }) => [i, []])
+    );
+    const unlinked: Evidence[] = [];
+
+    /** Gives an outcome to its incident, or to the unlinked pile when it has none. */
+    const add = (
+        at: number | undefined,
+        kind: Evidence,
+        text: string | undefined
+    ) => {
+        if (at === undefined) return void unlinked.push(kind);
+        // An outcome linked to an untagged incident: it's that incident's, which scores nothing.
+        if (!proof.has(at)) return;
+        evidence.get(at)!.push(kind);
         const list = proof.get(at)!;
-        if (!list.includes(text)) list.push(text);
+        if (text && !list.includes(text)) list.push(text);
     };
 
     events.forEach((e, i) => {
         const text = eventProof(e);
+        if (isIncident(e)) {
+            if (text) add(i, e.type, text);
+            return;
+        }
         if (!text) return;
-        // An outcome event that carries the harm or kind (a conviction describing the act) is
-        // its own incident, and its own proof.
-        if (proof.has(i)) proof.get(i)!.push(text);
-        else if (!isIncident(e)) addProof(e.date, text);
+        const linked = e.incident
+            ? incidents.find(({ e: o }) => o.date === e.incident)?.i
+            : undefined;
+        add(e.incident ? linked : anyLinked ? undefined : single, e.type, text);
     });
     const cs = p.caseStatus;
     if (cs && cs.value !== 'none')
-        addProof(cs.date, CASE_STATUSES[cs.value].toLowerCase());
+        add(single, cs.value, CASE_STATUSES[cs.value].toLowerCase());
     const emp = p.employment;
     if (
         emp?.employed === 'no' &&
         emp.separation &&
         ESTABLISHING_SEPARATIONS.has(emp.separation)
     )
-        addProof(emp.date, SEPARATIONS[emp.separation].toLowerCase());
+        add(single, emp.separation, SEPARATIONS[emp.separation].toLowerCase());
+
+    const unlinkedPending = confirmationFrom(unlinked) === 'alleged';
 
     const items: ScoreItem[] = tagged.map(({ e, i }) => {
         const { points: full, reason } = incidentPoints(e);
-        const confirmed = e.confirmation ?? confirmation;
+        const confirmed: Confirmation =
+            e.confirmation ??
+            confirmationFrom(evidence.get(i)!) ??
+            (unlinkedPending ? 'alleged' : 'established');
         const points =
             confirmed === 'alleged' ? Math.ceil(full * ALLEGED_SHARE) : full;
         return {
@@ -336,7 +370,7 @@ export function recordScore(
                     : reason,
             confirmation: confirmed,
             overridden: e.confirmation !== undefined,
-            proof: proof.get(i) ?? [],
+            proof: proof.get(i)!,
             url: e.url,
             event: i,
         };
@@ -348,8 +382,8 @@ export function recordScore(
         score: Math.min(MAX_SCORE, raw),
         raw,
         items,
-        confirmation,
         untagged: incidents.length - tagged.length,
+        unlinked: unlinked.length,
     };
 }
 

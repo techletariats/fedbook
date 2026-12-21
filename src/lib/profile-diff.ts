@@ -313,6 +313,7 @@ const PART_LABELS: Record<string, string> = {
     harm: 'harm',
     kind: 'kind of conduct',
     confirmation: 'confirmation',
+    incident: 'linked incident',
     date: 'date',
     city: 'city',
     state: 'state',

@@ -22,13 +22,14 @@ import {
 } from './admin-data';
 import { Notice, SelectField, StatusBadge } from './ui';
 
-type Sort = 'score-desc' | 'score-asc' | 'name' | 'untagged';
+type Sort = 'score-desc' | 'score-asc' | 'name' | 'untagged' | 'unlinked';
 
 const SORTS: { value: Sort; label: string }[] = [
     { value: 'score-desc', label: 'Highest score first' },
     { value: 'score-asc', label: 'Lowest score first' },
     { value: 'name', label: 'Name, A to Z' },
     { value: 'untagged', label: 'Untagged incidents first' },
+    { value: 'unlinked', label: 'Unlinked outcomes first' },
 ];
 
 const ORDER: Record<Sort, (a: ProfileSummary, b: ProfileSummary) => number> = {
@@ -39,6 +40,8 @@ const ORDER: Record<Sort, (a: ProfileSummary, b: ProfileSummary) => number> = {
     name: (a, b) => a.name.localeCompare(b.name),
     untagged: (a, b) =>
         b.score.untagged - a.score.untagged || b.score.score - a.score.score,
+    unlinked: (a, b) =>
+        b.score.unlinked - a.score.unlinked || b.score.score - a.score.score,
 };
 
 export function ScoreOverview() {
@@ -173,6 +176,15 @@ export function ScoreOverview() {
                                                     ? ''
                                                     : 's'}{' '}
                                                 without harm or kind
+                                            </p>
+                                        )}
+                                        {p.score.unlinked > 0 && (
+                                            <p className="text-sm text-muted-foreground">
+                                                {p.score.unlinked} outcome
+                                                {p.score.unlinked === 1
+                                                    ? ''
+                                                    : 's'}{' '}
+                                                not linked to an incident
                                             </p>
                                         )}
                                     </div>

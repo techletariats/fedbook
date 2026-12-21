@@ -20,6 +20,7 @@ import {
     POSITIONS,
     SEPARATIONS,
     STATES,
+    isIncident,
     isRole,
     validateProfile,
     type ProfileRecord,
@@ -74,6 +75,7 @@ interface Form {
         harm: 0;
         kind: 0;
         confirmation: 0;
+        incident: 0;
     }>[];
     sources: { url: string; title: string; date: string }[];
     media: MediaForm[];
@@ -126,6 +128,7 @@ export function toForm(p: ProfileRecord): Form {
             harm: e.harm ?? '',
             kind: e.kind ?? '',
             confirmation: e.confirmation ?? '',
+            incident: e.incident ?? '',
         })),
         sources: p.sources.map((s) => ({ ...s })),
         media: p.media.map((m) => ({ ...blankMedia, ...m })),
@@ -173,13 +176,16 @@ export function fromForm(f: Form): Record<string, unknown> {
         ),
         ...(anyOf(f.caseStatus) ? { caseStatus: f.caseStatus } : {}),
         details: f.details,
-        events: f.events.map(({ amount, harm, kind, confirmation, ...e }) => ({
-            ...e,
-            ...(amount.trim() ? { amount } : {}),
-            ...(harm ? { harm } : {}),
-            ...(kind ? { kind } : {}),
-            ...(confirmation ? { confirmation } : {}),
-        })),
+        events: f.events.map(
+            ({ amount, harm, kind, confirmation, incident, ...e }) => ({
+                ...e,
+                ...(amount.trim() ? { amount } : {}),
+                ...(harm ? { harm } : {}),
+                ...(kind ? { kind } : {}),
+                ...(confirmation ? { confirmation } : {}),
+                ...(incident ? { incident } : {}),
+            })
+        ),
         sources: f.sources,
         media: f.media.map((m) =>
             Object.fromEntries([
@@ -194,6 +200,41 @@ const options = (o: Record<string, string>, blank?: string) => [
     ...(blank !== undefined ? [{ value: '', label: blank }] : []),
     ...Object.entries(o).map(([value, label]) => ({ value, label })),
 ];
+/**
+ * The profile's incidents, for an outcome's "Linked incident", by date (the link's value). A
+ * link the form no longer matches stays listed, so the checks can say what's wrong.
+ */
+export function incidentOptions(
+    events: {
+        date: string;
+        type: string;
+        harm: string;
+        kind: string;
+        description: string;
+    }[],
+    current: string
+) {
+    const listed = events
+        .filter((e) => isIncident(e) && e.date)
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .map((e) => ({
+            value: e.date,
+            label: `${e.date}: ${e.description.length > 60 ? `${e.description.slice(0, 60)}…` : e.description}`,
+        }));
+    return [
+        { value: '', label: 'Not linked' },
+        ...listed,
+        ...(current && !listed.some((o) => o.value === current)
+            ? [
+                  {
+                      value: current,
+                      label: `${current}: no incident on that date`,
+                  },
+              ]
+            : []),
+    ];
+}
+
 const roleOptions = Object.entries(ROLES).map(([value, r]) => ({
     value,
     label: r.label,
@@ -788,6 +829,7 @@ export function ProfileEditor({
                                 harm: '',
                                 kind: '',
                                 confirmation: '',
+                                incident: '',
                             }}
                             noun="Event"
                             render={(e, update) => (
@@ -867,8 +909,22 @@ export function ProfileEditor({
                                                 CONFIRMATIONS,
                                                 'From the record (default)'
                                             )}
-                                            hint="Incidents only. Leave on default unless the profile’s outcomes give the wrong answer for this incident: alleged counts at half"
+                                            hint="Incidents only. Leave on default unless the incident’s outcomes give the wrong answer: alleged counts at half"
                                         />
+                                        {!isIncident(e) && (
+                                            <SelectField
+                                                label="Linked incident"
+                                                value={e.incident}
+                                                onChange={(incident) =>
+                                                    update({ incident })
+                                                }
+                                                options={incidentOptions(
+                                                    form.events,
+                                                    e.incident
+                                                )}
+                                                hint="Outcomes only: the incident this charge, verdict, firing or settlement is about. Its proof shows only there. Needed when the profile has several incidents"
+                                            />
+                                        )}
                                     </div>
                                 </>
                             )}

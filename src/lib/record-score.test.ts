@@ -94,7 +94,6 @@ describe('recordScore', () => {
     it('halves a killing that is only charged so far', () => {
         const s = recordScore(record([killing, ev('charged', '2020-02-01')]));
         expect(s.score).toBe(30);
-        expect(s.confirmation).toBe('alleged');
         expect(s.items[0]).toMatchObject({
             points: 30,
             fullPoints: 60,
@@ -194,10 +193,206 @@ describe('recordScore', () => {
             ])
         );
         expect(s.score).toBe(75);
+        // The firing isn't linked to either incident, so it's on neither.
         expect(s.items.map((i) => [i.date, i.points, i.proof])).toEqual([
-            ['2019-01-01', 45, ['fired']],
+            ['2019-01-01', 45, []],
             ['2018-01-01', 30, []],
         ]);
+        expect(s.unlinked).toBe(1);
+    });
+
+    describe('proof and confirmation per incident', () => {
+        // Two unrelated matters: a 2016 shooting whose officer was charged and acquitted, and a
+        // 2019 false arrest whose charges were dropped, plus a 2021 settlement and firing.
+        const shooting = ev('incident', '2016-05-01', {
+            harm: 'serious-injury',
+            kind: 'violence',
+        });
+        const arrest = ev('incident', '2019-03-01', {
+            harm: 'none',
+            kind: 'abuse-of-power',
+        });
+        const outcomes = [
+            ev('charged', '2016-06-01'),
+            ev('acquitted', '2017-02-01'),
+            ev('charged', '2019-04-01'),
+            ev('charges-dropped', '2019-09-01'),
+            ev('settlement', '2021-01-01', { amount: 250_000 }),
+            ev('fired', '2021-02-01'),
+        ];
+        const proofs = (r: Scored) =>
+            Object.fromEntries(
+                recordScore(r).items.map((i) => [i.date, i.proof])
+            );
+
+        it('puts no unlinked outcome on any incident of a multi-incident profile', () => {
+            const s = recordScore(record([shooting, arrest, ...outcomes]));
+            expect(proofs(record([shooting, arrest, ...outcomes]))).toEqual({
+                '2016-05-01': [],
+                '2019-03-01': [],
+            });
+            expect(s.unlinked).toBe(outcomes.length);
+            // Nothing pending is left unresolved, so both count in full, as before.
+            expect(s.score).toBe(65);
+            // Nor the case status or employment, which can't say which matter they're about.
+            const t = recordScore(
+                record([shooting, arrest], {
+                    caseStatus: {
+                        value: 'acquitted',
+                        date: '2017-02-01',
+                        url: 'https://a.example',
+                    },
+                    employment: {
+                        employed: 'no',
+                        separation: 'fired',
+                        url: 'https://a.example',
+                    },
+                })
+            );
+            expect(t.items.every((i) => i.proof.length === 0)).toBe(true);
+            expect(t.unlinked).toBe(2);
+        });
+
+        it('puts each linked outcome on its own incident only', () => {
+            const linked = [
+                { ...outcomes[0], incident: shooting.date },
+                { ...outcomes[1], incident: shooting.date },
+                { ...outcomes[2], incident: arrest.date },
+                { ...outcomes[3], incident: arrest.date },
+                { ...outcomes[4], incident: arrest.date },
+                outcomes[5],
+            ];
+            const s = recordScore(record([shooting, arrest, ...linked]));
+            expect(proofs(record([shooting, arrest, ...linked]))).toEqual({
+                '2016-05-01': ['charged', 'acquitted'],
+                '2019-03-01': [
+                    'charged',
+                    'charges dropped',
+                    'settled $250,000',
+                ],
+            });
+            expect(s.unlinked).toBe(1);
+        });
+
+        it('decides established or alleged per incident from its own outcomes', () => {
+            // The 2019 arrest is only charged; the 2016 shooting ended in an acquittal.
+            const s = recordScore(
+                record([
+                    shooting,
+                    arrest,
+                    { ...outcomes[0], incident: shooting.date },
+                    { ...outcomes[1], incident: shooting.date },
+                    { ...outcomes[2], incident: arrest.date },
+                ])
+            );
+            expect(
+                s.items.map((i) => [i.date, i.confirmation, i.points])
+            ).toEqual([
+                ['2016-05-01', 'established', 45],
+                ['2019-03-01', 'alleged', 10],
+            ]);
+            // Another matter's conviction doesn't establish this one.
+            const t = recordScore(
+                record([
+                    shooting,
+                    arrest,
+                    {
+                        ...ev('convicted', '2017-01-01'),
+                        incident: shooting.date,
+                    },
+                    { ...outcomes[2], incident: arrest.date },
+                ])
+            );
+            expect(t.items.find((i) => i.date === arrest.date)).toMatchObject({
+                confirmation: 'alleged',
+                proof: ['charged'],
+            });
+        });
+
+        it('keeps the override first', () => {
+            const s = recordScore(
+                record([
+                    shooting,
+                    { ...arrest, confirmation: 'established' },
+                    { ...outcomes[2], incident: arrest.date },
+                ])
+            );
+            expect(s.items.find((i) => i.date === arrest.date)).toMatchObject({
+                confirmation: 'established',
+                overridden: true,
+            });
+        });
+
+        it('never raises a score because a pending outcome is unlinked', () => {
+            // Indicted on something, nothing resolved: both incidents stay alleged, as before.
+            const s = recordScore(
+                record([shooting, arrest, ev('indicted', '2020-01-01')])
+            );
+            expect(s.items.map((i) => i.confirmation)).toEqual([
+                'alleged',
+                'alleged',
+            ]);
+            expect(s.items.every((i) => i.proof.length === 0)).toBe(true);
+            // An unlinked conviction can't establish an incident either.
+            expect(
+                recordScore(
+                    record([
+                        shooting,
+                        arrest,
+                        ev('indicted', '2020-01-01'),
+                        ev('convicted', '2021-01-01'),
+                        {
+                            ...ev('charged', '2019-04-01'),
+                            incident: arrest.date,
+                        },
+                    ])
+                ).items.map((i) => [i.date, i.confirmation])
+            ).toEqual([
+                ['2016-05-01', 'established'],
+                ['2019-03-01', 'alleged'],
+            ]);
+        });
+
+        it('keeps every outcome on a single incident when nothing is linked', () => {
+            const s = recordScore(
+                record([shooting, ...outcomes], {
+                    caseStatus: {
+                        value: 'acquitted',
+                        date: '2017-02-01',
+                        url: 'https://a.example',
+                    },
+                })
+            );
+            expect(s.items[0].proof).toEqual([
+                'charged',
+                'acquitted',
+                'charges dropped',
+                'settled $250,000',
+                'fired',
+            ]);
+            expect(s.unlinked).toBe(0);
+        });
+
+        it('uses only links once any outcome on a single-incident profile has one', () => {
+            // A conviction that carries the act is the incident; an unrelated acquittal and
+            // dropped case stay off it once the sentence is linked.
+            const conviction = ev('convicted', '2024-05-01', {
+                kind: 'dishonesty',
+            });
+            const s = recordScore(
+                record([
+                    ev('acquitted', '2020-02-01'),
+                    conviction,
+                    ev('charges-dropped', '2024-11-01'),
+                    {
+                        ...ev('sentenced', '2025-01-01'),
+                        incident: conviction.date,
+                    },
+                ])
+            );
+            expect(s.items[0].proof).toEqual(['convicted', 'sentenced']);
+            expect(s.unlinked).toBe(2);
+        });
     });
 
     it('caps at 100', () => {
@@ -392,6 +587,61 @@ describe('score label, band and color', () => {
         expect(scoreColor(60)).toBe(scoreColor(100));
         expect(new Set([0, 1, 60].map((n) => scoreColor(n))).size).toBe(3);
         expect(scoreColor(30, 0.15)).toBe('oklch(0.87 0.17 100 / 0.15)');
+    });
+});
+
+describe('incident link checks', () => {
+    const base = fixtureProfiles()[0];
+    const withEvents = (events: object[]) =>
+        validateProfile({ ...base, events });
+
+    it('accepts an outcome linked to an incident by its date', () => {
+        const r = withEvents([
+            killing,
+            { ...ev('fired', '2020-03-01'), incident: killing.date },
+        ]);
+        expect(r.errors).toEqual([]);
+        expect(r.profile?.events[1].incident).toBe(killing.date);
+        // An event that carries a harm or kind is an incident it can link to.
+        expect(
+            withEvents([
+                ev('convicted', '2021-01-01', { kind: 'corruption' }),
+                { ...ev('sentenced', '2021-03-01'), incident: '2021-01-01' },
+            ]).errors
+        ).toEqual([]);
+    });
+
+    it('refuses a link to no incident, an ambiguous date, or from an incident', () => {
+        expect(
+            withEvents([
+                killing,
+                { ...ev('fired', '2020-03-01'), incident: '2020-02-02' },
+            ]).errors.join()
+        ).toMatch(
+            /events\[1\]: incident "2020-02-02" doesn't match any incident/
+        );
+        expect(
+            withEvents([
+                killing,
+                { ...ev('fired', '2020-03-01'), incident: 'last one' },
+            ]).errors.join()
+        ).toMatch(/must be the linked incident's date/);
+        expect(
+            withEvents([
+                killing,
+                ev('incident', killing.date, { harm: 'injury' }),
+                { ...ev('fired', '2020-03-01'), incident: killing.date },
+            ]).errors.join()
+        ).toMatch(/matches 2 incidents on that date/);
+        expect(
+            withEvents([
+                killing,
+                {
+                    ...ev('incident', '2021-01-01', { harm: 'injury' }),
+                    incident: killing.date,
+                },
+            ]).errors.join()
+        ).toMatch(/incident is only for outcomes/);
     });
 });
 

@@ -168,7 +168,8 @@ export function RecordScoreBreakdown({
                     <li>Several incidents add up, to at most {MAX_SCORE}.</li>
                     <li>
                         Convictions, pleas, firings, settlements and lawsuits
-                        add nothing. They show next to the incident as proof.
+                        add nothing. They show next to the incident as proof,
+                        only when the record ties them to that incident.
                     </li>
                     <li>
                         An incident counts in full when it’s established (a
@@ -190,6 +191,17 @@ export function RecordScoreBreakdown({
                         : `${score.untagged} incidents have`}{' '}
                     no harm or kind yet, so the score doesn’t count{' '}
                     {score.untagged === 1 ? 'it' : 'them'}. Set them in Edit.
+                </p>
+            )}
+            {admin && score.unlinked > 0 && (
+                <p className="text-sm">
+                    {score.unlinked === 1
+                        ? '1 outcome isn’t'
+                        : `${score.unlinked} outcomes aren’t`}{' '}
+                    linked to an incident, so{' '}
+                    {score.unlinked === 1 ? 'it' : 'they'} show no proof and
+                    can’t establish an incident. In Edit, set each outcome’s
+                    “Linked incident”.
                 </p>
             )}
             {score.items.length === 0 ? (
