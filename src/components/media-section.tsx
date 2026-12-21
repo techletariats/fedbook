@@ -1,8 +1,14 @@
 import Image from 'next/image';
-import { ExternalLink } from 'lucide-react';
 
 import { ChangeTag, Was, marked } from '@/components/change-mark';
 import { LiteYouTube } from '@/components/lite-youtube';
+import {
+    Byline,
+    OutLink,
+    VideoCaption,
+    linkClass,
+} from '@/components/media-links';
+import { VideoGallery } from '@/components/video-gallery';
 import type { ItemChange } from '@/lib/profile-diff';
 import {
     PHOTO_LICENSES,
@@ -12,45 +18,6 @@ import {
 } from '@/lib/profiles';
 
 type Of<T extends MediaItem['type']> = Extract<MediaItem, { type: T }>;
-
-const external = (
-    <>
-        <ExternalLink aria-hidden className="inline size-3.5 align-baseline" />
-        <span className="sr-only"> (opens in a new tab)</span>
-    </>
-);
-
-const linkClass = 'underline underline-offset-4';
-
-/** A link to another site: opens in a new tab, and says so. */
-export function OutLink({
-    href,
-    children,
-    className = linkClass,
-}: {
-    href: string;
-    children: React.ReactNode;
-    className?: string;
-}) {
-    return (
-        <a href={href} target="_blank" rel="noreferrer" className={className}>
-            {children}
-            {external}
-        </a>
-    );
-}
-
-/** "nytimes.com · Jun 1, 2020", leaving out what's missing. */
-function Byline({ source, date }: { source: string; date: string }) {
-    if (!source && !date) return null;
-    return (
-        <p className="text-sm text-muted-foreground">
-            {source}
-            {source && date && ' · '}
-            {date && <time dateTime={date}>{formatDate(date)}</time>}
-        </p>
-    );
-}
 
 /** "Photo: Jane Photographer · CC BY 4.0 · Wikimedia Commons", with links, as the license asks. */
 export function PhotoCredit({ item }: { item: Of<'photo'> }) {
@@ -117,13 +84,7 @@ function Video({ item }: { item: Of<'youtube'> }) {
                 title={item.title}
                 url={item.url}
             />
-            <div className="flex flex-col gap-1 p-4">
-                <Byline source={item.source} date={item.date} />
-                <p className="font-medium">{item.title}</p>
-                <p className="text-sm">
-                    <OutLink href={item.url}>Watch on YouTube</OutLink>
-                </p>
-            </div>
+            <VideoCaption item={item} />
         </div>
     );
 }
@@ -169,7 +130,8 @@ const GROUPS = [
 
 /**
  * A profile's photos, videos, articles and posts (its `media`), grouped, with links to jump
- * between groups. Plain sections rather than tabs, so every group works without JavaScript and
+ * between groups. Two or more videos share one player (`VideoGallery`), except in the admin
+ * review, where each video is listed so its changes show. Plain sections rather than tabs, so every group works without JavaScript and
  * reads in order with a screen reader.
  */
 export function MediaSection({
@@ -224,53 +186,61 @@ export function MediaSection({
                     >
                         {g.label}
                     </h3>
-                    <ul
-                        className={
-                            g.type === 'photo'
-                                ? 'grid gap-3 sm:grid-cols-2'
-                                : 'flex flex-col gap-3'
-                        }
-                    >
-                        {g.items.map(
-                            ({ item, kind, anchor, before, fields }) => (
-                                <li
-                                    key={`${kind ?? ''}${item.url}`}
-                                    id={anchor}
-                                    tabIndex={kind && -1}
-                                    data-change={kind}
-                                    className={
-                                        kind &&
-                                        marked('flex flex-col gap-2', kind)
-                                    }
-                                >
-                                    {kind && <ChangeTag kind={kind} />}
-                                    {kind ? (
-                                        <div className="change-text">
+                    {g.type === 'youtube' &&
+                    g.items.length > 1 &&
+                    g.items.every((m) => !m.kind) ? (
+                        <VideoGallery
+                            videos={g.items.map((m) => m.item as Of<'youtube'>)}
+                        />
+                    ) : (
+                        <ul
+                            className={
+                                g.type === 'photo'
+                                    ? 'grid gap-3 sm:grid-cols-2'
+                                    : 'flex flex-col gap-3'
+                            }
+                        >
+                            {g.items.map(
+                                ({ item, kind, anchor, before, fields }) => (
+                                    <li
+                                        key={`${kind ?? ''}${item.url}`}
+                                        id={anchor}
+                                        tabIndex={kind && -1}
+                                        data-change={kind}
+                                        className={
+                                            kind &&
+                                            marked('flex flex-col gap-2', kind)
+                                        }
+                                    >
+                                        {kind && <ChangeTag kind={kind} />}
+                                        {kind ? (
+                                            <div className="change-text">
+                                                <Item item={item} />
+                                            </div>
+                                        ) : (
                                             <Item item={item} />
-                                        </div>
-                                    ) : (
-                                        <Item item={item} />
-                                    )}
-                                    {before && fields.length > 0 && (
-                                        <Was label={fields.join(', ')}>
-                                            {fields
-                                                .map((f) =>
-                                                    String(
-                                                        (
-                                                            before as unknown as Record<
-                                                                string,
-                                                                unknown
-                                                            >
-                                                        )[f] ?? ''
+                                        )}
+                                        {before && fields.length > 0 && (
+                                            <Was label={fields.join(', ')}>
+                                                {fields
+                                                    .map((f) =>
+                                                        String(
+                                                            (
+                                                                before as unknown as Record<
+                                                                    string,
+                                                                    unknown
+                                                                >
+                                                            )[f] ?? ''
+                                                        )
                                                     )
-                                                )
-                                                .join(' · ')}
-                                        </Was>
-                                    )}
-                                </li>
-                            )
-                        )}
-                    </ul>
+                                                    .join(' · ')}
+                                            </Was>
+                                        )}
+                                    </li>
+                                )
+                            )}
+                        </ul>
+                    )}
                 </section>
             ))}
         </section>

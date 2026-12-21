@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { MapPin } from 'lucide-react';
 
-import { OutLink } from '@/components/media-section';
+import { OutLink } from '@/components/media-links';
 import { ProfileList } from '@/components/profile-card';
 import { DEPARTMENT_LINK_TYPES, type Department } from '@/lib/departments';
 import { formatDate, locationLabel, siteName } from '@/lib/profiles';
