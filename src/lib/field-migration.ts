@@ -54,6 +54,12 @@ const HARM_WORDS: [Harm, RegExp][] = [
         'serious-injury',
         /\b(shot|shooting|fired (his|her|their) (weapon|gun)|fired into|paralyz\w*|hospitali[sz]ed)\b/i,
     ],
+    // Named outright, before injury: "charged with animal cruelty after kicking a dog" is about
+    // the animal.
+    [
+        'animal-cruelty',
+        /\b(animal (cruelty|abuse|neglect)|cruelty to (an )?animals?)\b/i,
+    ],
     [
         'injury',
         /\b(injur\w*|punch\w*|beat|beating|kick\w*|tased?|taser|stun gun|pepper[- ]spray\w*|chokehold|knee slam|slamm?\w*|assault\w*|struck|dragg\w*|push\w*|rammed|to the (ground|floor)|lost consciousness|stitches|battery)\b/i,
@@ -89,6 +95,7 @@ const HARM_ORDER: Harm[] = [
     'sexual',
     'serious-injury',
     'injury',
+    'animal-cruelty',
     'threat',
     'none',
 ];
@@ -125,9 +132,9 @@ export function conductEvents(events: TimelineEvent[]): number[] {
 
 /**
  * A harm and kind for one event, from its description, or a reason it can't be proposed.
- * Physical harm wins: any harm word makes it violence, at the worst harm found. Without one, a
- * single kind of conduct is proposed; two or more (fraud and false statements) or none go to
- * review.
+ * Physical harm wins: any harm word makes it violence (other, for animal cruelty), at the worst
+ * harm found. Without one, a single kind of conduct is proposed; two or more (fraud and false
+ * statements) or none go to review.
  */
 export function classifyEvent(
     description: string
@@ -145,7 +152,13 @@ export function classifyEvent(
         };
     for (const [harm, re] of HARM_WORDS) {
         const m = description.match(re);
-        if (m) return { harm, kind: 'violence', why: `"${m[0]}"` };
+        if (m)
+            return {
+                harm,
+                // Neglect is the usual animal cruelty case, so its kind isn't assumed.
+                kind: harm === 'animal-cruelty' ? 'other' : 'violence',
+                why: `"${m[0]}"`,
+            };
     }
     const kinds = KIND_WORDS.flatMap(([kind, re]) => {
         const m = description.match(re);

@@ -137,8 +137,10 @@ Record score and can't have `harm`, `kind`, `confirmation`, `incident` or `amoun
 describes the conduct (usually the `incident`), once per incident, and only as far as that
 event's source says:
 
-- `harm`: `death`, `serious-injury` (a shooting, a hospital stay), `sexual`, `injury`, `threat`,
-  `none`.
+- `harm`: `death`, `serious-injury` (a shooting, a hospital stay), `sexual`, `injury`,
+  `animal-cruelty` ("Animal cruelty": abuse or neglect of an animal, such as starving a dog; Jade,
+  2026-12-21), `threat`, `none`. Animal cruelty usually goes with kind `other` (neglect isn't
+  `violence`).
 - `kind`: `violence`, `abuse-of-power` (false arrest, abuse in custody), `failure-to-protect`
   (neglect of duty, failing to intervene or give aid), `dishonesty` (falsified reports, perjury,
   cover-up), `corruption` (bribery, fraud, theft), `other`.
@@ -191,7 +193,9 @@ charged):
    describes the act counts as the incident). One incident is one event: set `harm` and `kind`
    once per incident, never on both the incident and its conviction. An incident's points are
    the larger of:
-   - harm: death 60, serious injury 45, sexual violence 45, injury 30, threat 15, none 0;
+   - harm: death 60, serious injury 45, sexual violence 45, injury 30, animal cruelty 30 (Jade,
+     2026-12-21: "Ricquel Cooper should have some harm score too because she has documented
+     animal abuse"), threat 15, none 0;
    - kind: failure to protect 20, abuse of power 20, dishonesty 15, corruption 15, violence 0
      (its harm says how bad it was), other 0.
 2. **Several incidents add up**, capped at 100.

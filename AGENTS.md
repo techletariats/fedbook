@@ -39,8 +39,8 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   calculated only from the sourced record by `src/lib/record-score.ts`. Never set by hand.
   Incident-based (Jade, 2026-12-20): points come only from incidents (type `incident`, or any
   event with `harm`/`kind`), each the larger of harm (death 60, serious injury or sexual 45,
-  injury 30, threat 15) and kind (failure to protect or abuse of power 20, dishonesty or
-  corruption 15, violence 0); incidents add up, capped at 100. Convictions, firings, settlements
+  injury 30, animal cruelty 30 (Jade, 2026-12-21), threat 15) and kind (failure to protect or
+  abuse of power 20, dishonesty or corruption 15, violence 0); incidents add up, capped at 100. Convictions, firings, settlements
   and lawsuits add nothing: they're proof labels, and they decide whether an incident counts in
   full (established) or at half (alleged: only investigated, charged or indicted), per incident.
   An outcome belongs to an incident only when they're clearly the same matter: linked with the

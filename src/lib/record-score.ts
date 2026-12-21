@@ -111,6 +111,7 @@ export const HARM_POINTS: Record<Harm, number> = {
     'serious-injury': 45,
     sexual: 45,
     injury: 30,
+    'animal-cruelty': 30, // Jade, 2026-12-21
     threat: 15,
     none: 0,
 };
@@ -303,8 +304,9 @@ function incidentPoints(e: TimelineEvent): { points: number; reason: string } {
  * The Record score for a profile, with its breakdown. Rubric:
  *   1. Points come only from incidents (events of type `incident`, or any event with a `harm` or
  *      `kind`), one event per incident: the larger of its harm points (death 60, serious injury
- *      45, sexual violence 45, injury 30, threat 15, none 0) and its kind points (failure to
- *      protect 20, abuse of power 20, dishonesty 15, corruption 15, violence 0, other 0).
+ *      45, sexual violence 45, injury 30, animal cruelty 30, threat 15, none 0) and its kind
+ *      points (failure to protect 20, abuse of power 20, dishonesty 15, corruption 15, violence
+ *      0, other 0).
  *   2. Several incidents add up; the total is capped at 100.
  *   3. Convictions, pleas, sentences, firings, decertification, settlements and lawsuits add
  *      nothing. They show as proof labels on the incident they belong to.
