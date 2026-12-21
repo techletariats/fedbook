@@ -18,7 +18,7 @@ import {
 import { Notice, StatusBadge, TextField, formatWhen } from './ui';
 
 /**
- * One profile as a card, like the home page's "Recently added", linking to its admin page, with
+ * One profile as a card, like the home page's sections, linking to its admin page, with
  * its status, any changes waiting, its date, and a warning when its headshot isn't on the site.
  */
 function Row({

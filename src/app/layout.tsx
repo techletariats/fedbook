@@ -32,8 +32,8 @@ export const metadata: Metadata = {
     openGraph: {
         type: 'website',
         siteName: SITE_NAME,
-        // Matches the homepage headline (Jade, 2026-12-20: "more aligned with Communalists").
-        title: `${SITE_NAME}: This is what democracy looks like.`,
+        // Matches the homepage headline (Jade, 2026-12-21: balanced, so it doesn't read anti-police).
+        title: `${SITE_NAME}: Public servants, public record.`,
         description: SITE_DESCRIPTION,
     },
     // The image comes from src/app/opengraph-image.jpg (source: og/share.html).

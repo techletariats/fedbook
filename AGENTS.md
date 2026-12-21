@@ -72,6 +72,16 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   `title`/`status` for documents `pnpm migrate:fields` hasn't reached. Remove it once production
   is migrated.
 
+## Homepage (Jade, 2026-12-21)
+
+- Jade: "We don't want this to seem like it's anti police." The headline is "Public servants,
+  public record." (also the Open Graph title and `og/share.html`), and the intro names
+  commendations and documented harm both.
+- Below the search: "Commended officers" first, then "High documented harm" (`HIGH_HARM`, 50-100),
+  each with a one-line neutral description, its newest cards and a "Browse all" card, using the
+  same `/find` filters as its link (`COMMENDED_FILTERS`, `HIGH_HARM_FILTERS`). No all-profiles
+  "Recently added" section. Keep commendations before harm.
+
 ## Police only for now (Jade, 2026-12-20)
 
 - Jade: "I don't think we should have any other profiles other than police right now. We can do it
