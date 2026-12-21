@@ -30,7 +30,7 @@ export async function generateMetadata(
     if (!ROLE_CHOICE || !isPublicRole(role)) return {};
     return {
         title: `Find ${ROLES[role].label.toLowerCase()}`,
-        description: `Search every ${ROLES[role].singular} on Fedbook by name, department or keyword, and filter by state, status or topic.`,
+        description: `Search every ${ROLES[role].singular} on Fedbook by name, department or keyword, and filter by location or status.`,
         alternates: { canonical: `/find/${role}` },
     };
 }

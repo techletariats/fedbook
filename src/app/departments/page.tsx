@@ -27,7 +27,7 @@ export default async function DepartmentsPage() {
     );
 
     return (
-        <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-12">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-12 [&>*]:max-w-3xl">
             <div className="flex flex-col gap-2">
                 <h1 className="font-heading text-3xl font-semibold tracking-tight">
                     Departments

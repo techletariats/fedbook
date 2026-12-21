@@ -6,7 +6,7 @@ import {
     PUBLIC_ROLES,
     ROLE_CHOICE,
     findPath,
-    listPath,
+    rolePagePath,
     profilePath,
     statesFor,
 } from '@/lib/profiles';
@@ -27,10 +27,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         findPath(),
         // /find/<role> only while there's a role to choose; otherwise it redirects to /find.
         ...(ROLE_CHOICE ? roles.map((r) => findPath(r)) : []),
-        ...roles.flatMap((r) => [
-            listPath(r),
-            ...statesFor(everyone, r).map(({ state }) => listPath(r, state)),
-        ]),
+        // Role and state pages only while there's a role to choose; otherwise they redirect to /find.
+        ...(ROLE_CHOICE
+            ? roles.flatMap((r) => [
+                  rolePagePath(r),
+                  ...statesFor(everyone, r).map(({ state }) =>
+                      rolePagePath(r, state)
+                  ),
+              ])
+            : []),
         '/departments',
         ...listDepartments(everyone, await getDepartmentRows()).map((d) =>
             departmentPath(d.name)

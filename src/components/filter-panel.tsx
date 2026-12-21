@@ -5,17 +5,17 @@ import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 
 import { Button } from '@/components/atoms/button';
-import type { FilterGroup, FilterOption, FilterOptions } from '@/lib/filters';
+import { Input } from '@/components/atoms/input';
+import type { FilterOption, FilterOptions } from '@/lib/filters';
+import { LocationPicker } from '@/components/location-picker';
+import { parseLocation } from '@/lib/location';
 
-const LEGENDS: Record<FilterGroup, string> = {
+type CheckGroup = 'roles' | 'statuses';
+
+const LEGENDS: Record<CheckGroup, string> = {
     roles: 'Role',
-    states: 'State',
     statuses: 'Status',
-    topics: 'Topic',
 };
-
-/** Topics are shown most used first; the rest sit behind "More topics". */
-const TOPICS_SHOWN = 8;
 
 /** True once React runs in the browser; false in the server HTML. */
 const useHydrated = () =>
@@ -25,17 +25,15 @@ const useHydrated = () =>
         () => false
     );
 
-type Selection = Record<FilterGroup, string[]>;
+type Selection = Record<CheckGroup, string[]>;
 
 const selectionOf = (options: FilterOptions): Selection => ({
     roles: options.roles.filter((o) => o.checked).map((o) => o.value),
-    states: options.states.filter((o) => o.checked).map((o) => o.value),
     statuses: options.statuses.filter((o) => o.checked).map((o) => o.value),
-    topics: options.topics.filter((o) => o.checked).map((o) => o.value),
 });
 
 /**
- * Role, state, status and topic checkboxes. They belong to the search form named by `formId`, so
+ * Role and status checkboxes, and a "City or state" picker (only the state filters, for now). They belong to the search form named by `formId`, so
  * the search and the filters always travel together in the URL. Without JavaScript, "Show
  * results" submits the form and the server renders the list. With it, `autoSubmit` updates the
  * results as soon as a box changes (results stay on the same page, so it isn't a change of
@@ -46,6 +44,8 @@ export function FilterPanel({
     formId,
     options,
     params,
+    location = '',
+    query,
     activeCount,
     resetHref,
     autoSubmit = false,
@@ -53,11 +53,16 @@ export function FilterPanel({
     openOnWide = false,
     title = 'Filters',
     submitLabel = 'Show results',
+    applyWhenChanged = false,
 }: {
     formId: string;
     options: FilterOptions;
     /** Each group's name in the URL, from FILTER_PARAMS. */
-    params: Record<FilterGroup, string>;
+    params: Record<CheckGroup | 'location', string>;
+    /** The location text in the URL. */
+    location?: string;
+    /** The search text in the URL. Given, the panel has a name box at the top (on /find). */
+    query?: string;
     activeCount: number;
     resetHref: string;
     autoSubmit?: boolean;
@@ -66,16 +71,38 @@ export function FilterPanel({
     openOnWide?: boolean;
     title?: string;
     submitLabel?: string;
+    /** A full-width submit, on only once something differs from the URL (on /find). */
+    applyWhenChanged?: boolean;
 }) {
     const hydrated = useHydrated();
     const details = useRef<HTMLDetailsElement>(null);
 
     // The boxes follow the URL: when it changes (back, forward, a "remove" link), reset them.
     const fromUrl = selectionOf(options);
-    const signature = JSON.stringify(fromUrl);
-    const [state, setState] = useState({ signature, selected: fromUrl });
+    const signature = JSON.stringify([fromUrl, location, query]);
+    const [state, setState] = useState({
+        signature,
+        selected: fromUrl,
+        location,
+        query: query ?? '',
+    });
     if (state.signature !== signature)
-        setState({ signature, selected: fromUrl });
+        setState({
+            signature,
+            selected: fromUrl,
+            location,
+            query: query ?? '',
+        });
+    // Something differs from the URL (the last search), so there's something to apply.
+    const sameSet = (a: string[], b: string[]) =>
+        a.length === b.length && a.every((v) => b.includes(v));
+    const changed =
+        state.location.trim() !== location.trim() ||
+        state.query.trim() !== (query ?? '').trim() ||
+        !sameSet(state.selected.roles, fromUrl.roles) ||
+        !sameSet(state.selected.statuses, fromUrl.statuses);
+    // The hint follows what the URL (the last submit) says, not every keystroke.
+    const needsState = location.trim() !== '' && !parseLocation(location);
 
     useEffect(() => {
         if (
@@ -87,7 +114,7 @@ export function FilterPanel({
     }, [openOnWide]);
 
     const toggle = (
-        group: FilterGroup,
+        group: CheckGroup,
         value: string,
         input: HTMLInputElement
     ) => {
@@ -102,7 +129,7 @@ export function FilterPanel({
         if (autoSubmit) input.form?.requestSubmit();
     };
 
-    const fieldset = (group: FilterGroup, list: FilterOption[]) => (
+    const fieldset = (group: CheckGroup, list: FilterOption[]) => (
         <ul className="flex flex-col">
             {list.map((o) => {
                 const id = `${formId}-${params[group]}-${o.value}`;
@@ -140,35 +167,138 @@ export function FilterPanel({
         </ul>
     );
 
-    const group = (g: FilterGroup) => {
+    const group = (g: CheckGroup) => {
         const list = options[g];
         if (list.length === 0) return null;
-        const shown = g === 'topics' ? list.slice(0, TOPICS_SHOWN) : list;
-        const more = g === 'topics' ? list.slice(TOPICS_SHOWN) : [];
         return (
             <fieldset key={g} className="flex min-w-0 flex-col gap-1">
                 <legend className="mb-1 text-sm font-semibold">
                     {LEGENDS[g]}
                 </legend>
-                {fieldset(g, shown)}
-                {more.length > 0 && (
-                    <details
-                        className="group/more"
-                        open={more.some((o) => o.checked) || undefined}
-                    >
-                        <summary className="flex min-h-8 cursor-pointer items-center gap-1 rounded-md px-1 text-sm underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none">
-                            <ChevronDown
-                                aria-hidden
-                                className="size-4 transition-transform group-open/more:rotate-180"
-                            />
-                            More topics ({more.length})
-                        </summary>
-                        <div className="mt-1">{fieldset(g, more)}</div>
-                    </details>
-                )}
+                {fieldset(g, list)}
             </fieldset>
         );
     };
+
+    const queryId = `${formId}-q`;
+    const queryBox = query !== undefined && (
+        <div className="flex flex-col gap-1.5 px-1">
+            <label htmlFor={queryId} className="text-sm font-semibold">
+                Name or keyword
+            </label>
+            <Input
+                // Follows the URL: a new search (back, forward, a "remove" link) resets it.
+                id={queryId}
+                form={formId}
+                name="q"
+                type="search"
+                autoComplete="off"
+                placeholder="Name, department or keyword"
+                value={state.query}
+                onChange={(e) => {
+                    const value = e.currentTarget.value;
+                    setState((s) => ({ ...s, query: value }));
+                }}
+                className="h-10"
+            />
+        </div>
+    );
+
+    // Status is one choice from a dropdown (Jade, 2026-12-20). An old link with several keeps the first.
+    const statusId = `${formId}-${params.statuses}`;
+    const statusBox = options.statuses.length > 0 && (
+        <div className="flex flex-col gap-1.5 px-1">
+            <label htmlFor={statusId} className="text-sm font-semibold">
+                {LEGENDS.statuses}
+            </label>
+            <div className="relative">
+                <select
+                    id={statusId}
+                    form={formId}
+                    name={params.statuses}
+                    value={state.selected.statuses[0] ?? ''}
+                    onChange={(e) => {
+                        const value = e.currentTarget.value;
+                        setState((s) => ({
+                            ...s,
+                            selected: {
+                                ...s.selected,
+                                statuses: value ? [value] : [],
+                            },
+                        }));
+                        if (autoSubmit) e.currentTarget.form?.requestSubmit();
+                    }}
+                    className="h-10 w-full min-w-0 cursor-pointer appearance-none rounded-lg border border-control bg-transparent ps-2.5 pe-9 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring md:text-sm dark:bg-input/30"
+                >
+                    <option value="">Any status</option>
+                    {options.statuses.map((o) => (
+                        <option key={o.value} value={o.value}>
+                            {o.label} ({o.count})
+                        </option>
+                    ))}
+                </select>
+                <ChevronDown
+                    aria-hidden
+                    className="pointer-events-none absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                />
+            </div>
+        </div>
+    );
+
+    const locationId = `${formId}-${params.location}`;
+    const locationBox = (
+        <div className="flex flex-col gap-1.5 px-1">
+            <label htmlFor={locationId} className="text-sm font-semibold">
+                City or state
+            </label>
+            {hydrated ? (
+                <LocationPicker
+                    id={locationId}
+                    formId={formId}
+                    name={params.location}
+                    value={state.location}
+                    onChange={(value) =>
+                        setState((s) => ({ ...s, location: value }))
+                    }
+                    submitOnChange={autoSubmit}
+                    invalid={needsState}
+                    describedBy={needsState ? `${locationId}-hint` : undefined}
+                />
+            ) : (
+                // Without JavaScript the picker can't search, so it's a plain text box.
+                <Input
+                    id={locationId}
+                    form={formId}
+                    name={params.location}
+                    type="text"
+                    autoComplete="off"
+                    placeholder="Nashville, TN"
+                    defaultValue={location}
+                    className="h-10"
+                />
+            )}
+            {needsState && (
+                <p
+                    id={`${locationId}-hint`}
+                    className="text-sm text-destructive"
+                >
+                    Add a state, like TN
+                </p>
+            )}
+            <p className="text-sm text-muted-foreground">
+                Places from{' '}
+                <a
+                    href="https://www.geonames.org/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline underline-offset-4"
+                >
+                    GeoNames
+                </a>
+                .
+            </p>
+        </div>
+    );
 
     return (
         <details
@@ -191,14 +321,29 @@ export function FilterPanel({
                 />
             </summary>
             <div className="flex flex-col gap-5 border-t px-3 py-4">
+                {queryBox}
                 {group('roles')}
-                {group('states')}
-                {group('statuses')}
-                {group('topics')}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1">
+                {locationBox}
+                {statusBox}
+                <div
+                    className={
+                        applyWhenChanged
+                            ? 'flex flex-col items-center gap-2 px-1'
+                            : 'flex flex-wrap items-center gap-x-4 gap-y-2 px-1'
+                    }
+                >
                     {/* With autoSubmit and JavaScript, results already follow the boxes. */}
                     {!(autoSubmit && hydrated) && (
-                        <Button type="submit" form={formId} size="lg">
+                        <Button
+                            type="submit"
+                            form={formId}
+                            size="lg"
+                            // Without JavaScript it's always on; with it, on once something changed.
+                            disabled={applyWhenChanged && hydrated && !changed}
+                            className={
+                                applyWhenChanged ? 'min-h-10 w-full' : undefined
+                            }
+                        >
                             {submitLabel}
                         </Button>
                     )}

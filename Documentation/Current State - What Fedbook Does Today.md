@@ -14,7 +14,7 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 
 | Route               | What it does                                                                                                                                                                                                                            |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                 | "Name and badge number." heading, search, a collapsed filter panel (sends you to `/find`), the five most recently added profiles with "See all N profiles" and "Browse by department", and a "Suggest a profile" box                    |
+| `/`                 | "This is what democracy looks like." heading, search with Search and Browse all buttons, a collapsed filter panel (location and status; sends you to `/find`), the five most recently added profiles plus a "Browse all N profiles" card, and "Browse by department" |
 | `/find?q=`          | Every profile, or the ones matching every word of the search, narrowed by the filters below. Works without JavaScript. `/browse` redirects here                                                                                         |
 | `/find/<role>`      | Police only for now: 308-redirects to `/find`, keeping the search and filters. Returns as one role's search when `PUBLIC_ROLES` has two or more roles                                                                                   |
 | `/<role>`           | Everyone in a role (`/police`), with a link per state that has profiles                                                                                                                                                                 |
@@ -24,7 +24,7 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 | `/departments/<id>` | Department: about with its source, official links, its profiles, news. Linked from profiles and cards                                                                                                                                   |
 
 - Old `#/profile/<id>` and `#/browse` links redirect to the new paths (checked in a browser).
-- "Suggest a profile" opens the same Google Form as before.
+- "Suggest a profile" is hidden everywhere until its Google Form works (Jade, 2026-12-20). The URL stays in `src/lib/site.ts` as `SUBMIT_URL`.
 - All photos are shown in color (Jade, 2026-12-14). Headshots used to be black and white.
 
 ## Police only for now (Jade, 2026-12-20)
@@ -57,8 +57,9 @@ in the future." And: "The find page just becomes the find page."
 
 ## Filters (2026-12-04, Jade asked)
 
-- Role, state, status and topic (the `keywords`) on `/` and `/browse`, on top of the search. All
-  of it is in the URL (`/browse?q=floyd&role=police&state=mn&status=convicted&topic=Shooting`;
+- Role, location and status on `/` and `/find`, on top of the search (topics were removed
+  2026-12-20: 159 were overwhelming). All of it is in the URL
+  (`/find?q=floyd&location=Nashville%2C+TN&status=convicted`;
   repeat a name for more than one value), so it can be shared and works with back and forward.
 - Any value within a group matches (police or judges); every group must match (police in
   Minnesota). Each option shows how many profiles it would give, counting the search and the other
@@ -68,8 +69,16 @@ in the future." And: "The find page just becomes the find page."
   home page doesn't auto-submit, since that would leave the page.
 - Collapsible panel, closed on phones so results come first, opened on wide screens. Chosen
   filters show as "remove" chips above the results, with "Reset filters" (keeps the search).
-- Topics list the 8 most used, the rest behind "More topics". States list only states with
-  profiles.
+- Location is a "City or state" type-ahead picker (2026-12-20, Jade asked for autofill like Communalists):
+  a Popover + cmdk combobox that searches `/api/places?q=` (states first, then cities, up to 8, as
+  `{ label: "Nashville, Tennessee", state: "TN" }`) and has an "Any location" option to clear. Choosing
+  sets `?location=Nashville%2C+Tennessee`. The place data (`src/lib/places/data/us.json`, 1.2 MB,
+  from Communalists) is `server-only`, so it never ships to the browser. Without JavaScript it's
+  the old plain text box. Places are from GeoNames (cities500, CC BY 4.0), credited under the
+  picker. Only the state filters for now (the city is ignored
+  until there are more profiles): `src/lib/location.ts` reads a postal code or full name, with or
+  without a city. No state found: the hint "Add a state, like TN" and no filtering. Old `?state=`
+  and `?topic=` links are ignored. The home page has a "Browse all" button to `/find`.
 
 ## Media on profiles (2026-12-04, Jade asked)
 
@@ -89,12 +98,12 @@ in the future." And: "The find page just becomes the find page."
 
 ## Find pages, categories, photos and districts (2026-12-05, Jade asked)
 
-- Homepage heading "Name and badge number." (what people ask an officer for), with the search
-  placeholder "Name or badge number". Fedbook has no badge numbers (data/README.md rules out the
+- Homepage heading "This is what democracy looks like." (Jade, 2026-12-20, to match Communalists; it was "Name and badge number.", then "Know who’s policing you."), with the search
+  placeholder "Name, department or keyword". Fedbook has no badge numbers (data/README.md rules out the
   column), so search matches names; a number-only search with no results says so.
 - Homepage "Browse by category": Police, Politicians, Prosecutors, Judges, with counts, linking to
   `/find/<role>`. Header nav: Police (`/find/police`), Find, Suggest a profile. (Removed while
-  police only, 2026-12-20: see above. Header nav is now Find, Suggest a profile.)
+  police only, 2026-12-20: see above. Header nav is now Find, Suggest a profile.) 2026-12-20: the header is the wordmark only; Find moved to the homepage search and Suggest a profile is hidden.
 - `/sitemap.xml` (`src/app/sitemap.ts`) lists home, the find pages, role and state lists and every
   profile; `robots.txt` points to it.
 - Avatars: until now only `public/profiles/<id>.jpg` was read, so profiles whose only photo was

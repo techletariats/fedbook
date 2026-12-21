@@ -85,9 +85,21 @@ export function roleCounts(
     }));
 }
 
-/** A role's list, or one state's part of it: /police, /police/oh. */
-export const listPath = (role: Role, state?: StateCode) =>
+/** A role's list page, or one state's part of it: /police, /police/oh. Only while there's a role
+ * to choose (ROLE_CHOICE); otherwise those pages redirect to `listPath()`. */
+export const rolePagePath = (role: Role, state?: StateCode) =>
     state ? `/${role}/${state.toLowerCase()}` : `/${role}`;
+
+/**
+ * Where "everyone in this role" or "everyone in this state" lives. Police only for now (Jade,
+ * 2026-12-20: "It should just go to the find page with the option selected"), so that's /find,
+ * with the state in the location box: /find?location=Texas.
+ */
+export const listPath = (role: Role, state?: StateCode) => {
+    if (ROLE_CHOICE) return rolePagePath(role, state);
+    if (!state) return findPath();
+    return `${findPath()}?${new URLSearchParams({ location: STATES[state] })}`;
+};
 
 /** "Menomonie, WI", "Wisconsin" or "". */
 export function locationLabel(p: Pick<Profile, 'city' | 'state'>): string {

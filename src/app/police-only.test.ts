@@ -75,11 +75,24 @@ describe('pages of other roles are a 404', () => {
             expect(
                 await thrown(() => rolePage.default(params({ role }) as never))
             ).toBe(NOT_FOUND);
+        // No /police page while police are the only role: it's /find (Jade, 2026-12-20).
         expect(
             await thrown(() =>
                 rolePage.default(params({ role: 'police' }) as never)
             )
-        ).toBe('rendered');
+        ).toMatch(/^NEXT_REDIRECT;replace;\/find;308/);
+    });
+
+    it('state lists redirect to /find with the state selected', async () => {
+        expect(
+            await thrown(() =>
+                slugPage.default(
+                    params({ role: 'police', slug: 'mn' }) as never
+                )
+            )
+        ).toMatch(/^NEXT_REDIRECT;replace;\/find\?location=Minnesota;308/);
+        const all = await slugPage.generateStaticParams();
+        expect(all.some((p) => p.slug.length === 2)).toBe(false);
     });
 
     it('profiles, at their own role or under /police', async () => {
@@ -136,8 +149,8 @@ describe('/find/<role>', () => {
             /^NEXT_REDIRECT;replace;\/find;308/
         );
         expect(
-            await run('police', { q: 'floyd', state: 'mn', role: 'police' })
-        ).toMatch(/^NEXT_REDIRECT;replace;\/find\?q=floyd&state=mn;308/);
+            await run('police', { q: 'floyd', location: 'mn', role: 'police' })
+        ).toMatch(/^NEXT_REDIRECT;replace;\/find\?q=floyd&location=mn;308/);
         expect(await run('judges')).toMatch(
             /^NEXT_REDIRECT;replace;\/find;308/
         );
@@ -149,7 +162,8 @@ describe('sitemap', () => {
     it('lists police only, and no /find/<role> pages', async () => {
         const urls = (await sitemap()).map((e) => new URL(e.url).pathname);
         expect(urls).toContain('/find');
-        expect(urls).toContain('/police');
+        expect(urls).not.toContain('/police');
+        expect(urls).not.toContain('/police/mn');
         expect(urls).toContain('/police/derek-chauvin');
         expect(urls.some((u) => u.startsWith('/find/'))).toBe(false);
         for (const u of urls)

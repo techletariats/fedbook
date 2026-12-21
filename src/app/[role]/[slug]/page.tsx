@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 
 import { ProfileView } from '@/components/profile-view';
 import { RoleList } from '@/components/role-list';
 import {
     PUBLIC_ROLES,
+    ROLE_CHOICE,
     ROLES,
     STATES,
     caseStatusLabel,
@@ -14,6 +15,7 @@ import {
     isStateCode,
     listPath,
     photoSrc,
+    rolePagePath,
     profilePath,
     statesFor,
     type Profile,
@@ -32,7 +34,8 @@ export const revalidate = 3600;
 
 export async function generateStaticParams() {
     const profiles = await getProfiles();
-    const lists = PUBLIC_ROLES.flatMap((role) =>
+    // State lists are built only while there's a role to choose; otherwise they redirect.
+    const lists = (ROLE_CHOICE ? PUBLIC_ROLES : []).flatMap((role) =>
         statesFor(profiles, role).map(({ state }) => ({
             role,
             slug: state.toLowerCase(),
@@ -71,11 +74,12 @@ export async function generateMetadata(
     if (!page) return {};
 
     if (page.kind === 'state') {
+        if (!ROLE_CHOICE) return {};
         const label = `${ROLES[page.role].label} in ${STATES[page.state]}`;
         return {
             title: label,
             description: `${label} on Fedbook, with the news, video and records each profile is based on.`,
-            alternates: { canonical: listPath(page.role, page.state) },
+            alternates: { canonical: rolePagePath(page.role, page.state) },
         };
     }
 
@@ -101,6 +105,9 @@ export async function generateMetadata(
 export default async function RoleSlugPage(props: PageProps<'/[role]/[slug]'>) {
     const page = await resolve(props);
     if (!page) notFound();
+    // Police only for now: a state's list is /find with the state selected (Jade, 2026-12-20).
+    if (page.kind === 'state' && !ROLE_CHOICE)
+        permanentRedirect(listPath(page.role, page.state));
     return page.kind === 'state' ? (
         <RoleList role={page.role} state={page.state} />
     ) : (

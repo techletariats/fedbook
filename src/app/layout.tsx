@@ -21,14 +21,18 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
-    title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+    // The homepage's tab reads like its sister sites' (Techletariats · From Code To Community).
+    title: {
+        default: `${SITE_NAME} · Police Accountability Index`,
+        template: `%s | ${SITE_NAME}`,
+    },
     description: SITE_DESCRIPTION,
     applicationName: SITE_NAME,
     openGraph: {
         type: 'website',
         siteName: SITE_NAME,
-        // Matches the homepage headline (Jade, 2026-12-05).
-        title: `${SITE_NAME}: Name and badge number.`,
+        // Matches the homepage headline (Jade, 2026-12-20: "more aligned with Communalists").
+        title: `${SITE_NAME}: This is what democracy looks like.`,
         description: SITE_DESCRIPTION,
     },
     // The image comes from src/app/opengraph-image.jpg (source: og/share.html).
