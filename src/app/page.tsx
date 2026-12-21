@@ -36,13 +36,18 @@ export default async function HomePage() {
                     yourself.
                 </p>
                 <SearchForm id={FORM_ID} placeholder="Name or badge number" />
+                <div>
+                    <Button asChild variant="outline" size="lg">
+                        <Link href={findPath()}>Browse all</Link>
+                    </Button>
+                </div>
                 <FilterPanel
                     formId={FORM_ID}
                     options={filterOptions(everyone, EMPTY_FILTERS)}
                     params={FILTER_PARAMS}
                     activeCount={0}
                     resetHref="/find"
-                    title="Filter by state, status or topic"
+                    title="Filter by location or status"
                     submitLabel="Show profiles"
                 />
             </section>

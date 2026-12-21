@@ -116,6 +116,7 @@ export async function FindView({
                         formId={FORM_ID}
                         options={options}
                         params={FILTER_PARAMS}
+                        location={filters.location}
                         activeCount={active}
                         resetHref={href(resetFilters(filters))}
                         autoSubmit

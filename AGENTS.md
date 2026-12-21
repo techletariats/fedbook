@@ -119,7 +119,7 @@ React App version is in git history.
   allowed or denied in `pnpm-workspace.yaml`, with a comment saying why.
 - **No third-party loads before a click:** YouTube is play-on-click (`lite-youtube.tsx`), with
   thumbnails through Next's image optimizer; posts on X are static cards, never X's script.
-- **Filters live in the URL** (`?q=&role=&state=&status=&topic=`; `role` only with `ROLE_CHOICE`) and work without JavaScript.
+- **Filters live in the URL** (`?q=&role=&location=&status=`; `role` only with `ROLE_CHOICE`) and work without JavaScript.
   Keep new filters that way, with the logic pure in `src/lib/filters.ts`.
 - **Vitest** for tests next to the code (`foo.test.ts`). Prettier with 4 spaces, like Communalists.
 
@@ -148,7 +148,7 @@ React App version is in git history.
 | `src/test/`                     | Fixtures: a few real profiles and departments as stored on 2026-12-20                                       |
 | `scripts/`                      | `draft-add.ts`, `admin-add.ts`, `migrate-firestore.ts`, `migrate-fields.ts`; `lib/cli-auth.ts` is the login |
 | `drafts/`                       | Gitignored. Draft JSON files for `pnpm draft:add`                                                           |
-| `src/lib/filters.ts`            | Role, state, status and topic filters: URL parsing, matching, counts. Pure and tested                       |
+| `src/lib/filters.ts`            | Role, location (state only) and status filters: URL parsing, matching, counts. Pure and tested              |
 | `src/lib/legacy-hash.ts`        | Sends the old `#/profile/<id>` links to `/profile/<id>`                                                     |
 | `src/lib/site.ts`               | Name, URL, description, and the Google Form for suggesting a profile                                        |
 | `src/app/`                      | Home, `/find?q=`, `/find/<role>`, `/<role>` lists, `/<role>/<state>`, `/<role>/<id>`, `/departments/<id>`   |

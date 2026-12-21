@@ -57,8 +57,9 @@ in the future." And: "The find page just becomes the find page."
 
 ## Filters (2026-12-04, Jade asked)
 
-- Role, state, status and topic (the `keywords`) on `/` and `/browse`, on top of the search. All
-  of it is in the URL (`/browse?q=floyd&role=police&state=mn&status=convicted&topic=Shooting`;
+- Role, location and status on `/` and `/find`, on top of the search (topics were removed
+  2026-12-20: 159 were overwhelming). All of it is in the URL
+  (`/find?q=floyd&location=Nashville%2C+TN&status=convicted`;
   repeat a name for more than one value), so it can be shared and works with back and forward.
 - Any value within a group matches (police or judges); every group must match (police in
   Minnesota). Each option shows how many profiles it would give, counting the search and the other
@@ -68,8 +69,10 @@ in the future." And: "The find page just becomes the find page."
   home page doesn't auto-submit, since that would leave the page.
 - Collapsible panel, closed on phones so results come first, opened on wide screens. Chosen
   filters show as "remove" chips above the results, with "Reset filters" (keeps the search).
-- Topics list the 8 most used, the rest behind "More topics". States list only states with
-  profiles.
+- Location is one "City and state" text box. Only the state filters for now (the city is ignored
+  until there are more profiles): `src/lib/location.ts` reads a postal code or full name, with or
+  without a city. No state found: the hint "Add a state, like TN" and no filtering. Old `?state=`
+  and `?topic=` links are ignored. The home page has a "Browse all" button to `/find`.
 
 ## Media on profiles (2026-12-04, Jade asked)
 

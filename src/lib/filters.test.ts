@@ -79,17 +79,16 @@ describe('parseFilters', () => {
             parseFilters({
                 q: ' floyd ',
                 role: ['police', 'judges'],
-                state: 'mn',
+                location: ' Nashville, TN ',
                 status: 'fired',
-                topic: ['Shooting', 'shooting', ' Restraint '],
+                topic: ['Shooting'],
             })
         ).toEqual({
             q: 'floyd',
             // Police only for now (PUBLIC_ROLES): there's no role to choose, so ?role= is dropped.
             roles: [],
-            states: ['MN'],
+            location: 'Nashville, TN',
             statuses: ['fired'],
-            topics: ['Shooting', 'Restraint'],
         });
     });
 
@@ -99,9 +98,9 @@ describe('parseFilters', () => {
                 role: ['sheriffs', 'police', 'police'],
                 state: ['zz', 'Ohio', 'oh'],
                 status: 'gone',
-                topic: ['', 'x'.repeat(101)],
+                topic: ['Shooting'],
             })
-        ).toEqual(f({ states: ['OH'] }));
+        ).toEqual(EMPTY_FILTERS);
     });
 
     it('drops roles that are not public, so an old ?role=judges link shows everyone', () => {
@@ -114,9 +113,10 @@ describe('parseFilters', () => {
         expect(parseFilters({})).toEqual(EMPTY_FILTERS);
     });
 
-    it('caps how many topics a URL can ask for', () => {
-        const topic = Array.from({ length: 30 }, (_, i) => `t${i}`);
-        expect(parseFilters({ topic }).topics).toHaveLength(20);
+    it('caps how long a location can be', () => {
+        expect(
+            parseFilters({ location: 'x'.repeat(500) }).location
+        ).toHaveLength(100);
     });
 });
 
@@ -124,13 +124,12 @@ describe('filtersToQuery and findHref', () => {
     it('round-trips through parseFilters', () => {
         const filters = f({
             q: 'police brutality',
-            states: ['MN', 'OH'],
+            location: 'Nashville, TN',
             statuses: ['convicted'],
-            topics: ['George Floyd'],
         });
         const query = filtersToQuery(filters);
         expect(query).toBe(
-            'q=police+brutality&state=mn&state=oh&status=convicted&topic=George+Floyd'
+            'q=police+brutality&location=Nashville%2C+TN&status=convicted'
         );
         const params: Record<string, string[]> = {};
         for (const [k, v] of new URLSearchParams(query))
@@ -147,10 +146,10 @@ describe('filtersToQuery and findHref', () => {
         expect(findHref(EMPTY_FILTERS, 'police')).toBe('/find');
         expect(
             findHref(
-                f({ q: 'floyd', roles: ['police'], states: ['MN'] }),
+                f({ q: 'floyd', roles: ['police'], location: 'mn' }),
                 'police'
             )
-        ).toBe('/find?q=floyd&state=mn');
+        ).toBe('/find?q=floyd&location=mn');
     });
 });
 
@@ -162,12 +161,14 @@ describe('filterProfiles', () => {
             { roles: ['police', 'judges'] },
             ['jane-roe', 'john-doe', 'ann-lee', 'no-state'],
         ],
-        [{ states: ['MN'] }, ['john-doe', 'ann-lee']],
-        [{ states: ['MN'], roles: ['police'] }, ['john-doe']],
+        [{ location: 'Minneapolis, MN' }, ['john-doe', 'ann-lee']],
+        [{ location: 'minnesota', roles: ['police'] }, ['john-doe']],
+        [
+            { location: 'Nowhere' },
+            ['jane-roe', 'john-doe', 'ann-lee', 'no-state'],
+        ],
         [{ statuses: ['fired', 'convicted'] }, ['jane-roe', 'john-doe']],
-        [{ topics: ['SHOOTING'] }, ['jane-roe', 'john-doe']],
-        [{ topics: ['restraint', 'bail'] }, ['john-doe', 'ann-lee']],
-        [{ q: 'doe', topics: ['shooting'] }, ['john-doe']],
+        [{ q: 'doe', location: 'MN' }, ['john-doe']],
         [{ q: 'doe', roles: ['judges'] }, []],
     ])('%o', (over, expected) => {
         expect(ids(filterProfiles(profiles, f(over)))).toEqual(expected);
@@ -179,43 +180,18 @@ describe('filterOptions', () => {
         const o = filterOptions(profiles, EMPTY_FILTERS);
         // No role filter while police are the only public role (PUBLIC_ROLES).
         expect(o.roles).toEqual([]);
-        expect(o.states.map((s) => [s.value, s.label, s.count])).toEqual([
-            ['il', 'Illinois', 1],
-            ['mn', 'Minnesota', 2],
-        ]);
         expect(o.statuses.map((s) => [s.value, s.count])).toEqual([
             ['fired', 1],
             ['convicted', 1],
-        ]);
-        // Most used first, case folded together, the first spelling kept.
-        expect(o.topics.map((t) => [t.label, t.count])).toEqual([
-            ['Shooting', 2],
-            ['Bail', 1],
-            ['Restraint', 1],
         ]);
     });
 
     it('counts a group without its own choices, but with the others', () => {
         const o = filterOptions(
             profiles,
-            f({ roles: ['police'], states: ['MN'] })
+            f({ roles: ['police'], location: 'MN' })
         );
         expect(o.roles).toEqual([]);
-        // States: police, by state.
-        expect(o.states.map((s) => [s.value, s.count, s.checked])).toEqual([
-            ['il', 1, false],
-            ['mn', 1, true],
-        ]);
-    });
-
-    it('keeps a chosen topic listed even when no profile has it', () => {
-        const o = filterOptions(profiles, f({ topics: ['Unknown thing'] }));
-        expect(o.topics.at(-1)).toEqual({
-            value: 'Unknown thing',
-            label: 'Unknown thing',
-            count: 0,
-            checked: true,
-        });
     });
 });
 
@@ -223,21 +199,23 @@ describe('helpers', () => {
     const filters = f({
         q: 'doe',
         roles: ['police'],
-        states: ['MN'],
-        topics: ['Shooting'],
+        location: 'Nashville, TN',
     });
 
     it('counts, removes and resets filters', () => {
-        expect(activeFilterCount(filters)).toBe(3);
-        expect(withoutFilter(filters, 'states', 'MN').states).toEqual([]);
+        expect(activeFilterCount(filters)).toBe(2);
+        expect(withoutFilter(filters, 'location', 'x').location).toBe('');
         expect(resetFilters(filters)).toEqual(f({ q: 'doe' }));
     });
 
     it('labels the chosen filters', () => {
         expect(chosenFilters(filters)).toEqual([
             { group: 'roles', value: 'police', label: 'Police' },
-            { group: 'states', value: 'MN', label: 'Minnesota' },
-            { group: 'topics', value: 'Shooting', label: 'Shooting' },
+            {
+                group: 'location',
+                value: 'Nashville, TN',
+                label: 'Tennessee',
+            },
         ]);
     });
 

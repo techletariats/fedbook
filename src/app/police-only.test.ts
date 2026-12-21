@@ -136,8 +136,8 @@ describe('/find/<role>', () => {
             /^NEXT_REDIRECT;replace;\/find;308/
         );
         expect(
-            await run('police', { q: 'floyd', state: 'mn', role: 'police' })
-        ).toMatch(/^NEXT_REDIRECT;replace;\/find\?q=floyd&state=mn;308/);
+            await run('police', { q: 'floyd', location: 'mn', role: 'police' })
+        ).toMatch(/^NEXT_REDIRECT;replace;\/find\?q=floyd&location=mn;308/);
         expect(await run('judges')).toMatch(
             /^NEXT_REDIRECT;replace;\/find;308/
         );
