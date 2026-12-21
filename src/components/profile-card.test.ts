@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { caseStatusLabel, employmentLabel } from '@/lib/profile-data';
 import { profilePath } from '@/lib/profiles';
-import { SCORE_SHORT_LABEL, recordScore } from '@/lib/record-score';
+import { SCORE_LABEL, recordScore, scoreBand } from '@/lib/record-score';
 import { fixtureProfiles } from '@/test/fixtures';
 import { ProfileCard, ProfileList } from './profile-card';
 
@@ -14,6 +14,9 @@ const card = (...args: Parameters<typeof ProfileCard>) =>
 const links = (html: string) => [
     ...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/g),
 ];
+
+const scoreLabel = (score: number) =>
+    `aria-label="${SCORE_LABEL}: ${scoreBand(score)}, ${score} out of 100"`;
 
 describe('ProfileCard', () => {
     it('is one link to the profile, named by the person', () => {
@@ -33,24 +36,36 @@ describe('ProfileCard', () => {
         expect(html).not.toContain('/departments/');
     });
 
-    it('shows how they left and the case status as chips', () => {
+    it('shows the case status, then how they left, on one status line, with no pills', () => {
         for (const profile of fixtureProfiles()) {
             const html = card({ profile });
-            for (const label of [
-                employmentLabel(profile),
+            const parts = [
                 caseStatusLabel(profile),
-            ].filter(Boolean))
-                expect(html, profile.id).toContain(`>${label}</span>`);
+                employmentLabel(profile),
+            ].filter(Boolean);
+            expect(html, profile.id).not.toContain('rounded-full');
+            if (parts.length === 0) {
+                expect(html, profile.id).not.toContain('Status: ');
+                continue;
+            }
+            expect(html, profile.id).toContain('Status: </span>');
+            const at = parts.map((p) => html.indexOf(`${p}</span>`));
+            expect(at.every((i) => i > 0)).toBe(true);
+            expect([...at].sort((a, b) => a - b)).toEqual(at);
         }
     });
 
-    it('shows the Documented harm badge only above 0 on public cards', () => {
+    it('shows the score block, with its accessible label, only above 0 on public cards', () => {
         const profile = fixtureProfiles()[0];
-        expect(card({ profile, score: 0 })).not.toContain(SCORE_SHORT_LABEL);
-        expect(card({ profile, score: 40 })).toContain(SCORE_SHORT_LABEL);
+        expect(card({ profile, score: 0 })).not.toContain(SCORE_LABEL);
+        const html = card({ profile, score: 60 });
+        expect(html).toContain(scoreLabel(60));
+        expect(html).toContain('role="img"');
+        expect(html).toContain('>60</span>');
+        expect(html).toContain('>High</span>');
     });
 
-    it('keeps the admin extras: its own link, the badge at 0, and children', () => {
+    it('keeps the admin extras: its own link, the score at 0, and children', () => {
         const profile = fixtureProfiles()[0];
         const html = card({
             profile,
@@ -62,7 +77,7 @@ describe('ProfileCard', () => {
         expect(links(html).map((l) => l[1])).toEqual([
             `/admin/profiles/${profile.id}`,
         ]);
-        expect(html).toContain(SCORE_SHORT_LABEL);
+        expect(html).toContain(scoreLabel(0));
         expect(html).toContain('<p>Added today</p>');
     });
 });
@@ -73,17 +88,18 @@ describe('ProfileList', () => {
             createElement(ProfileList, { profiles: fixtureProfiles() })
         );
         expect(html).toContain('sm:auto-rows-fr');
-        expect(html).toContain('sm:min-h-[1.375rem]');
+        expect(html).toContain('sm:min-h-14');
     });
 
-    it('renders every profile with its score', () => {
+    it('renders every profile, with its score above 0', () => {
         const profiles = fixtureProfiles();
         const html = renderToStaticMarkup(
             createElement(ProfileList, { profiles })
         );
         expect(links(html)).toHaveLength(profiles.length);
-        for (const p of profiles)
-            if (recordScore(p).score > 0)
-                expect(html).toContain(`${recordScore(p).score}</span>`);
+        for (const p of profiles) {
+            const { score } = recordScore(p);
+            if (score > 0) expect(html, p.id).toContain(scoreLabel(score));
+        }
     });
 });

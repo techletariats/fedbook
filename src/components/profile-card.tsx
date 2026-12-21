@@ -1,11 +1,10 @@
-import { Fragment, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Building2, MapPin } from 'lucide-react';
+import { Building2, Gavel, MapPin } from 'lucide-react';
 import { cn } from 'cn';
 
 import { Card } from '@/components/atoms/card';
-import { RecordScoreBadge } from '@/components/record-score-view';
 import {
     caseStatusLabel,
     employmentLabel,
@@ -18,7 +17,14 @@ import {
     standingParts,
     type Profile,
 } from '@/lib/profiles';
-import { SHOW_RECORD_SCORE_PUBLICLY, recordScore } from '@/lib/record-score';
+import {
+    MAX_SCORE,
+    SCORE_LABEL,
+    SHOW_RECORD_SCORE_PUBLICLY,
+    recordScore,
+    scoreBand,
+    scoreColor,
+} from '@/lib/record-score';
 
 /** "Police · Sergeant · Fired · Convicted", with commas for screen readers. */
 export function StandingLine({
@@ -63,23 +69,38 @@ export type CardProfile = Pick<
     | 'media'
 >;
 
-/** A status on a card: how they left the job, or the case. Neutral, never verdict colors. */
-function Chip({ children, strong }: { children: string; strong?: boolean }) {
+/**
+ * The Documented harm score as a small square in the card's corner: the number large, the band
+ * word under it, tinted on the grey → yellow → red scale with the text in the theme's foreground
+ * (like RecordScoreBadge, so contrast holds and color is never the only signal).
+ */
+export function ScoreBlock({ score }: { score: number }) {
+    const band = scoreBand(score);
     return (
-        <span
-            className={cn(
-                'inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-foreground ring-1 ring-inset',
-                strong ? 'ring-foreground/40' : 'ring-foreground/15'
-            )}
+        <div
+            role="img"
+            aria-label={`${SCORE_LABEL}: ${band}, ${score} out of ${MAX_SCORE}`}
+            title={`${SCORE_LABEL}: ${band}, ${score} out of ${MAX_SCORE}`}
+            className="flex h-14 w-16 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border px-1 text-foreground"
+            style={{
+                backgroundColor: scoreColor(score, 0.15),
+                borderColor: scoreColor(score),
+            }}
         >
-            {children}
-        </span>
+            <span className="font-heading text-xl leading-none font-semibold tabular-nums">
+                {score}
+            </span>
+            <span className="text-[0.6875rem] leading-none font-medium">
+                {band}
+            </span>
+        </div>
     );
 }
 
 /**
- * One profile in a list: a photo panel on the left, then name, the Documented harm badge, role and position, how they left
- * and the case status as chips, then the department and place. The whole card is one link,
+ * One profile in a list: a photo panel on the left, then name, role and position beside the
+ * Documented harm score, then department, place and status (the case, then how they left),
+ * each on an icon line. The whole card is one link,
  * stretched from the name, so its accessible name is the person's name; nothing else on it is a
  * link (the department is linked on the profile). The photo is decorative here (the name follows
  * it); its credit is on the profile.
@@ -107,22 +128,24 @@ export function ProfileCard({
     showZeroScore?: boolean;
     /**
      * Public lists: from `sm` the same lines in the same places on every card (one-line
-     * subtitle and department, the pill row kept when empty), for ProfileGrid's equal rows.
+     * subtitle and department, the score's height kept when there's none), for ProfileGrid's
+     * equal rows.
      */
     uniform?: boolean;
     children?: ReactNode;
 }) {
-    const chips = [
-        { text: employmentLabel(profile), strong: false },
-        { text: caseStatusLabel(profile), strong: true },
-    ].filter((c) => c.text);
-    const showBadge = score !== undefined && (score > 0 || showZeroScore);
+    // Case status first, then how they left: "Convicted · Fired".
+    const status = [caseStatusLabel(profile), employmentLabel(profile)].filter(
+        Boolean
+    );
+    const showScore = score !== undefined && (score > 0 || showZeroScore);
     const place = profile.state ? locationLabel(profile) : '';
     return (
         // The photo is a full-height panel on the left, clipped by the card's own rounded corners,
-        // with a fixed width so every card's photo column matches. The text has the padding.
-        <Card className="relative h-full flex-row items-stretch gap-0 p-0 transition-colors hover:bg-muted/40 hover:ring-foreground/25 has-[h3_a:focus-visible]:ring-3 has-[h3_a:focus-visible]:ring-ring">
-            <div className="relative min-h-32 w-26 shrink-0 bg-muted sm:w-40">
+        // with a width set by the card's own width (104, 128 or 160px), so every card in a list
+        // matches and narrow cards keep room for the text. The text has the padding.
+        <Card className="@container/card relative h-full flex-row items-stretch gap-0 p-0 transition-colors hover:bg-muted/40 hover:ring-foreground/25 has-[h3_a:focus-visible]:ring-3 has-[h3_a:focus-visible]:ring-ring">
+            <div className="relative min-h-32 w-26 shrink-0 bg-muted @sm/card:w-32 @md/card:w-40">
                 <Image
                     src={photoSrc(profile)}
                     alt=""
@@ -133,44 +156,29 @@ export function ProfileCard({
             </div>
             {/* Top-down with even gaps; any spare height stays at the bottom. */}
             <div className="flex min-w-0 flex-1 flex-col gap-2 px-4 py-4 sm:px-5">
-                <div className="flex flex-col gap-0.5">
-                    <h3 className="font-heading text-base leading-snug font-semibold">
-                        <Link
-                            href={href ?? profilePath(profile)}
-                            className="outline-none group-hover/card:underline group-hover/card:underline-offset-4 after:absolute after:inset-0"
-                        >
-                            {profile.name}
-                        </Link>
-                    </h3>
-                    <p className="line-clamp-2 text-sm text-muted-foreground sm:line-clamp-1">
-                        {roleAndPosition(profile).join(' · ')}
-                    </p>
+                {/* Name and subtitle beside the score, which never runs under them. Without a
+                    score the name gets the full width. */}
+                <div
+                    className={cn(
+                        'flex items-start gap-3',
+                        uniform && 'sm:min-h-14'
+                    )}
+                >
+                    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <h3 className="font-heading text-base leading-snug font-semibold">
+                            <Link
+                                href={href ?? profilePath(profile)}
+                                className="outline-none group-hover/card:underline group-hover/card:underline-offset-4 after:absolute after:inset-0"
+                            >
+                                {profile.name}
+                            </Link>
+                        </h3>
+                        <p className="line-clamp-2 text-sm text-muted-foreground sm:line-clamp-1">
+                            {roleAndPosition(profile).join(' · ')}
+                        </p>
+                    </div>
+                    {showScore && <ScoreBlock score={score} />}
                 </div>
-                {/* One row of pills: the Documented harm badge first, then the neutral chips. A card
-                    with neither has no row, so it's just shorter. */}
-                {(showBadge || chips.length > 0 || uniform) && (
-                    <p
-                        className={cn(
-                            'flex flex-wrap gap-1.5',
-                            // Kept, empty, on wider screens so every card's lines start alike.
-                            uniform && 'sm:min-h-[1.375rem]',
-                            uniform &&
-                                !showBadge &&
-                                !chips.length &&
-                                'max-sm:hidden'
-                        )}
-                    >
-                        {showBadge && <RecordScoreBadge score={score} short />}
-                        {chips.map((c, i) => (
-                            <Fragment key={c.text}>
-                                {(i > 0 || showBadge) && (
-                                    <span className="sr-only">, </span>
-                                )}
-                                <Chip strong={c.strong}>{c.text}</Chip>
-                            </Fragment>
-                        ))}
-                    </p>
-                )}
                 <div className="flex flex-col gap-1 text-xs text-muted-foreground">
                     <p className="flex items-start gap-1.5">
                         <Building2
@@ -202,6 +210,30 @@ export function ProfileCard({
                             />
                             <span className="sr-only">Location: </span>
                             {place}
+                        </p>
+                    )}
+                    {status.length > 0 && (
+                        <p className="flex items-start gap-1.5">
+                            <Gavel
+                                aria-hidden
+                                className="mt-px size-3.5 shrink-0"
+                            />
+                            <span className="sr-only">Status: </span>
+                            <span className="line-clamp-1">
+                                {status.map((part, i) => (
+                                    <span key={part}>
+                                        {i > 0 && (
+                                            <>
+                                                <span aria-hidden> · </span>
+                                                <span className="sr-only">
+                                                    ,{' '}
+                                                </span>
+                                            </>
+                                        )}
+                                        {part}
+                                    </span>
+                                ))}
+                            </span>
                         </p>
                     )}
                 </div>
