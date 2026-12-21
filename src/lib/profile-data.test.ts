@@ -263,6 +263,27 @@ describe('validateProfile', () => {
         expect(profile?.events[1].amount).toBe(1500000);
     });
 
+    it('refuses a YouTube link as a source or an article: videos go in media', () => {
+        const yt = 'https://www.youtube.com/watch?v=vksEJR9EPQ8';
+        expect(
+            errorsFor({
+                sources: [{ url: yt, title: 'V', date: '2020-06-01' }],
+            }).join()
+        ).toMatch(/YouTube video/);
+        expect(
+            errorsFor({
+                media: [
+                    {
+                        type: 'article',
+                        url: yt,
+                        title: 'V',
+                        date: '2020-06-01',
+                    },
+                ],
+            }).join()
+        ).toMatch(/YouTube video/);
+    });
+
     it('refuses the same source twice and a bad amount', () => {
         const s = { url: 'https://a.example', title: 'A', date: '2020-01-01' };
         expect(errorsFor({ sources: [s, s] }).join()).toMatch(/listed twice/);

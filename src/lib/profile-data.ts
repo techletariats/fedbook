@@ -900,6 +900,11 @@ export function validateProfile(
             );
         if (sources.some((o) => o.url === s.url))
             problems.push(`${s.url} is listed twice`);
+        // Videos have their own section (Jade, 2026-12-20): a YouTube link belongs in media.
+        if (youTubeId(s.url))
+            problems.push(
+                'is a YouTube video: add it to media as a youtube item, not to sources'
+            );
         errors.push(...problems.map((p) => `${at}: ${p}`));
         if (problems.length === 0) sources.push(s);
     });
@@ -1204,6 +1209,8 @@ function readMedia(
     }
     if (type === 'article') {
         if (!title) problems.push('title is empty');
+        if (youTubeId(url))
+            problems.push('is a YouTube video: use type youtube, not article');
         return {
             type,
             url,
