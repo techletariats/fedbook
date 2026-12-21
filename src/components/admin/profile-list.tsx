@@ -43,7 +43,6 @@ function Row({
                 }}
                 href={`/admin/profiles/${profile.id}`}
                 score={profile.score.score}
-                showZeroScore
             >
                 <p className="flex flex-wrap items-center gap-1.5">
                     <StatusBadge status={profile.status} />

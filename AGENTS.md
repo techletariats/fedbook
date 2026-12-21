@@ -45,8 +45,8 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   `confirmation` overrides that. Bands (None/Low/Moderate/High/Severe) and the grey → yellow →
   red color are defined only in `scoreBand()` and `scoreColor()`; color never goes on text. Full
   rubric: `Documentation/Profile Data - Fields and Sourcing Rules.md`.
-- **Public since 2026-12-20 (Jade):** `SHOW_RECORD_SCORE_PUBLICLY = true` shows the badge on public
-  cards (not at 0) and the profile page, with the breakdown and its sources. The admin pages
+- **Public since 2026-12-20 (Jade):** `SHOW_RECORD_SCORE_PUBLICLY = true` shows the "Harm level" bar along the
+  bottom of every public card (at 0 too, "0 None" in grey) and the profile page, with the breakdown and its sources. The admin pages
   (`/admin/profiles/<id>`, the admin cards, `/admin/scores`) always show it.
 - TEMPORARY: `withDerivedFields()` (`src/lib/legacy-fields.ts`) derives the new fields from
   `title`/`status` for documents `pnpm migrate:fields` hasn't reached. Remove it once production

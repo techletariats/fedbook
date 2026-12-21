@@ -30,8 +30,8 @@ export const SHOW_RECORD_SCORE_PUBLICLY = true;
  * a plainer name than "Record score", 2026-12-20). Code identifiers keep "record score".
  */
 export const SCORE_LABEL = 'Documented harm';
-/** The short form, for badges on cards, where phone widths are tight. */
-export const SCORE_SHORT_LABEL = 'Harm';
+/** The short form, on the cards' score bar ("Harm level · 30 Moderate") and short badges. */
+export const SCORE_SHORT_LABEL = 'Harm level';
 export const MAX_SCORE = 100;
 
 /** The word for a score, shown next to the number: "High · 60". */

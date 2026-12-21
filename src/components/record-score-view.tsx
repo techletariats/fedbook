@@ -17,7 +17,7 @@ import {
 
 /**
  * The score as a small pill tinted on the grey → yellow → red scale, like the admin's status
- * pills: "Documented harm · High 80" (or "Harm · High 80" with `short`, for cards). The text keeps
+ * pills: "Documented harm · High 80" (or "Harm level · High 80" with `short`). The text keeps
  * the theme's foreground on a subtle tint, so its contrast holds in light and dark; the band word
  * means color is never the only signal. With `href` it's a link (to the breakdown).
  * Public cards and pages show it while SHOW_RECORD_SCORE_PUBLICLY is on.

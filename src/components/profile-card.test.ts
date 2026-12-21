@@ -4,7 +4,12 @@ import { describe, expect, it } from 'vitest';
 
 import { caseStatusLabel, employmentLabel } from '@/lib/profile-data';
 import { profilePath } from '@/lib/profiles';
-import { SCORE_LABEL, recordScore, scoreBand } from '@/lib/record-score';
+import {
+    SCORE_LABEL,
+    SCORE_SHORT_LABEL,
+    recordScore,
+    scoreBand,
+} from '@/lib/record-score';
 import { fixtureProfiles } from '@/test/fixtures';
 import { ProfileCard, ProfileList } from './profile-card';
 
@@ -55,14 +60,18 @@ describe('ProfileCard', () => {
         }
     });
 
-    it('shows the score block, with its accessible label, only above 0 on public cards', () => {
+    it('shows the score bar on every card, with its accessible label, "0 None" at 0', () => {
         const profile = fixtureProfiles()[0];
-        expect(card({ profile, score: 0 })).not.toContain(SCORE_LABEL);
-        const html = card({ profile, score: 60 });
-        expect(html).toContain(scoreLabel(60));
-        expect(html).toContain('role="img"');
-        expect(html).toContain('>60</span>');
-        expect(html).toContain('>High</span>');
+        expect(card({ profile })).not.toContain(SCORE_LABEL);
+        const html = card({ profile, score: 30 });
+        expect(SCORE_SHORT_LABEL).toBe('Harm level');
+        expect(html).toContain(scoreLabel(30));
+        expect(html).toContain(`>${SCORE_SHORT_LABEL}</span>`);
+        expect(html).toContain('>30 Moderate</span>');
+        expect(html).toContain('width:30%');
+        const zero = card({ profile, score: 0 });
+        expect(zero).toContain(scoreLabel(0));
+        expect(zero).toContain('>0 None</span>');
     });
 
     it('keeps the admin extras: its own link, the score at 0, and children', () => {
@@ -71,7 +80,6 @@ describe('ProfileCard', () => {
             profile,
             href: `/admin/profiles/${profile.id}`,
             score: 0,
-            showZeroScore: true,
             children: createElement('p', null, 'Added today'),
         });
         expect(links(html).map((l) => l[1])).toEqual([
@@ -88,10 +96,13 @@ describe('ProfileList', () => {
             createElement(ProfileList, { profiles: fixtureProfiles() })
         );
         expect(html).toContain('sm:auto-rows-fr');
-        expect(html).toContain('sm:min-h-14');
+        // Every card has the bar, so every footer matches.
+        expect(html.match(/role="img"/g)).toHaveLength(
+            fixtureProfiles().length
+        );
     });
 
-    it('renders every profile, with its score above 0', () => {
+    it('renders every profile, with its score', () => {
         const profiles = fixtureProfiles();
         const html = renderToStaticMarkup(
             createElement(ProfileList, { profiles })
@@ -99,7 +110,7 @@ describe('ProfileList', () => {
         expect(links(html)).toHaveLength(profiles.length);
         for (const p of profiles) {
             const { score } = recordScore(p);
-            if (score > 0) expect(html, p.id).toContain(scoreLabel(score));
+            expect(html, p.id).toContain(scoreLabel(score));
         }
     });
 });

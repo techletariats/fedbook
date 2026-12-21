@@ -20,6 +20,7 @@ import {
 import {
     MAX_SCORE,
     SCORE_LABEL,
+    SCORE_SHORT_LABEL,
     SHOW_RECORD_SCORE_PUBLICLY,
     recordScore,
     scoreBand,
@@ -70,37 +71,49 @@ export type CardProfile = Pick<
 >;
 
 /**
- * The Documented harm score as a small square in the card's corner: the number large, the band
- * word under it, tinted on the grey → yellow → red scale with the text in the theme's foreground
- * (like RecordScoreBadge, so contrast holds and color is never the only signal).
+ * The Documented harm score as a bar along the bottom of a card: "Harm level · 30 Moderate", on a
+ * light tint of the score's color with a stronger tint filled to the score, and a top border in
+ * the color. The text stays the theme's foreground, so contrast holds in light and dark, and the
+ * band word means color is never the only signal. Every card has it: at 0 it reads "0 None",
+ * in the scale's grey.
  */
-export function ScoreBlock({ score }: { score: number }) {
+export function ScoreBar({ score }: { score: number }) {
     const band = scoreBand(score);
+    const label = `${SCORE_LABEL}: ${band}, ${score} out of ${MAX_SCORE}`;
     return (
         <div
             role="img"
-            aria-label={`${SCORE_LABEL}: ${band}, ${score} out of ${MAX_SCORE}`}
-            title={`${SCORE_LABEL}: ${band}, ${score} out of ${MAX_SCORE}`}
-            className="flex h-14 w-16 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border px-1 text-foreground"
+            aria-label={label}
+            title={label}
+            className="relative flex h-9 shrink-0 items-center gap-1.5 overflow-hidden border-t px-4 text-xs text-foreground sm:px-5"
             style={{
-                backgroundColor: scoreColor(score, 0.15),
-                borderColor: scoreColor(score),
+                backgroundColor: scoreColor(score, 0.08),
+                borderTopColor: scoreColor(score, 0.7),
             }}
         >
-            <span className="font-heading text-xl leading-none font-semibold tabular-nums">
-                {score}
+            <span
+                aria-hidden
+                className="absolute inset-y-0 left-0"
+                style={{
+                    width: `${(Math.min(score, MAX_SCORE) / MAX_SCORE) * 100}%`,
+                    backgroundColor: scoreColor(score, 0.16),
+                }}
+            />
+            <span className="relative">{SCORE_SHORT_LABEL}</span>
+            <span aria-hidden className="relative">
+                ·
             </span>
-            <span className="text-[0.6875rem] leading-none font-medium">
-                {band}
+            <span className="relative font-semibold tabular-nums">
+                {score} {band}
             </span>
         </div>
     );
 }
 
 /**
- * One profile in a list: a photo panel on the left, then name, role and position beside the
- * Documented harm score, then department, place and status (the case, then how they left),
- * each on an icon line. The whole card is one link,
+ * One profile in a list: a photo panel on the left, then name, role and position, then
+ * department, place and status (the case, then how they left) on icon lines, and the
+ * Documented harm bar along the bottom. The whole card is one link,
  * stretched from the name, so its accessible name is the person's name; nothing else on it is a
  * link (the department is linked on the profile). The photo is decorative here (the name follows
  * it); its credit is on the profile.
@@ -112,59 +125,41 @@ export function ProfileCard({
     profile,
     href,
     score,
-    showZeroScore = false,
-    uniform = false,
     children,
 }: {
     profile: CardProfile;
     href?: string;
     /**
-     * The Documented harm badge, on public cards while SHOW_RECORD_SCORE_PUBLICLY is on. Left
-     * out at 0: a card shows it only when a documented incident adds points; the profile page
-     * shows "None" in grey.
+     * The Documented harm bar along the card's bottom, at 0 too ("0 None"), so every card in a
+     * list has the same footer. Public lists pass it while SHOW_RECORD_SCORE_PUBLICLY is on.
      */
     score?: number;
-    /** The admin cards show the badge at 0 too ("None"). */
-    showZeroScore?: boolean;
-    /**
-     * Public lists: from `sm` the same lines in the same places on every card (one-line
-     * subtitle and department, the score's height kept when there's none), for ProfileGrid's
-     * equal rows.
-     */
-    uniform?: boolean;
     children?: ReactNode;
 }) {
     // Case status first, then how they left: "Convicted · Fired".
     const status = [caseStatusLabel(profile), employmentLabel(profile)].filter(
         Boolean
     );
-    const showScore = score !== undefined && (score > 0 || showZeroScore);
     const place = profile.state ? locationLabel(profile) : '';
     return (
         // The photo is a full-height panel on the left, clipped by the card's own rounded corners,
         // with a width set by the card's own width (104, 128 or 160px), so every card in a list
-        // matches and narrow cards keep room for the text. The text has the padding.
-        <Card className="@container/card relative h-full flex-row items-stretch gap-0 p-0 transition-colors hover:bg-muted/40 hover:ring-foreground/25 has-[h3_a:focus-visible]:ring-3 has-[h3_a:focus-visible]:ring-ring">
-            <div className="relative min-h-32 w-26 shrink-0 bg-muted @sm/card:w-32 @md/card:w-40">
-                <Image
-                    src={photoSrc(profile)}
-                    alt=""
-                    fill
-                    sizes="(min-width: 640px) 160px, 104px"
-                    className="object-cover object-[50%_20%]"
-                />
-            </div>
-            {/* Top-down with even gaps; any spare height stays at the bottom. */}
-            <div className="flex min-w-0 flex-1 flex-col gap-2 px-4 py-4 sm:px-5">
-                {/* Name and subtitle beside the score, which never runs under them. Without a
-                    score the name gets the full width. */}
-                <div
-                    className={cn(
-                        'flex items-start gap-3',
-                        uniform && 'sm:min-h-14'
-                    )}
-                >
-                    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        // matches and narrow cards keep room for the text. The text has the padding. The score
+        // bar runs under both, along the card's bottom.
+        <Card className="@container/card relative h-full flex-col gap-0 p-0 transition-colors hover:bg-muted/40 hover:ring-foreground/25 has-[h3_a:focus-visible]:ring-3 has-[h3_a:focus-visible]:ring-ring">
+            <div className="flex min-h-0 flex-1 flex-row items-stretch">
+                <div className="relative min-h-32 w-26 shrink-0 bg-muted @sm/card:w-32 @md/card:w-40">
+                    <Image
+                        src={photoSrc(profile)}
+                        alt=""
+                        fill
+                        sizes="(min-width: 640px) 160px, 104px"
+                        className="object-cover object-[50%_20%]"
+                    />
+                </div>
+                {/* Top-down with even gaps; any spare height stays at the bottom. */}
+                <div className="flex min-w-0 flex-1 flex-col gap-2 px-4 py-4 sm:px-5">
+                    <div className="flex flex-col gap-0.5">
                         <h3 className="font-heading text-base leading-snug font-semibold">
                             <Link
                                 href={href ?? profilePath(profile)}
@@ -177,68 +172,68 @@ export function ProfileCard({
                             {roleAndPosition(profile).join(' · ')}
                         </p>
                     </div>
-                    {showScore && <ScoreBlock score={score} />}
-                </div>
-                <div className="flex flex-col gap-1 text-xs text-muted-foreground">
-                    <p className="flex items-start gap-1.5">
-                        <Building2
-                            aria-hidden
-                            className="mt-px size-3.5 shrink-0"
-                        />
-                        <span className="sr-only">Department: </span>
-                        <span
-                            className="line-clamp-2 sm:line-clamp-1"
-                            title={[profile.department, profile.district]
-                                .filter(Boolean)
-                                .join(' · ')}
-                        >
-                            {profile.department}
-                            {profile.district && (
-                                <>
-                                    <span aria-hidden> · </span>
-                                    <span className="sr-only">, </span>
-                                    {profile.district}
-                                </>
-                            )}
-                        </span>
-                    </p>
-                    {place && (
+                    <div className="flex flex-col gap-1 text-xs text-muted-foreground">
                         <p className="flex items-start gap-1.5">
-                            <MapPin
+                            <Building2
                                 aria-hidden
                                 className="mt-px size-3.5 shrink-0"
                             />
-                            <span className="sr-only">Location: </span>
-                            {place}
-                        </p>
-                    )}
-                    {status.length > 0 && (
-                        <p className="flex items-start gap-1.5">
-                            <Gavel
-                                aria-hidden
-                                className="mt-px size-3.5 shrink-0"
-                            />
-                            <span className="sr-only">Status: </span>
-                            <span className="line-clamp-1">
-                                {status.map((part, i) => (
-                                    <span key={part}>
-                                        {i > 0 && (
-                                            <>
-                                                <span aria-hidden> · </span>
-                                                <span className="sr-only">
-                                                    ,{' '}
-                                                </span>
-                                            </>
-                                        )}
-                                        {part}
-                                    </span>
-                                ))}
+                            <span className="sr-only">Department: </span>
+                            <span
+                                className="line-clamp-2 sm:line-clamp-1"
+                                title={[profile.department, profile.district]
+                                    .filter(Boolean)
+                                    .join(' · ')}
+                            >
+                                {profile.department}
+                                {profile.district && (
+                                    <>
+                                        <span aria-hidden> · </span>
+                                        <span className="sr-only">, </span>
+                                        {profile.district}
+                                    </>
+                                )}
                             </span>
                         </p>
-                    )}
+                        {place && (
+                            <p className="flex items-start gap-1.5">
+                                <MapPin
+                                    aria-hidden
+                                    className="mt-px size-3.5 shrink-0"
+                                />
+                                <span className="sr-only">Location: </span>
+                                {place}
+                            </p>
+                        )}
+                        {status.length > 0 && (
+                            <p className="flex items-start gap-1.5">
+                                <Gavel
+                                    aria-hidden
+                                    className="mt-px size-3.5 shrink-0"
+                                />
+                                <span className="sr-only">Status: </span>
+                                <span className="line-clamp-1">
+                                    {status.map((part, i) => (
+                                        <span key={part}>
+                                            {i > 0 && (
+                                                <>
+                                                    <span aria-hidden> · </span>
+                                                    <span className="sr-only">
+                                                        ,{' '}
+                                                    </span>
+                                                </>
+                                            )}
+                                            {part}
+                                        </span>
+                                    ))}
+                                </span>
+                            </p>
+                        )}
+                    </div>
+                    {children}
                 </div>
-                {children}
             </div>
+            {score !== undefined && <ScoreBar score={score} />}
         </Card>
     );
 }
@@ -274,7 +269,6 @@ export function ProfileList({ profiles }: { profiles: Profile[] }) {
                 <li key={p.id}>
                     <ProfileCard
                         profile={p}
-                        uniform
                         score={
                             SHOW_RECORD_SCORE_PUBLICLY
                                 ? recordScore(p).score
