@@ -21,7 +21,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
-    title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+    // The homepage's tab reads like its sister sites' (Techletariats · From Code To Community).
+    title: {
+        default: `${SITE_NAME} · Police Accountability Index`,
+        template: `%s | ${SITE_NAME}`,
+    },
     description: SITE_DESCRIPTION,
     applicationName: SITE_NAME,
     openGraph: {
