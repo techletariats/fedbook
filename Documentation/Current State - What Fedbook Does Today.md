@@ -14,7 +14,7 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 
 | Route               | What it does                                                                                                                                                                                                                            |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                 | "Name and badge number." heading, search, a collapsed filter panel (sends you to `/find`), the five most recently added profiles with "See all N profiles" and "Browse by department", and a "Suggest a profile" box                    |
+| `/`                 | "Name and badge number." heading, search with Search and Browse all buttons, a collapsed filter panel (location and status; sends you to `/find`), the five most recently added profiles plus a "Browse all N profiles" card, and "Browse by department" |
 | `/find?q=`          | Every profile, or the ones matching every word of the search, narrowed by the filters below. Works without JavaScript. `/browse` redirects here                                                                                         |
 | `/find/<role>`      | Police only for now: 308-redirects to `/find`, keeping the search and filters. Returns as one role's search when `PUBLIC_ROLES` has two or more roles                                                                                   |
 | `/<role>`           | Everyone in a role (`/police`), with a link per state that has profiles                                                                                                                                                                 |
@@ -24,7 +24,7 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 | `/departments/<id>` | Department: about with its source, official links, its profiles, news. Linked from profiles and cards                                                                                                                                   |
 
 - Old `#/profile/<id>` and `#/browse` links redirect to the new paths (checked in a browser).
-- "Suggest a profile" opens the same Google Form as before.
+- "Suggest a profile" is hidden everywhere until its Google Form works (Jade, 2026-12-20). The URL stays in `src/lib/site.ts` as `SUBMIT_URL`.
 - All photos are shown in color (Jade, 2026-12-14). Headshots used to be black and white.
 
 ## Police only for now (Jade, 2026-12-20)
@@ -97,7 +97,7 @@ in the future." And: "The find page just becomes the find page."
   column), so search matches names; a number-only search with no results says so.
 - Homepage "Browse by category": Police, Politicians, Prosecutors, Judges, with counts, linking to
   `/find/<role>`. Header nav: Police (`/find/police`), Find, Suggest a profile. (Removed while
-  police only, 2026-12-20: see above. Header nav is now Find, Suggest a profile.)
+  police only, 2026-12-20: see above. Header nav is now Find, Suggest a profile.) 2026-12-20: the header is the wordmark only; Find moved to the homepage search and Suggest a profile is hidden.
 - `/sitemap.xml` (`src/app/sitemap.ts`) lists home, the find pages, role and state lists and every
   profile; `robots.txt` points to it.
 - Avatars: until now only `public/profiles/<id>.jpg` was read, so profiles whose only photo was

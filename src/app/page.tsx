@@ -8,7 +8,6 @@ import { SearchForm } from '@/components/search-form';
 import { EMPTY_FILTERS, FILTER_PARAMS, filterOptions } from '@/lib/filters';
 import { findPath, recentlyAdded } from '@/lib/profiles';
 import { getProfiles } from '@/lib/profile-store';
-import { SUBMIT_URL } from '@/lib/site';
 
 const FORM_ID = 'home-form';
 
@@ -87,24 +86,6 @@ export default async function HomePage() {
                         Browse by department
                     </Link>
                 </p>
-            </section>
-
-            <section
-                aria-labelledby="suggest"
-                className="flex flex-col items-start gap-3 rounded-xl border p-6"
-            >
-                <h2 id="suggest" className="font-heading text-xl font-semibold">
-                    Know someone who should be here?
-                </h2>
-                <p className="text-muted-foreground">
-                    Suggest a profile, with links to where you read about them.
-                </p>
-                <Button asChild variant="outline" size="lg">
-                    <a href={SUBMIT_URL} target="_blank" rel="noreferrer">
-                        Suggest a profile
-                        <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                </Button>
             </section>
         </div>
     );
