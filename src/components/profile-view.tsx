@@ -7,6 +7,14 @@ import { MediaSection, PhotoCredit } from '@/components/media-section';
 import { StandingLine } from '@/components/profile-card';
 import { ProfilePhoto } from '@/components/profile-photo';
 import { RecordScoreBreakdown, ScoreDot } from '@/components/record-score-view';
+import {
+    SideCard,
+    SideCardHeader,
+    SideCardLabel,
+    SideCardNote,
+    SideCardStatus,
+    SideCardValue,
+} from '@/components/side-card';
 import { departmentPath } from '@/lib/department-data';
 import {
     fieldAnchor,
@@ -37,8 +45,8 @@ import {
     SHOW_RECORD_SCORE_PUBLICLY,
     hasCommendation,
     recordScore,
-    scoreColor,
     scoreTone,
+    scoreWord,
 } from '@/lib/record-score';
 
 const external = (
@@ -65,44 +73,59 @@ function SourceLink({ href, children }: { href: string; children: string }) {
 /**
  * The side card for a commended officer with no documented harm (Jade, 2026-12-20): their
  * commendations, newest first, instead of a "Documented harm" card at 0. Shown exactly when the
- * harm bar is green (`scoreTone()`), so the rule lives in one place. In the admin review each
- * commendation is marked like the timeline's items; the anchor stays on the timeline.
+ * harm bar is green (`scoreTone()`), so the rule lives in one place. Built like the harm card
+ * (SideCard): title, a status row with the green dot, a line on what counts, the list, a note.
+ * In the admin review each commendation is marked like the timeline's items; the anchor stays on
+ * the timeline.
  */
 function CommendationsCard({
     commendations,
 }: {
     commendations: ItemChange<TimelineEvent>[];
 }) {
-    const accent = scoreColor(0, 1, true);
+    // A removed one is still listed in the admin review, struck through, but not counted.
+    const count = commendations.filter((c) => c.kind !== 'removed').length;
     return (
-        <section
-            aria-labelledby="commendations"
-            className="flex flex-col gap-3 rounded-xl border border-s-4 p-4"
-            style={{ borderInlineStartColor: accent }}
-        >
-            <h2
+        <SideCard labelledBy="commendations">
+            <SideCardHeader
                 id="commendations"
-                className="flex items-center gap-2 font-heading text-lg font-semibold"
-            >
-                <ScoreDot score={0} commended className="size-3" />
-                Commendations
-            </h2>
+                title="Commendations"
+                status={
+                    <SideCardStatus
+                        dot={
+                            <ScoreDot
+                                score={0}
+                                commended
+                                className="size-3.5"
+                            />
+                        }
+                        word={scoreWord(0, true)}
+                        value={count}
+                        unit={count === 1 ? 'honor' : 'honors'}
+                    />
+                }
+            />
+            <p className="text-sm">
+                Sourced recognition for exceptional work, community service or
+                another honorable mention. Commendations add nothing to the
+                score.
+            </p>
             <ol className="flex flex-col divide-y">
                 {commendations.map(({ item: e, kind }) => (
                     <li
                         key={`${kind ?? ''}${e.date}-${e.url}`}
                         data-change={kind}
                         className={marked(
-                            'flex flex-col gap-1 py-3 first:pt-0 last:pb-0',
+                            'flex flex-col gap-0.5 py-2 text-sm',
                             kind
                         )}
                     >
                         {kind && <ChangeTag kind={kind} />}
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-muted-foreground">
                             <time dateTime={e.date}>{formatDate(e.date)}</time>
                         </p>
                         <p className={kind && 'change-text'}>{e.description}</p>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-muted-foreground">
                             Source:{' '}
                             <SourceLink href={e.url}>
                                 {siteName(e.url)}
@@ -111,14 +134,14 @@ function CommendationsCard({
                     </li>
                 ))}
             </ol>
-            <p className="border-t pt-3 text-sm text-muted-foreground">
+            <SideCardNote>
                 No documented harm in the record. Everything sourced is in the{' '}
                 <a href="#timeline" className="underline underline-offset-4">
                     timeline
                 </a>
                 .
-            </p>
-        </section>
+            </SideCardNote>
+        </SideCard>
     );
 }
 
@@ -408,19 +431,13 @@ export function ProfileView({
                         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
                             <Marked {...field('employment')}>
                                 {hasEmployment && (
-                                    <section
-                                        aria-labelledby="employment"
-                                        className="flex flex-col gap-1 rounded-xl border p-4"
-                                    >
-                                        <h2
-                                            id="employment"
-                                            className="text-sm font-medium text-muted-foreground"
-                                        >
+                                    <SideCard labelledBy="employment" compact>
+                                        <SideCardLabel id="employment">
                                             Employment
                                             {employment.date &&
                                                 ` as of ${formatDate(employment.date)}`}
-                                        </h2>
-                                        <p className="font-heading text-xl font-semibold">
+                                        </SideCardLabel>
+                                        <SideCardValue>
                                             {employment.employed === 'yes'
                                                 ? 'Employed'
                                                 : employment.separation &&
@@ -430,43 +447,37 @@ export function ProfileView({
                                                         employment.separation
                                                     ]
                                                   : employmentLabel(profile)}
-                                        </p>
+                                        </SideCardValue>
                                         {employment.url && (
-                                            <p className="text-sm text-muted-foreground">
+                                            <SideCardNote>
                                                 Source:{' '}
                                                 <SourceLink
                                                     href={employment.url}
                                                 >
                                                     {siteName(employment.url)}
                                                 </SourceLink>
-                                            </p>
+                                            </SideCardNote>
                                         )}
-                                    </section>
+                                    </SideCard>
                                 )}
                             </Marked>
                             <Marked {...field('caseStatus')}>
                                 {profile.caseStatus && (
-                                    <section
-                                        aria-labelledby="case-status"
-                                        className="flex flex-col gap-1 rounded-xl border p-4"
-                                    >
-                                        <h2
-                                            id="case-status"
-                                            className="text-sm font-medium text-muted-foreground"
-                                        >
+                                    <SideCard labelledBy="case-status" compact>
+                                        <SideCardLabel id="case-status">
                                             Case status as of{' '}
                                             {formatDate(
                                                 profile.caseStatus.date
                                             )}
-                                        </h2>
-                                        <p className="font-heading text-xl font-semibold">
+                                        </SideCardLabel>
+                                        <SideCardValue>
                                             {
                                                 CASE_STATUSES[
                                                     profile.caseStatus.value
                                                 ]
                                             }
-                                        </p>
-                                        <p className="text-sm text-muted-foreground">
+                                        </SideCardValue>
+                                        <SideCardNote>
                                             Source:{' '}
                                             <SourceLink
                                                 href={profile.caseStatus.url}
@@ -475,8 +486,8 @@ export function ProfileView({
                                                     profile.caseStatus.url
                                                 )}
                                             </SourceLink>
-                                        </p>
-                                    </section>
+                                        </SideCardNote>
+                                    </SideCard>
                                 )}
                             </Marked>
                         </div>

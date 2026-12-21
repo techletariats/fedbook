@@ -246,6 +246,29 @@ describe('Commendations card (Jade, 2026-12-20)', () => {
         expect(card).toContain('dateTime="2024-06-15">Jun 15, 2024<');
     });
 
+    it('is built like the harm card: same frame, title and status row', () => {
+        const profile = zero();
+        profile.events.push(commendation('2024-06-15', 1));
+        const commended = render({ profile });
+        const harm = render({ profile: harmed() });
+        const frame = (html: string, id: string) =>
+            html.match(
+                new RegExp(`<section aria-labelledby="${id}" class="([^"]+)"`)
+            )?.[1];
+        expect(frame(commended, 'commendations')).toBeDefined();
+        expect(frame(commended, 'commendations')).toBe(
+            frame(harm, 'record-score')
+        );
+        // No accent border: the dot carries the color, as on the harm card.
+        expect(commended).not.toContain('border-s-4');
+        const title = (html: string, id: string) =>
+            html.match(new RegExp(`<h2 id="${id}" class="([^"]+)"`))?.[1];
+        expect(title(commended, 'commendations')).toBe(
+            title(harm, 'record-score')
+        );
+        expect(commended).toMatch(/Commended · <\/span>1<span[^>]*> honor</);
+    });
+
     it('keeps the Documented harm card above 0, with the commendation on the timeline', () => {
         const profile = harmed();
         profile.events.push(commendation('2024-06-15', 1));
