@@ -410,6 +410,15 @@ export function ProfileView({
                 </header>
 
                 <aside className="flex min-w-0 flex-col gap-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                    {/* The score (or Commendations) card first, then employment and case status
+                        under it (Jade, 2026-12-21). */}
+                    {showScore &&
+                        (commendedCard ? (
+                            <CommendationsCard commendations={commendations} />
+                        ) : (
+                            <RecordScoreBreakdown profile={profile} />
+                        ))}
+
                     {(['employment', 'caseStatus'] as const).map(
                         (f) =>
                             removed(f) && (
@@ -492,13 +501,6 @@ export function ProfileView({
                             </Marked>
                         </div>
                     )}
-
-                    {showScore &&
-                        (commendedCard ? (
-                            <CommendationsCard commendations={commendations} />
-                        ) : (
-                            <RecordScoreBreakdown profile={profile} />
-                        ))}
 
                     {keywords.length > 0 && (
                         <section aria-labelledby="related">
