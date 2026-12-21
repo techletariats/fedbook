@@ -14,14 +14,11 @@ import {
     type Profile,
 } from '@/lib/profiles';
 import {
-    MAX_SCORE,
-    SCORE_LABEL,
-    SCORE_SHORT_LABEL,
     SHOW_RECORD_SCORE_PUBLICLY,
-    hasCommendation,
+    commendationCount,
     recordScore,
+    scoreBarText,
     scoreColor,
-    scoreWord,
 } from '@/lib/record-score';
 
 /** "Police · Sergeant · Fired · Convicted", with commas for screen readers. */
@@ -72,35 +69,34 @@ export type CardProfile = Pick<
  * The Documented harm score as a bar along the bottom of a card: "Harm level · 30 Moderate", on
  * one solid tint of the score's color across the full width (not a progress bar, Jade), with a
  * top border in the color. The text stays the theme's foreground, so contrast holds in light and dark, and the
- * band word means color is never the only signal. Every card has it: at 0 it reads "0 Neutral",
- * in the scale's grey, or "0 Commended" in green when the record has a commendation (`commended`,
- * Jade 2026-12-20). A commendation never changes a score above 0.
+ * band word means color is never the only signal. Every card has it: at 0 it reads "Harm level ·
+ * 0 Neutral" in the scale's grey, or "Commended · 2 Honors" in green when the record has
+ * commendations (`commendations`, the count; Jade 2026-12-20, wording 2026-12-21). A commendation
+ * never changes a score above 0. The wording is `scoreBarText()`'s.
  */
 export function ScoreBar({
     score,
-    commended = false,
+    commendations = 0,
 }: {
     score: number;
-    commended?: boolean;
+    commendations?: number;
 }) {
-    const band = scoreWord(score, commended);
-    const label = `${SCORE_LABEL}: ${band}, ${score} out of ${MAX_SCORE}`;
+    const commended = commendations > 0;
+    const { label, value, aria } = scoreBarText(score, commendations);
     return (
         <div
             role="img"
-            aria-label={label}
-            title={label}
+            aria-label={aria}
+            title={aria}
             className="flex h-9 shrink-0 items-center gap-1.5 border-t px-4 text-xs text-foreground sm:px-5"
             style={{
                 backgroundColor: scoreColor(score, 0.32, commended),
                 borderTopColor: scoreColor(score, 0.7, commended),
             }}
         >
-            <span>{SCORE_SHORT_LABEL}</span>
+            <span>{label}</span>
             <span aria-hidden>·</span>
-            <span className="font-semibold tabular-nums">
-                {score} {band}
-            </span>
+            <span className="font-semibold tabular-nums">{value}</span>
         </div>
     );
 }
@@ -240,7 +236,10 @@ export function ProfileCard({
                 </div>
             </div>
             {score !== undefined && (
-                <ScoreBar score={score} commended={hasCommendation(profile)} />
+                <ScoreBar
+                    score={score}
+                    commendations={commendationCount(profile)}
+                />
             )}
         </Card>
     );

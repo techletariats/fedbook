@@ -11,7 +11,10 @@ import {
     SHOW_RECORD_SCORE_PUBLICLY,
     recordScore,
     COMMENDED_LABEL,
+    commendationCount,
     hasCommendation,
+    honorsText,
+    scoreBarText,
     scoreBand,
     scoreWord,
     scoreColor,
@@ -677,6 +680,27 @@ describe('score label, band and color', () => {
         expect(scoreWord(30, true)).toBe('Moderate');
         expect(scoreWord(80, true)).toBe('Severe');
     });
+
+    it('words the bar "Commended · N Honors" only at 0 with commendations', () => {
+        expect(scoreBarText(0, 1)).toEqual({
+            label: 'Commended',
+            value: '1 Honor',
+            aria: 'Commended · 1 Honor. No documented harm in the record.',
+        });
+        expect(scoreBarText(0, 3).value).toBe('3 Honors');
+        expect(scoreBarText(0)).toEqual({
+            label: 'Harm level',
+            value: '0 Neutral',
+            aria: 'Documented harm: Neutral, 0 out of 100',
+        });
+        expect(scoreBarText(30, 2)).toEqual({
+            label: 'Harm level',
+            value: '30 Moderate',
+            aria: 'Documented harm: Moderate, 30 out of 100',
+        });
+        expect(honorsText(1)).toBe('1 Honor');
+        expect(honorsText(2)).toBe('2 Honors');
+    });
 });
 
 describe('commendations', () => {
@@ -687,7 +711,12 @@ describe('commendations', () => {
         url: 'https://example.com/medal',
     } as TimelineEvent;
 
-    it('finds a commendation event', () => {
+    it('finds and counts commendation events', () => {
+        expect(commendationCount({ events: [commendation, killing] })).toBe(1);
+        expect(
+            commendationCount({ events: [commendation, commendation] })
+        ).toBe(2);
+        expect(commendationCount({})).toBe(0);
         expect(hasCommendation({ events: [commendation] })).toBe(true);
         expect(hasCommendation({ events: [killing] })).toBe(false);
         expect(hasCommendation({})).toBe(false);

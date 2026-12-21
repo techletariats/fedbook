@@ -77,7 +77,7 @@ export function SideCardHeader({
 
 /**
  * The status row: a colored dot (decorative), a word, then a big number and its unit, as in
- * "● High · 60 / 100" or "● Commended · 2 honors". The word always says what the color does.
+ * "● High · 60 / 100" or "● Commended · 2 Honors". The word always says what the color does.
  */
 export function SideCardStatus({
     dot,

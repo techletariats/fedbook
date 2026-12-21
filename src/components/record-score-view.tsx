@@ -14,8 +14,10 @@ import {
     MAX_SCORE,
     SCORE_LABEL,
     SCORE_SHORT_LABEL,
+    COMMENDED_LABEL,
     hasCommendation,
     recordScore,
+    scoreBarText,
     scoreColor,
     scoreWord,
     type RecordScore,
@@ -30,19 +32,23 @@ import {
  */
 export function RecordScoreBadge({
     score,
-    commended = false,
+    commendations = 0,
     short = false,
     href,
     className,
 }: {
     score: number;
-    /** The record has a commendation: at 0 it's green, "Commended". */
-    commended?: boolean;
+    /** How many commendations the record has: at 0 it's green, "Commended · 2 Honors". */
+    commendations?: number;
     short?: boolean;
     href?: string;
     className?: string;
 }) {
-    const label = short ? SCORE_SHORT_LABEL : SCORE_LABEL;
+    const commended = commendations > 0;
+    const bar = scoreBarText(score, commendations);
+    const praised = bar.label === COMMENDED_LABEL;
+    const label = praised ? bar.label : short ? SCORE_SHORT_LABEL : SCORE_LABEL;
+    const value = praised ? bar.value : `${scoreWord(score)} ${score}`;
     const props = {
         className: cn(
             'inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs font-medium text-foreground tabular-nums',
@@ -54,17 +60,17 @@ export function RecordScoreBadge({
             backgroundColor: scoreColor(score, 0.15, commended),
             borderColor: scoreColor(score, 1, commended),
         },
-        title: short
-            ? `${SCORE_LABEL}: ${scoreWord(score, commended)} · ${score}`
-            : undefined,
+        title: short || praised ? bar.aria : undefined,
     };
     const text = (
         <>
-            {short && <span className="sr-only">{SCORE_LABEL}</span>}
-            <span aria-hidden={short || undefined}>{label}</span>
+            {short && !praised && (
+                <span className="sr-only">{SCORE_LABEL}</span>
+            )}
+            <span aria-hidden={(short && !praised) || undefined}>{label}</span>
             <span aria-hidden> · </span>
-            <span className="sr-only">: </span>
-            {scoreWord(score, commended)} {score}
+            {!praised && <span className="sr-only">: </span>}
+            {value}
         </>
     );
     return href ? (

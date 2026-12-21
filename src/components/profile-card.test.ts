@@ -119,7 +119,7 @@ describe('ProfileCard', () => {
         expect(zero).toContain(`background-color:${scoreColor(0, 0.32)}`);
     });
 
-    it('turns the bar green, "0 Commended", only at 0 with a commendation', () => {
+    it('turns the bar green, "Commended · N Honors", only at 0 with a commendation', () => {
         const base = fixtureProfiles()[0];
         const commendation = {
             date: '2019-05-01',
@@ -129,20 +129,33 @@ describe('ProfileCard', () => {
         };
         const profile = { ...base, events: [commendation] };
         const zero = card({ profile, score: 0 });
-        expect(zero).toContain('>0 Commended</span>');
+        // "Commended · 1 Honor" in place of "Harm level · 0 ..." (Jade, 2026-12-21).
+        expect(zero).toContain('<span>Commended</span>');
+        expect(zero).toContain('>1 Honor</span>');
+        expect(zero).not.toContain(`>${SCORE_SHORT_LABEL}</span>`);
         expect(zero).toContain(
-            `aria-label="${SCORE_LABEL}: Commended, 0 out of 100"`
+            'aria-label="Commended · 1 Honor. No documented harm in the record."'
         );
         expect(zero).toContain(`background-color:${scoreColor(0, 0.32, true)}`);
         expect(scoreColor(0, 0.32, true)).not.toBe(scoreColor(0, 0.32));
+        const two = card({
+            profile: {
+                ...base,
+                events: [commendation, { ...commendation, date: '2021-01-01' }],
+            },
+            score: 0,
+        });
+        expect(two).toContain('>2 Honors</span>');
         // Harm above 0 keeps its band and color; the commendation stays in the timeline.
         const harmed = card({ profile, score: 30 });
+        expect(harmed).toContain(`>${SCORE_SHORT_LABEL}</span>`);
         expect(harmed).toContain('>30 Moderate</span>');
+        expect(harmed).toContain(scoreLabel(30));
         expect(harmed).toContain(`background-color:${scoreColor(30, 0.32)}`);
         // Without a commendation, 0 stays grey.
-        expect(card({ profile: base, score: 0 })).toContain(
-            '>0 Neutral</span>'
-        );
+        const neutral = card({ profile: base, score: 0 });
+        expect(neutral).toContain(`>${SCORE_SHORT_LABEL}</span>`);
+        expect(neutral).toContain('>0 Neutral</span>');
     });
 
     it('keeps the admin extras: its own link, the score at 0, and children', () => {

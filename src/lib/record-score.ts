@@ -105,6 +105,43 @@ export function scoreColor(
 /** "High · 60". */
 export const scoreText = (score: number) => `${scoreBand(score)} · ${score}`;
 
+/** How many `commendation` events the record has. */
+export const commendationCount = (p: {
+    events?: readonly { type: string }[];
+}) => (p.events ?? []).filter((e) => e.type === 'commendation').length;
+
+/** "Honor" or "Honors", for a count of commendations (Jade, 2026-12-21). */
+export const honorsUnit = (count: number) => (count === 1 ? 'Honor' : 'Honors');
+
+/** "1 Honor", "2 Honors". */
+export const honorsText = (count: number) => `${count} ${honorsUnit(count)}`;
+
+/**
+ * The score bar's two parts, `label · value`, the only place its wording is defined:
+ * "Harm level · 30 Moderate", "Harm level · 0 Neutral", or "Commended · 2 Honors" when the score
+ * is 0 and the record has commendations (Jade, 2026-12-21: "it should say 'Commended - # Honors'
+ * instead of harm level"). `aria` is the same text for screen readers and the tooltip.
+ */
+export function scoreBarText(
+    score: number,
+    commendations = 0
+): { label: string; value: string; aria: string } {
+    if (score === 0 && commendations > 0) {
+        const value = honorsText(commendations);
+        return {
+            label: COMMENDED_LABEL,
+            value,
+            aria: `${COMMENDED_LABEL} · ${value}. No ${SCORE_LABEL.toLowerCase()} in the record.`,
+        };
+    }
+    const band = scoreBand(score);
+    return {
+        label: SCORE_SHORT_LABEL,
+        value: `${score} ${band}`,
+        aria: `${SCORE_LABEL}: ${band}, ${score} out of ${MAX_SCORE}`,
+    };
+}
+
 /** An incident's points by the worst harm its source describes. */
 export const HARM_POINTS: Record<Harm, number> = {
     death: 60,

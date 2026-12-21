@@ -22,7 +22,7 @@ import { HEADSHOT_PREFIX } from '@/lib/photos';
 import { validateProfile, type ProfileRecord } from '@/lib/profile-data';
 import { describeDiff, diffProfile } from '@/lib/profile-diff';
 import { profilePath } from '@/lib/profiles';
-import { hasCommendation, recordScore } from '@/lib/record-score';
+import { commendationCount, recordScore } from '@/lib/record-score';
 import {
     ACTIONS,
     actionsFor,
@@ -231,7 +231,7 @@ export function ProfileReview({ id }: { id: string }) {
                     )}
                     <RecordScoreBadge
                         score={recordScore(shown).score}
-                        commended={hasCommendation(shown)}
+                        commendations={commendationCount(shown)}
                     />
                 </div>
                 <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">

@@ -266,7 +266,7 @@ describe('Commendations card (Jade, 2026-12-20)', () => {
         expect(title(commended, 'commendations')).toBe(
             title(harm, 'record-score')
         );
-        expect(commended).toMatch(/Commended · <\/span>1<span[^>]*> honor</);
+        expect(commended).toMatch(/Commended · <\/span>1<span[^>]*> Honor</);
     });
 
     it('keeps the Documented harm card above 0, with the commendation on the timeline', () => {

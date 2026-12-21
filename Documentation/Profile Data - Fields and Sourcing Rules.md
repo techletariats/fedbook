@@ -131,7 +131,7 @@ in `description`; `url` is required. `amount` is whole dollars, for settlements 
 exceptional work, community service or another honorable mention, such as a department award or
 a news story about a rescue. The source must say so; never infer it. It adds nothing to the
 Record score and can't have `harm`, `kind`, `confirmation`, `incident` or `amount`. At a score of
-0 it turns the harm bar green ("0 Commended", below).
+0 it turns the harm bar green and the bar reads "Commended · 2 Honors" (below).
 
 `harm` and `kind` are for the Record score and only admins see them. Set them on the event that
 describes the conduct (usually the `incident`), once per incident, and only as far as that
@@ -170,7 +170,10 @@ next to the number (`scoreBand()`): 0 Neutral, 1-29 Low, 30-59 Moderate, 60-79 H
 like "High · 60" (0 reads "Neutral", not "None"; Jade, 2026-12-20). The color is a flat tone, so the levels are easy to tell apart (Jade,
 2026-12-20): grey at 0 (Neutral), yellow for 1-59 (Low, Moderate), red for 60-100 (High, Severe),
 and green at 0 when the record has a `commendation` event, where the word is "Commended"
-(`scoreWord()`: "0 Commended" on cards). Above 0 a commendation changes nothing. Set only in
+(`scoreWord()`). On the cards' bar that case reads "Commended · N Honors" instead of "Harm
+level · 0 ..." (N counts the `commendation` events, "1 Honor" singular; Jade, 2026-12-21: "it
+should say 'Commended - # Honors' instead of harm level"); the wording is defined only in
+`scoreBarText()`, with its screen-reader and tooltip text. Above 0 a commendation changes nothing. Set only in
 `scoreTone()` and `scoreColor()`. It's used for borders, dots, bars and subtle tinted fills, never for text, so the
 text keeps the theme's contrast in light and dark, and the band word means color is never the
 only signal.
@@ -178,10 +181,11 @@ only signal.
 **Where it shows.** On `/admin/profiles/<id>` (with the admin breakdown: untagged incidents and
 overrides), as the "Harm level" bar on the admin cards, and on `/admin/scores`. Publicly (Jade turned it on,
 2026-12-20; `SHOW_RECORD_SCORE_PUBLICLY` in `src/lib/record-score.ts` is the one switch): a "Harm level"
-bar along the bottom of every profile card ("0 Neutral" in grey at 0, "0 Commended" in green), and on the profile page under the name, linking to the breakdown with every incident,
+bar along the bottom of every profile card ("Harm level · 0 Neutral" in grey at 0, "Commended · 2 Honors" in green; Jade, 2026-12-21), and on the profile page under the name, linking to the breakdown with every incident,
 its proof and its source, a "How this is calculated" disclosure, and the line that it counts only
 documented incidents from cited sources and isn't a prediction. At 0 the profile page shows
-"Neutral" in grey, or "Commended" with a green dot and track when there's a commendation. The
+"Neutral" in grey; with a commendation it shows the Commendations card instead, headed
+"Commended · 2 Honors" with a green dot (Jade, 2026-12-21). The
 public filters can narrow by it (`?harm=10-60`, steps of 5).
 
 The rubric (incident-based since 2026-12-20, replacing the outcome-weighted one, which counted a
