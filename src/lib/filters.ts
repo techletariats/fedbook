@@ -3,10 +3,12 @@
 // list can be shared and works with back and forward. Pure: no React or Next imports.
 import {
     CASE_STATUSES,
+    PUBLIC_ROLES,
+    ROLE_CHOICE,
     ROLES,
     SEPARATIONS,
     STATES,
-    isRole,
+    isPublicRole,
     isStateCode,
     searchProfiles,
     type Profile,
@@ -112,7 +114,11 @@ export function parseFilters(params: SearchParams): Filters {
     const q = values(params, 'q')[0] ?? '';
     return {
         q,
-        roles: unique(values(params, FILTER_PARAMS.roles)).filter(isRole),
+        // Only public roles (PUBLIC_ROLES), and none while there's no role to choose (ROLE_CHOICE
+        // off): ?role=police or ?role=judges in an old link is dropped, never an empty list.
+        roles: ROLE_CHOICE
+            ? unique(values(params, FILTER_PARAMS.roles)).filter(isPublicRole)
+            : [],
         states: unique(
             values(params, FILTER_PARAMS.states).map((s) => s.toUpperCase())
         ).filter(isStateCode),
@@ -142,12 +148,12 @@ export function filtersToQuery(filters: Filters): string {
 }
 
 /**
- * /find with these filters. Given a role, the link is that role's page (/find/police), and the
- * role is the path, not a filter in the query.
+ * /find with these filters. Given a role while roles can be chosen (ROLE_CHOICE), the link is
+ * that role's page (/find/judges), and the role is the path, not a filter in the query.
  */
 export function findHref(filters: Filters, role?: Role): string {
     const query = filtersToQuery(role ? { ...filters, roles: [] } : filters);
-    const path = role ? `/find/${role}` : '/find';
+    const path = role && ROLE_CHOICE ? `/find/${role}` : '/find';
     return query ? `${path}?${query}` : path;
 }
 
@@ -224,8 +230,9 @@ export type FilterOptions = Record<FilterGroup, FilterOption[]>;
 /**
  * Every option of every group, with counts. A group's counts apply the search and the other
  * groups but not itself, so ticking a second role adds to the list instead of emptying it.
- * Roles are always all listed; states, statuses and topics only when a profile has them (or
- * when they're chosen).
+ * The public roles (PUBLIC_ROLES) are all listed when there's a choice (ROLE_CHOICE), and the
+ * group is empty, so the panel leaves it out, while police are the only role; states, statuses and topics only when a
+ * profile has them (or when they're chosen).
  */
 export function filterOptions(
     profiles: Profile[],
@@ -240,7 +247,7 @@ export function filterOptions(
     };
 
     const roleCounts = countBy('roles', (p) => [p.role]);
-    const roles = (Object.keys(ROLES) as Role[]).map((r) => ({
+    const roles = (ROLE_CHOICE ? PUBLIC_ROLES : []).map((r) => ({
         value: r,
         label: ROLES[r].label,
         count: roleCounts.get(r) ?? 0,

@@ -14,9 +14,9 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 
 | Route               | What it does                                                                                                                                                                                                                            |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                 | "Name and badge number." heading, search, a collapsed filter panel (sends you to `/find`), category links with counts, the five most recently added profiles, and a "Suggest a profile" box                                             |
+| `/`                 | "Name and badge number." heading, search, a collapsed filter panel (sends you to `/find`), the five most recently added profiles with "See all N profiles" and "Browse by department", and a "Suggest a profile" box                    |
 | `/find?q=`          | Every profile, or the ones matching every word of the search, narrowed by the filters below. Works without JavaScript. `/browse` redirects here                                                                                         |
-| `/find/<role>`      | The same, for one role (`/find/police`). The role filter is hidden; category links switch roles and keep the search and filters                                                                                                         |
+| `/find/<role>`      | Police only for now: 308-redirects to `/find`, keeping the search and filters. Returns as one role's search when `PUBLIC_ROLES` has two or more roles                                                                                   |
 | `/<role>`           | Everyone in a role (`/police`), with a link per state that has profiles                                                                                                                                                                 |
 | `/<role>/<st>`      | One state's list (`/police/mn`)                                                                                                                                                                                                         |
 | `/<role>/<id>`      | Profile: breadcrumb, photo, role · position · how they left · case status, department, city and state, employment and case status with dates and sources, summary, sourced timeline, news and video. `/profile/<id>` 308-redirects here |
@@ -26,6 +26,34 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 - Old `#/profile/<id>` and `#/browse` links redirect to the new paths (checked in a browser).
 - "Suggest a profile" opens the same Google Form as before.
 - All photos are shown in color (Jade, 2026-12-14). Headshots used to be black and white.
+
+## Police only for now (Jade, 2026-12-20)
+
+Jade: "I don't think we should have any other profiles other than police right now. We can do it
+in the future." And: "The find page just becomes the find page."
+
+- **The switch:** `PUBLIC_ROLES` in `src/lib/profile-data.ts` (`['police']`). Everything public
+  derives from it: `getProfiles()` leaves the other roles out, so they're on no list, department,
+  search or sitemap, and `/<role>`, `/<role>/<state>`, `/<role>/<id>` and `/profile/<id>` for
+  another role are a 404. `ROLE_CHOICE` (two or more public roles) turns on the role filter, the
+  category links on `/find` and `/find/<role>`; it's off now.
+- **Removed while police only:** the homepage "Browse by category" section (Police, Politicians,
+  Prosecutors, Judges); "Police" in the header nav (it linked to `/find/police`); the role filter and
+  the Everyone/Police links on `/find`; `/find/<role>` (308 to `/find`, keeping the query, for any
+  known role; anything else 404). `/police` and `/police/<state>` stay (profile breadcrumbs and
+  state lists), and profile URLs are unchanged (`/police/<id>`).
+- Copy says police officers: the site description, homepage, footer ("Police accountability
+  index"), `/find` and `/departments` metadata, and the link preview image (`og/share.html`).
+- **Data:** the 24 non-police profiles (5 judges, 4 prosecutors, 15 politicians) and their 8
+  pending revisions were deleted from production on 2026-12-21 with Jade's approval, leaving 63
+  police profiles. Their media photos were removed from `public/profiles/media/` (they're in git
+  history). The admin still handles every role.
+- **Restoring the other roles:** add them back to `PUBLIC_ROLES`; the role filter, category links
+  and `/find/<role>` come back on their own, and the homepage categories and header link are in
+  git history (before this change). The deleted documents are in the backup
+  `non-police-profiles-2026-12-21T00-34-14Z.json` (raw Firestore REST documents) in
+  `~/fedbook-backups/` on Jade's Mac; restore them as drafts (`pnpm draft:add`) or by writing the
+  documents back, and the photos from git history. Then update the copy above.
 
 ## Filters (2026-12-04, Jade asked)
 
@@ -65,7 +93,8 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
   placeholder "Name or badge number". Fedbook has no badge numbers (data/README.md rules out the
   column), so search matches names; a number-only search with no results says so.
 - Homepage "Browse by category": Police, Politicians, Prosecutors, Judges, with counts, linking to
-  `/find/<role>`. Header nav: Police (`/find/police`), Find, Suggest a profile.
+  `/find/<role>`. Header nav: Police (`/find/police`), Find, Suggest a profile. (Removed while
+  police only, 2026-12-20: see above. Header nav is now Find, Suggest a profile.)
 - `/sitemap.xml` (`src/app/sitemap.ts`) lists home, the find pages, role and state lists and every
   profile; `robots.txt` points to it.
 - Avatars: until now only `public/profiles/<id>.jpg` was read, so profiles whose only photo was

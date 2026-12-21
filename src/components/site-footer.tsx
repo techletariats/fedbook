@@ -9,7 +9,7 @@ export function SiteFooter({ build }: { build?: BuildInfo }) {
     return (
         <footer className="border-t">
             <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-                <p>{SITE_NAME} · Government employee accountability index</p>
+                <p>{SITE_NAME} · Police accountability index</p>
                 <p>
                     Made by{' '}
                     <a href="https://techletariats.com" className={linkClass}>

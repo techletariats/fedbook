@@ -3,7 +3,7 @@
     "version": "1.0.0",
     "private": true,
     "type": "module",
-    "description": "An accountability index of police and other government employees.",
+    "description": "An accountability index of police officers.",
     "engines": {
         "node": ">=24.22 <25"
     },

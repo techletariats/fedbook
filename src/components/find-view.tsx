@@ -17,7 +17,13 @@ import {
     withoutFilter,
 } from '@/lib/filters';
 import { getProfiles } from '@/lib/profile-store';
-import { ROLES, findPath, type Role } from '@/lib/profiles';
+import {
+    PUBLIC_ROLES,
+    ROLE_CHOICE,
+    ROLES,
+    findPath,
+    type Role,
+} from '@/lib/profiles';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -29,6 +35,8 @@ const chipClass =
 /**
  * /find (everyone) and /find/<role> (one role): the search, the filters and the results. On a
  * role's page the role is the path, so the role filter is hidden and every link keeps the role.
+ * While police are the only public role (ROLE_CHOICE off) there's only /find, with no category
+ * links and no role filter.
  */
 export async function FindView({
     role,
@@ -53,7 +61,7 @@ export async function FindView({
     const beyondRole = filterProfiles(everyone, { ...filters, roles: [] });
     const categories: { role?: Role; label: string; count: number }[] = [
         { label: 'Everyone', count: beyondRole.length },
-        ...(Object.keys(ROLES) as Role[]).map((r) => ({
+        ...PUBLIC_ROLES.map((r) => ({
             role: r,
             label: ROLES[r].label,
             count: beyondRole.filter((p) => p.role === r).length,
@@ -73,29 +81,31 @@ export async function FindView({
                     defaultValue={filters.q}
                     keepScroll
                 />
-                <nav aria-label="Categories">
-                    <ul className="flex flex-wrap gap-2">
-                        {categories.map((c) => (
-                            <li key={c.label}>
-                                <Link
-                                    href={findHref(
-                                        { ...filters, roles: [] },
-                                        c.role
-                                    )}
-                                    aria-current={
-                                        c.role === role ? 'page' : undefined
-                                    }
-                                    className="block rounded-full border border-control px-3 py-1 text-sm hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none aria-[current=page]:bg-foreground aria-[current=page]:text-background"
-                                >
-                                    {c.label}{' '}
-                                    <span className="tabular-nums">
-                                        ({c.count})
-                                    </span>
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
+                {ROLE_CHOICE && (
+                    <nav aria-label="Categories">
+                        <ul className="flex flex-wrap gap-2">
+                            {categories.map((c) => (
+                                <li key={c.label}>
+                                    <Link
+                                        href={findHref(
+                                            { ...filters, roles: [] },
+                                            c.role
+                                        )}
+                                        aria-current={
+                                            c.role === role ? 'page' : undefined
+                                        }
+                                        className="block rounded-full border border-control px-3 py-1 text-sm hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none aria-[current=page]:bg-foreground aria-[current=page]:text-background"
+                                    >
+                                        {c.label}{' '}
+                                        <span className="tabular-nums">
+                                            ({c.count})
+                                        </span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                )}
             </div>
             <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start">
                 <section aria-labelledby="filters-heading">

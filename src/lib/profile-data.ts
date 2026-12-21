@@ -25,6 +25,25 @@ export type Role = keyof typeof ROLES;
 export const isRole = (value: string): value is Role =>
     Object.hasOwn(ROLES, value);
 
+/**
+ * The roles the public site shows: police only for now (Jade, 2026-12-20: "I don't think we
+ * should have any other profiles other than police right now. We can do it in the future."). The
+ * other roles stay in ROLES, the data and the admin, and return when Jade says so: add them back
+ * here. Everything public derives from this list: getProfiles(), the role and profile pages
+ * (others are a 404), /find, the filters, the home page, departments and the sitemap.
+ */
+export const PUBLIC_ROLES: readonly Role[] = ['police'];
+
+export const isPublicRole = (value: string): value is Role =>
+    isRole(value) && PUBLIC_ROLES.includes(value);
+
+/**
+ * Whether visitors choose between roles: the role filter, the category links on /find and the
+ * home page, and the /find/<role> pages. Off while one role is public (Jade, 2026-12-20: "The find
+ * page just becomes the find page"); it comes back by itself when PUBLIC_ROLES has two or more.
+ */
+export const ROLE_CHOICE = PUBLIC_ROLES.length > 1;
+
 /** Kinds of media: a media item's `type`. */
 export const MEDIA_TYPES = {
     photo: 'Photo',

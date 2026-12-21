@@ -16,7 +16,12 @@ import {
     fetchPublishedProfiles,
 } from './firestore-profiles';
 import { withDerivedFields } from './legacy-fields';
-import { findById, newestFirst, type Profile } from './profiles';
+import {
+    findById,
+    newestFirst,
+    publicProfiles,
+    type Profile,
+} from './profiles';
 
 /** Seconds a cached copy of Firestore is used before it's fetched again. */
 export const PROFILES_REVALIDATE = 3600;
@@ -40,16 +45,23 @@ const publishedDepartments = unstable_cache(
     { revalidate: PROFILES_REVALIDATE, tags: [PROFILES_TAG] }
 );
 
-/** Every published profile, newest first. Throws when Firestore can't be read. */
+/**
+ * Every published profile in a public role (PUBLIC_ROLES, police only for now), newest first.
+ * Every public page reads through this, so a profile in another role is on no list and its page
+ * is a 404. The admin reads Firestore itself and still sees everyone. Throws when Firestore can't
+ * be read.
+ */
 export const getProfiles = cache(async (): Promise<Profile[]> =>
     newestFirst(
-        // TEMPORARY (with the derivation in documentToProfile): a cached copy from before
-        // `pnpm migrate:fields` gets the new fields too. Remove once production is migrated.
-        (await publishedProfiles()).map((p) => {
-            const record = { ...p } as Record<string, unknown>;
-            withDerivedFields(record);
-            return record as unknown as Profile;
-        })
+        publicProfiles(
+            // TEMPORARY (with the derivation in documentToProfile): a cached copy from before
+            // `pnpm migrate:fields` gets the new fields too. Remove once production is migrated.
+            (await publishedProfiles()).map((p) => {
+                const record = { ...p } as Record<string, unknown>;
+                withDerivedFields(record);
+                return record as unknown as Profile;
+            })
+        )
     )
 );
 
