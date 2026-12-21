@@ -490,7 +490,7 @@ export function planMarkdown(
                       '',
                       ...r.score.items.map(
                           (i) =>
-                              `- ${i.points >= 0 ? '+' : ''}${i.points} ${i.label}${i.date ? ` (${i.date})` : ''}: ${i.reason}${i.url ? ` [source](${i.url})` : ''}`
+                              `- ${i.points >= 0 ? '+' : ''}${i.points} ${i.label}${i.date ? ` (${i.date})` : ''}: ${i.reason}${i.proof.length ? ` [${i.proof.join(', ')}]` : ''}${i.url ? ` [source](${i.url})` : ''}`
                       ),
                       '',
                   ]

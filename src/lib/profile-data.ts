@@ -191,6 +191,19 @@ export const EVENT_KINDS = {
 
 export type EventKind = keyof typeof EVENT_KINDS;
 
+/**
+ * An incident's `confirmation`, an optional override for the Record score. By default the score
+ * works it out from the whole profile's outcomes (established when there's a conviction, plea,
+ * sentence, firing, decertification or settlement, or no pending case; alleged when the only
+ * outcomes are pending). Set it when that default is wrong for this incident.
+ */
+export const CONFIRMATIONS = {
+    established: 'Established (counts in full)',
+    alleged: 'Alleged (counts at half)',
+} as const;
+
+export type Confirmation = keyof typeof CONFIRMATIONS;
+
 /** Kinds of timeline events: an event's `type`. */
 export const EVENT_TYPES = {
     incident: 'Incident',
@@ -309,6 +322,8 @@ export interface TimelineEvent {
     harm?: Harm;
     /** What sort of conduct the source describes. For the Record score. */
     kind?: EventKind;
+    /** Overrides whether the Record score counts this incident as established or alleged. */
+    confirmation?: Confirmation;
 }
 
 /** Whether they still hold the job, and how they left, with its source. */
@@ -764,6 +779,7 @@ export function validateProfile(
         };
         const harm = t(v, 'harm');
         const kind = t(v, 'kind');
+        const confirmation = t(v, 'confirmation');
         const amount = parseAmount(v.amount);
         const problems: string[] = [];
         if (!isRealDate(e.date))
@@ -787,6 +803,14 @@ export function validateProfile(
             problems.push(
                 `kind "${kind}" must be one of: ${list(EVENT_KINDS)}`
             );
+        if (confirmation && !Object.hasOwn(CONFIRMATIONS, confirmation))
+            problems.push(
+                `confirmation "${confirmation}" must be one of: ${list(CONFIRMATIONS)}`
+            );
+        if (confirmation && e.type !== 'incident' && !harm && !kind)
+            problems.push(
+                'confirmation is only for incidents (type incident, or a harm or kind set)'
+            );
         for (const key of Object.keys(v))
             if (!EVENT_KEYS.includes(key))
                 problems.push(`unknown field "${key}"`);
@@ -796,6 +820,7 @@ export function validateProfile(
         if (amount !== undefined) event.amount = amount;
         if (harm) event.harm = harm as Harm;
         if (kind) event.kind = kind as EventKind;
+        if (confirmation) event.confirmation = confirmation as Confirmation;
         events.push(event);
     });
 
@@ -859,6 +884,7 @@ const EVENT_KEYS = [
     'amount',
     'harm',
     'kind',
+    'confirmation',
 ];
 
 /**

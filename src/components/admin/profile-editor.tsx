@@ -14,6 +14,7 @@ import {
     ROLES,
     CASE_STATUSES,
     EMPLOYED,
+    CONFIRMATIONS,
     EVENT_KINDS,
     HARMS,
     POSITIONS,
@@ -72,6 +73,7 @@ interface Form {
         amount: 0;
         harm: 0;
         kind: 0;
+        confirmation: 0;
     }>[];
     sources: { url: string; title: string; date: string }[];
     media: MediaForm[];
@@ -123,6 +125,7 @@ export function toForm(p: ProfileRecord): Form {
             amount: e.amount === undefined ? '' : String(e.amount),
             harm: e.harm ?? '',
             kind: e.kind ?? '',
+            confirmation: e.confirmation ?? '',
         })),
         sources: p.sources.map((s) => ({ ...s })),
         media: p.media.map((m) => ({ ...blankMedia, ...m })),
@@ -170,11 +173,12 @@ export function fromForm(f: Form): Record<string, unknown> {
         ),
         ...(anyOf(f.caseStatus) ? { caseStatus: f.caseStatus } : {}),
         details: f.details,
-        events: f.events.map(({ amount, harm, kind, ...e }) => ({
+        events: f.events.map(({ amount, harm, kind, confirmation, ...e }) => ({
             ...e,
             ...(amount.trim() ? { amount } : {}),
             ...(harm ? { harm } : {}),
             ...(kind ? { kind } : {}),
+            ...(confirmation ? { confirmation } : {}),
         })),
         sources: f.sources,
         media: f.media.map((m) =>
@@ -783,6 +787,7 @@ export function ProfileEditor({
                                 amount: '',
                                 harm: '',
                                 kind: '',
+                                confirmation: '',
                             }}
                             noun="Event"
                             render={(e, update) => (
@@ -838,7 +843,7 @@ export function ProfileEditor({
                                                 update({ harm })
                                             }
                                             options={options(HARMS, 'Not set')}
-                                            hint="The worst harm the source describes. Set it once per incident; the Record score uses it"
+                                            hint="The worst harm the source describes. Set it once per incident; the Documented harm score uses it"
                                         />
                                         <SelectField
                                             label="Kind of conduct"
@@ -850,7 +855,19 @@ export function ProfileEditor({
                                                 EVENT_KINDS,
                                                 'Not set'
                                             )}
-                                            hint="For the Record score. Admins only see it"
+                                            hint="What sort of conduct. The Documented harm score uses it"
+                                        />
+                                        <SelectField
+                                            label="Confirmation"
+                                            value={e.confirmation}
+                                            onChange={(confirmation) =>
+                                                update({ confirmation })
+                                            }
+                                            options={options(
+                                                CONFIRMATIONS,
+                                                'From the record (default)'
+                                            )}
+                                            hint="Incidents only. Leave on default unless the profile’s outcomes give the wrong answer for this incident: alleged counts at half"
                                         />
                                     </div>
                                 </>

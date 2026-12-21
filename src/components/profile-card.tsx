@@ -1,17 +1,31 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Building2, Gavel, MapPin } from 'lucide-react';
+import { cn } from 'cn';
 
 import { Card } from '@/components/atoms/card';
-import { departmentPath } from '@/lib/department-data';
 import {
-    avatarPhoto,
+    caseStatusLabel,
+    employmentLabel,
+    roleAndPosition,
+} from '@/lib/profile-data';
+import {
     locationLabel,
     photoSrc,
     profilePath,
     standingParts,
     type Profile,
 } from '@/lib/profiles';
+import {
+    MAX_SCORE,
+    SCORE_LABEL,
+    SCORE_SHORT_LABEL,
+    SHOW_RECORD_SCORE_PUBLICLY,
+    recordScore,
+    scoreBand,
+    scoreColor,
+} from '@/lib/record-score';
 
 /** "Police · Sergeant · Fired · Convicted", with commas for screen readers. */
 export function StandingLine({
@@ -57,97 +71,202 @@ export type CardProfile = Pick<
 >;
 
 /**
- * One profile in a list: photo, name, role and position (with how they left and the case status),
- * department, district and place. The whole card is
- * the link, stretched from the name. The department is its own link, beside the name's in the
- * markup (never inside it) and above the stretched area, so both work by mouse, touch and
- * keyboard. `linkDepartment={false}` leaves it as text, for the department's own page. The photo
- * is decorative here (the name follows it); its credit is on the profile.
+ * The Documented harm score as a bar along the bottom of a card: "Harm level · 30 Moderate", on
+ * one solid tint of the score's color across the full width (not a progress bar, Jade), with a
+ * top border in the color. The text stays the theme's foreground, so contrast holds in light and dark, and the
+ * band word means color is never the only signal. Every card has it: at 0 it reads "0 None",
+ * in the scale's grey.
+ */
+export function ScoreBar({ score }: { score: number }) {
+    const band = scoreBand(score);
+    const label = `${SCORE_LABEL}: ${band}, ${score} out of ${MAX_SCORE}`;
+    return (
+        <div
+            role="img"
+            aria-label={label}
+            title={label}
+            className="flex h-9 shrink-0 items-center gap-1.5 border-t px-4 text-xs text-foreground sm:px-5"
+            style={{
+                backgroundColor: scoreColor(score, 0.32),
+                borderTopColor: scoreColor(score, 0.7),
+            }}
+        >
+            <span>{SCORE_SHORT_LABEL}</span>
+            <span aria-hidden>·</span>
+            <span className="font-semibold tabular-nums">
+                {score} {band}
+            </span>
+        </div>
+    );
+}
+
+/**
+ * One profile in a list: a photo panel on the left, then name, role and position, then
+ * department, place and status (the case, then how they left) on icon lines, and the
+ * Documented harm bar along the bottom. The whole card is one link,
+ * stretched from the name, so its accessible name is the person's name; nothing else on it is a
+ * link (the department is linked on the profile). The photo is decorative here (the name follows
+ * it); its credit is on the profile.
  *
  * The admin list reuses it with `href` (its own page for the profile) and `children` (status
- * badges and dates, under the place). The public lists pass neither.
+ * badges and dates, at the bottom). The public lists pass neither, only `score`.
  */
 export function ProfileCard({
     profile,
-    linkDepartment = true,
     href,
+    score,
     children,
 }: {
     profile: CardProfile;
-    linkDepartment?: boolean;
     href?: string;
+    /**
+     * The Documented harm bar along the card's bottom, at 0 too ("0 None"), so every card in a
+     * list has the same footer. Public lists pass it while SHOW_RECORD_SCORE_PUBLICLY is on.
+     */
+    score?: number;
     children?: ReactNode;
 }) {
-    // Licensed photos are rarely cropped to the face, so they're positioned toward the top.
-    const licensed = !!avatarPhoto(profile);
+    // Case status first, then how they left: "Convicted · Fired".
+    const status = [caseStatusLabel(profile), employmentLabel(profile)].filter(
+        Boolean
+    );
+    const place = profile.state ? locationLabel(profile) : '';
     return (
-        <Card
-            size="sm"
-            className="relative flex-row items-center gap-3 px-3 hover:bg-muted/50 has-[h3_a:focus-visible]:ring-3 has-[h3_a:focus-visible]:ring-ring"
-        >
-            <Image
-                src={photoSrc(profile)}
-                alt=""
-                width={64}
-                height={64}
-                className={`size-16 shrink-0 rounded-lg object-cover ${licensed ? 'object-[50%_20%]' : ''}`}
-            />
-            <div className="min-w-0">
-                <h3 className="font-heading text-base font-medium">
-                    <Link
-                        href={href ?? profilePath(profile)}
-                        className="outline-none after:absolute after:inset-0"
-                    >
-                        {profile.name}
-                    </Link>
-                </h3>
-                <StandingLine profile={profile} />
-                <p className="text-muted-foreground">
-                    {linkDepartment ? (
-                        <Link
-                            href={departmentPath(profile.department)}
-                            // The padding makes it at least 24px tall (WCAG 2.2 AA target size) without
-                            // moving the lines around it.
-                            className="relative z-10 rounded-sm box-decoration-clone py-1 underline underline-offset-4 outline-ring hover:text-foreground focus-visible:outline-3"
-                        >
-                            {profile.department}
-                        </Link>
-                    ) : (
-                        profile.department
-                    )}
-                    {profile.district && (
-                        <>
-                            <span aria-hidden> · </span>
-                            <span className="sr-only">, </span>
-                            {profile.district}
-                        </>
-                    )}
-                </p>
-                {profile.state && (
-                    <p className="text-muted-foreground">
-                        {locationLabel(profile)}
-                    </p>
-                )}
-                {children}
+        // The photo is a full-height panel on the left, clipped by the card's own rounded corners,
+        // with a width set by the card's own width (104, 128 or 160px), so every card in a list
+        // matches and narrow cards keep room for the text. The text has the padding. The score
+        // bar runs under both, along the card's bottom.
+        <Card className="@container/card relative h-full flex-col gap-0 p-0 transition-colors hover:bg-muted/40 hover:ring-foreground/25 has-[h3_a:focus-visible]:ring-3 has-[h3_a:focus-visible]:ring-ring">
+            <div className="flex min-h-0 flex-1 flex-row items-stretch">
+                <div className="relative min-h-32 w-26 shrink-0 bg-muted @sm/card:w-32 @md/card:w-40">
+                    <Image
+                        src={photoSrc(profile)}
+                        alt=""
+                        fill
+                        sizes="(min-width: 640px) 160px, 104px"
+                        className="object-cover object-[50%_20%]"
+                    />
+                </div>
+                {/* Top-down with even gaps; any spare height stays at the bottom. */}
+                <div className="flex min-w-0 flex-1 flex-col gap-2 px-4 py-4 sm:px-5">
+                    <div className="flex flex-col gap-0.5">
+                        <h3 className="font-heading text-base leading-snug font-semibold">
+                            <Link
+                                href={href ?? profilePath(profile)}
+                                className="outline-none group-hover/card:underline group-hover/card:underline-offset-4 after:absolute after:inset-0"
+                            >
+                                {profile.name}
+                            </Link>
+                        </h3>
+                        <p className="line-clamp-2 text-sm text-muted-foreground sm:line-clamp-1">
+                            {roleAndPosition(profile).join(' · ')}
+                        </p>
+                    </div>
+                    <div className="flex flex-col gap-1 text-xs text-muted-foreground">
+                        <p className="flex items-start gap-1.5">
+                            <Building2
+                                aria-hidden
+                                className="mt-px size-3.5 shrink-0"
+                            />
+                            <span className="sr-only">Department: </span>
+                            <span
+                                className="line-clamp-2 sm:line-clamp-1"
+                                title={[profile.department, profile.district]
+                                    .filter(Boolean)
+                                    .join(' · ')}
+                            >
+                                {profile.department}
+                                {profile.district && (
+                                    <>
+                                        <span aria-hidden> · </span>
+                                        <span className="sr-only">, </span>
+                                        {profile.district}
+                                    </>
+                                )}
+                            </span>
+                        </p>
+                        {place && (
+                            <p className="flex items-start gap-1.5">
+                                <MapPin
+                                    aria-hidden
+                                    className="mt-px size-3.5 shrink-0"
+                                />
+                                <span className="sr-only">Location: </span>
+                                {place}
+                            </p>
+                        )}
+                        {status.length > 0 && (
+                            <p className="flex items-start gap-1.5">
+                                <Gavel
+                                    aria-hidden
+                                    className="mt-px size-3.5 shrink-0"
+                                />
+                                <span className="sr-only">Status: </span>
+                                <span className="line-clamp-1">
+                                    {status.map((part, i) => (
+                                        <span key={part}>
+                                            {i > 0 && (
+                                                <>
+                                                    <span aria-hidden> · </span>
+                                                    <span className="sr-only">
+                                                        ,{' '}
+                                                    </span>
+                                                </>
+                                            )}
+                                            {part}
+                                        </span>
+                                    ))}
+                                </span>
+                            </p>
+                        )}
+                    </div>
+                    {children}
+                </div>
             </div>
+            {score !== undefined && <ScoreBar score={score} />}
         </Card>
     );
 }
 
-export function ProfileList({
-    profiles,
-    linkDepartment,
+/**
+ * The grid every list of profile cards uses: one column on phones, two from `sm`. `equalRows`
+ * (the public lists) makes every row as tall as the tallest from `sm`, so all cards match.
+ */
+export function ProfileGrid({
+    children,
+    equalRows = false,
 }: {
-    profiles: Profile[];
-    linkDepartment?: boolean;
+    children: ReactNode;
+    equalRows?: boolean;
 }) {
     return (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul
+            className={cn(
+                'grid gap-3 sm:grid-cols-2',
+                equalRows && 'sm:auto-rows-fr'
+            )}
+        >
+            {children}
+        </ul>
+    );
+}
+
+/** A public list of profiles, as cards. */
+export function ProfileList({ profiles }: { profiles: Profile[] }) {
+    return (
+        <ProfileGrid equalRows>
             {profiles.map((p) => (
                 <li key={p.id}>
-                    <ProfileCard profile={p} linkDepartment={linkDepartment} />
+                    <ProfileCard
+                        profile={p}
+                        score={
+                            SHOW_RECORD_SCORE_PUBLICLY
+                                ? recordScore(p).score
+                                : undefined
+                        }
+                    />
                 </li>
             ))}
-        </ul>
+        </ProfileGrid>
     );
 }

@@ -4,6 +4,11 @@ import { describe, expect, it } from 'vitest';
 
 import { standingParts } from '@/lib/profile-data';
 import { diffProfile } from '@/lib/profile-diff';
+import {
+    SCORE_LABEL,
+    SHOW_RECORD_SCORE_PUBLICLY,
+    recordScore,
+} from '@/lib/record-score';
 import { fixtureProfiles } from '@/test/fixtures';
 import { ProfileView } from './profile-view';
 
@@ -54,18 +59,75 @@ describe('ProfileView highlights', () => {
     });
 });
 
-describe('Record score on the public page', () => {
-    it('isn’t shown while SHOW_RECORD_SCORE_PUBLICLY is off', () => {
-        for (const profile of fixtureProfiles())
-            expect(render({ profile })).not.toMatch(/Record score/);
+describe('Documented harm on the public page', () => {
+    it('is on', () => {
+        expect(SHOW_RECORD_SCORE_PUBLICLY).toBe(true);
     });
 
-    it('is built, and shows with its breakdown when turned on', () => {
+    it('isn’t shown when the flag is off', () => {
+        for (const profile of fixtureProfiles())
+            expect(render({ profile, showScore: false })).not.toContain(
+                SCORE_LABEL
+            );
+    });
+
+    it('shows the badge and the breakdown with every source', () => {
+        for (const profile of fixtureProfiles()) {
+            const html = render({ profile });
+            expect(html, profile.id).toContain(SCORE_LABEL);
+            expect(html, profile.id).toContain('href="#record-score"');
+            expect(html, profile.id).toContain('How this is calculated');
+            expect(html, profile.id).toContain('It’s not a prediction');
+            for (const item of recordScore(profile).items)
+                expect(html, profile.id).toContain(`href="${item.url}"`);
+        }
+    });
+
+    it('marks alleged incidents and labels acquittals', () => {
         const thao = fixtureProfiles().find((p) => p.id === 'tou-thao')!;
-        thao.events[0] = { ...thao.events[0], harm: 'death', kind: 'violence' };
-        const html = render({ profile: thao, showScore: true });
-        expect(html).toMatch(/Record score/);
-        expect(html).toContain(thao.events[0].url);
+        const incident = {
+            ...thao.events[0],
+            type: 'incident' as const,
+            harm: 'death' as const,
+            url: 'https://news.example/incident',
+        };
+        const charged = render({
+            profile: {
+                ...thao,
+                caseStatus: undefined,
+                employment: { employed: 'unknown' },
+                events: [
+                    incident,
+                    {
+                        date: '2030-01-01',
+                        type: 'charged',
+                        description: 'Charged.',
+                        url: 'https://news.example/charged',
+                    },
+                ],
+            },
+        });
+        expect(charged).toContain('alleged (half weight)');
+        expect(charged).toContain('Moderate');
+        const acquitted = render({
+            profile: {
+                ...thao,
+                caseStatus: undefined,
+                employment: { employed: 'unknown' },
+                events: [
+                    incident,
+                    {
+                        date: '2030-01-01',
+                        type: 'acquitted',
+                        description: 'Acquitted.',
+                        url: 'https://news.example/acquitted',
+                    },
+                ],
+            },
+        });
+        expect(acquitted).not.toContain('alleged (half weight)');
+        expect(acquitted).toMatch(/>acquitted</);
+        expect(acquitted).toContain('High');
     });
 
     it('shows role, position, how they left and the case status, never “Former”', () => {

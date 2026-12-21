@@ -115,7 +115,7 @@ export function DepartmentView({ department }: { department: Department }) {
                         Listed by where they were at the time of what
                         they&apos;re known for. They may not be there now.
                     </p>
-                    <ProfileList profiles={profiles} linkDepartment={false} />
+                    <ProfileList profiles={profiles} />
                 </section>
             )}
 

@@ -4,8 +4,7 @@
 // published ones and the rejected ones, with a search.
 import { useCallback, useMemo, useState } from 'react';
 import { Button } from '@/components/atoms/button';
-import { ProfileCard } from '@/components/profile-card';
-import { RecordScoreBadge } from '@/components/record-score-view';
+import { ProfileCard, ProfileGrid } from '@/components/profile-card';
 import { ROLES } from '@/lib/profile-data';
 import { useAdmin } from './admin-session';
 import {
@@ -43,9 +42,9 @@ function Row({
                     image: noPhoto ? '' : profile.image,
                 }}
                 href={`/admin/profiles/${profile.id}`}
-                linkDepartment={false}
+                score={profile.score.score}
             >
-                <p className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                <p className="flex flex-wrap items-center gap-1.5">
                     <StatusBadge status={profile.status} />
                     {pending && (
                         <StatusBadge status="draft" label="Changes waiting" />
@@ -53,10 +52,11 @@ function Row({
                     {noPhoto && (
                         <StatusBadge status="draft" label="Headshot missing" />
                     )}
-                    <RecordScoreBadge score={profile.score.score} />
                 </p>
                 {note && (
-                    <p className="mt-1 text-xs text-muted-foreground">{note}</p>
+                    <p className="-mt-1 text-xs text-muted-foreground">
+                        {note}
+                    </p>
                 )}
             </ProfileCard>
         </li>
@@ -87,7 +87,7 @@ function Section({
             {count === 0 ? (
                 <p className="text-sm text-muted-foreground">{empty}</p>
             ) : (
-                <ul className="grid gap-3 sm:grid-cols-2">{children}</ul>
+                <ProfileGrid>{children}</ProfileGrid>
             )}
         </section>
     );

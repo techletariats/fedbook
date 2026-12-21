@@ -27,9 +27,10 @@ const key = [firebaseConfig.projectId, firebaseConfig.databaseId];
 
 const publishedProfiles = unstable_cache(
     () => fetchPublishedProfiles(firebaseConfig),
-    // v2: profiles gained position/employment/caseStatus (2026-12-20); a new key so a copy cached
-    // in the old shape is never served.
-    ['published-profiles-v2', ...key],
+    // v2: profiles gained position/employment/caseStatus (2026-12-20). v3: events gained the
+    // harm/kind tags the Documented harm score counts (2026-12-20). A new key whenever the stored
+    // shape changes, so a copy cached before it is never served.
+    ['published-profiles-v3', ...key],
     { revalidate: PROFILES_REVALIDATE, tags: [PROFILES_TAG] }
 );
 
