@@ -23,38 +23,40 @@ export default async function HomePage() {
             <LegacyHashRedirect />
             <section
                 aria-labelledby="intro"
-                className="flex max-w-3xl flex-col gap-4"
+                className="flex flex-col items-center gap-4 text-center sm:rounded-2xl sm:border sm:bg-card sm:px-8 sm:py-16"
             >
                 <h1
                     id="intro"
-                    className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+                    className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
                 >
                     Name and badge number.
                 </h1>
-                <p className="text-lg text-muted-foreground">
+                <p className="max-w-2xl text-lg text-balance text-muted-foreground">
                     Ask an officer for it, then look them up. Fedbook collects
                     the news, video and court records on police officers, with
                     every source linked.
                 </p>
-                <SearchForm id={FORM_ID} placeholder="Name or badge number">
-                    <Button
-                        asChild
-                        variant="outline"
-                        size="lg"
-                        className="min-h-10 flex-1 sm:flex-none"
-                    >
-                        <Link href={findPath()}>Browse all</Link>
-                    </Button>
-                </SearchForm>
-                <FilterPanel
-                    formId={FORM_ID}
-                    options={filterOptions(everyone, EMPTY_FILTERS)}
-                    params={FILTER_PARAMS}
-                    activeCount={0}
-                    resetHref="/find"
-                    title="Filter by location or status"
-                    submitLabel="Show profiles"
-                />
+                <div className="mt-4 flex w-full max-w-2xl flex-col gap-3 text-left">
+                    <SearchForm id={FORM_ID} placeholder="Name or badge number">
+                        <Button
+                            asChild
+                            variant="outline"
+                            size="lg"
+                            className="min-h-10 flex-1 sm:flex-none"
+                        >
+                            <Link href={findPath()}>Browse all</Link>
+                        </Button>
+                    </SearchForm>
+                    <FilterPanel
+                        formId={FORM_ID}
+                        options={filterOptions(everyone, EMPTY_FILTERS)}
+                        params={FILTER_PARAMS}
+                        activeCount={0}
+                        resetHref="/find"
+                        title="Filter by location or status"
+                        submitLabel="Show profiles"
+                    />
+                </div>
             </section>
 
             <section aria-labelledby="newest" className="flex flex-col gap-4">
