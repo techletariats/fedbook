@@ -301,6 +301,11 @@ describe('harm and kind proposals', () => {
             'dishonesty',
         ],
         ['He was indicted for bribery.', 'none', 'corruption'],
+        [
+            'She was booked on two counts of aggravated animal cruelty after kicking her dog.',
+            'animal-cruelty',
+            'other',
+        ],
     ])('%s', (description, harm, kind) => {
         expect(classifyEvent(description)).toMatchObject({ harm, kind });
     });

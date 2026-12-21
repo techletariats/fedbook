@@ -445,6 +445,62 @@ describe('recordScore', () => {
         });
     });
 
+    it('scores animal cruelty like injury: 30 established, 15 alleged (Jade, 2026-12-21)', () => {
+        expect(HARM_POINTS['animal-cruelty']).toBe(30);
+        expect(HARM_POINTS['animal-cruelty']).toBe(HARM_POINTS.injury);
+        const neglect = ev('incident', '2026-11-28', {
+            harm: 'animal-cruelty',
+            kind: 'other',
+        });
+        const established = recordScore(
+            record([
+                neglect,
+                ev('convicted', '2027-03-01', { incident: '2026-11-28' }),
+            ])
+        );
+        expect(established.score).toBe(30);
+        expect(established.items[0]).toMatchObject({
+            points: 30,
+            confirmation: 'established',
+            reason: 'Harm: Animal cruelty',
+            proof: ['convicted'],
+        });
+        const alleged = recordScore(
+            record([
+                neglect,
+                ev('charged', '2026-12-09', { incident: '2026-11-28' }),
+            ])
+        );
+        expect(alleged.score).toBe(15);
+        expect(alleged.items[0]).toMatchObject({
+            points: 15,
+            fullPoints: 30,
+            confirmation: 'alleged',
+        });
+        // Charged and fired: the firing establishes it, as for any incident.
+        expect(
+            score(
+                record([
+                    neglect,
+                    ev('charged', '2026-12-09', { incident: '2026-11-28' }),
+                    ev('fired', '2026-12-09', { incident: '2026-11-28' }),
+                ])
+            )
+        ).toBe(30);
+        // Capped at 100 like everything else.
+        expect(
+            score(
+                record(
+                    [1, 2, 3, 4].map((i) =>
+                        ev('incident', `202${i}-01-01`, {
+                            harm: 'animal-cruelty',
+                        })
+                    )
+                )
+            )
+        ).toBe(MAX_SCORE);
+    });
+
     it('lets an incident’s confirmation override the profile’s default', () => {
         expect(
             score(

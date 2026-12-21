@@ -196,9 +196,11 @@ export function RecordScoreBreakdown({
                         Each incident counts once, by the worst harm its source
                         describes: death {HARM_POINTS.death}, serious injury or
                         sexual violence {HARM_POINTS['serious-injury']}, injury{' '}
-                        {HARM_POINTS.injury}, threat {HARM_POINTS.threat}. Or by
-                        its kind when that’s more: failure to protect or abuse
-                        of power {KIND_POINTS['abuse-of-power']}, dishonesty or
+                        {HARM_POINTS.injury}, animal cruelty{' '}
+                        {HARM_POINTS['animal-cruelty']}, threat{' '}
+                        {HARM_POINTS.threat}. Or by its kind when that’s more:
+                        failure to protect or abuse of power{' '}
+                        {KIND_POINTS['abuse-of-power']}, dishonesty or
                         corruption {KIND_POINTS.dishonesty}.
                     </li>
                     <li>Several incidents add up, to at most {MAX_SCORE}.</li>

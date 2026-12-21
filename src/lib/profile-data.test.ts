@@ -197,6 +197,12 @@ describe('validateProfile', () => {
                 events: [{ ...event, harm: 'death', kind: 'violence' }],
             }).profile?.events[0]
         ).toMatchObject({ harm: 'death', kind: 'violence' });
+        expect(
+            validateProfile({
+                ...base(),
+                events: [{ ...event, harm: 'animal-cruelty', kind: 'other' }],
+            }).profile?.events[0]
+        ).toMatchObject({ harm: 'animal-cruelty', kind: 'other' });
         const errors = errorsFor({
             events: [{ ...event, harm: 'bad', kind: 'worse', extra: 1 }],
         }).join('\n');

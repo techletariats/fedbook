@@ -186,14 +186,16 @@ export const CASE_STATUSES = {
 export type CaseStatus = keyof typeof CASE_STATUSES;
 
 /**
- * An event's `harm`: the worst harm to a person the event's source describes. Set it on the event
- * that describes the conduct (usually the incident), once per incident. The Record score uses it.
+ * An event's `harm`: the worst harm to a person (or, for `animal-cruelty`, to an animal; Jade,
+ * 2026-12-21) the event's source describes. Set it on the event that describes the conduct
+ * (usually the incident), once per incident. The Record score uses it.
  */
 export const HARMS = {
     death: 'Death',
     'serious-injury': 'Serious injury (shooting, hospitalization)',
     sexual: 'Sexual violence',
     injury: 'Injury',
+    'animal-cruelty': 'Animal cruelty',
     threat: 'Threat or intimidation',
     none: 'No physical harm',
 } as const;
