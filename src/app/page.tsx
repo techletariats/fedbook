@@ -144,7 +144,7 @@ export default async function HomePage() {
             <HomeSection
                 id="commended"
                 heading="Commended officers"
-                description="Officers recognized for exceptional work, community service or another honor, with every commendation linked to its source."
+                description="Officers recognized for exceptional work or community service, each commendation linked to its source."
                 profiles={commended}
                 href={findHref(COMMENDED_FILTERS)}
                 seeAll={`See all ${commended.length}`}
@@ -153,7 +153,7 @@ export default async function HomePage() {
             <HomeSection
                 id="high-harm"
                 heading={`High ${SCORE_LABEL.toLowerCase()}`}
-                description={`Officers with a ${SCORE_SHORT_LABEL.toLowerCase()} of ${HIGH_HARM[0]} or more out of ${MAX_SCORE}, scored only from sourced incidents in their record.`}
+                description={`Officers with a ${SCORE_SHORT_LABEL.toLowerCase()} of ${HIGH_HARM[0]} or more out of ${MAX_SCORE}, scored only from sourced incidents.`}
                 profiles={highHarm}
                 href={findHref(HIGH_HARM_FILTERS)}
                 seeAll={`See all ${highHarm.length}`}
