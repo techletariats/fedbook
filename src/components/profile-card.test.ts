@@ -102,7 +102,7 @@ describe('ProfileCard', () => {
         expect(sued).not.toContain(NO_RECORD_LABEL);
     });
 
-    it('shows the score bar on every card, with its accessible label, "0 None" at 0', () => {
+    it('shows the score bar on every card, with its accessible label, "0 Neutral" at 0', () => {
         const profile = fixtureProfiles()[0];
         expect(card({ profile })).not.toContain(SCORE_LABEL);
         const html = card({ profile, score: 30 });
@@ -115,7 +115,34 @@ describe('ProfileCard', () => {
         expect(html).toContain(`background-color:${scoreColor(30, 0.32)}`);
         const zero = card({ profile, score: 0 });
         expect(zero).toContain(scoreLabel(0));
-        expect(zero).toContain('>0 None</span>');
+        expect(zero).toContain('>0 Neutral</span>');
+        expect(zero).toContain(`background-color:${scoreColor(0, 0.32)}`);
+    });
+
+    it('turns the bar green, "0 Commended", only at 0 with a commendation', () => {
+        const base = fixtureProfiles()[0];
+        const commendation = {
+            date: '2019-05-01',
+            type: 'commendation' as const,
+            description: 'Received a lifesaving award.',
+            url: 'https://example.com/award',
+        };
+        const profile = { ...base, events: [commendation] };
+        const zero = card({ profile, score: 0 });
+        expect(zero).toContain('>0 Commended</span>');
+        expect(zero).toContain(
+            `aria-label="${SCORE_LABEL}: Commended, 0 out of 100"`
+        );
+        expect(zero).toContain(`background-color:${scoreColor(0, 0.32, true)}`);
+        expect(scoreColor(0, 0.32, true)).not.toBe(scoreColor(0, 0.32));
+        // Harm above 0 keeps its band and color; the commendation stays in the timeline.
+        const harmed = card({ profile, score: 30 });
+        expect(harmed).toContain('>30 Moderate</span>');
+        expect(harmed).toContain(`background-color:${scoreColor(30, 0.32)}`);
+        // Without a commendation, 0 stays grey.
+        expect(card({ profile: base, score: 0 })).toContain(
+            '>0 Neutral</span>'
+        );
     });
 
     it('keeps the admin extras: its own link, the score at 0, and children', () => {

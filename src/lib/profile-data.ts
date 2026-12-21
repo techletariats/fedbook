@@ -253,6 +253,10 @@ export const EVENT_TYPES = {
     settlement: 'Settlement',
     appointed: 'Appointed',
     elected: 'Elected',
+    // Highlighted for exceptional work, community service or another honorable mention (Jade,
+    // 2026-12-20), sourced like every event. Adds nothing to the Record score; at a score of 0 it
+    // turns the harm bar green ("0 Commended", scoreTone()).
+    commendation: 'Commended',
     other: 'Other',
 } as const;
 
@@ -952,6 +956,13 @@ export function validateProfile(
         if (incident && (e.type === 'incident' || harm || kind))
             problems.push(
                 'incident is only for outcomes (an incident can’t be linked to another incident)'
+            );
+        if (
+            e.type === 'commendation' &&
+            (harm || kind || confirmation || incident || amount !== undefined)
+        )
+            problems.push(
+                'a commendation can’t have a harm, kind, confirmation, linked incident or amount'
             );
         for (const key of Object.keys(v))
             if (!EVENT_KEYS.includes(key))

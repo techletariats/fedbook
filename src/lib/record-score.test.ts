@@ -10,7 +10,10 @@ import {
     SCORE_LABEL,
     SHOW_RECORD_SCORE_PUBLICLY,
     recordScore,
+    COMMENDED_LABEL,
+    hasCommendation,
     scoreBand,
+    scoreWord,
     scoreColor,
     scoreText,
     scoreTone,
@@ -557,7 +560,7 @@ describe('score label, band and color', () => {
 
     it('bands the number', () => {
         expect([0, 1, 29, 30, 59, 60, 79, 80, 100].map(scoreBand)).toEqual([
-            'None',
+            'Neutral',
             'Low',
             'Low',
             'Moderate',
@@ -571,7 +574,9 @@ describe('score label, band and color', () => {
     });
 
     it('has three flat colors by band: grey, yellow, red', () => {
-        expect([0, 1, 29, 30, 59, 60, 79, 80, 100].map(scoreTone)).toEqual([
+        expect(
+            [0, 1, 29, 30, 59, 60, 79, 80, 100].map((n) => scoreTone(n))
+        ).toEqual([
             'neutral',
             'yellow',
             'yellow',
@@ -587,6 +592,59 @@ describe('score label, band and color', () => {
         expect(scoreColor(60)).toBe(scoreColor(100));
         expect(new Set([0, 1, 60].map((n) => scoreColor(n))).size).toBe(3);
         expect(scoreColor(30, 0.15)).toBe('oklch(0.87 0.17 100 / 0.15)');
+    });
+
+    it('turns green only at 0 with a commendation', () => {
+        expect(scoreTone(0, true)).toBe('green');
+        expect(scoreTone(0, false)).toBe('neutral');
+        expect(scoreTone(15, true)).toBe('yellow');
+        expect(scoreTone(60, true)).toBe('red');
+        expect(scoreColor(0, 1, true)).toBe('oklch(0.72 0.17 150)');
+        expect(scoreColor(0, 0.32, true)).toBe('oklch(0.72 0.17 150 / 0.32)');
+        expect(scoreColor(30, 1, true)).toBe(scoreColor(30));
+        expect(
+            new Set(
+                [
+                    [0, false],
+                    [0, true],
+                    [1, false],
+                    [60, false],
+                ].map(([n, c]) => scoreColor(n as number, 1, c as boolean))
+            ).size
+        ).toBe(4);
+    });
+
+    it('says "Commended" instead of the band only at 0', () => {
+        expect(COMMENDED_LABEL).toBe('Commended');
+        expect(scoreWord(0)).toBe('Neutral');
+        expect(scoreWord(0, true)).toBe('Commended');
+        expect(scoreWord(30, true)).toBe('Moderate');
+        expect(scoreWord(80, true)).toBe('Severe');
+    });
+});
+
+describe('commendations', () => {
+    const commendation = {
+        date: '2019-05-01',
+        type: 'commendation',
+        description: 'Received the department’s Medal of Valor.',
+        url: 'https://example.com/medal',
+    } as TimelineEvent;
+
+    it('finds a commendation event', () => {
+        expect(hasCommendation({ events: [commendation] })).toBe(true);
+        expect(hasCommendation({ events: [killing] })).toBe(false);
+        expect(hasCommendation({})).toBe(false);
+    });
+
+    it('adds nothing to the score and is no proof', () => {
+        const alone = recordScore(record([commendation]));
+        expect(alone.score).toBe(0);
+        expect(alone.items).toEqual([]);
+        expect(alone.unlinked).toBe(0);
+        const withKilling = recordScore(record([killing, commendation]));
+        expect(withKilling.score).toBe(recordScore(record([killing])).score);
+        expect(withKilling.items[0].proof).toEqual([]);
     });
 });
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { fixtureProfiles } from '@/test/fixtures';
 import {
+    EVENT_TYPES,
     MAX_PHOTO_BYTES,
     NO_RECORD_LABEL,
     isRealDate,
@@ -202,6 +203,33 @@ describe('validateProfile', () => {
         expect(errors).toMatch(/harm "bad"/);
         expect(errors).toMatch(/kind "worse"/);
         expect(errors).toMatch(/events\[0\]: unknown field "extra"/);
+    });
+
+    it('accepts a sourced commendation, and nothing that would score it', () => {
+        const commendation = {
+            date: '2019-05-01',
+            type: 'commendation',
+            description: 'Received the department’s lifesaving award.',
+            url: 'https://a.example/award',
+        };
+        expect(
+            validateProfile({ ...base(), events: [commendation] }).profile
+                ?.events[0]
+        ).toEqual(commendation);
+        expect(EVENT_TYPES.commendation).toBe('Commended');
+        expect(
+            errorsFor({ events: [{ ...commendation, url: '' }] }).join()
+        ).toMatch(/every event needs a source/);
+        for (const extra of [
+            { harm: 'none' },
+            { kind: 'other' },
+            { confirmation: 'established' },
+            { incident: '2019-01-01' },
+            { amount: 100 },
+        ])
+            expect(
+                errorsFor({ events: [{ ...commendation, ...extra }] }).join()
+            ).toMatch(/a commendation can’t have/);
     });
 
     it('sorts events oldest first and sources newest first, and reads amounts', () => {

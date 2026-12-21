@@ -21,7 +21,7 @@ import { getDocument } from '@/lib/firestore-rest';
 import { validateProfile, type ProfileRecord } from '@/lib/profile-data';
 import { describeDiff, diffProfile } from '@/lib/profile-diff';
 import { profilePath } from '@/lib/profiles';
-import { recordScore } from '@/lib/record-score';
+import { hasCommendation, recordScore } from '@/lib/record-score';
 import {
     ACTIONS,
     actionsFor,
@@ -226,7 +226,10 @@ export function ProfileReview({ id }: { id: string }) {
                     {revision && (
                         <StatusBadge status="draft" label="Changes waiting" />
                     )}
-                    <RecordScoreBadge score={recordScore(shown).score} />
+                    <RecordScoreBadge
+                        score={recordScore(shown).score}
+                        commended={hasCommendation(shown)}
+                    />
                 </div>
                 <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
                     {meta.createdAt && (

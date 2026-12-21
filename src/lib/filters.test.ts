@@ -8,6 +8,11 @@ import {
     filterOptions,
     filterProfiles,
     filtersToQuery,
+    COMMENDED_FILTERS,
+    HIGH_HARM_FILTERS,
+    harmLabel,
+    parseHarm,
+    publicScore,
     parseFilters,
     resetFilters,
     resultsSummary,
@@ -89,6 +94,8 @@ describe('parseFilters', () => {
             roles: [],
             location: 'Nashville, TN',
             statuses: ['fired'],
+            harm: [0, 100],
+            commended: false,
         });
     });
 
@@ -246,5 +253,190 @@ describe('the status filter, from employment and case status', () => {
         expect(
             ids(filterProfiles(profiles, f({ statuses: ['fired'] })))
         ).toEqual(['jane-roe']);
+    });
+});
+
+describe('harm level filter', () => {
+    const incident = (harm: 'death' | 'injury' | 'threat') => ({
+        date: '2020-01-01',
+        type: 'incident' as const,
+        description: 'x',
+        url: `https://a.org/${harm}`,
+        harm,
+    });
+    // Scores 0, 15, 30 and 60.
+    const scored: Profile[] = [
+        { ...base, id: 'zero-score' },
+        { ...base, id: 'threat-score', events: [incident('threat')] },
+        { ...base, id: 'injury-score', events: [incident('injury')] },
+        { ...base, id: 'death-score', events: [incident('death')] },
+    ];
+
+    it('uses the public score', () => {
+        expect(scored.map(publicScore)).toEqual([0, 15, 30, 60]);
+    });
+
+    it('parses ?harm=MIN-MAX, snapping to steps of 5 and keeping 0-100', () => {
+        expect(parseHarm('10-60')).toEqual([10, 60]);
+        expect(parseHarm('12-58')).toEqual([10, 60]);
+        expect(parseHarm('60-10')).toEqual([10, 60]);
+        expect(parseHarm('0-500')).toEqual([0, 100]);
+        expect(parseHarm('30-30')).toEqual([30, 30]);
+        for (const bad of ['', 'x', '10', '-5-10', '10-', 'a-b', '1.5-20'])
+            expect(parseHarm(bad)).toEqual([0, 100]);
+    });
+
+    it('reads the no-JavaScript slider fields, harmMin and harmMax', () => {
+        expect(parseHarm(undefined, '20', '75')).toEqual([20, 75]);
+        expect(parseHarm(undefined, '20', undefined)).toEqual([20, 100]);
+        expect(parseHarm(undefined, '0', '100')).toEqual([0, 100]);
+        expect(parseHarm(undefined, 'x', '50')).toEqual([0, 100]);
+        // ?harm= wins when both are there.
+        expect(parseHarm('40-50', '0', '100')).toEqual([40, 50]);
+        expect(parseFilters({ harmMin: '30', harmMax: '60' }).harm).toEqual([
+            30, 60,
+        ]);
+    });
+
+    it('round-trips through the URL, and leaves out the full scale', () => {
+        expect(filtersToQuery(f({ harm: [0, 100] }))).toBe('');
+        const filters = f({ harm: [30, 100], statuses: ['fired'] });
+        const query = filtersToQuery(filters);
+        expect(query).toBe('status=fired&harm=30-100');
+        expect(
+            parseFilters(Object.fromEntries(new URLSearchParams(query)))
+        ).toEqual(filters);
+        expect(findHref(f({ harm: [10, 60] }))).toBe('/find?harm=10-60');
+    });
+
+    it('matches scores inside the range, ends included', () => {
+        expect(ids(filterProfiles(scored, f({ harm: [15, 30] })))).toEqual([
+            'threat-score',
+            'injury-score',
+        ]);
+        expect(ids(filterProfiles(scored, f({ harm: [0, 0] })))).toEqual([
+            'zero-score',
+        ]);
+        expect(ids(filterProfiles(scored, f({ harm: [35, 100] })))).toEqual([
+            'death-score',
+        ]);
+        expect(filterProfiles(scored, f({}))).toHaveLength(4);
+    });
+
+    it('counts as one filter, with a label and a remove link', () => {
+        const filters = f({ harm: [10, 60] });
+        expect(activeFilterCount(filters)).toBe(1);
+        expect(activeFilterCount(f({}))).toBe(0);
+        expect(chosenFilters(filters)).toEqual([
+            { group: 'harm', value: '10-60', label: 'Harm level 10–60' },
+        ]);
+        expect(withoutFilter(filters, 'harm', '10-60').harm).toEqual([0, 100]);
+        expect(resetFilters(filters).harm).toEqual([0, 100]);
+        expect(harmLabel([30, 30])).toBe('Harm level 30');
+        expect(resultsSummary(1, 4, filters)).toBe(
+            '1 of 4 profiles matches your filters'
+        );
+    });
+
+    it('applies to the other groups’ counts', () => {
+        const options = filterOptions(scored, f({ harm: [60, 100] }));
+        expect(options.statuses).toEqual([]);
+        expect(options.commended).toEqual([]);
+        const withFired = scored.map((p) => ({
+            ...p,
+            employment: {
+                employed: 'no' as const,
+                separation: 'fired' as const,
+                url: 'https://a.org',
+            },
+        }));
+        expect(
+            filterOptions(withFired, f({ harm: [60, 100] })).statuses[0].count
+        ).toBe(1);
+    });
+});
+
+describe('commended filter', () => {
+    const commendation = {
+        date: '2019-05-01',
+        type: 'commendation' as const,
+        description: 'Received a lifesaving award.',
+        url: 'https://a.org/award',
+    };
+    const death = {
+        date: '2020-01-01',
+        type: 'incident' as const,
+        description: 'x',
+        url: 'https://a.org/death',
+        harm: 'death' as const,
+    };
+    const people: Profile[] = [
+        { ...base, id: 'plain-one' },
+        { ...base, id: 'commended-one', events: [commendation] },
+        { ...base, id: 'commended-harm', events: [death, commendation] },
+        { ...base, id: 'harm-only', events: [death] },
+    ];
+
+    it('reads ?commended=1 (and a checkbox’s "on"), and nothing else', () => {
+        expect(parseFilters({ commended: '1' }).commended).toBe(true);
+        expect(parseFilters({ commended: 'on' }).commended).toBe(true);
+        expect(parseFilters({ commended: '0' }).commended).toBe(false);
+        expect(parseFilters({ commended: 'yes please' }).commended).toBe(false);
+        expect(parseFilters({}).commended).toBe(false);
+    });
+
+    it('round-trips through the URL', () => {
+        const filters = f({ commended: true, harm: [0, 0] });
+        expect(filtersToQuery(filters)).toBe('harm=0-0&commended=1');
+        expect(
+            parseFilters(
+                Object.fromEntries(new URLSearchParams(filtersToQuery(filters)))
+            )
+        ).toEqual(filters);
+        expect(findHref(COMMENDED_FILTERS)).toBe('/find?commended=1');
+        expect(findHref(HIGH_HARM_FILTERS)).toBe('/find?harm=50-100');
+    });
+
+    it('matches only profiles with a commendation, with or without harm', () => {
+        expect(ids(filterProfiles(people, f({ commended: true })))).toEqual([
+            'commended-one',
+            'commended-harm',
+        ]);
+        expect(
+            ids(filterProfiles(people, f({ commended: true, harm: [0, 0] })))
+        ).toEqual(['commended-one']);
+        expect(ids(filterProfiles(people, HIGH_HARM_FILTERS))).toEqual([
+            'commended-harm',
+            'harm-only',
+        ]);
+    });
+
+    it('counts, labels and removes like the other filters', () => {
+        const filters = f({ commended: true });
+        expect(activeFilterCount(filters)).toBe(1);
+        expect(chosenFilters(filters)).toEqual([
+            { group: 'commended', value: '1', label: 'Commended' },
+        ]);
+        expect(withoutFilter(filters, 'commended', '1').commended).toBe(false);
+        expect(resetFilters(filters).commended).toBe(false);
+    });
+
+    it('offers the option only when someone is commended, counting within the other filters', () => {
+        expect(filterOptions(people, f({})).commended).toEqual([
+            {
+                value: '1',
+                label: 'Commended only',
+                count: 2,
+                checked: false,
+            },
+        ]);
+        expect(
+            filterOptions(people, f({ harm: [0, 0] })).commended[0].count
+        ).toBe(1);
+        expect(filterOptions([people[0]], f({})).commended).toEqual([]);
+        // Still listed when it's on, so it can be turned off.
+        expect(
+            filterOptions([people[0]], f({ commended: true })).commended
+        ).toHaveLength(1);
     });
 });

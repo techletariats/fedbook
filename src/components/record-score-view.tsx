@@ -8,10 +8,10 @@ import {
     MAX_SCORE,
     SCORE_LABEL,
     SCORE_SHORT_LABEL,
+    hasCommendation,
     recordScore,
-    scoreBand,
     scoreColor,
-    scoreText,
+    scoreWord,
     type RecordScore,
 } from '@/lib/record-score';
 
@@ -24,11 +24,14 @@ import {
  */
 export function RecordScoreBadge({
     score,
+    commended = false,
     short = false,
     href,
     className,
 }: {
     score: number;
+    /** The record has a commendation: at 0 it's green, "Commended". */
+    commended?: boolean;
     short?: boolean;
     href?: string;
     className?: string;
@@ -42,10 +45,12 @@ export function RecordScoreBadge({
             className
         ),
         style: {
-            backgroundColor: scoreColor(score, 0.15),
-            borderColor: scoreColor(score),
+            backgroundColor: scoreColor(score, 0.15, commended),
+            borderColor: scoreColor(score, 1, commended),
         },
-        title: short ? `${SCORE_LABEL}: ${scoreText(score)}` : undefined,
+        title: short
+            ? `${SCORE_LABEL}: ${scoreWord(score, commended)} · ${score}`
+            : undefined,
     };
     const text = (
         <>
@@ -53,7 +58,7 @@ export function RecordScoreBadge({
             <span aria-hidden={short || undefined}>{label}</span>
             <span aria-hidden> · </span>
             <span className="sr-only">: </span>
-            {scoreBand(score)} {score}
+            {scoreWord(score, commended)} {score}
         </>
     );
     return href ? (
@@ -68,9 +73,11 @@ export function RecordScoreBadge({
 /** A dot in the score's color. Decorative: the band word and number always show beside it. */
 export function ScoreDot({
     score,
+    commended = false,
     className,
 }: {
     score: number;
+    commended?: boolean;
     className?: string;
 }) {
     return (
@@ -80,17 +87,33 @@ export function ScoreDot({
                 'inline-block size-2.5 shrink-0 rounded-full',
                 className
             )}
-            style={{ backgroundColor: scoreColor(score) }}
+            style={{ backgroundColor: scoreColor(score, 1, commended) }}
         />
     );
 }
 
-/** A bar filled to the score, in its color. Decorative, like ScoreDot. */
-export function ScoreMeter({ score }: { score: number }) {
+/**
+ * A bar filled to the score, in its color. Decorative, like ScoreDot. At 0 with a commendation
+ * the empty track is tinted green, so the bar reads green without filling it (a full bar would
+ * look like 100).
+ */
+export function ScoreMeter({
+    score,
+    commended = false,
+}: {
+    score: number;
+    commended?: boolean;
+}) {
+    const green = commended && score === 0;
     return (
         <span
             aria-hidden
             className="block h-2 w-full overflow-hidden rounded-full bg-muted"
+            style={
+                green
+                    ? { backgroundColor: scoreColor(0, 0.45, true) }
+                    : undefined
+            }
         >
             <span
                 className="block h-full rounded-full"
@@ -117,6 +140,7 @@ export function RecordScoreBreakdown({
     /** The admin version: says how to fix untagged incidents, and shows overrides. */
     admin?: boolean;
 }) {
+    const commended = hasCommendation(profile);
     return (
         <section
             aria-labelledby="record-score"
@@ -130,8 +154,14 @@ export function RecordScoreBreakdown({
                     {SCORE_LABEL}
                 </h2>
                 <p className="flex items-center gap-2 font-heading text-3xl font-semibold tabular-nums">
-                    <ScoreDot score={score.score} className="size-3.5" />
-                    <span className="text-xl">{scoreBand(score.score)} · </span>
+                    <ScoreDot
+                        score={score.score}
+                        commended={commended}
+                        className="size-3.5"
+                    />
+                    <span className="text-xl">
+                        {scoreWord(score.score, commended)} ·{' '}
+                    </span>
                     {score.score}
                     <span className="text-base font-normal text-muted-foreground">
                         {' '}
@@ -139,7 +169,7 @@ export function RecordScoreBreakdown({
                     </span>
                 </p>
             </div>
-            <ScoreMeter score={score.score} />
+            <ScoreMeter score={score.score} commended={commended} />
             <p className="text-sm">
                 Counts only documented incidents from the cited sources below.
                 It’s not a prediction.
@@ -151,6 +181,14 @@ export function RecordScoreBreakdown({
                 {score.raw > MAX_SCORE &&
                     ` The lines add up to ${score.raw}; the score stops at ${MAX_SCORE}.`}
             </p>
+            {commended && (
+                <p className="text-sm">
+                    {score.score === 0
+                        ? 'Commended: the record includes a sourced commendation (see the timeline). '
+                        : 'The record also includes a sourced commendation (see the timeline). '}
+                    Commendations add nothing to the score.
+                </p>
+            )}
             <details className="text-sm">
                 <summary className="cursor-pointer underline underline-offset-4">
                     How this is calculated
@@ -179,8 +217,10 @@ export function RecordScoreBreakdown({
                         is usually not in dispute, its legality was.
                     </li>
                     <li>
-                        Bands: 0 None, 1-29 Low, 30-59 Moderate, 60-79 High,
-                        80-100 Severe.
+                        Bands: 0 Neutral, 1-29 Low, 30-59 Moderate, 60-79 High,
+                        80-100 Severe. At 0, a sourced commendation (exceptional
+                        work, community service or another honorable mention)
+                        shows as Commended.
                     </li>
                 </ul>
             </details>

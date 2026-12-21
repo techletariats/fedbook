@@ -6,15 +6,23 @@ import { ChevronDown } from 'lucide-react';
 
 import { Button } from '@/components/atoms/button';
 import { Input } from '@/components/atoms/input';
-import type { FilterOption, FilterOptions } from '@/lib/filters';
+import {
+    FULL_HARM,
+    type FilterOption,
+    type FilterOptions,
+    type HarmRange,
+} from '@/lib/filters';
+import { HarmRangeField } from '@/components/harm-range';
 import { LocationPicker } from '@/components/location-picker';
 import { parseLocation } from '@/lib/location';
+import { SHOW_RECORD_SCORE_PUBLICLY } from '@/lib/record-score';
 
-type CheckGroup = 'roles' | 'statuses';
+type CheckGroup = 'roles' | 'statuses' | 'commended';
 
 const LEGENDS: Record<CheckGroup, string> = {
     roles: 'Role',
     statuses: 'Status',
+    commended: 'Commendations',
 };
 
 /** True once React runs in the browser; false in the server HTML. */
@@ -30,10 +38,12 @@ type Selection = Record<CheckGroup, string[]>;
 const selectionOf = (options: FilterOptions): Selection => ({
     roles: options.roles.filter((o) => o.checked).map((o) => o.value),
     statuses: options.statuses.filter((o) => o.checked).map((o) => o.value),
+    commended: options.commended.filter((o) => o.checked).map((o) => o.value),
 });
 
 /**
- * Role and status checkboxes, and a "City or state" picker (only the state filters, for now). They belong to the search form named by `formId`, so
+ * Role and status checkboxes, a "City or state" picker (only the state filters, for now), the harm
+ * level range (HarmRangeField) and "Commended only". They belong to the search form named by `formId`, so
  * the search and the filters always travel together in the URL. Without JavaScript, "Show
  * results" submits the form and the server renders the list. With it, `autoSubmit` updates the
  * results as soon as a box changes (results stay on the same page, so it isn't a change of
@@ -45,6 +55,7 @@ export function FilterPanel({
     options,
     params,
     location = '',
+    harm = FULL_HARM,
     query,
     activeCount,
     resetHref,
@@ -58,9 +69,11 @@ export function FilterPanel({
     formId: string;
     options: FilterOptions;
     /** Each group's name in the URL, from FILTER_PARAMS. */
-    params: Record<CheckGroup | 'location', string>;
+    params: Record<CheckGroup | 'location' | 'harm', string>;
     /** The location text in the URL. */
     location?: string;
+    /** The harm level range in the URL. Shown while SHOW_RECORD_SCORE_PUBLICLY is on. */
+    harm?: HarmRange;
     /** The search text in the URL. Given, the panel has a name box at the top (on /find). */
     query?: string;
     activeCount: number;
@@ -79,12 +92,13 @@ export function FilterPanel({
 
     // The boxes follow the URL: when it changes (back, forward, a "remove" link), reset them.
     const fromUrl = selectionOf(options);
-    const signature = JSON.stringify([fromUrl, location, query]);
+    const signature = JSON.stringify([fromUrl, location, query, harm]);
     const [state, setState] = useState({
         signature,
         selected: fromUrl,
         location,
         query: query ?? '',
+        harm,
     });
     if (state.signature !== signature)
         setState({
@@ -92,6 +106,7 @@ export function FilterPanel({
             selected: fromUrl,
             location,
             query: query ?? '',
+            harm,
         });
     // Something differs from the URL (the last search), so there's something to apply.
     const sameSet = (a: string[], b: string[]) =>
@@ -100,7 +115,10 @@ export function FilterPanel({
         state.location.trim() !== location.trim() ||
         state.query.trim() !== (query ?? '').trim() ||
         !sameSet(state.selected.roles, fromUrl.roles) ||
-        !sameSet(state.selected.statuses, fromUrl.statuses);
+        !sameSet(state.selected.statuses, fromUrl.statuses) ||
+        !sameSet(state.selected.commended, fromUrl.commended) ||
+        state.harm[0] !== harm[0] ||
+        state.harm[1] !== harm[1];
     // The hint follows what the URL (the last submit) says, not every keystroke.
     const needsState = location.trim() !== '' && !parseLocation(location);
 
@@ -325,6 +343,19 @@ export function FilterPanel({
                 {group('roles')}
                 {locationBox}
                 {statusBox}
+                {SHOW_RECORD_SCORE_PUBLICLY && (
+                    <HarmRangeField
+                        id={`${formId}-${params.harm}`}
+                        formId={formId}
+                        value={state.harm}
+                        defaultValue={harm}
+                        onChange={(range) =>
+                            setState((s) => ({ ...s, harm: range }))
+                        }
+                        hydrated={hydrated}
+                    />
+                )}
+                {group('commended')}
                 <div
                     className={
                         applyWhenChanged

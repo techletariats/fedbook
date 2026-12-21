@@ -14,7 +14,7 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 
 | Route               | What it does                                                                                                                                                                                                                            |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                 | "This is what democracy looks like." heading, search with Search and Browse all buttons, a collapsed filter panel (location and status; sends you to `/find`), the five most recently added profiles plus a "Browse all N profiles" card, and "Browse by department" |
+| `/`                 | "This is what democracy looks like." heading, search with Search and Browse all buttons, a collapsed filter panel (location, status, harm level and commended; sends you to `/find`), the five most recently added profiles plus a "Browse all N profiles" card, and "Browse by department". Then "Recently added: high harm" (harm level 50 or above, to `/find?harm=50-100`) and "Recently added: commended" (to `/find?commended=1`), each hidden while empty |
 | `/find?q=`          | Every profile, or the ones matching every word of the search, narrowed by the filters below. Works without JavaScript. `/browse` redirects here                                                                                         |
 | `/find/<role>`      | Police only for now: 308-redirects to `/find`, keeping the search and filters. Returns as one role's search when `PUBLIC_ROLES` has two or more roles                                                                                   |
 | `/<role>`           | Everyone in a role (`/police`), with a link per state that has profiles                                                                                                                                                                 |
@@ -79,6 +79,13 @@ in the future." And: "The find page just becomes the find page."
   until there are more profiles): `src/lib/location.ts` reads a postal code or full name, with or
   without a city. No state found: the hint "Add a state, like TN" and no filtering. Old `?state=`
   and `?topic=` links are ignored. The home page has a "Browse all" button to `/find`.
+- Harm level (2026-12-20, Jade asked): a range on the public Documented harm score, 0-100 in steps
+  of 5, `?harm=10-60` (left out at 0-100). A dual-thumb slider (two native range inputs, each
+  labelled minimum or maximum, with the band in `aria-valuetext`); the panel says the range as
+  text ("Harm level 10–60"). Without JavaScript it's two number boxes sent as
+  `?harmMin=&harmMax=`, which the parser reads too. Only while `SHOW_RECORD_SCORE_PUBLICLY` is on.
+- Commended (2026-12-20): "Commended only" (`?commended=1`), profiles with a `commendation`
+  event. Listed only when someone has one (or it's on).
 
 ## Media on profiles (2026-12-04, Jade asked)
 

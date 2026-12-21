@@ -47,12 +47,18 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   outcome's `incident` (the incident's date, validated, "Linked incident" in the admin editor), or
   the profile has exactly one incident and nothing is linked. Unlinked outcomes show no proof and
   can't establish an incident (only pending ones keep it alleged), so never place proof by date.
-  An event's `confirmation` overrides all of that. Bands (None/Low/Moderate/High/Severe) and three flat colors (grey at
-  0, yellow for Low and Moderate, red for High and Severe; Jade, 2026-12-20) are defined only in
-  `scoreBand()` and `scoreTone()`/`scoreColor()`; color never goes on text. Full
+  An event's `confirmation` overrides all of that. Bands (Neutral/Low/Moderate/High/Severe; 0 is
+  "Neutral", not "None") and flat colors (grey at 0, yellow for Low and Moderate, red for High and
+  Severe, and green at 0 when the record has a commendation; Jade, 2026-12-20) are defined only in
+  `scoreBand()`, `scoreWord()` and `scoreTone()`/`scoreColor()`; color never goes on text. Full
   rubric: `Documentation/Profile Data - Fields and Sourcing Rules.md`.
+- **Commendations (Jade, 2026-12-20):** an officer highlighted for exceptional work, community
+  service or another honorable mention gets a `commendation` event ("Commended" on the timeline),
+  sourced like every event. It adds nothing to the score and can't carry harm, kind,
+  confirmation, a linked incident or an amount. At score 0 with a commendation the harm bar is
+  green and reads "0 Commended"; above 0 the bar keeps its band and color.
 - **Public since 2026-12-20 (Jade):** `SHOW_RECORD_SCORE_PUBLICLY = true` shows the "Harm level" bar along the
-  bottom of every public card (at 0 too, "0 None" in grey) and the profile page, with the breakdown and its sources. The admin pages
+  bottom of every public card (at 0 too, "0 Neutral" in grey, or "0 Commended" in green) and the profile page, with the breakdown and its sources. The admin pages
   (`/admin/profiles/<id>`, the admin cards, `/admin/scores`) always show it.
 - TEMPORARY: `withDerivedFields()` (`src/lib/legacy-fields.ts`) derives the new fields from
   `title`/`status` for documents `pnpm migrate:fields` hasn't reached. Remove it once production
@@ -124,7 +130,7 @@ React App version is in git history.
   thumbnails through Next's image optimizer; posts on X are static cards, never X's script.
   The one exception is analytics: Umami Cloud (`src/components/analytics.tsx`, Jade, 2026-12-20),
   cookie-free, production domains only, without search params, honoring Do Not Track, not on `/admin`.
-- **Filters live in the URL** (`?q=&role=&location=&status=`; `role` only with `ROLE_CHOICE`) and work without JavaScript.
+- **Filters live in the URL** (`?q=&role=&location=&status=&harm=10-60&commended=1`; `role` only with `ROLE_CHOICE`, `harm` only while the score is public) and work without JavaScript.
   Keep new filters that way, with the logic pure in `src/lib/filters.ts`.
 - **Vitest** for tests next to the code (`foo.test.ts`). Prettier with 4 spaces, like Communalists.
 
@@ -153,7 +159,7 @@ React App version is in git history.
 | `src/test/`                     | Fixtures: a few real profiles and departments as stored on 2026-12-20                                       |
 | `scripts/`                      | `draft-add.ts`, `admin-add.ts`, `migrate-firestore.ts`, `migrate-fields.ts`; `lib/cli-auth.ts` is the login |
 | `drafts/`                       | Gitignored. Draft JSON files for `pnpm draft:add`                                                           |
-| `src/lib/filters.ts`            | Role, location (state only) and status filters: URL parsing, matching, counts. Pure and tested              |
+| `src/lib/filters.ts`            | Role, location (state only), status, harm level and commended filters: URL, matching, counts. Pure, tested  |
 | `src/lib/legacy-hash.ts`        | Sends the old `#/profile/<id>` links to `/profile/<id>`                                                     |
 | `src/lib/site.ts`               | Name, URL, description, and the Google Form for suggesting a profile                                        |
 | `src/app/`                      | Home, `/find?q=`, `/find/<role>`, `/<role>` lists, `/<role>/<state>`, `/<role>/<id>`, `/departments/<id>`   |

@@ -5,9 +5,64 @@ import { FilterPanel } from '@/components/filter-panel';
 import { LegacyHashRedirect } from '@/components/legacy-hash-redirect';
 import { BrowseAllCard, ProfileList } from '@/components/profile-card';
 import { SearchForm } from '@/components/search-form';
-import { EMPTY_FILTERS, FILTER_PARAMS, filterOptions } from '@/lib/filters';
-import { findPath, recentlyAdded } from '@/lib/profiles';
+import {
+    COMMENDED_FILTERS,
+    EMPTY_FILTERS,
+    FILTER_PARAMS,
+    HIGH_HARM,
+    HIGH_HARM_FILTERS,
+    filterOptions,
+    filterProfiles,
+    findHref,
+} from '@/lib/filters';
+import { findPath, recentlyAdded, type Profile } from '@/lib/profiles';
 import { getProfiles } from '@/lib/profile-store';
+import { SHOW_RECORD_SCORE_PUBLICLY } from '@/lib/record-score';
+
+/** How many cards each "Recently added" section shows, before its "Browse all" card. */
+const RECENT_COUNT = 5;
+
+/**
+ * One "Recently added" section: the newest cards of a list, a "See all" link by the heading and
+ * a "Browse all" card at the end. Left out when the list is empty.
+ */
+function RecentSection({
+    id,
+    heading,
+    profiles,
+    href,
+    seeAll,
+    browseAll,
+}: {
+    id: string;
+    heading: string;
+    profiles: Profile[];
+    href: string;
+    seeAll: string;
+    browseAll: string;
+}) {
+    if (profiles.length === 0) return null;
+    return (
+        <section aria-labelledby={id} className="flex flex-col gap-4">
+            <div className="flex items-baseline justify-between gap-4">
+                <h2 id={id} className="font-heading text-xl font-semibold">
+                    {heading}
+                </h2>
+                <Link
+                    href={href}
+                    className="shrink-0 text-sm underline underline-offset-4"
+                >
+                    {seeAll}
+                </Link>
+            </div>
+            <ProfileList
+                wide
+                profiles={recentlyAdded(profiles, RECENT_COUNT)}
+                after={<BrowseAllCard href={href} label={browseAll} />}
+            />
+        </section>
+    );
+}
 
 const FORM_ID = 'home-form';
 
@@ -16,7 +71,15 @@ export const revalidate = 3600;
 
 export default async function HomePage() {
     const everyone = await getProfiles();
-    const newest = recentlyAdded(everyone, 5);
+    const newest = recentlyAdded(everyone, RECENT_COUNT);
+    // Jade, 2026-12-20: recently added with high harm ("above 50": HIGH_HARM, 50-100, so no score
+    // above 50 is left out by the steps of 5) and recently added commended. Each section, its count
+    // and its link use the same /find filters.
+    const highHarm = SHOW_RECORD_SCORE_PUBLICLY
+        ? filterProfiles(everyone, HIGH_HARM_FILTERS)
+        : [];
+    const commended = filterProfiles(everyone, COMMENDED_FILTERS);
+    const profilesWord = (n: number) => (n === 1 ? 'profile' : 'profiles');
 
     return (
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 py-12">
@@ -55,7 +118,11 @@ export default async function HomePage() {
                         params={FILTER_PARAMS}
                         activeCount={0}
                         resetHref="/find"
-                        title="Filter by location or status"
+                        title={
+                            SHOW_RECORD_SCORE_PUBLICLY
+                                ? 'Filter by location, status or harm level'
+                                : 'Filter by location or status'
+                        }
                         submitLabel="Show profiles"
                     />
                 </div>
@@ -95,6 +162,23 @@ export default async function HomePage() {
                     </Link>
                 </p>
             </section>
+
+            <RecentSection
+                id="newest-high-harm"
+                heading="Recently added: high harm"
+                profiles={highHarm}
+                href={findHref(HIGH_HARM_FILTERS)}
+                seeAll={`See all ${highHarm.length}`}
+                browseAll={`Browse all ${highHarm.length} ${profilesWord(highHarm.length)} at harm level ${HIGH_HARM[0]}+`}
+            />
+            <RecentSection
+                id="newest-commended"
+                heading="Recently added: commended"
+                profiles={commended}
+                href={findHref(COMMENDED_FILTERS)}
+                seeAll={`See all ${commended.length}`}
+                browseAll={`Browse all ${commended.length} commended ${profilesWord(commended.length)}`}
+            />
         </div>
     );
 }
