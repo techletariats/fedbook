@@ -15,7 +15,7 @@ import {
     filterProfiles,
     findHref,
 } from '@/lib/filters';
-import { findPath, recentlyAdded, type Profile } from '@/lib/profiles';
+import { featuredProfiles, findPath, type Profile } from '@/lib/profiles';
 import { getProfiles } from '@/lib/profile-store';
 import {
     MAX_SCORE,
@@ -69,7 +69,7 @@ function HomeSection({
             </div>
             <ProfileList
                 wide
-                profiles={recentlyAdded(profiles, SECTION_COUNT)}
+                profiles={featuredProfiles(profiles, SECTION_COUNT)}
                 after={<BrowseAllCard href={href} label={browseAll} />}
             />
         </section>

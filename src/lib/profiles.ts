@@ -134,6 +134,26 @@ export function recentlyAdded(profiles: Profile[], count: number): Profile[] {
         .slice(0, count);
 }
 
+/** Whether a profile has its own picture (a headshot or a licensed photo), not the default. */
+export function hasPhoto(p: Pick<Profile, 'image' | 'media'>): boolean {
+    return !!p.image || !!avatarPhoto(p);
+}
+
+/**
+ * The home page's section cards (Jade, 2026-12-21: "prefer profiles with photos"): the newest
+ * profiles with a photo first, then the newest without one only if there aren't enough.
+ */
+export function featuredProfiles(
+    profiles: Profile[],
+    count: number
+): Profile[] {
+    const newest = recentlyAdded(profiles, profiles.length);
+    return [
+        ...newest.filter(hasPhoto),
+        ...newest.filter((p) => !hasPhoto(p)),
+    ].slice(0, count);
+}
+
 /** Matches every word of the query against name, role, position, employment, case status, department, district, place, keywords and details. */
 export function searchProfiles(profiles: Profile[], query: string): Profile[] {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
