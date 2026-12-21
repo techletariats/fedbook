@@ -29,7 +29,7 @@ export default async function HomePage() {
                     id="intro"
                     className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
                 >
-                    Know who’s policing you.
+                    This is what democracy looks like.
                 </h1>
                 <p className="max-w-2xl text-lg text-balance text-muted-foreground">
                     Fedbook collects the news, video and court records on police

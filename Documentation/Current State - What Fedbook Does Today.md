@@ -14,7 +14,7 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 
 | Route               | What it does                                                                                                                                                                                                                            |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                 | "Know who’s policing you." heading, search with Search and Browse all buttons, a collapsed filter panel (location and status; sends you to `/find`), the five most recently added profiles plus a "Browse all N profiles" card, and "Browse by department" |
+| `/`                 | "This is what democracy looks like." heading, search with Search and Browse all buttons, a collapsed filter panel (location and status; sends you to `/find`), the five most recently added profiles plus a "Browse all N profiles" card, and "Browse by department" |
 | `/find?q=`          | Every profile, or the ones matching every word of the search, narrowed by the filters below. Works without JavaScript. `/browse` redirects here                                                                                         |
 | `/find/<role>`      | Police only for now: 308-redirects to `/find`, keeping the search and filters. Returns as one role's search when `PUBLIC_ROLES` has two or more roles                                                                                   |
 | `/<role>`           | Everyone in a role (`/police`), with a link per state that has profiles                                                                                                                                                                 |
@@ -98,7 +98,7 @@ in the future." And: "The find page just becomes the find page."
 
 ## Find pages, categories, photos and districts (2026-12-05, Jade asked)
 
-- Homepage heading "Know who’s policing you." (Jade, 2026-12-20; it was "Name and badge number.", but Fedbook has no badge numbers), with the search
+- Homepage heading "This is what democracy looks like." (Jade, 2026-12-20, to match Communalists; it was "Name and badge number.", then "Know who’s policing you."), with the search
   placeholder "Name, department or keyword". Fedbook has no badge numbers (data/README.md rules out the
   column), so search matches names; a number-only search with no results says so.
 - Homepage "Browse by category": Police, Politicians, Prosecutors, Judges, with counts, linking to

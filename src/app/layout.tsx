@@ -31,8 +31,8 @@ export const metadata: Metadata = {
     openGraph: {
         type: 'website',
         siteName: SITE_NAME,
-        // Matches the homepage headline (Jade, 2026-12-20; Fedbook has no badge numbers).
-        title: `${SITE_NAME}: Know who’s policing you.`,
+        // Matches the homepage headline (Jade, 2026-12-20: "more aligned with Communalists").
+        title: `${SITE_NAME}: This is what democracy looks like.`,
         description: SITE_DESCRIPTION,
     },
     // The image comes from src/app/opengraph-image.jpg (source: og/share.html).
