@@ -105,7 +105,7 @@ like "Police · Sergeant · Fired · Convicted". "Former" is never written anywh
 
 ### Events
 
-`[{ date, type, description, url, amount?, harm?, kind?, confirmation? }]`, shown oldest first. `date` is `YYYY-MM-DD`; if a
+`[{ date, type, description, url, amount?, harm?, kind?, confirmation?, incident? }]`, shown oldest first. `date` is `YYYY-MM-DD`; if a
 source gives only the month, leave the event out rather than guess a day. `type` is one of
 `incident`, `investigation`, `charged`, `indicted`, `pleaded-guilty`, `pleaded-no-contest`,
 `convicted`, `acquitted`, `charges-dropped`, `mistrial`, `sentenced`, `appeal`, `parole`,
@@ -126,6 +126,15 @@ event's source says:
   score works out from the whole profile (below). Leave it out unless that default is wrong for
   this incident, such as an old incident that's established while a newer case is only charged.
   The checks refuse any other value, and one on an event that isn't an incident.
+- `incident` (optional, outcomes only; 2026-12-20): the date (`YYYY-MM-DD`) of the incident on
+  this profile that the outcome (charged, convicted, acquitted, fired, settlement…) is about. Set
+  it in the admin editor ("Linked incident", a list of the profile's incidents). The Record score
+  shows an outcome's proof label only on its linked incident, and decides that incident's
+  established or alleged from it. Link every outcome on a profile with several incidents; on a
+  profile with one incident it's optional. The checks refuse a date that matches no incident, one
+  that matches two incidents on the same day, and a link on an incident. An outcome about several
+  incidents (one indictment on two counts) links to one; set the other incident's `confirmation`
+  by hand if needed.
 
 ## Record score, shown as "Documented harm" (Jade, 2026-12-20; incident-based, public)
 
@@ -165,11 +174,22 @@ charged):
 2. **Several incidents add up**, capped at 100.
 3. **Convictions, pleas, sentences, firings, decertification, settlements and lawsuits add no
    points.** They show as proof labels next to the incidents: "convicted", "fired", "settled
-   $6,000,000", "acquitted". An outcome event goes on the latest incident on or before its date
-   (the first incident when it's earlier); the case status and employment go on the latest
-   incident on or before their date. That placement is an approximation.
+   $6,000,000", "acquitted", only on the incident they belong to (2026-12-20: a profile with
+   unrelated matters showed one matter's acquittal or dropped charges next to another incident).
+   An incident's own outcomes are:
+   - the outcome events linked to it with `incident`;
+   - when the profile has exactly one incident and no outcome is linked: every outcome event (the
+     old behavior, unambiguous);
+   - when the profile has exactly one incident: the case status and employment (they can't be
+     linked);
+   - an outcome event that carries the harm or kind (a conviction describing the act): itself.
+
+   Any other outcome is **unlinked**: it stays in the timeline but shows no proof label anywhere,
+   and the admin pages count it ("2 outcomes not linked to an incident"; `/admin/scores` can sort
+   by it). Once one outcome on a profile is linked, the profile uses links only.
+
 4. **Confirmation weight:** an incident counts in full when established, at half (rounded up) when
-   only alleged. Worked out for the whole profile (an approximation; `profileConfirmation()`):
+   only alleged. Worked out per incident from its own outcomes (`confirmationFrom()`):
    - Established: any conviction, guilty or no-contest plea, sentence, firing or discharge,
      decertification, settlement (event or case status); or a case that ended without a
      conviction (acquitted, charges dropped, cleared: the act, such as a fatal shooting, is
@@ -177,7 +197,10 @@ charged):
      pending case at all (the facts aren't in dispute). Sustained official findings aren't
      represented in the data yet.
    - Alleged: the only outcomes are pending (under investigation, charged, indicted, a mistrial).
-   - An incident's `confirmation` field overrides it (set in the admin editor).
+   - No outcomes of its own: established, unless the profile's unlinked outcomes are only
+     pending (nothing resolved), then alleged. Unlinked outcomes can't establish an incident, so a
+     missing link never raises a score.
+   - An incident's `confirmation` field overrides all of it (set in the admin editor).
 5. **Breakdown:** one line per tagged incident: its date, points (with "alleged (half weight):
    60 → 30" when halved), the reason (harm or kind), proof labels and the source link.
 

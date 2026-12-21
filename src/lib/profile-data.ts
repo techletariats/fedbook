@@ -193,7 +193,8 @@ export type EventKind = keyof typeof EVENT_KINDS;
 
 /**
  * An incident's `confirmation`, an optional override for the Record score. By default the score
- * works it out from the whole profile's outcomes (established when there's a conviction, plea,
+ * works it out from the incident's own outcomes: the ones linked to it with `incident`, or all of
+ * them when the profile has a single incident (established when there's a conviction, plea,
  * sentence, firing, decertification or settlement, or no pending case; alleged when the only
  * outcomes are pending). Set it when that default is wrong for this incident.
  */
@@ -324,7 +325,17 @@ export interface TimelineEvent {
     kind?: EventKind;
     /** Overrides whether the Record score counts this incident as established or alleged. */
     confirmation?: Confirmation;
+    /**
+     * On an outcome (charged, convicted, fired, settlement…): the date of the incident on this
+     * profile it belongs to, so the Record score shows it next to that incident and nowhere else.
+     * Must match exactly one incident's date. Needed when a profile has several incidents.
+     */
+    incident?: string;
 }
+
+/** An event that describes what the person did: an `incident`, or any event with a harm or kind. */
+export const isIncident = (e: { type: string; harm?: string; kind?: string }) =>
+    e.type === 'incident' || !!e.harm || !!e.kind;
 
 /** Whether they still hold the job, and how they left, with its source. */
 export interface Employment {
@@ -767,6 +778,8 @@ export function validateProfile(
     });
 
     const events: TimelineEvent[] = [];
+    /** Each kept event's place in the input, for error messages. */
+    const eventAt: string[] = [];
     listOf(input, 'events', errors).forEach((v, i) => {
         const at = `events[${i}]`;
         if (!isObject(v)) return errors.push(`${at} must be an object`);
@@ -780,6 +793,7 @@ export function validateProfile(
         const harm = t(v, 'harm');
         const kind = t(v, 'kind');
         const confirmation = t(v, 'confirmation');
+        const incident = t(v, 'incident');
         const amount = parseAmount(v.amount);
         const problems: string[] = [];
         if (!isRealDate(e.date))
@@ -811,6 +825,14 @@ export function validateProfile(
             problems.push(
                 'confirmation is only for incidents (type incident, or a harm or kind set)'
             );
+        if (incident && !isRealDate(incident))
+            problems.push(
+                `incident "${incident}" must be the linked incident's date, written YYYY-MM-DD`
+            );
+        if (incident && (e.type === 'incident' || harm || kind))
+            problems.push(
+                'incident is only for outcomes (an incident can’t be linked to another incident)'
+            );
         for (const key of Object.keys(v))
             if (!EVENT_KEYS.includes(key))
                 problems.push(`unknown field "${key}"`);
@@ -821,7 +843,24 @@ export function validateProfile(
         if (harm) event.harm = harm as Harm;
         if (kind) event.kind = kind as EventKind;
         if (confirmation) event.confirmation = confirmation as Confirmation;
+        if (incident) event.incident = incident;
         events.push(event);
+        eventAt.push(at);
+    });
+    // An outcome's `incident` must name exactly one incident on this profile, by its date.
+    events.forEach((e, i) => {
+        if (!e.incident) return;
+        const matches = events.filter(
+            (o) => isIncident(o) && o.date === e.incident
+        ).length;
+        if (matches === 0)
+            errors.push(
+                `${eventAt[i]}: incident "${e.incident}" doesn't match any incident on this profile (use the incident's date)`
+            );
+        else if (matches > 1)
+            errors.push(
+                `${eventAt[i]}: incident "${e.incident}" matches ${matches} incidents on that date, so it can't say which one`
+            );
     });
 
     const media: MediaItem[] = [];
@@ -885,6 +924,7 @@ const EVENT_KEYS = [
     'harm',
     'kind',
     'confirmation',
+    'incident',
 ];
 
 /**
