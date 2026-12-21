@@ -9,7 +9,9 @@ import Link from 'next/link';
 import { ROLES, standingParts } from '@/lib/profile-data';
 import {
     SCORE_LABEL,
+    commendationCount,
     hasCommendation,
+    scoreBarText,
     scoreColor,
     scoreWord,
     topReasons,
@@ -138,7 +140,12 @@ export function ScoreOverview() {
                                                 commended
                                             ),
                                         }}
-                                        aria-label={`${SCORE_LABEL} ${word} · ${p.score.score}`}
+                                        aria-label={
+                                            scoreBarText(
+                                                p.score.score,
+                                                commendationCount(p)
+                                            ).aria
+                                        }
                                     >
                                         {p.score.score}
                                         <span className="font-sans text-xs font-medium">

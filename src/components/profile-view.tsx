@@ -44,6 +44,7 @@ import {
 import {
     SHOW_RECORD_SCORE_PUBLICLY,
     hasCommendation,
+    honorsUnit,
     recordScore,
     scoreTone,
     scoreWord,
@@ -101,7 +102,7 @@ function CommendationsCard({
                         }
                         word={scoreWord(0, true)}
                         value={count}
-                        unit={count === 1 ? 'honor' : 'honors'}
+                        unit={honorsUnit(count)}
                     />
                 }
             />
