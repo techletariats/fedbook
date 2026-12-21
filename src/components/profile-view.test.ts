@@ -143,3 +143,57 @@ describe('Documented harm on the public page', () => {
             );
     });
 });
+
+describe('ProfileView videos', () => {
+    const videosOf = (id: string) =>
+        fixtureProfiles()
+            .find((p) => p.id === id)!
+            .media.filter((m) => m.type === 'youtube');
+
+    it('shares one player between several videos, each linked without JavaScript', () => {
+        const profile = fixtureProfiles().find(
+            (p) => p.id === 'michael-collazo'
+        )!;
+        const videos = videosOf(profile.id);
+        expect(videos.length).toBeGreaterThan(1);
+        const html = render({ profile });
+        expect(html).toContain(`aria-label="All ${videos.length} videos"`);
+        // One player and one caption, for the first video.
+        expect(html.match(/>Play</g)).toHaveLength(1);
+        expect(html.match(/Watch on YouTube/g)).toHaveLength(1);
+        // Every video is a link to YouTube until JavaScript makes it a button.
+        for (const video of videos)
+            expect(html).toContain(
+                `href="${video.url.replace(/&/g, '&amp;')}"`
+            );
+        expect(html).toContain('aria-current="true"');
+        // Nothing from YouTube itself before a click.
+        expect(html).not.toContain('youtube-nocookie.com');
+        expect(html).not.toMatch(/src="https:\/\/i\.ytimg/);
+    });
+
+    it('keeps a single video as a card', () => {
+        const profile = fixtureProfiles().find((p) => p.id === 'bob-menendez')!;
+        expect(videosOf(profile.id)).toHaveLength(1);
+        const html = render({ profile });
+        expect(html).not.toMatch(/All \d+ videos/);
+        expect(html.match(/Watch on YouTube/g)).toHaveLength(1);
+    });
+
+    it('lists each video in the admin review when one changes', () => {
+        const before = fixtureProfiles().find(
+            (p) => p.id === 'michael-collazo'
+        )!;
+        const after = structuredClone(before);
+        const video = after.media.find((m) => m.type === 'youtube')!;
+        video.title = 'A new title';
+        const html = render({
+            profile: after,
+            changes: diffProfile(before, after),
+        });
+        expect(html).not.toContain('All 2 videos');
+        expect(html.match(/Watch on YouTube/g)).toHaveLength(
+            videosOf(before.id).length
+        );
+    });
+});

@@ -92,6 +92,11 @@ in the future." And: "The find page just becomes the find page."
 - YouTube (here and in "News and video") is play-on-click: a thumbnail through Next's image
   optimizer, and the `youtube-nocookie.com` player only after a click. Nothing loads from YouTube
   before that (checked in headless Chrome). Without JavaScript the thumbnail links to YouTube.
+- Two or more videos share one player (`src/components/video-gallery.tsx`, Jade asked
+  2026-12-20): the player and its caption, then a row of thumbnail buttons (scrolls on phones, a
+  grid from 640px) that put a video in the player. A playing player keeps playing the new video;
+  otherwise it shows its poster. Without JavaScript each thumbnail links to its video on YouTube.
+  The admin review still lists each video, so its changes show. One video keeps the single card.
 - Posts on X are static cards with the quoted text from the data, the account, date and a link.
   X's widget script is never loaded.
 - The file ships empty; a research agent is gathering real rows for review.
