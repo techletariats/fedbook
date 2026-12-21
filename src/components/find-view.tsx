@@ -80,9 +80,8 @@ export async function FindView({
                     {heading}
                 </h1>
                 <p className="text-lg text-muted-foreground">
-                    Search {pool.length} police officers by name, location or
-                    status, with the news, video and court records behind each
-                    profile.
+                    Search police officers by name, location or status, with the
+                    news, video and court records behind each profile.
                 </p>
             </div>
             {/* The fields live in the filter panel and join this form through their form attribute. */}
