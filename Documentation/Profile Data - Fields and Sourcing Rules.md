@@ -70,7 +70,7 @@ stops there. Without it, it asks before writing. Safe to run again.
 | `added`         | Yes                   | The day the profile joined, `YYYY-MM-DD`. The home page shows the five newest                                                                                                                         |
 | `image`         |                       | Headshot file name in `public/profiles/`, like `jane-doe.jpg`, or empty                                                                                                                               |
 | `events`        |                       | The timeline, below                                                                                                                                                                                   |
-| `sources`       |                       | `[{ url, title, date }]`: news and video behind the facts. YouTube links play on the page                                                                                                             |
+| `sources`       |                       | `[{ url, title, date }]`: the news behind the facts. YouTube links are refused here: add them to `media` as `youtube`, so they play in Videos (Jade, 2026-12-20)                                      |
 | `media`         |                       | Photos, videos, articles and posts, below                                                                                                                                                             |
 
 Every claim needs its source, and a profile needs at least one source of any kind (a summary, a

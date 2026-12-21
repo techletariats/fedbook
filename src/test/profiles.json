@@ -11,19 +11,25 @@
             "city": "Minneapolis",
             "district": "",
             "districtUrl": "",
-            "keywords": ["George Floyd", "Police Brutality"],
+            "keywords": [
+                "George Floyd",
+                "Police Brutality"
+            ],
             "details": [],
             "image": "derek-chauvin.jpg",
             "added": "2020-06-22",
             "events": [],
-            "sources": [
+            "sources": [],
+            "media": [
                 {
+                    "type": "youtube",
                     "url": "https://www.youtube.com/watch?v=vksEJR9EPQ8",
+                    "videoId": "vksEJR9EPQ8",
                     "title": "How George Floyd Was Killed in Police Custody",
-                    "date": "2020-06-01"
+                    "date": "2020-06-01",
+                    "source": "YouTube"
                 }
             ],
-            "media": [],
             "summary": {
                 "text": "Derek Michael Chauvin is an American former police officer involved in the killing of George Floyd in Minneapolis, Minnesota on May 25, 2020. During an arrest made by Chauvin and three other officers, he knelt on George Floyd's neck for seven minutes and 46 seconds while Floyd was handcuffed and lying face down on a street.",
                 "url": "https://en.wikipedia.org/wiki/Derek_Chauvin",
@@ -44,7 +50,10 @@
             "city": "Louisville",
             "district": "Criminal Interdiction Division",
             "districtUrl": "https://news.yahoo.com/breonna-taylor-case-whats-latest-115609419.html",
-            "keywords": ["Breonna Taylor", "Shooting"],
+            "keywords": [
+                "Breonna Taylor",
+                "Shooting"
+            ],
             "details": [],
             "image": "jonathan-mattingly.jpg",
             "added": "2020-06-23",
@@ -77,19 +86,37 @@
             "city": "Las Vegas",
             "district": "",
             "districtUrl": "",
-            "keywords": ["Shooting"],
+            "keywords": [
+                "Shooting"
+            ],
             "details": [],
             "image": "",
             "added": "2020-06-23",
-            "events": [],
-            "sources": [
+            "events": [
                 {
-                    "url": "https://www.youtube.com/watch?v=HMlzW6iVrRA",
-                    "title": "Bodycam Shows Police Fatally Shooting Man in Las Vegas Shootout",
-                    "date": "2017-08-07"
+                    "date": "2017-08-01",
+                    "type": "incident",
+                    "description": "Nelson was shot in the chest during an exchange of gunfire with Miguel Salas, 25, who opened fire when officers tried to remove him from a stolen truck; Nelson fired 10 rounds, and the coroner said Salas died from an officer's bullet to the head.",
+                    "url": "https://wsvn.com/news/us-world/vegas-officer-expected-to-survive-deadly-shootout/"
                 }
             ],
-            "media": [],
+            "sources": [
+                {
+                    "url": "https://wsvn.com/news/us-world/vegas-officer-expected-to-survive-deadly-shootout/",
+                    "title": "Vegas officer expected to survive deadly shootout",
+                    "date": "2017-08-05"
+                }
+            ],
+            "media": [
+                {
+                    "type": "youtube",
+                    "url": "https://www.youtube.com/watch?v=HMlzW6iVrRA",
+                    "videoId": "HMlzW6iVrRA",
+                    "title": "Bodycam Shows Police Fatally Shooting Man in Las Vegas Shootout",
+                    "date": "2017-08-07",
+                    "source": "YouTube"
+                }
+            ],
             "employment": {
                 "employed": "unknown"
             }
@@ -105,7 +132,11 @@
             "city": "Minneapolis",
             "district": "",
             "districtUrl": "",
-            "keywords": ["George Floyd", "Civil Rights", "Manslaughter"],
+            "keywords": [
+                "George Floyd",
+                "Civil Rights",
+                "Manslaughter"
+            ],
             "details": [],
             "image": "tou-thao.jpg",
             "added": "2026-12-02",
@@ -824,11 +855,6 @@
                 {
                     "url": "https://www.pbs.org/newshour/politics/former-sen-bob-menendez-receives-11-year-prison-sentence-for-bribery-conviction",
                     "title": "Former Sen. Bob Menendez receives 11-year prison sentence for bribery conviction",
-                    "date": "2025-01-29"
-                },
-                {
-                    "url": "https://www.youtube.com/watch?v=VOoP8sinkks",
-                    "title": "Menendez sentenced to 11 years for bribery, extortion and other crimes",
                     "date": "2025-01-29"
                 },
                 {
