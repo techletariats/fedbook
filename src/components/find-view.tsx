@@ -108,7 +108,10 @@ export async function FindView({
                 )}
             </div>
             <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start">
-                <section aria-labelledby="filters-heading">
+                <section
+                    aria-labelledby="filters-heading"
+                    className="lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto"
+                >
                     <h2 id="filters-heading" className="sr-only">
                         Filters
                     </h2>
