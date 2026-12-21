@@ -6,7 +6,7 @@ import { LiteYouTube } from '@/components/lite-youtube';
 import { MediaSection, PhotoCredit } from '@/components/media-section';
 import { StandingLine } from '@/components/profile-card';
 import { ProfilePhoto } from '@/components/profile-photo';
-import { RecordScoreBreakdown } from '@/components/record-score-view';
+import { RecordScoreBreakdown, ScoreDot } from '@/components/record-score-view';
 import { departmentPath } from '@/lib/department-data';
 import {
     fieldAnchor,
@@ -31,8 +31,15 @@ import {
     siteName,
     youTubeId,
     type Profile,
+    type TimelineEvent,
 } from '@/lib/profiles';
-import { SHOW_RECORD_SCORE_PUBLICLY } from '@/lib/record-score';
+import {
+    SHOW_RECORD_SCORE_PUBLICLY,
+    hasCommendation,
+    recordScore,
+    scoreColor,
+    scoreTone,
+} from '@/lib/record-score';
 
 const external = (
     <>
@@ -52,6 +59,66 @@ function SourceLink({ href, children }: { href: string; children: string }) {
             {children}
             {external}
         </a>
+    );
+}
+
+/**
+ * The side card for a commended officer with no documented harm (Jade, 2026-12-20): their
+ * commendations, newest first, instead of a "Documented harm" card at 0. Shown exactly when the
+ * harm bar is green (`scoreTone()`), so the rule lives in one place. In the admin review each
+ * commendation is marked like the timeline's items; the anchor stays on the timeline.
+ */
+function CommendationsCard({
+    commendations,
+}: {
+    commendations: ItemChange<TimelineEvent>[];
+}) {
+    const accent = scoreColor(0, 1, true);
+    return (
+        <section
+            aria-labelledby="commendations"
+            className="flex flex-col gap-3 rounded-xl border border-s-4 p-4"
+            style={{ borderInlineStartColor: accent }}
+        >
+            <h2
+                id="commendations"
+                className="flex items-center gap-2 font-heading text-lg font-semibold"
+            >
+                <ScoreDot score={0} commended className="size-3" />
+                Commendations
+            </h2>
+            <ol className="flex flex-col divide-y">
+                {commendations.map(({ item: e, kind }) => (
+                    <li
+                        key={`${kind ?? ''}${e.date}-${e.url}`}
+                        data-change={kind}
+                        className={marked(
+                            'flex flex-col gap-1 py-3 first:pt-0 last:pb-0',
+                            kind
+                        )}
+                    >
+                        {kind && <ChangeTag kind={kind} />}
+                        <p className="text-sm text-muted-foreground">
+                            <time dateTime={e.date}>{formatDate(e.date)}</time>
+                        </p>
+                        <p className={kind && 'change-text'}>{e.description}</p>
+                        <p className="text-sm text-muted-foreground">
+                            Source:{' '}
+                            <SourceLink href={e.url}>
+                                {siteName(e.url)}
+                            </SourceLink>
+                        </p>
+                    </li>
+                ))}
+            </ol>
+            <p className="border-t pt-3 text-sm text-muted-foreground">
+                No documented harm in the record. Everything sourced is in the{' '}
+                <a href="#timeline" className="underline underline-offset-4">
+                    timeline
+                </a>
+                .
+            </p>
+        </section>
     );
 }
 
@@ -112,6 +179,13 @@ export function ProfileView({
     const sources = changes?.sources ?? plain(profile.sources);
     const keywords = changes?.keywords ?? plain(profile.keywords);
     const details = changes?.details ?? plain(profile.details);
+    // Commended with no documented harm: the same condition that turns the harm bar green.
+    const commendedCard =
+        scoreTone(recordScore(profile).score, hasCommendation(profile)) ===
+        'green';
+    const commendations = events
+        .filter(({ item }) => item.type === 'commendation')
+        .sort((a, b) => b.item.date.localeCompare(a.item.date));
     const employment = profile.employment ?? { employed: 'unknown' };
     // "Unknown" isn't shown: there's nothing sourced to say.
     const hasEmployment = employment.employed !== 'unknown';
@@ -408,7 +482,12 @@ export function ProfileView({
                         </div>
                     )}
 
-                    {showScore && <RecordScoreBreakdown profile={profile} />}
+                    {showScore &&
+                        (commendedCard ? (
+                            <CommendationsCard commendations={commendations} />
+                        ) : (
+                            <RecordScoreBreakdown profile={profile} />
+                        ))}
 
                     {keywords.length > 0 && (
                         <section aria-labelledby="related">

@@ -56,7 +56,11 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   service or another honorable mention gets a `commendation` event ("Commended" on the timeline),
   sourced like every event. It adds nothing to the score and can't carry harm, kind,
   confirmation, a linked incident or an amount. At score 0 with a commendation the harm bar is
-  green and reads "0 Commended"; above 0 the bar keeps its band and color.
+  green and reads "0 Commended"; above 0 the bar keeps its band and color. On the profile page,
+  that same case (green, from `scoreTone()`) swaps the "Documented harm" side card for a
+  "Commendations" card: each commendation newest first with its source, then "No documented harm
+  in the record." (Jade, 2026-12-20). Above 0 the harm card stays and commendations stay on the
+  timeline.
 - **Public since 2026-12-20 (Jade):** `SHOW_RECORD_SCORE_PUBLICLY = true` shows the "Harm level" bar along the
   bottom of every public card (at 0 too, "0 Neutral" in grey, or "0 Commended" in green) and the profile page, with the breakdown and its sources. The admin pages
   (`/admin/profiles/<id>`, the admin cards, `/admin/scores`) always show it.
