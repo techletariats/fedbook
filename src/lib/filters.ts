@@ -461,8 +461,8 @@ export function resultsSummary(
 export const HIGH_HARM: HarmRange = [50, MAX_SCORE];
 
 /**
- * The home page's "Recently added" sections: profiles with high harm (HIGH_HARM) and commended
- * ones, each as the /find filters behind its "Browse all" link, so the section, its count and the
+ * The home page's two sections (Jade, 2026-12-21: commended first, then high harm): commended
+ * profiles and ones with high harm (HIGH_HARM), each as the /find filters behind its "Browse all" link, so the section, its count and the
  * link always agree.
  */
 export const HIGH_HARM_FILTERS: Filters = { ...EMPTY_FILTERS, harm: HIGH_HARM };
