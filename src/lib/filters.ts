@@ -60,7 +60,7 @@ export interface Filters {
     /** The search words, trimmed. */
     q: string;
     roles: Role[];
-    /** What was typed in "City and state", trimmed. Only its state filters, for now. */
+    /** What was typed in "City or state", trimmed. Only its state filters, for now. */
     location: string;
     statuses: Status[];
 }

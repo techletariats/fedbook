@@ -69,7 +69,13 @@ in the future." And: "The find page just becomes the find page."
   home page doesn't auto-submit, since that would leave the page.
 - Collapsible panel, closed on phones so results come first, opened on wide screens. Chosen
   filters show as "remove" chips above the results, with "Reset filters" (keeps the search).
-- Location is one "City and state" text box. Only the state filters for now (the city is ignored
+- Location is a "City or state" type-ahead picker (2026-12-20, Jade asked for autofill like Communalists):
+  a Popover + cmdk combobox that searches `/api/places?q=` (states first, then cities, up to 8, as
+  `{ label: "Nashville, Tennessee", state: "TN" }`) and has an "Any location" option to clear. Choosing
+  sets `?location=Nashville%2C+Tennessee`. The place data (`src/lib/places/data/us.json`, 1.2 MB,
+  from Communalists) is `server-only`, so it never ships to the browser. Without JavaScript it's
+  the old plain text box. Places are from GeoNames (cities500, CC BY 4.0), credited under the
+  picker. Only the state filters for now (the city is ignored
   until there are more profiles): `src/lib/location.ts` reads a postal code or full name, with or
   without a city. No state found: the hint "Add a state, like TN" and no filtering. Old `?state=`
   and `?topic=` links are ignored. The home page has a "Browse all" button to `/find`.

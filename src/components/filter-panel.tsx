@@ -7,6 +7,7 @@ import { ChevronDown } from 'lucide-react';
 import { Button } from '@/components/atoms/button';
 import { Input } from '@/components/atoms/input';
 import type { FilterOption, FilterOptions } from '@/lib/filters';
+import { LocationPicker } from '@/components/location-picker';
 import { parseLocation } from '@/lib/location';
 
 type CheckGroup = 'roles' | 'statuses';
@@ -32,7 +33,7 @@ const selectionOf = (options: FilterOptions): Selection => ({
 });
 
 /**
- * Role and status checkboxes, and a "City and state" box (only the state filters, for now). They belong to the search form named by `formId`, so
+ * Role and status checkboxes, and a "City or state" picker (only the state filters, for now). They belong to the search form named by `formId`, so
  * the search and the filters always travel together in the URL. Without JavaScript, "Show
  * results" submits the form and the server renders the list. With it, `autoSubmit` updates the
  * results as soon as a box changes (results stay on the same page, so it isn't a change of
@@ -248,29 +249,34 @@ export function FilterPanel({
     const locationBox = (
         <div className="flex flex-col gap-1.5 px-1">
             <label htmlFor={locationId} className="text-sm font-semibold">
-                City and state
+                City or state
             </label>
-            <Input
-                id={locationId}
-                form={formId}
-                name={params.location}
-                type="text"
-                autoComplete="off"
-                placeholder="Nashville, TN"
-                value={state.location}
-                aria-invalid={needsState || undefined}
-                aria-describedby={needsState ? `${locationId}-hint` : undefined}
-                onChange={(e) => {
-                    const value = e.currentTarget.value;
-                    setState((s) => ({ ...s, location: value }));
-                }}
-                onBlur={(e) => {
-                    // Typing doesn't search; leaving the box does, when the text changed.
-                    if (autoSubmit && e.currentTarget.value.trim() !== location)
-                        e.currentTarget.form?.requestSubmit();
-                }}
-                className="h-10"
-            />
+            {hydrated ? (
+                <LocationPicker
+                    id={locationId}
+                    formId={formId}
+                    name={params.location}
+                    value={state.location}
+                    onChange={(value) =>
+                        setState((s) => ({ ...s, location: value }))
+                    }
+                    submitOnChange={autoSubmit}
+                    invalid={needsState}
+                    describedBy={needsState ? `${locationId}-hint` : undefined}
+                />
+            ) : (
+                // Without JavaScript the picker can't search, so it's a plain text box.
+                <Input
+                    id={locationId}
+                    form={formId}
+                    name={params.location}
+                    type="text"
+                    autoComplete="off"
+                    placeholder="Nashville, TN"
+                    defaultValue={location}
+                    className="h-10"
+                />
+            )}
             {needsState && (
                 <p
                     id={`${locationId}-hint`}
@@ -279,6 +285,18 @@ export function FilterPanel({
                     Add a state, like TN
                 </p>
             )}
+            <p className="text-sm text-muted-foreground">
+                Places from{' '}
+                <a
+                    href="https://www.geonames.org/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline underline-offset-4"
+                >
+                    GeoNames
+                </a>
+                .
+            </p>
         </div>
     );
 

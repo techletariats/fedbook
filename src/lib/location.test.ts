@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { parseLocation } from './location';
+import usPlaces from './places/data/us.json';
+import { STATES } from './profile-data';
 
 describe('parseLocation', () => {
     it.each([
@@ -29,4 +31,17 @@ describe('parseLocation', () => {
             expect(parseLocation(text)).toBeNull();
         }
     );
+});
+
+describe('parseLocation with the picker labels', () => {
+    it('reads the state of every city in the place data', () => {
+        const bad = usPlaces.places.filter(
+            ([, name, state]) =>
+                !(state in STATES) ||
+                parseLocation(
+                    `${name}, ${usPlaces.regions[state as keyof typeof usPlaces.regions]}`
+                ) !== state
+        );
+        expect(bad.slice(0, 5)).toEqual([]);
+    });
 });
