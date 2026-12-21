@@ -74,9 +74,9 @@ Every profile is a real, named person, and some are tied to deaths that got nati
 
 ## Homepage (Jade, 2026-12-21)
 
-- Jade: "We don't want this to seem like it's anti police." The headline is "Public servants,
-  public record." (also the Open Graph title and `og/share.html`), and the intro names
-  commendations and documented harm both.
+- Jade: "We don't want this to seem like it's anti police." The h1 stays "This is what democracy
+  looks like." (Jade, 2026-12-21: "I don't want to change the h1"); the balance comes from the
+  sections below it.
 - Below the search: "Commended officers" first, then "High documented harm" (`HIGH_HARM`, 50-100),
   each with a one-line neutral description, its newest cards and a "Browse all" card, using the
   same `/find` filters as its link (`COMMENDED_FILTERS`, `HIGH_HARM_FILTERS`). No all-profiles
