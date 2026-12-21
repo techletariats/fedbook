@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { standingParts } from '@/lib/profile-data';
 import { diffProfile } from '@/lib/profile-diff';
+import type { TimelineEvent } from '@/lib/profiles';
 import {
     SCORE_LABEL,
     SHOW_RECORD_SCORE_PUBLICLY,
@@ -195,5 +196,112 @@ describe('ProfileView videos', () => {
         expect(html.match(/Watch on YouTube/g)).toHaveLength(
             videosOf(before.id).length
         );
+    });
+});
+
+describe('Commendations card (Jade, 2026-12-20)', () => {
+    // In-test only: no fake commendation goes into the fixtures or Firestore.
+    const commendation = (date: string, n: number): TimelineEvent => ({
+        date,
+        type: 'commendation',
+        description: `Commendation ${n} for community service.`,
+        url: `https://news.example/commendation-${n}`,
+    });
+    const zero = () =>
+        fixtureProfiles().find((p) => recordScore(p).score === 0)!;
+    // Above 0: the same fixture with an in-test incident.
+    const harmed = () => {
+        const profile = zero();
+        profile.events.push({
+            date: '2020-05-25',
+            type: 'incident',
+            harm: 'injury',
+            description: 'An incident.',
+            url: 'https://news.example/incident',
+        });
+        expect(recordScore(profile).score).toBeGreaterThan(0);
+        return profile;
+    };
+
+    it('replaces the Documented harm card at 0 with a commendation, newest first', () => {
+        const profile = zero();
+        profile.events.push(
+            commendation('2019-03-01', 1),
+            commendation('2024-06-15', 2)
+        );
+        const html = render({ profile });
+        expect(html).toContain('id="commendations"');
+        expect(html).toContain('>Commendations<');
+        expect(html).not.toContain('id="record-score"');
+        expect(html).not.toContain(SCORE_LABEL);
+        expect(html).not.toContain('How this is calculated');
+        expect(html).not.toContain('/ 100');
+        expect(html).toContain('No documented harm in the record.');
+        expect(html).toContain('href="#timeline"');
+        const card = html.slice(html.indexOf('id="commendations"'));
+        expect(card.indexOf('Commendation 2 for')).toBeLessThan(
+            card.indexOf('Commendation 1 for')
+        );
+        expect(card).toContain('href="https://news.example/commendation-1"');
+        expect(card).toContain('dateTime="2024-06-15">Jun 15, 2024<');
+    });
+
+    it('is built like the harm card: same frame, title and status row', () => {
+        const profile = zero();
+        profile.events.push(commendation('2024-06-15', 1));
+        const commended = render({ profile });
+        const harm = render({ profile: harmed() });
+        const frame = (html: string, id: string) =>
+            html.match(
+                new RegExp(`<section aria-labelledby="${id}" class="([^"]+)"`)
+            )?.[1];
+        expect(frame(commended, 'commendations')).toBeDefined();
+        expect(frame(commended, 'commendations')).toBe(
+            frame(harm, 'record-score')
+        );
+        // No accent border: the dot carries the color, as on the harm card.
+        expect(commended).not.toContain('border-s-4');
+        const title = (html: string, id: string) =>
+            html.match(new RegExp(`<h2 id="${id}" class="([^"]+)"`))?.[1];
+        expect(title(commended, 'commendations')).toBe(
+            title(harm, 'record-score')
+        );
+        expect(commended).toMatch(/Commended · <\/span>1<span[^>]*> honor</);
+    });
+
+    it('keeps the Documented harm card above 0, with the commendation on the timeline', () => {
+        const profile = harmed();
+        profile.events.push(commendation('2024-06-15', 1));
+        const html = render({ profile });
+        expect(html).toContain('id="record-score"');
+        expect(html).toContain(SCORE_LABEL);
+        expect(html).toContain('How this is calculated');
+        expect(html).not.toContain('id="commendations"');
+        expect(html).toContain('Commendation 1 for');
+    });
+
+    it('keeps the Documented harm card at 0 without a commendation', () => {
+        const html = render({ profile: zero() });
+        expect(html).toContain('id="record-score"');
+        expect(html).not.toContain('id="commendations"');
+    });
+
+    it('marks a commendation a revision adds, in the card too', () => {
+        const before = zero();
+        before.events.push(commendation('2019-03-01', 1));
+        const after = structuredClone(before);
+        after.events.push(commendation('2024-06-15', 2));
+        const html = render({
+            profile: after,
+            changes: diffProfile(before, after),
+        });
+        const card = html.slice(
+            html.indexOf('id="commendations"'),
+            html.indexOf('No documented harm')
+        );
+        expect(card.match(/data-change="added"/g)).toHaveLength(1);
+        expect(card).toMatch(/>New</);
+        // The anchor stays on the timeline, so ids are unique.
+        expect(html.match(/id="change-event-\d+"/g)).toHaveLength(1);
     });
 });

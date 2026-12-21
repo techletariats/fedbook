@@ -1,6 +1,12 @@
 import { ExternalLink } from 'lucide-react';
 import { cn } from 'cn';
 
+import {
+    SideCard,
+    SideCardHeader,
+    SideCardNote,
+    SideCardStatus,
+} from '@/components/side-card';
 import { formatDate, siteName, type Profile } from '@/lib/profiles';
 import {
     HARM_POINTS,
@@ -142,45 +148,37 @@ export function RecordScoreBreakdown({
 }) {
     const commended = hasCommendation(profile);
     return (
-        <section
-            aria-labelledby="record-score"
-            className="flex flex-col gap-3 rounded-xl border p-4"
-        >
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2
-                    id="record-score"
-                    className="font-heading text-lg font-semibold"
-                >
-                    {SCORE_LABEL}
-                </h2>
-                <p className="flex items-center gap-2 font-heading text-3xl font-semibold tabular-nums">
-                    <ScoreDot
-                        score={score.score}
-                        commended={commended}
-                        className="size-3.5"
+        <SideCard labelledBy="record-score">
+            <SideCardHeader
+                id="record-score"
+                title={SCORE_LABEL}
+                status={
+                    <SideCardStatus
+                        dot={
+                            <ScoreDot
+                                score={score.score}
+                                commended={commended}
+                                className="size-3.5"
+                            />
+                        }
+                        word={scoreWord(score.score, commended)}
+                        value={score.score}
+                        unit={`/ ${MAX_SCORE}`}
                     />
-                    <span className="text-xl">
-                        {scoreWord(score.score, commended)} ·{' '}
-                    </span>
-                    {score.score}
-                    <span className="text-base font-normal text-muted-foreground">
-                        {' '}
-                        / {MAX_SCORE}
-                    </span>
-                </p>
-            </div>
+                }
+            />
             <ScoreMeter score={score.score} commended={commended} />
             <p className="text-sm">
                 Counts only documented incidents from the cited sources below.
                 It’s not a prediction.
             </p>
-            <p className="text-sm text-muted-foreground">
+            <SideCardNote>
                 Points come only from incidents (what the person did).
                 Convictions, firings and settlements add none; they show as
                 proof. An incident only alleged so far counts at half weight.
                 {score.raw > MAX_SCORE &&
                     ` The lines add up to ${score.raw}; the score stops at ${MAX_SCORE}.`}
-            </p>
+            </SideCardNote>
             {commended && (
                 <p className="text-sm">
                     {score.score === 0
@@ -315,6 +313,6 @@ export function RecordScoreBreakdown({
                     ))}
                 </ol>
             )}
-        </section>
+        </SideCard>
     );
 }
