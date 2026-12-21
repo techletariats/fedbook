@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Building2, Gavel, MapPin } from 'lucide-react';
+import { ArrowRight, Building2, Gavel, MapPin } from 'lucide-react';
 import { cn } from 'cn';
 
 import { Card } from '@/components/atoms/card';
@@ -259,8 +259,35 @@ export function ProfileGrid({
     );
 }
 
-/** A public list of profiles, as cards. */
-export function ProfileList({ profiles }: { profiles: Profile[] }) {
+/** A card-sized link that ends a short list, so an odd count doesn't leave a gap in the grid. */
+export function BrowseAllCard({
+    href,
+    label,
+}: {
+    href: string;
+    label: string;
+}) {
+    return (
+        <Card className="relative h-full min-h-32 items-center justify-center gap-0 p-6 transition-colors hover:bg-muted/40 hover:ring-foreground/25 has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
+            <Link
+                href={href}
+                className="flex items-center gap-2 font-heading text-lg font-semibold outline-none after:absolute after:inset-0"
+            >
+                {label}
+                <ArrowRight aria-hidden className="size-5" />
+            </Link>
+        </Card>
+    );
+}
+
+/** A public list of profiles, as cards. `after` adds one more grid cell at the end. */
+export function ProfileList({
+    profiles,
+    after,
+}: {
+    profiles: Profile[];
+    after?: ReactNode;
+}) {
     return (
         <ProfileGrid equalRows>
             {profiles.map((p) => (
@@ -275,6 +302,7 @@ export function ProfileList({ profiles }: { profiles: Profile[] }) {
                     />
                 </li>
             ))}
+            {after && <li>{after}</li>}
         </ProfileGrid>
     );
 }

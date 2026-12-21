@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Button } from '@/components/atoms/button';
 import { FilterPanel } from '@/components/filter-panel';
 import { LegacyHashRedirect } from '@/components/legacy-hash-redirect';
-import { ProfileList } from '@/components/profile-card';
+import { BrowseAllCard, ProfileList } from '@/components/profile-card';
 import { SearchForm } from '@/components/search-form';
 import { EMPTY_FILTERS, FILTER_PARAMS, filterOptions } from '@/lib/filters';
 import { findPath, recentlyAdded } from '@/lib/profiles';
@@ -30,17 +30,20 @@ export default async function HomePage() {
                     Name and badge number.
                 </h1>
                 <p className="text-lg text-muted-foreground">
-                    It&apos;s what you ask an officer for. Fedbook is the record
-                    that comes after: police officers, with the news, video and
-                    court records behind every profile, so you can read them for
-                    yourself.
+                    Ask an officer for it, then look them up. Fedbook collects
+                    the news, video and court records on police officers, with
+                    every source linked.
                 </p>
-                <SearchForm id={FORM_ID} placeholder="Name or badge number" />
-                <div>
-                    <Button asChild variant="outline" size="lg">
+                <SearchForm id={FORM_ID} placeholder="Name or badge number">
+                    <Button
+                        asChild
+                        variant="outline"
+                        size="lg"
+                        className="min-h-10 flex-1 sm:flex-none"
+                    >
                         <Link href={findPath()}>Browse all</Link>
                     </Button>
-                </div>
+                </SearchForm>
                 <FilterPanel
                     formId={FORM_ID}
                     options={filterOptions(everyone, EMPTY_FILTERS)}
@@ -67,7 +70,15 @@ export default async function HomePage() {
                         See all {everyone.length} profiles
                     </Link>
                 </div>
-                <ProfileList profiles={newest} />
+                <ProfileList
+                    profiles={newest}
+                    after={
+                        <BrowseAllCard
+                            href={findPath()}
+                            label={`Browse all ${everyone.length} profiles`}
+                        />
+                    }
+                />
                 <p className="text-sm">
                     <Link
                         href="/departments"

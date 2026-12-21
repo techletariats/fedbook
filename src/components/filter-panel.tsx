@@ -174,7 +174,7 @@ export function FilterPanel({
                 placeholder="Nashville, TN"
                 value={state.location}
                 aria-invalid={needsState || undefined}
-                aria-describedby={`${locationId}-hint`}
+                aria-describedby={needsState ? `${locationId}-hint` : undefined}
                 onChange={(e) => {
                     const value = e.currentTarget.value;
                     setState((s) => ({ ...s, location: value }));
@@ -186,18 +186,14 @@ export function FilterPanel({
                 }}
                 className="h-10"
             />
-            <p
-                id={`${locationId}-hint`}
-                className={
-                    needsState
-                        ? 'text-sm text-destructive'
-                        : 'text-sm text-muted-foreground'
-                }
-            >
-                {needsState
-                    ? 'Add a state, like TN'
-                    : 'Profiles are filtered by state for now.'}
-            </p>
+            {needsState && (
+                <p
+                    id={`${locationId}-hint`}
+                    className="text-sm text-destructive"
+                >
+                    Add a state, like TN
+                </p>
+            )}
         </div>
     );
 

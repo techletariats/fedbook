@@ -1,4 +1,5 @@
 import Form from 'next/form';
+import type { ReactNode } from 'react';
 import { Search } from 'lucide-react';
 
 import { Button } from '@/components/atoms/button';
@@ -11,6 +12,7 @@ import { Input } from '@/components/atoms/input';
  */
 export function SearchForm({
     action = '/find',
+    children,
     defaultValue = '',
     id,
     keepScroll = false,
@@ -18,6 +20,8 @@ export function SearchForm({
     placeholder = 'Name, department or keyword',
 }: {
     action?: string;
+    /** Extra buttons after Search, such as a Browse all link. On phones they share a row under the field. */
+    children?: ReactNode;
     defaultValue?: string;
     id?: string;
     /** On /find, results update in place, so don't jump to the top. */
@@ -32,7 +36,9 @@ export function SearchForm({
             action={action}
             role="search"
             scroll={!keepScroll}
-            className="flex gap-2"
+            className={
+                children ? 'flex flex-wrap gap-2 sm:flex-nowrap' : 'flex gap-2'
+            }
         >
             <label htmlFor="q" className="sr-only">
                 {label}
@@ -44,12 +50,19 @@ export function SearchForm({
                 type="search"
                 defaultValue={defaultValue}
                 placeholder={placeholder}
-                className="h-10"
+                className={children ? 'h-10 basis-full sm:basis-auto' : 'h-10'}
             />
-            <Button type="submit" size="lg" className="min-h-10">
+            <Button
+                type="submit"
+                size="lg"
+                className={
+                    children ? 'min-h-10 flex-1 sm:flex-none' : 'min-h-10'
+                }
+            >
                 <Search aria-hidden />
                 Search
             </Button>
+            {children}
         </Form>
     );
 }
