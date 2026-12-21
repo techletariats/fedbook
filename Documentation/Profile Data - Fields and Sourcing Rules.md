@@ -133,19 +133,19 @@ A number from 0 to 100, **calculated only from the sourced record**. Nobody sets
 change a score, fix the record. Code: `src/lib/record-score.ts` (`recordScore()`), tested in
 `record-score.test.ts`.
 
-**Name, band and color.** The UI calls it `SCORE_LABEL` ("Documented harm", Jade's pick; "Harm"
+**Name, band and color.** The UI calls it `SCORE_LABEL` ("Documented harm", Jade's pick; "Harm level"
 on cards, `SCORE_SHORT_LABEL`). Code identifiers keep "record score". A word band always shows
 next to the number (`scoreBand()`): 0 None, 1-29 Low, 30-59 Moderate, 60-79 High, 80-100 Severe,
-like "High · 60". The color is a smooth grey (0) → yellow (50) → red (100) scale, defined only in
-`scoreColor()`. It's used for borders, dots, bars and subtle tinted fills, never for text, so the
+like "High · 60". The color is one of three flat tones, so the levels are easy to tell apart (Jade,
+2026-12-20): grey at 0 (None), yellow for 1-59 (Low, Moderate), red for 60-100 (High, Severe),
+set only in `scoreTone()` and `scoreColor()`. It's used for borders, dots, bars and subtle tinted fills, never for text, so the
 text keeps the theme's contrast in light and dark, and the band word means color is never the
 only signal.
 
 **Where it shows.** On `/admin/profiles/<id>` (with the admin breakdown: untagged incidents and
-overrides), as a pill on the admin cards, and on `/admin/scores`. Publicly (Jade turned it on,
-2026-12-20; `SHOW_RECORD_SCORE_PUBLICLY` in `src/lib/record-score.ts` is the one switch): a pill
-on profile cards (left out at 0, so a card only shows a badge when a documented incident adds
-points), and on the profile page under the name, linking to the breakdown with every incident,
+overrides), as the "Harm level" bar on the admin cards, and on `/admin/scores`. Publicly (Jade turned it on,
+2026-12-20; `SHOW_RECORD_SCORE_PUBLICLY` in `src/lib/record-score.ts` is the one switch): a "Harm level"
+bar along the bottom of every profile card ("0 None" in grey at 0), and on the profile page under the name, linking to the breakdown with every incident,
 its proof and its source, a "How this is calculated" disclosure, and the line that it counts only
 documented incidents from cited sources and isn't a prediction. At 0 the profile page shows
 "None" in grey.

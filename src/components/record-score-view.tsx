@@ -16,7 +16,7 @@ import {
 } from '@/lib/record-score';
 
 /**
- * The score as a small pill tinted on the grey → yellow → red scale, like the admin's status
+ * The score as a small pill tinted grey, yellow or red by band (`scoreTone()`), like the admin's status
  * pills: "Documented harm · High 80" (or "Harm level · High 80" with `short`). The text keeps
  * the theme's foreground on a subtle tint, so its contrast holds in light and dark; the band word
  * means color is never the only signal. With `href` it's a link (to the breakdown).

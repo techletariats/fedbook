@@ -42,8 +42,9 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   corruption 15, violence 0); incidents add up, capped at 100. Convictions, firings, settlements
   and lawsuits add nothing: they're proof labels, and they decide whether an incident counts in
   full (established) or at half (alleged: only investigated, charged or indicted). An event's
-  `confirmation` overrides that. Bands (None/Low/Moderate/High/Severe) and the grey → yellow →
-  red color are defined only in `scoreBand()` and `scoreColor()`; color never goes on text. Full
+  `confirmation` overrides that. Bands (None/Low/Moderate/High/Severe) and three flat colors (grey at
+  0, yellow for Low and Moderate, red for High and Severe; Jade, 2026-12-20) are defined only in
+  `scoreBand()` and `scoreTone()`/`scoreColor()`; color never goes on text. Full
   rubric: `Documentation/Profile Data - Fields and Sourcing Rules.md`.
 - **Public since 2026-12-20 (Jade):** `SHOW_RECORD_SCORE_PUBLICLY = true` shows the "Harm level" bar along the
   bottom of every public card (at 0 too, "0 None" in grey) and the profile page, with the breakdown and its sources. The admin pages

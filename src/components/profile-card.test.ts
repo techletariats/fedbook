@@ -71,7 +71,7 @@ describe('ProfileCard', () => {
         expect(html).toContain('>30 Moderate</span>');
         // One solid tint across the bar, no fill to the score.
         expect(html).not.toContain('width:30%');
-        expect(html).toContain(`background-color:${scoreColor(30, 0.16)}`);
+        expect(html).toContain(`background-color:${scoreColor(30, 0.32)}`);
         const zero = card({ profile, score: 0 });
         expect(zero).toContain(scoreLabel(0));
         expect(zero).toContain('>0 None</span>');

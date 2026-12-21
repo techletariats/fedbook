@@ -13,6 +13,7 @@ import {
     scoreBand,
     scoreColor,
     scoreText,
+    scoreTone,
     topReasons,
 } from './record-score';
 
@@ -374,22 +375,23 @@ describe('score label, band and color', () => {
         expect(scoreText(60)).toBe('High · 60');
     });
 
-    it('goes from grey through yellow to red', () => {
-        const parts = (n: number) =>
-            scoreColor(n)
-                .match(/^oklch\(0\.7 ([\d.]+) (\d+)\)$/)!
-                .slice(1)
-                .map(Number);
-        expect(parts(0)).toEqual([0, 95]); // no chroma: grey
-        expect(parts(50)).toEqual([0.17, 95]); // yellow
-        expect(parts(100)).toEqual([0.17, 29]); // red
-        expect(scoreColor(50, 0.15)).toBe('oklch(0.7 0.170 95 / 0.15)');
-        for (let n = 0; n < 100; n++) {
-            const [c, h] = parts(n);
-            const [c2, h2] = parts(n + 1);
-            expect(c2).toBeGreaterThanOrEqual(c);
-            expect(h2).toBeLessThanOrEqual(h);
-        }
+    it('has three flat colors by band: grey, yellow, red', () => {
+        expect([0, 1, 29, 30, 59, 60, 79, 80, 100].map(scoreTone)).toEqual([
+            'neutral',
+            'yellow',
+            'yellow',
+            'yellow',
+            'yellow',
+            'red',
+            'red',
+            'red',
+            'red',
+        ]);
+        expect(scoreColor(0)).toBe('oklch(0.7 0 0)');
+        expect(scoreColor(1)).toBe(scoreColor(59));
+        expect(scoreColor(60)).toBe(scoreColor(100));
+        expect(new Set([0, 1, 60].map((n) => scoreColor(n))).size).toBe(3);
+        expect(scoreColor(30, 0.15)).toBe('oklch(0.87 0.17 100 / 0.15)');
     });
 });
 

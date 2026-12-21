@@ -87,7 +87,7 @@ export function ScoreBar({ score }: { score: number }) {
             title={label}
             className="flex h-9 shrink-0 items-center gap-1.5 border-t px-4 text-xs text-foreground sm:px-5"
             style={{
-                backgroundColor: scoreColor(score, 0.16),
+                backgroundColor: scoreColor(score, 0.32),
                 borderTopColor: scoreColor(score, 0.7),
             }}
         >

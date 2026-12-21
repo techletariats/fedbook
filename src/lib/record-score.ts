@@ -46,20 +46,32 @@ export function scoreBand(score: number): ScoreBand {
     return 'None';
 }
 
+/** The three colors a score can have (Jade, 2026-12-20: easier to tell apart than a scale). */
+export type ScoreTone = 'neutral' | 'yellow' | 'red';
+
+/** 0 grey (None), 1-59 yellow (Low, Moderate), 60-100 red (High, Severe). The only place it's set. */
+export function scoreTone(score: number): ScoreTone {
+    if (score >= 60) return 'red';
+    if (score >= 1) return 'yellow';
+    return 'neutral';
+}
+
+/** Each tone in OKLCH: a clear yellow and a clear red, visible on the light and dark background. */
+const TONES: Record<ScoreTone, [number, number, number]> = {
+    neutral: [0.7, 0, 0],
+    yellow: [0.87, 0.17, 100],
+    red: [0.63, 0.22, 25],
+};
+
 /**
- * The score's color, a smooth grey (0) → yellow (50) → red (100) scale (Jade, 2026-12-20): the
- * only place it's defined. Use it for a dot, a bar, a border or (with `alpha`) a subtle tinted
- * fill, never for text: text stays the theme's foreground, so it keeps its contrast in light and
- * dark. The band word always shows too, so color is never the only signal. OKLCH at a middle
- * lightness, visible on both the light and the dark background: the first half adds color (grey to
- * yellow), the second turns the hue (yellow to red).
+ * The score's color, by its tone (`scoreTone()`): the only place it's defined. Use it for a dot,
+ * a bar, a border or (with `alpha`) a subtle tinted fill, never for text: text stays the theme's
+ * foreground, so it keeps its contrast in light and dark. The band word always shows too, so
+ * color is never the only signal.
  */
 export function scoreColor(score: number, alpha = 1): string {
-    const t = Math.min(1, Math.max(0, score / MAX_SCORE));
-    const chroma = 0.17 * Math.min(1, t * 2);
-    // Hue 95 is yellow, 29 red.
-    const hue = t <= 0.5 ? 95 : 95 - 132 * (t - 0.5);
-    return `oklch(0.7 ${chroma.toFixed(3)} ${Math.round(hue)}${alpha < 1 ? ` / ${alpha}` : ''})`;
+    const [l, c, h] = TONES[scoreTone(score)];
+    return `oklch(${l} ${c} ${h}${alpha < 1 ? ` / ${alpha}` : ''})`;
 }
 
 /** "High · 60". */
