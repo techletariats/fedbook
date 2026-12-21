@@ -100,7 +100,7 @@ export function ScoreBar({ score }: { score: number }) {
 /**
  * One profile in a list: a photo panel on the left, then name, role and position, then
  * department, place and the record (`recordLineParts`: the case, an open investigation, a lawsuit
- * or settlement, then how they left; NO_RECORD_LABEL when there's none) on icon lines, and the
+ * or settlement, then how they left; NO_RECORD_LABEL only when a source says there's no case) on icon lines, and the
  * Documented harm bar along the bottom. The whole card is one link,
  * stretched from the name, so its accessible name is the person's name; nothing else on it is a
  * link (the department is linked on the profile). The photo is decorative here (the name follows
@@ -127,8 +127,8 @@ export function ProfileCard({
     // Case status, investigation, lawsuit, then how they left: "Convicted · Lawsuit · Fired".
     // Always one line, so every card in a row keeps the same height.
     const status = recordLineParts(profile);
-    // With nothing on record it reads NO_RECORD_LABEL, with the same neutral gavel (not a
-    // "cleared" mark: no record found isn't a verdict).
+    // NO_RECORD_LABEL only when a source says there's no case, with the same neutral gavel (not a
+    // "cleared" mark). With no data the line is empty but keeps its height.
     const place = profile.state ? locationLabel(profile) : '';
     return (
         // The photo is a full-height panel on the left, clipped by the card's own rounded corners,
@@ -194,31 +194,39 @@ export function ProfileCard({
                                 {place}
                             </p>
                         )}
-                        <p className="flex min-w-0 items-start gap-1.5">
-                            <Gavel
-                                aria-hidden
-                                className="mt-px size-3.5 shrink-0"
-                            />
-                            <span className="sr-only">Record: </span>
-                            <span
-                                className="line-clamp-1 min-w-0"
-                                title={status.join(' · ')}
-                            >
-                                {status.map((part, i) => (
-                                    <span key={part}>
-                                        {i > 0 && (
-                                            <>
-                                                <span aria-hidden> · </span>
-                                                <span className="sr-only">
-                                                    ,{' '}
-                                                </span>
-                                            </>
-                                        )}
-                                        {part}
-                                    </span>
-                                ))}
-                            </span>
-                        </p>
+                        {status.length === 0 && (
+                            // Nothing known: no line, but its height stays so rows match.
+                            <p aria-hidden className="invisible">
+                                &nbsp;
+                            </p>
+                        )}
+                        {status.length > 0 && (
+                            <p className="flex min-w-0 items-start gap-1.5">
+                                <Gavel
+                                    aria-hidden
+                                    className="mt-px size-3.5 shrink-0"
+                                />
+                                <span className="sr-only">Record: </span>
+                                <span
+                                    className="line-clamp-1 min-w-0"
+                                    title={status.join(' · ')}
+                                >
+                                    {status.map((part, i) => (
+                                        <span key={part}>
+                                            {i > 0 && (
+                                                <>
+                                                    <span aria-hidden> · </span>
+                                                    <span className="sr-only">
+                                                        ,{' '}
+                                                    </span>
+                                                </>
+                                            )}
+                                            {part}
+                                        </span>
+                                    ))}
+                                </span>
+                            </p>
+                        )}
                     </div>
                     {children}
                 </div>

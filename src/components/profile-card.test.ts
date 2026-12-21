@@ -47,6 +47,10 @@ describe('ProfileCard', () => {
             const html = card({ profile });
             const parts = recordLineParts(profile);
             expect(html, profile.id).not.toContain('rounded-full');
+            if (parts.length === 0) {
+                expect(html, profile.id).not.toContain('Record: ');
+                continue;
+            }
             expect(html, profile.id).toContain('Record: </span>');
             expect(html, profile.id).toContain(
                 `class="line-clamp-1 min-w-0" title="${parts.join(' · ')}"`
@@ -57,7 +61,7 @@ describe('ProfileCard', () => {
         }
     });
 
-    it('shows a lawsuit, and NO_RECORD_LABEL when there is nothing', () => {
+    it('shows a lawsuit; NO_RECORD_LABEL only for a sourced "no case"; and an empty line of the same height with no data', () => {
         const base = fixtureProfiles()[0];
         const empty = {
             ...base,
@@ -65,9 +69,22 @@ describe('ProfileCard', () => {
             employment: { employed: 'unknown' as const },
             events: [],
         };
-        expect(card({ profile: empty })).toContain(
-            `title="${NO_RECORD_LABEL}"`
-        );
+        const blank = card({ profile: empty });
+        expect(blank).not.toContain(NO_RECORD_LABEL);
+        expect(blank).not.toContain('Record: ');
+        expect(blank).toContain('<p aria-hidden="true" class="invisible">');
+        const noCase = card({
+            profile: {
+                ...empty,
+                caseStatus: {
+                    value: 'none',
+                    date: '2024-01-01',
+                    url: 'https://example.com',
+                },
+            },
+        });
+        expect(noCase).toContain(`title="${NO_RECORD_LABEL}"`);
+        expect(noCase).not.toContain('class="invisible"');
         const sued = card({
             profile: {
                 ...empty,

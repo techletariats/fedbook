@@ -107,7 +107,9 @@ like "Police · Sergeant · Fired · Convicted". "Former" is never written anywh
   case status isn't already "Under investigation"; "Settled" when there's a `settlement` event,
   else "Lawsuit" or "2 lawsuits" (left out when the case status is Sued or Settled); then how they
   left. With none of these it reads `NO_RECORD_LABEL` ("No charges or lawsuits", Jade's wording;
-  change it there). Always one line, truncated, with the full text as its tooltip, so cards keep
+  change it there) only when the case status is `none` (a source says there's no case) and there's
+  no investigation, lawsuit or settlement event. Missing data never reads as a clean record: with
+  no case status and nothing else, the line is left empty (its height kept). Always one line, truncated, with the full text as its tooltip, so cards keep
   equal heights.
 - **Filters:** `?status=` matches either: `employed`, `fired`, `resigned`, `retired`,
   `discharged`, `decertified`, `left`, and every case status. Old links keep working

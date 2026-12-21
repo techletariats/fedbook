@@ -408,20 +408,43 @@ describe('recordLineParts', () => {
     const line = (p: Partial<Line>) =>
         recordLineParts({ role: 'police', ...p } as Line);
 
-    it('says NO_RECORD_LABEL when there is nothing on record', () => {
-        expect(NO_RECORD_LABEL).toBe('No charges or lawsuits');
-        expect(line({})).toEqual([NO_RECORD_LABEL]);
+    it('shows nothing when the data is simply empty', () => {
+        expect(line({})).toEqual([]);
         expect(
             line({
                 employment: { employed: 'unknown' },
-                caseStatus: {
-                    value: 'none',
-                    date: '2024-01-01',
-                    url: 'https://example.com',
-                },
                 events: [ev('incident'), ev('other')],
             } as Partial<Line>)
+        ).toEqual([]);
+    });
+
+    it('says NO_RECORD_LABEL only when a source says there is no case', () => {
+        expect(NO_RECORD_LABEL).toBe('No charges or lawsuits');
+        const none = {
+            value: 'none',
+            date: '2024-01-01',
+            url: 'https://example.com',
+        };
+        expect(
+            line({
+                caseStatus: none,
+                employment: { employed: 'unknown' },
+                events: [ev('incident')],
+            } as Partial<Line>)
         ).toEqual([NO_RECORD_LABEL]);
+        // Not with a closed investigation, or anything else to show.
+        expect(
+            line({
+                caseStatus: none,
+                events: [
+                    ev('investigation', '2024-01-01'),
+                    ev('fired', '2024-06-01'),
+                ],
+            } as Partial<Line>)
+        ).toEqual([]);
+        expect(
+            line({ caseStatus: none, events: [ev('lawsuit')] } as Partial<Line>)
+        ).toEqual(['Lawsuit']);
     });
 
     it('shows a lawsuit, and counts several', () => {

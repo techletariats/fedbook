@@ -556,8 +556,10 @@ export const caseStatusLabel = (p: Pick<ProfileRecord, 'caseStatus'>) =>
         : '';
 
 /**
- * What a card's status line says when the profile has no case status, no separation, no open
- * investigation and no lawsuit. One constant so the wording is easy to change (Jade, 2026-12-20).
+ * What a card's status line says when a source says there's no case (`caseStatus` `none`) and
+ * there's nothing else to show: no separation, investigation, lawsuit or settlement. Only then:
+ * missing data never reads as a clean record. One constant so the wording is easy to change
+ * (Jade, 2026-12-20).
  */
 export const NO_RECORD_LABEL = 'No charges or lawsuits';
 
@@ -599,7 +601,9 @@ const CASE_EVENTS: ReadonlySet<string> = new Set(
  * 3. "Settled" when there's a `settlement` event, otherwise "Lawsuit" for one `lawsuit` event or
  *    "2 lawsuits" for more; left out when the case status is already "Sued" or "Settled",
  * 4. how they left the job ("Fired").
- * Nothing at all gives `[NO_RECORD_LABEL]`. Each part shows once.
+ * Each part shows once. With nothing to show it's `[NO_RECORD_LABEL]` only when the case status is
+ * `none` (a source says there's no case) and there's no investigation, lawsuit or settlement
+ * event; otherwise `[]` and the card leaves the line empty. Missing data is never a clean record.
  */
 export function recordLineParts(
     p: Pick<ProfileRecord, 'role' | 'employment' | 'caseStatus'> & {
@@ -643,7 +647,13 @@ export function recordLineParts(
 
     parts.push(employmentLabel(p));
     const shown = [...new Set(parts.filter(Boolean))];
-    return shown.length > 0 ? shown : [NO_RECORD_LABEL];
+    if (shown.length > 0) return shown;
+    const sourcedNoCase =
+        status === 'none' &&
+        !events.some((e) =>
+            ['investigation', 'lawsuit', 'settlement'].includes(e.type)
+        );
+    return sourcedNoCase ? [NO_RECORD_LABEL] : [];
 }
 
 /** The whole line: "Police · Sergeant · Fired · Convicted". */
