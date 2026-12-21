@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Building2, ExternalLink, MapPin, Signpost } from 'lucide-react';
 
@@ -6,6 +5,7 @@ import { ChangeTag, Marked, Was, marked } from '@/components/change-mark';
 import { LiteYouTube } from '@/components/lite-youtube';
 import { MediaSection, PhotoCredit } from '@/components/media-section';
 import { StandingLine } from '@/components/profile-card';
+import { ProfilePhoto } from '@/components/profile-photo';
 import {
     RecordScoreBadge,
     RecordScoreBreakdown,
@@ -151,41 +151,43 @@ export function ProfileView({
 
             {/* Desktop: name and record on the left, status and score beside them from the top. Phones keep this order. */}
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:grid-rows-[auto_1fr] lg:items-start">
-                <header className="flex flex-col gap-4 sm:flex-row sm:items-center lg:col-start-1 lg:row-start-1 lg:items-start">
+                <header className="flex flex-col gap-5 sm:flex-row sm:items-center lg:col-start-1 lg:row-start-1">
                     <Marked {...field('image')} was={undefined}>
-                        {licensed ? (
-                            <Image
-                                src={photoSrc(profile)}
-                                alt={licensed.alt}
-                                width={128}
-                                height={128}
-                                priority
-                                className="size-32 shrink-0 rounded-xl object-cover object-[50%_20%]"
-                            />
-                        ) : (
-                            <Image
-                                src={photoSrc(profile)}
-                                // The default picture is a placeholder, not a photo of them.
-                                alt={
-                                    profile.image
-                                        ? `Photo of ${profile.name}`
-                                        : ''
-                                }
-                                width={128}
-                                height={128}
-                                priority
-                                className="size-32 shrink-0 rounded-xl object-cover"
-                            />
-                        )}
+                        <ProfilePhoto
+                            src={photoSrc(profile)}
+
+                            name={profile.name}
+
+                            // The default picture is a placeholder, not a photo of them.
+
+                            alt={
+                                licensed
+                                    ? licensed.alt
+                                    : profile.image
+                                      ? `Photo of ${profile.name}`
+                                      : ''
+                            }
+
+                            zoomable={Boolean(licensed || profile.image)}
+
+                            focusTop={Boolean(licensed)}
+
+                            caption={
+                                licensed && <PhotoCredit item={licensed} />
+                            }
+                        />
                     </Marked>
-                    <div className="flex flex-col gap-1">
+                    <div className="flex min-w-0 flex-col gap-2">
                         <Marked {...field('name')}>
-                            <h1 className="font-heading text-3xl font-semibold tracking-tight">
+                            <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
                                 {profile.name}
                             </h1>
                         </Marked>
                         <Marked {...field('position')}>
-                            <StandingLine profile={profile} />
+                            <StandingLine
+                                profile={profile}
+                                className="text-lg text-muted-foreground"
+                            />
                         </Marked>
                         {showScore && (
                             <p>
@@ -195,69 +197,85 @@ export function ProfileView({
                                 />
                             </p>
                         )}
-                        <Marked {...field('department')}>
-                            <p className="flex items-center gap-1.5">
-                                <Building2
-                                    aria-hidden
-                                    className="size-4 shrink-0"
-                                />
-                                <span className="sr-only">Department: </span>
-                                {/* The department's own website is on its page. */}
-                                <Link
-                                    href={departmentPath(profile.department)}
-                                    className="underline underline-offset-4"
-                                >
-                                    {profile.department}
-                                </Link>
-                            </p>
-                        </Marked>
-                        {removed('district') && (
-                            <Marked
-                                kind="removed"
-                                anchor={fieldAnchor('district')}
-                            >
-                                <p>District: {removed('district')?.before}</p>
-                            </Marked>
-                        )}
-                        <Marked {...district}>
-                            {profile.district && (
-                                <p className="flex flex-wrap items-center gap-x-1.5">
-                                    <Signpost
-                                        aria-hidden
-                                        className="size-4 shrink-0"
-                                    />
-                                    <span className="sr-only">District: </span>
-                                    {profile.district}
-                                    <span className="text-sm text-muted-foreground">
-                                        (source:{' '}
-                                        <SourceLink href={profile.districtUrl}>
-                                            {siteName(profile.districtUrl)}
-                                        </SourceLink>
-                                        )
-                                    </span>
-                                </p>
-                            )}
-                        </Marked>
-                        {removed('location') && (
-                            <Marked
-                                kind="removed"
-                                anchor={fieldAnchor('location')}
-                            >
-                                <p>Location: {removed('location')?.before}</p>
-                            </Marked>
-                        )}
-                        <Marked {...field('location')}>
-                            {place && (
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                            <Marked {...field('department')}>
                                 <p className="flex items-center gap-1.5">
-                                    <MapPin
+                                    <Building2
                                         aria-hidden
                                         className="size-4 shrink-0"
                                     />
-                                    <span className="sr-only">Location: </span>
-                                    {place}
+                                    <span className="sr-only">
+                                        Department:{' '}
+                                    </span>
+                                    {/* The department's own website is on its page. */}
+                                    <Link
+                                        href={departmentPath(
+                                            profile.department
+                                        )}
+                                        className="underline underline-offset-4"
+                                    >
+                                        {profile.department}
+                                    </Link>
                                 </p>
+                            </Marked>
+                            {removed('district') && (
+                                <Marked
+                                    kind="removed"
+                                    anchor={fieldAnchor('district')}
+                                >
+                                    <p>
+                                        District: {removed('district')?.before}
+                                    </p>
+                                </Marked>
                             )}
-                        </Marked>
+                            <Marked {...district}>
+                                {profile.district && (
+                                    <p className="flex flex-wrap items-center gap-x-1.5">
+                                        <Signpost
+                                            aria-hidden
+                                            className="size-4 shrink-0"
+                                        />
+                                        <span className="sr-only">
+                                            District:{' '}
+                                        </span>
+                                        {profile.district}
+                                        <span className="text-sm text-muted-foreground">
+                                            (source:{' '}
+                                            <SourceLink
+                                                href={profile.districtUrl}
+                                            >
+                                                {siteName(profile.districtUrl)}
+                                            </SourceLink>
+                                            )
+                                        </span>
+                                    </p>
+                                )}
+                            </Marked>
+                            {removed('location') && (
+                                <Marked
+                                    kind="removed"
+                                    anchor={fieldAnchor('location')}
+                                >
+                                    <p>
+                                        Location: {removed('location')?.before}
+                                    </p>
+                                </Marked>
+                            )}
+                            <Marked {...field('location')}>
+                                {place && (
+                                    <p className="flex items-center gap-1.5">
+                                        <MapPin
+                                            aria-hidden
+                                            className="size-4 shrink-0"
+                                        />
+                                        <span className="sr-only">
+                                            Location:{' '}
+                                        </span>
+                                        {place}
+                                    </p>
+                                )}
+                            </Marked>
+                        </div>
                         {details.length > 0 && (
                             <dl className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                                 {details.map(
