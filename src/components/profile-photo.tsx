@@ -85,6 +85,8 @@ export function ProfilePhoto({
                 </figure>
                 <button
                     type="button"
+                    // Opening focuses the close button, not the credit link.
+                    autoFocus
                     onClick={() => dialog.current?.close()}
                     className="absolute -top-3 -right-3 grid size-9 place-items-center rounded-full border bg-background shadow outline-none focus-visible:ring-3 focus-visible:ring-ring"
                     aria-label="Close"
