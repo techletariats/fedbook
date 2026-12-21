@@ -122,6 +122,8 @@ React App version is in git history.
   allowed or denied in `pnpm-workspace.yaml`, with a comment saying why.
 - **No third-party loads before a click:** YouTube is play-on-click (`lite-youtube.tsx`), with
   thumbnails through Next's image optimizer; posts on X are static cards, never X's script.
+  The one exception is analytics: Umami Cloud (`src/components/analytics.tsx`, Jade, 2026-12-20),
+  cookie-free, production domains only, without search params, honoring Do Not Track, not on `/admin`.
 - **Filters live in the URL** (`?q=&role=&location=&status=`; `role` only with `ROLE_CHOICE`) and work without JavaScript.
   Keep new filters that way, with the logic pure in `src/lib/filters.ts`.
 - **Vitest** for tests next to the code (`foo.test.ts`). Prettier with 4 spaces, like Communalists.
