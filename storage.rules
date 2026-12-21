@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// Fedbook's Cloud Storage rules (bucket fedbook-93c5f.firebasestorage.app). Deploy with:
+//   firebase deploy --only storage --project fedbook-93c5f
+//
+// - The photos: headshots at profiles/<file>, photos in profiles' media at profiles/media/<file>
+//   (src/lib/photos.ts). Anyone may fetch one by its name (the site shows them); nobody but an
+//   admin may list them, so a draft's photo can't be found by browsing.
+// - Admins may upload a new photo: a JPEG, PNG or WebP of 600 KB at most (MAX_PHOTO_BYTES in
+//   src/lib/profile-data.ts), with a name validateProfile() accepts. Never over an existing one:
+//   a live photo can't change under a published profile, and caches keep photos for a year. An
+//   admin is a signed-in user with a document at admins/<uid> in Firestore, as in firestore.rules.
+// - Admins may delete a photo. Everything else is closed.
+// Tests: src/storage-rules.test.ts (`pnpm test:rules`, needs the emulators and Java).
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    }
+
+    // A new object only: `create` alone doesn't stop a re-upload over an existing name.
+    function isNewPhoto(file) {
+      return resource == null
+        && file.matches('^[a-z0-9]+(-[a-z0-9]+)*[.](jpg|jpeg|png|webp)$')
+        && request.resource.size > 0
+        && request.resource.size <= 600000
+        && request.resource.contentType.matches('^image/(jpeg|png|webp)$');
+    }
+
+    match /profiles/{file} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isNewPhoto(file);
+      allow delete: if isAdmin();
+    }
+
+    match /profiles/media/{file} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isNewPhoto(file);
+      allow delete: if isAdmin();
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

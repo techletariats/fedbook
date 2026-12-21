@@ -12,16 +12,16 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 
 ## Screens
 
-| Route               | What it does                                                                                                                                                                                                                            |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Route               | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/`                 | "This is what democracy looks like." heading, search with Search and Browse all buttons, a collapsed filter panel (location, status, harm level and commended; sends you to `/find`), the five most recently added profiles plus a "Browse all N profiles" card, and "Browse by department". Then "Recently added: high harm" (harm level 50 or above, to `/find?harm=50-100`) and "Recently added: commended" (to `/find?commended=1`), each hidden while empty |
-| `/find?q=`          | Every profile, or the ones matching every word of the search, narrowed by the filters below. Works without JavaScript. `/browse` redirects here                                                                                         |
-| `/find/<role>`      | Police only for now: 308-redirects to `/find`, keeping the search and filters. Returns as one role's search when `PUBLIC_ROLES` has two or more roles                                                                                   |
-| `/<role>`           | Everyone in a role (`/police`), with a link per state that has profiles                                                                                                                                                                 |
-| `/<role>/<st>`      | One state's list (`/police/mn`)                                                                                                                                                                                                         |
-| `/<role>/<id>`      | Profile: breadcrumb, photo, role · position · how they left · case status, department, city and state, employment and case status with dates and sources, summary, sourced timeline, news and video. `/profile/<id>` 308-redirects here |
-| `/departments`      | Every department by state, with how many profiles each has                                                                                                                                                                              |
-| `/departments/<id>` | Department: about with its source, official links, its profiles, news. Linked from profiles and cards                                                                                                                                   |
+| `/find?q=`          | Every profile, or the ones matching every word of the search, narrowed by the filters below. Works without JavaScript. `/browse` redirects here                                                                                                                                                                                                                                                                                                                  |
+| `/find/<role>`      | Police only for now: 308-redirects to `/find`, keeping the search and filters. Returns as one role's search when `PUBLIC_ROLES` has two or more roles                                                                                                                                                                                                                                                                                                            |
+| `/<role>`           | Everyone in a role (`/police`), with a link per state that has profiles                                                                                                                                                                                                                                                                                                                                                                                          |
+| `/<role>/<st>`      | One state's list (`/police/mn`)                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `/<role>/<id>`      | Profile: breadcrumb, photo, role · position · how they left · case status, department, city and state, employment and case status with dates and sources, summary, sourced timeline, news and video. `/profile/<id>` 308-redirects here                                                                                                                                                                                                                          |
+| `/departments`      | Every department by state, with how many profiles each has                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `/departments/<id>` | Department: about with its source, official links, its profiles, news. Linked from profiles and cards                                                                                                                                                                                                                                                                                                                                                            |
 
 - Old `#/profile/<id>` and `#/browse` links redirect to the new paths (checked in a browser).
 - "Suggest a profile" is hidden everywhere until its Google Form works (Jade, 2026-12-20). The URL stays in `src/lib/site.ts` as `SUBMIT_URL`.
@@ -46,8 +46,8 @@ in the future." And: "The find page just becomes the find page."
   index"), `/find` and `/departments` metadata, and the link preview image (`og/share.html`).
 - **Data:** the 24 non-police profiles (5 judges, 4 prosecutors, 15 politicians) and their 8
   pending revisions were deleted from production on 2026-12-21 with Jade's approval, leaving 63
-  police profiles. Their media photos were removed from `public/profiles/media/` (they're in git
-  history). The admin still handles every role.
+  police profiles. Their media photos were removed from what was then `public/profiles/media/` (they're in
+  git history). The admin still handles every role.
 - **Restoring the other roles:** add them back to `PUBLIC_ROLES`; the role filter, category links
   and `/find/<role>` come back on their own, and the homepage categories and header link are in
   git history (before this change). The deleted documents are in the backup
@@ -92,7 +92,8 @@ in the future." And: "The find page just becomes the find page."
 - Media (then `data/media.csv`, now each profile's `media`): photos, YouTube videos, articles and posts on X, shown in a "Photos, video and
   posts" section grouped by kind, with jump links. Groups, not tabs, so it works without
   JavaScript. Column guide in `data/README.md`.
-- Photos are stored in `public/profiles/media/` (no hotlinking) and served through next/image.
+- Photos are stored in Cloud Storage, `profiles/media/` (no hotlinking; `public/profiles/media/`
+  until 2026-12-21), and served through next/image.
   The checks refuse a photo without a reuse license (public domain or CC BY / BY-SA), a credit,
   alt text, or the file (600 KB at most). Media photos are never recolored, since that
   would be a change to a CC-licensed work.
@@ -179,8 +180,8 @@ no sign-up).
 - **Checks** are the ones `pnpm data` made: `validateProfile` (`src/lib/profile-data.ts`) and
   `validateDepartment` (`src/lib/department-data.ts`), used by the editor, the draft script and the
   migration. Field reference: `Documentation/Profile Data - Fields and Sourcing Rules.md`.
-- **Photos** still live in the repo (`public/profiles/`, `public/profiles/media/`), so a headshot
-  arrives in a pull request. The admin page warns when a draft's headshot isn't on the site yet.
+- **Photos** are in Cloud Storage since 2026-12-21 (see "Photos in Cloud Storage" below). The
+  admin page warns when a draft's headshot isn't uploaded yet.
 - **Backups:** the migration's copy in `~/fedbook-backups/`, plus Firestore's daily backup schedule
   (7-day retention) once it's turned on (runbook).
 - **Not built yet:** a web API key for the admin sign-in. No web app is registered in the project,
@@ -241,3 +242,20 @@ no sign-up).
   labels, a skip link, focus rings and zoom on. 2026-12-04: axe found 0 violations on `/`,
   `/browse` (filtered and not) and two profiles at 320, 390, 768, 1024 and 1440 px, light and dark;
   filters checked by keyboard in headless Chrome. Not yet tried with a real screen reader.
+
+## Photos in Cloud Storage (2026-12-21, Jade asked: "Move everything over")
+
+- Jade turned on the Blaze plan and Storage. Every photo moved from `public/profiles/` to the
+  default bucket `fedbook-93c5f.firebasestorage.app`, at the same paths under `profiles/` (62
+  files: headshots, `media/` photos and `default.jpg`). `pnpm migrate:photos` uploaded them with
+  their content type and `public, max-age=31536000, immutable`, then fetched each by its public
+  address and compared the bytes. The files left the repo in the same pull request.
+- Profiles still store the file name only, so Firestore didn't change. `photoSrc()` and the media
+  section build the Storage address (`src/lib/photos.ts`); next/image optimizes it. Link previews
+  (`og:image`) point at the Storage address. Old `/profiles/...` links 308-redirect there.
+- **Uploading:** the admin editor's Headshot and media File fields have an upload button (JPEG,
+  PNG or WebP, 600 KB at most). The upload gets a new name (`<id>-<random>.jpg`), fills the field,
+  and shows on the site only once the profile or its revision is published. No pull request.
+- **Rules** (`storage.rules`, deployed 2026-12-21): anyone may fetch a photo by name; listing,
+  uploading and deleting are for admins (`admins/<uid>` in Firestore, read with
+  `firestore.exists()`); uploads never replace an existing name. Tests: `src/storage-rules.test.ts`.

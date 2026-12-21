@@ -1,7 +1,7 @@
 // The Firebase project Fedbook reads profiles from (Jade, 2026-12-06: its own project, not
 // Communalists'). Everything here is public: visitors don't log in, and the Firestore rules
 // (firestore.rules) let anyone read published profiles and departments, and only admins anything
-// else. Override any value with the NEXT_PUBLIC_ variable next to it, for example to point a local
+// else. The photos are in Cloud Storage (storage.rules: anyone may fetch one, only admins upload). Override any value with the NEXT_PUBLIC_ variable next to it, for example to point a local
 // dev server at the emulators. Node runs this file directly, so use only erasable TypeScript.
 
 export interface FirebaseConfig {
@@ -18,6 +18,10 @@ export interface FirebaseConfig {
     origin?: string;
     /** The Auth emulator, like http://127.0.0.1:9099, or empty. */
     authEmulator: string;
+    /** The Cloud Storage bucket that holds the photos (storage.rules guards it). */
+    storageBucket: string;
+    /** Firebase Storage's address: Google's, or the emulator's when one is set. */
+    storageOrigin: string;
 }
 
 const env = (value: string | undefined, fallback: string) =>
@@ -33,6 +37,10 @@ const firestoreEmulator = env(
 );
 const authEmulator = env(
     process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST,
+    ''
+);
+const storageEmulator = env(
+    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_HOST,
     ''
 );
 
@@ -51,4 +59,12 @@ export const firebaseConfig: FirebaseConfig = {
     ),
     ...(firestoreEmulator ? { origin: `http://${firestoreEmulator}` } : {}),
     authEmulator: authEmulator ? `http://${authEmulator}` : '',
+    // The project's default bucket, created when Storage was turned on (2026-12-21).
+    storageBucket: env(
+        process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+        `${projectId}.firebasestorage.app`
+    ),
+    storageOrigin: storageEmulator
+        ? `http://${storageEmulator}`
+        : 'https://firebasestorage.googleapis.com',
 };

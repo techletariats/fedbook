@@ -78,8 +78,11 @@ export const PHOTO_LICENSES = {
 
 export type PhotoLicense = keyof typeof PHOTO_LICENSES;
 
-/** Photos live in public/profiles/media/. Bigger files are refused: resize them first. */
-export const MEDIA_DIR = 'public/profiles/media';
+/**
+ * Media photos live in Cloud Storage under profiles/media/ (src/lib/photos.ts; storage.rules).
+ * Bigger files are refused: resize them first.
+ */
+export const MEDIA_DIR = 'profiles/media';
 export const MAX_PHOTO_BYTES = 600_000;
 const PHOTO_FILE = /^[a-z0-9]+(-[a-z0-9]+)*\.(jpg|jpeg|png|webp)$/;
 
@@ -372,7 +375,7 @@ export interface Employment {
 
 export interface PhotoMedia {
     type: 'photo';
-    /** File name in public/profiles/media/. */
+    /** File name in profiles/media/ in Cloud Storage. */
     file: string;
     /** The page the photo and its license are published on, such as Wikimedia Commons. */
     url: string;
@@ -449,7 +452,7 @@ export interface ProfileRecord {
     details: { label: string; value: string }[];
     /** The day the profile joined Fedbook, YYYY-MM-DD. Picks the newest ones for the home page. */
     added?: string;
-    /** File name in public/profiles/, or empty for the default photo. */
+    /** File name in profiles/ in Cloud Storage, or empty for the default photo. */
     image: string;
     /** Oldest first. */
     events: TimelineEvent[];
@@ -695,7 +698,7 @@ const PROFILE_KEYS = [
     'media',
 ] as const;
 
-/** A headshot in public/profiles/, named after the id: jane-doe.jpg. */
+/** A headshot in profiles/ in Cloud Storage: jane-doe.jpg, or an upload's jane-doe-3f9c2a1b.jpg. */
 const IMAGE_FILE = /^[a-z0-9]+(-[a-z0-9]+)*\.(jpg|jpeg|png|webp)$/;
 
 type Loose = Record<string, unknown>;
@@ -729,8 +732,8 @@ function listOf(object: Loose, key: string, errors: string[]): unknown[] {
 
 export interface ValidateOptions {
     /**
-     * The size in bytes of a file in public/profiles/media/, or undefined when it's missing.
-     * Leave out where the files can't be seen (the admin dashboard in a browser).
+     * The size in bytes of a file in profiles/media/ in Cloud Storage, or undefined when it's
+     * missing. Leave out where the sizes aren't known (the admin editor checks them on upload).
      */
     mediaFileSize?: (file: string) => number | undefined;
 }
@@ -803,7 +806,7 @@ export function validateProfile(
         );
     if (image && !IMAGE_FILE.test(image))
         errors.push(
-            `image "${image}" must be a lowercase .jpg, .png or .webp name in public/profiles/, like jane-doe.jpg`
+            `image "${image}" must be a lowercase .jpg, .png or .webp name in profiles/ (photo storage), like jane-doe.jpg`
         );
 
     const keywords: string[] = [];

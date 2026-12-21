@@ -181,6 +181,9 @@ importers:
       '@firebase/auth':
         specifier: ^1.13.13
         version: 1.13.13(@firebase/app@0.16.8)
+      '@firebase/storage':
+        specifier: ^0.14.7
+        version: 0.14.7(@firebase/app@0.16.8)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -465,6 +468,12 @@ packages:
   '@firebase/logger@0.5.2':
     resolution: {integrity: sha512-J2VO4NFTc0xQFrxV1B/lm5balicm9cwuX2acR9Yn41fN8KgUeQFo+VJV222IqW2FPSXKDu9uo5WdQFWf9TPbYg==}
     engines: {node: '>=20.0.0'}
+
+  '@firebase/storage@0.14.7':
+    resolution: {integrity: sha512-RZoRd6JKjSCcH9p6t8WXhPo/yNZBqUZULE7OhkrdWtB6DAKFH5N0CxfvNWxaRGl2Mt7sphMGxGXS4/Lgtpo+zg==}
+    engines: {node: '>=24.12.0'}
+    peerDependencies:
+      '@firebase/app': 0.x
 
   '@firebase/util@1.15.4':
     resolution: {integrity: sha512-gH8uzWK4Iar/utbiSDqYTaCFVI9rGDGgbGt6eebInKmobQ+jm5aWvDPsFG8YJ9aP+rk/gOYNWa7XFSTS1+aXbA==}
@@ -4341,6 +4350,13 @@ snapshots:
 
   '@firebase/logger@0.5.2':
     dependencies:
+      tslib: 2.9.1
+
+  '@firebase/storage@0.14.7(@firebase/app@0.16.8)':
+    dependencies:
+      '@firebase/app': 0.16.8
+      '@firebase/component': 0.7.6
+      '@firebase/util': 1.15.4
       tslib: 2.9.1
 
   '@firebase/util@1.15.4':

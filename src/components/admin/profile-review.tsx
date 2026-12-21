@@ -18,6 +18,7 @@ import {
 import { departmentId } from '@/lib/department-data';
 import { DEPARTMENTS, PROFILES } from '@/lib/firestore-profiles';
 import { getDocument } from '@/lib/firestore-rest';
+import { HEADSHOT_PREFIX } from '@/lib/photos';
 import { validateProfile, type ProfileRecord } from '@/lib/profile-data';
 import { describeDiff, diffProfile } from '@/lib/profile-diff';
 import { profilePath } from '@/lib/profiles';
@@ -39,7 +40,7 @@ import {
     loadProfileSummaries,
     statusOf,
     target,
-    useFileMissing,
+    usePhotoMissing,
     useLoad,
 } from './admin-data';
 import { ProfileEditor } from './profile-editor';
@@ -112,8 +113,10 @@ export function ProfileReview({ id }: { id: string }) {
     } | null>(null);
     const messageRef = useRef<HTMLDivElement>(null);
 
-    const photo = data?.profile.image ? `/profiles/${data.profile.image}` : '';
-    const photoMissing = useFileMissing(photo);
+    const photo = data?.profile.image
+        ? HEADSHOT_PREFIX + data.profile.image
+        : '';
+    const photoMissing = usePhotoMissing(photo);
 
     function say(tone: 'success' | 'error' | 'warning', text: string) {
         setMessage({ tone, text });
@@ -285,12 +288,10 @@ export function ProfileReview({ id }: { id: string }) {
                 </Notice>
             )}
             {photoMissing && (
-                <Notice
-                    tone="warning"
-                    title="The headshot isn’t on the site yet"
-                >
-                    public/profiles/{profile.image} needs to be merged before
-                    this profile is published, or the default picture shows.
+                <Notice tone="warning" title="The headshot isn’t uploaded">
+                    {profile.image} isn’t in the photo storage. Upload it in the
+                    editor (Headshot) before this profile is published, or the
+                    default picture shows.
                 </Notice>
             )}
             {data.departmentStatus === 'draft' && (

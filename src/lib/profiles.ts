@@ -25,6 +25,7 @@ import {
     type StateCode,
     type TimelineEvent,
 } from './profile-data';
+import { defaultPhotoUrl, headshotUrl, mediaPhotoUrl } from './photos';
 
 export type Profile = ProfileRecord;
 export type { MediaItem, Role, Source, StateCode, TimelineEvent };
@@ -160,7 +161,7 @@ type PhotoItem = Extract<MediaItem, { type: 'photo' }>;
 
 /**
  * The licensed photo in a profile's media that stands in for a headshot: the first one the profile's
- * media section shows. Undefined when there's a headshot in public/profiles/ or no photo at all.
+ * media section shows. Undefined when there's a headshot or no photo at all.
  */
 export function avatarPhoto(
     p: Pick<Profile, 'image' | 'media'>
@@ -169,11 +170,14 @@ export function avatarPhoto(
     return p.media.find((m): m is PhotoItem => m.type === 'photo');
 }
 
-/** The avatar: the headshot, else the first licensed photo in its media, else the default. */
+/**
+ * The avatar's address in Cloud Storage (src/lib/photos.ts): the headshot, else the first licensed
+ * photo in its media, else the default.
+ */
 export function photoSrc(p: Pick<Profile, 'image' | 'media'>): string {
-    if (p.image) return `/profiles/${p.image}`;
+    if (p.image) return headshotUrl(p.image);
     const photo = avatarPhoto(p);
-    return photo ? `/profiles/media/${photo.file}` : '/profiles/default.jpg';
+    return photo ? mediaPhotoUrl(photo.file) : defaultPhotoUrl();
 }
 
 /** The site a link points to, without "www.", for labels. */

@@ -9,6 +9,7 @@ import {
     linkClass,
 } from '@/components/media-links';
 import { VideoGallery } from '@/components/video-gallery';
+import { mediaPhotoUrl } from '@/lib/photos';
 import type { ItemChange } from '@/lib/profile-diff';
 import {
     PHOTO_LICENSES,
@@ -41,13 +42,13 @@ function Photo({ item }: { item: Of<'photo'> }) {
     return (
         <figure className="flex flex-col overflow-hidden rounded-xl ring-1 ring-foreground/10">
             <a
-                href={`/profiles/media/${item.file}`}
+                href={mediaPhotoUrl(item.file)}
                 target="_blank"
                 rel="noreferrer"
                 className="relative block aspect-[4/3] bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset"
             >
                 <Image
-                    src={`/profiles/media/${item.file}`}
+                    src={mediaPhotoUrl(item.file)}
                     alt={item.alt}
                     fill
                     sizes="(min-width: 48rem) 22rem, (min-width: 40rem) 50vw, 100vw"

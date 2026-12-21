@@ -25,7 +25,7 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   and the migration all use it. Don't weaken those checks.
 - Media follows the same rules: photos only with a reuse license (public domain or Creative
   Commons with attribution) or, when Jade approves it, a credited `video-still`, with a credit and
-  alt text, saved in `public/profiles/media/`, never hotlinked. Post text is quoted exactly or left
+  alt text, stored in Cloud Storage (`profiles/media/`, see "Photos" below), never hotlinked. Post text is quoted exactly or left
   out. Fields and rules: `Documentation/Profile Data - Fields and Sourcing Rules.md`.
 - Research by agents goes to the scratchpad first, and gets its links checked, before it becomes a
   draft. Nothing is public until Jade publishes it in `/admin`.
@@ -155,9 +155,12 @@ React App version is in git history.
 | `src/lib/profiles.ts`           | Search and helpers, `publicProfiles()`. Pure and tested; no React or Next                                   |
 | `src/lib/firebase-config.ts`    | Firebase project (`fedbook-93c5f`), public, with `NEXT_PUBLIC_FIREBASE_*` overrides                         |
 | `firestore.rules`               | Public reads published only; admins read and write; nobody writes `admins`                                  |
+| `storage.rules`                 | Photos: anyone fetches one by name; admins list, upload new ones (photos, 600 KB) and delete                |
+| `src/lib/photos.ts`             | Photo addresses in Cloud Storage, upload names, cache header. Pure and tested                               |
+| `src/storage-rules.test.ts`     | Storage rules tests against the emulators (`pnpm test:rules`); skipped in `pnpm test`                       |
 | `src/firestore-rules.test.ts`   | Rules tests against the emulator (`pnpm test:rules`); skipped in `pnpm test`                                |
 | `src/test/`                     | Fixtures: a few real profiles and departments as stored on 2026-12-20                                       |
-| `scripts/`                      | `draft-add.ts`, `admin-add.ts`, `migrate-firestore.ts`, `migrate-fields.ts`; `lib/cli-auth.ts` is the login |
+| `scripts/`                      | `draft-add.ts`, `admin-add.ts`, `migrate-*.ts`; `lib/cli-auth.ts` is the login, `lib/storage.ts` the bucket |
 | `drafts/`                       | Gitignored. Draft JSON files for `pnpm draft:add`                                                           |
 | `src/lib/filters.ts`            | Role, location (state only), status, harm level and commended filters: URL, matching, counts. Pure, tested  |
 | `src/lib/legacy-hash.ts`        | Sends the old `#/profile/<id>` links to `/profile/<id>`                                                     |
@@ -168,29 +171,28 @@ React App version is in git history.
 | `src/components/`               | Header, footer, profile cards, search, filter panel, media; `atoms/` from Communalists                      |
 | `src/components/admin/`         | The admin pages: session (Firebase Auth), list, review, editor, departments                                 |
 | `og/share.html`                 | Source for `src/app/opengraph-image.jpg`, the link preview. Render command inside                           |
-| `public/profiles/`              | Headshots, named after the id. Else the profile's first media photo, else `default.jpg`                     |
-| `public/profiles/media/`        | Photos in profiles' media (licensed for reuse, 600 KB at most)                                              |
 
 ## Commands
 
-| Command                                                            | What it does                                                              |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| `pnpm dev`                                                         | Dev server                                                                |
-| `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm format:check` | Run all four, and `pnpm build`, before calling a change done              |
-| `pnpm format`                                                      | Prettier                                                                  |
-| `pnpm build`                                                       | Production build. Reads production's published profiles                   |
-| `pnpm draft:add <file.json>` (`--dry-run`, `--force`)              | Add a profile as a draft, or propose changes to a published one           |
-| `pnpm admin:add <email>` (`--dry-run`)                             | Make an existing Auth user an admin (`admins/<uid>`)                      |
-| `pnpm migrate:firestore` (`--dry-run`, `--ref=`)                   | One-time: back up, mark every profile published, import departments       |
-| `pnpm migrate:fields` (`--dry-run`, `--yes`)                       | One-time: back up, title/status → position, employment, caseStatus        |
-| `pnpm test:rules`                                                  | Rules tests in the Firestore emulator (needs `firebase` on PATH and Java) |
+| Command                                                            | What it does                                                          |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| `pnpm dev`                                                         | Dev server                                                            |
+| `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm format:check` | Run all four, and `pnpm build`, before calling a change done          |
+| `pnpm format`                                                      | Prettier                                                              |
+| `pnpm build`                                                       | Production build. Reads production's published profiles               |
+| `pnpm draft:add <file.json>` (`--dry-run`, `--force`)              | Add a profile as a draft, or propose changes to a published one       |
+| `pnpm admin:add <email>` (`--dry-run`)                             | Make an existing Auth user an admin (`admins/<uid>`)                  |
+| `pnpm migrate:firestore` (`--dry-run`, `--ref=`)                   | One-time: back up, mark every profile published, import departments   |
+| `pnpm migrate:fields` (`--dry-run`, `--yes`)                       | One-time: back up, title/status → position, employment, caseStatus    |
+| `pnpm migrate:photos --from=<folder>` (`--yes`, `--replace`)       | Upload a folder of photos to Storage (dry run by default), then check |
+| `pnpm test:rules`                                                  | Firestore and Storage rules tests in the emulators (`firebase`, Java) |
 
 ## Firestore (Jade, 2026-12-06; the only source since 2026-12-20)
 
 - Everything lives in Firestore, project `fedbook-93c5f` (its own project, not Communalists'):
   `profiles/<id>`, `departments/<id>`, `revisions/<id>` and `admins/<uid>`. There's no copy in the
   repo; Firestore's daily backups and the migration's backup (`~/fedbook-backups/`) are the
-  backups. Photos still live in `public/profiles/`.
+  backups. Photos are in Cloud Storage (below).
 - **Drafts (Jade, 2026-12-20):** every profile and department has `publishStatus` (`draft`,
   `published`, `rejected`), `createdAt`, `updatedAt`, `publishedAt`. Only published documents are
   public. Add people with `pnpm draft:add`; Jade publishes in `/admin`. Changes to a published
@@ -209,11 +211,33 @@ React App version is in git history.
   checks the ID token against Google's public keys and reads `admins/<uid>` with that token.
 - The scripts authenticate as the account logged in to the Firebase CLI, with a short-lived token
   kept in memory. Never create or commit a service account key, and never print the token.
-- Rules: `firebase deploy --only firestore:rules --project fedbook-93c5f`.
+- Rules: `firebase deploy --only firestore:rules --project fedbook-93c5f`, and for photos
+  `firebase deploy --only storage --project fedbook-93c5f` (interactively the first time: it grants
+  Storage the role it needs to read `admins/` for `firestore.exists()`).
 - Locally, point everything at the emulators with `NEXT_PUBLIC_FIRESTORE_EMULATOR_HOST`,
   `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST` (and `FIREBASE_AUTH_EMULATOR_HOST` for the server), and
   for scripts `FIRESTORE_EMULATOR_HOST`, `FIREBASE_AUTH_EMULATOR_HOST` and `FIREBASE_PROJECT`.
 - "Login with Communalists" for comments is a later idea, not built.
+
+## Photos (Jade, 2026-12-21: "Move everything over")
+
+- Every photo is in Cloud Storage, bucket `fedbook-93c5f.firebasestorage.app`: headshots at
+  `profiles/<file>`, media photos at `profiles/media/<file>`, the placeholder at
+  `profiles/default.jpg`. Profiles keep the file name only (`image`, a photo's `file`);
+  `src/lib/photos.ts` (`headshotUrl()`, `mediaPhotoUrl()`, `photoSrc()` in `profiles.ts`) makes the
+  address, and next/image optimizes it (`images.remotePatterns`, this bucket and `?alt=media` only).
+- No pull request for a photo. In `/admin`, the profile editor's Headshot and media File fields
+  have an upload button: a JPEG, PNG or WebP of 600 KB at most goes up under a new name
+  (`<id>-<random>.jpg`) and fills the field. It shows on the site only once the profile, or its
+  revision, is saved and published; the credit, alt text and license checks still run on save.
+  Agents upload a draft's photos with `pnpm migrate:photos --from=<folder> --yes` (headshots at the
+  top of the folder, media photos in `media/`).
+- `storage.rules`: anyone may fetch a photo by its name, nobody but an admin may list them, only
+  admins upload, never over an existing name (so caches keep photos a year:
+  `public, max-age=31536000, immutable`), and admins may delete. Don't open listing or overwrites.
+- The photos left `public/profiles/` on 2026-12-21 (`pnpm migrate:photos`, all 62 checked by their
+  public address). Old `/profiles/<file>` and `/profiles/media/<file>` links 308-redirect to
+  Storage (`next.config.ts`).
 
 ## Repo
 

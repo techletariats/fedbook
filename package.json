@@ -14,6 +14,7 @@
         "admin:add": "node scripts/admin-add.ts",
         "migrate:firestore": "node scripts/migrate-firestore.ts",
         "migrate:fields": "node scripts/migrate-fields.ts",
+        "migrate:photos": "node scripts/migrate-photos.ts",
         "build": "next build",
         "start": "next start",
         "lint": "eslint",
@@ -21,11 +22,12 @@
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "test": "vitest run",
-        "test:rules": "firebase emulators:exec --only firestore --project demo-fedbook \"vitest run src/firestore-rules.test.ts\""
+        "test:rules": "firebase emulators:exec --only firestore,storage --project demo-fedbook \"vitest run --no-file-parallelism src/firestore-rules.test.ts src/storage-rules.test.ts\""
     },
     "dependencies": {
         "@firebase/app": "^0.16.8",
         "@firebase/auth": "^1.13.13",
+        "@firebase/storage": "^0.14.7",
         "class-variance-authority": "^0.7.1",
         "cmdk": "^1.1.1",
         "cn": "^0.5.2",
