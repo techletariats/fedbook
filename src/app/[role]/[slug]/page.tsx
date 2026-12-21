@@ -4,12 +4,13 @@ import { notFound } from 'next/navigation';
 import { ProfileView } from '@/components/profile-view';
 import { RoleList } from '@/components/role-list';
 import {
+    PUBLIC_ROLES,
     ROLES,
     STATES,
     caseStatusLabel,
     employmentLabel,
     roleAndPosition,
-    isRole,
+    isPublicRole,
     isStateCode,
     listPath,
     photoSrc,
@@ -31,7 +32,7 @@ export const revalidate = 3600;
 
 export async function generateStaticParams() {
     const profiles = await getProfiles();
-    const lists = (Object.keys(ROLES) as Role[]).flatMap((role) =>
+    const lists = PUBLIC_ROLES.flatMap((role) =>
         statesFor(profiles, role).map(({ state }) => ({
             role,
             slug: state.toLowerCase(),
@@ -47,7 +48,8 @@ type Resolved =
 
 async function resolve(props: PageProps<'/[role]/[slug]'>): Promise<Resolved> {
     const { role, slug } = await props.params;
-    if (!isRole(role)) return null;
+    // Roles that aren't public (PUBLIC_ROLES) are a 404, profiles and state lists alike.
+    if (!isPublicRole(role)) return null;
     const state = slug.toUpperCase();
     if (slug.length === 2 && isStateCode(state)) {
         // Only states with profiles in this role have a list, as before.

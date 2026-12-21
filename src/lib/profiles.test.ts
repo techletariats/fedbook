@@ -12,6 +12,7 @@ import {
     locationLabel,
     photoSrc,
     profilePath,
+    publicProfiles,
     roleCounts,
     statesFor,
     searchProfiles,
@@ -205,7 +206,9 @@ describe('helpers', () => {
 
     it('counts profiles per role and builds find paths', () => {
         expect(findPath()).toBe('/find');
-        expect(findPath('judges')).toBe('/find/judges');
+        // One public role (PUBLIC_ROLES): no /find/<role> pages, every role links to /find.
+        expect(findPath('police')).toBe('/find');
+        expect(findPath('judges')).toBe('/find');
         expect(roleCounts([base, { ...base, role: 'judges' }, base])).toEqual([
             { role: 'police', count: 2 },
             { role: 'judges', count: 1 },
@@ -236,5 +239,17 @@ describe('recentlyAdded', () => {
         const list = [p('no-date'), p('dated-one', '2026-12-02')];
         expect(recentlyAdded(list, 5)[0].id).toBe('dated-one');
         expect(list[0].id).toBe('no-date');
+    });
+});
+
+describe('publicProfiles', () => {
+    it('keeps only the public roles (police for now)', () => {
+        const list = [
+            base,
+            { ...base, id: 'a-judge', role: 'judges' as const },
+            { ...base, id: 'a-mayor', role: 'politicians' as const },
+            { ...base, id: 'a-da', role: 'prosecutors' as const },
+        ];
+        expect(publicProfiles(list).map((p) => p.id)).toEqual([base.id]);
     });
 });

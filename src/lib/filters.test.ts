@@ -85,7 +85,8 @@ describe('parseFilters', () => {
             })
         ).toEqual({
             q: 'floyd',
-            roles: ['police', 'judges'],
+            // Police only for now (PUBLIC_ROLES): there's no role to choose, so ?role= is dropped.
+            roles: [],
             states: ['MN'],
             statuses: ['fired'],
             topics: ['Shooting', 'Restraint'],
@@ -100,7 +101,13 @@ describe('parseFilters', () => {
                 status: 'gone',
                 topic: ['', 'x'.repeat(101)],
             })
-        ).toEqual(f({ roles: ['police'], states: ['OH'] }));
+        ).toEqual(f({ states: ['OH'] }));
+    });
+
+    it('drops roles that are not public, so an old ?role=judges link shows everyone', () => {
+        expect(parseFilters({ role: ['judges', 'politicians'] })).toEqual(
+            EMPTY_FILTERS
+        );
     });
 
     it('reads an empty query as no filters', () => {
@@ -117,14 +124,13 @@ describe('filtersToQuery and findHref', () => {
     it('round-trips through parseFilters', () => {
         const filters = f({
             q: 'police brutality',
-            roles: ['police'],
             states: ['MN', 'OH'],
             statuses: ['convicted'],
             topics: ['George Floyd'],
         });
         const query = filtersToQuery(filters);
         expect(query).toBe(
-            'q=police+brutality&role=police&state=mn&state=oh&status=convicted&topic=George+Floyd'
+            'q=police+brutality&state=mn&state=oh&status=convicted&topic=George+Floyd'
         );
         const params: Record<string, string[]> = {};
         for (const [k, v] of new URLSearchParams(query))
@@ -137,14 +143,14 @@ describe('filtersToQuery and findHref', () => {
         expect(findHref(f({ roles: ['judges'] }))).toBe('/find?role=judges');
     });
 
-    it('puts a fixed role in the path and leaves it out of the query', () => {
-        expect(findHref(EMPTY_FILTERS, 'police')).toBe('/find/police');
+    it('links a role to plain /find while police are the only public role', () => {
+        expect(findHref(EMPTY_FILTERS, 'police')).toBe('/find');
         expect(
             findHref(
                 f({ q: 'floyd', roles: ['police'], states: ['MN'] }),
                 'police'
             )
-        ).toBe('/find/police?q=floyd&state=mn');
+        ).toBe('/find?q=floyd&state=mn');
     });
 });
 
@@ -171,12 +177,8 @@ describe('filterProfiles', () => {
 describe('filterOptions', () => {
     it('counts every option with nothing chosen', () => {
         const o = filterOptions(profiles, EMPTY_FILTERS);
-        expect(o.roles.map((r) => [r.value, r.count])).toEqual([
-            ['police', 3],
-            ['judges', 1],
-            ['prosecutors', 0],
-            ['politicians', 0],
-        ]);
+        // No role filter while police are the only public role (PUBLIC_ROLES).
+        expect(o.roles).toEqual([]);
         expect(o.states.map((s) => [s.value, s.label, s.count])).toEqual([
             ['il', 'Illinois', 1],
             ['mn', 'Minnesota', 2],
@@ -198,15 +200,7 @@ describe('filterOptions', () => {
             profiles,
             f({ roles: ['police'], states: ['MN'] })
         );
-        // Roles: profiles in Minnesota, by role.
-        expect(o.roles.find((r) => r.value === 'judges')).toMatchObject({
-            count: 1,
-            checked: false,
-        });
-        expect(o.roles.find((r) => r.value === 'police')).toMatchObject({
-            count: 1,
-            checked: true,
-        });
+        expect(o.roles).toEqual([]);
         // States: police, by state.
         expect(o.states.map((s) => [s.value, s.count, s.checked])).toEqual([
             ['il', 1, false],

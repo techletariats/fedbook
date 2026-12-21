@@ -3,26 +3,30 @@ import type { MetadataRoute } from 'next';
 import { departmentPath, listDepartments } from '@/lib/departments';
 import { getDepartmentRows, getProfiles } from '@/lib/profile-store';
 import {
-    ROLES,
+    PUBLIC_ROLES,
+    ROLE_CHOICE,
     findPath,
     listPath,
     profilePath,
     statesFor,
-    type Role,
 } from '@/lib/profiles';
 import { SITE_URL } from '@/lib/site';
 
 // Profiles come from Firestore, cached for an hour (src/lib/profile-store.ts).
 export const revalidate = 3600;
 
-/** /sitemap.xml: home, the find pages, each role's lists, departments and every profile. */
+/**
+ * /sitemap.xml: home, the find pages, each public role's lists, departments and every profile.
+ * Only public roles (PUBLIC_ROLES); getProfiles() already leaves the other roles out.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const everyone = await getProfiles();
-    const roles = Object.keys(ROLES) as Role[];
+    const roles = PUBLIC_ROLES;
     const paths = [
         '/',
         findPath(),
-        ...roles.map((r) => findPath(r)),
+        // /find/<role> only while there's a role to choose; otherwise it redirects to /find.
+        ...(ROLE_CHOICE ? roles.map((r) => findPath(r)) : []),
         ...roles.flatMap((r) => [
             listPath(r),
             ...statesFor(everyone, r).map(({ state }) => listPath(r, state)),

@@ -5,8 +5,9 @@ Guidance for AI coding agents working in Fedbook.
 
 ## Project
 
-Fedbook is an accountability index of police and other government employees, where people can
-also leave reviews (Jade, 2026-12-02). Each profile has their department, what they're known for,
+Fedbook is an accountability index of police officers, where people can also leave reviews (Jade,
+2026-12-02). It was police and other government employees; it's **police only for now** (Jade,
+2026-12-20, see below). Each profile has their department, what they're known for,
 and links to news and video. Reviews don't exist yet. Built in June 2020 with Create React App and
 last touched in July 2022.
 Read `Documentation/` before starting.
@@ -53,6 +54,21 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   `title`/`status` for documents `pnpm migrate:fields` hasn't reached. Remove it once production
   is migrated.
 
+## Police only for now (Jade, 2026-12-20)
+
+- Jade: "I don't think we should have any other profiles other than police right now. We can do it
+  in the future." The other roles (`judges`, `prosecutors`, `politicians`) stay in `ROLES`, the
+  data model, validation and the admin, so they're easy to bring back.
+- **One switch:** `PUBLIC_ROLES` (`src/lib/profile-data.ts`, `['police']`). Everything public
+  derives from it; don't filter by role anywhere else. `getProfiles()` returns only public roles,
+  and the role pages check `isPublicRole()`, so another role's list or profile is a 404.
+  `ROLE_CHOICE` (more than one public role) gates the role filter, the category links on `/find`
+  and the `/find/<role>` pages; while it's off `/find/<role>` 308-redirects to `/find`.
+- Copy speaks of police officers only. The 24 non-police profiles were deleted from production on
+  2026-12-21 (backup `non-police-profiles-2026-12-21T00-34-14Z.json` in `~/fedbook-backups/`).
+- To bring roles back: add them to `PUBLIC_ROLES`, then follow "Restoring the other roles" in
+  `Documentation/Current State - What Fedbook Does Today.md`.
+
 ## URLs (Jade, 2026-12-02)
 
 - Profiles live at `/<role>/<id>` (`/police/martin-folczyk`). No state or city in the profile URL:
@@ -61,7 +77,8 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   every id needs a hyphen.
 - `/profile/<id>` 308-redirects to the new address (`src/app/profile/[id]/page.tsx`, from Firestore).
 - Search is `/find` (everyone) and `/find/<role>` (one role), with the same filters (Jade,
-  2026-12-05). `/browse` 308-redirects to `/find`, keeping the query.
+  2026-12-05). `/browse` 308-redirects to `/find`, keeping the query. While police are the only
+  public role, `/find/<role>` 308-redirects to `/find` (Jade, 2026-12-20).
 - Departments live at `/departments/<id>`, with an index at `/departments` (Jade asked,
   2026-12-13). The id is always made from the name (`departmentId()`), so a department keeps its
   address when someone adds its row. The folder wins over `[role]`, so no role may be called
@@ -98,7 +115,7 @@ React App version is in git history.
   allowed or denied in `pnpm-workspace.yaml`, with a comment saying why.
 - **No third-party loads before a click:** YouTube is play-on-click (`lite-youtube.tsx`), with
   thumbnails through Next's image optimizer; posts on X are static cards, never X's script.
-- **Filters live in the URL** (`?q=&role=&state=&status=&topic=`) and work without JavaScript.
+- **Filters live in the URL** (`?q=&role=&state=&status=&topic=`; `role` only with `ROLE_CHOICE`) and work without JavaScript.
   Keep new filters that way, with the logic pure in `src/lib/filters.ts`.
 - **Vitest** for tests next to the code (`foo.test.ts`). Prettier with 4 spaces, like Communalists.
 
@@ -120,7 +137,7 @@ React App version is in git history.
 | `src/lib/field-migration.ts`    | What `pnpm migrate:fields` writes, harm/kind proposals, the dry-run table. Pure and tested                  |
 | `src/lib/id-token.ts`           | Checks a Firebase ID token against Google's public keys (for `/api/admin/revalidate`). Tested               |
 | `src/lib/departments.ts`        | Department rows joined with the profiles, for the pages. Pure and tested                                    |
-| `src/lib/profiles.ts`           | Search and helpers. Pure and tested; no React or Next                                                       |
+| `src/lib/profiles.ts`           | Search and helpers, `publicProfiles()`. Pure and tested; no React or Next                                   |
 | `src/lib/firebase-config.ts`    | Firebase project (`fedbook-93c5f`), public, with `NEXT_PUBLIC_FIREBASE_*` overrides                         |
 | `firestore.rules`               | Public reads published only; admins read and write; nobody writes `admins`                                  |
 | `src/firestore-rules.test.ts`   | Rules tests against the emulator (`pnpm test:rules`); skipped in `pnpm test`                                |

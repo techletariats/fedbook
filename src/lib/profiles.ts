@@ -4,6 +4,8 @@ import {
     EVENT_TYPES,
     MEDIA_TYPES,
     PHOTO_LICENSES,
+    PUBLIC_ROLES,
+    ROLE_CHOICE,
     ROLES,
     STATES,
     CASE_STATUSES,
@@ -12,6 +14,7 @@ import {
     employmentLabel,
     roleAndPosition,
     standingParts,
+    isPublicRole,
     isRole,
     isStateCode,
     youTubeId,
@@ -29,6 +32,8 @@ export {
     EVENT_TYPES,
     MEDIA_TYPES,
     PHOTO_LICENSES,
+    PUBLIC_ROLES,
+    ROLE_CHOICE,
     ROLES,
     STATES,
     CASE_STATUSES,
@@ -37,10 +42,18 @@ export {
     employmentLabel,
     roleAndPosition,
     standingParts,
+    isPublicRole,
     isRole,
     isStateCode,
     youTubeId,
 };
+
+/** Only the profiles in a public role (PUBLIC_ROLES): what the public site may show. */
+export function publicProfiles<T extends Pick<Profile, 'role'>>(
+    profiles: T[]
+): T[] {
+    return profiles.filter((p) => isPublicRole(p.role));
+}
 
 /** Newest first: the profiles come oldest first (by `order`), so the last come first. */
 export function newestFirst(profiles: Profile[]): Profile[] {
@@ -55,8 +68,12 @@ export function findById(profiles: Profile[], id: string): Profile | undefined {
 export const profilePath = (p: Pick<Profile, 'role' | 'id'>) =>
     `/${p.role}/${p.id}`;
 
-/** The search page, everyone or one role: /find, /find/police. */
-export const findPath = (role?: Role) => (role ? `/find/${role}` : '/find');
+/**
+ * The search page, everyone or one role: /find, /find/judges. Always /find while only one role is
+ * public (ROLE_CHOICE off): /find/police redirects there.
+ */
+export const findPath = (role?: Role) =>
+    role && ROLE_CHOICE ? `/find/${role}` : '/find';
 
 /** How many profiles each role has, in ROLES order. */
 export function roleCounts(

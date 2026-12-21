@@ -1,7 +1,7 @@
 # Fedbook
 
-An accountability index of police and other government employees. Each profile links to the news,
-video and records it's based on. Reviews are planned.
+An accountability index of police officers. Each profile links to the news, video and records it's
+based on. Reviews are planned.
 
 ## Develop
 

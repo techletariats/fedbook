@@ -15,7 +15,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
     title: 'Departments',
     description:
-        'Every police department, court, prosecutor and public office with a profile on Fedbook, by state.',
+        'Every law enforcement agency with an officer on Fedbook, by state.',
     alternates: { canonical: '/departments' },
 };
 
@@ -33,9 +33,8 @@ export default async function DepartmentsPage() {
                     Departments
                 </h1>
                 <p className="text-muted-foreground">
-                    The {departments.length} agencies, courts and offices the
-                    people on Fedbook belonged to at the time of what
-                    they&apos;re known for.
+                    The {departments.length} agencies the officers on Fedbook
+                    belonged to at the time of what they&apos;re known for.
                 </p>
             </div>
 
