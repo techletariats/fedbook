@@ -1,10 +1,18 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 
 import { RoleList } from '@/components/role-list';
-import { PUBLIC_ROLES, ROLES, isPublicRole } from '@/lib/profiles';
+import {
+    PUBLIC_ROLES,
+    ROLE_CHOICE,
+    ROLES,
+    isPublicRole,
+    listPath,
+} from '@/lib/profiles';
 
-// /police, and any other role in PUBLIC_ROLES. Anything else is a 404, including the roles that
+// /police, and any other role in PUBLIC_ROLES. While police are the only public role (ROLE_CHOICE
+// off), it 308-redirects to /find (Jade, 2026-12-20: "We also don't need this page anymore").
+// Anything else is a 404, including the roles that
 // aren't public for now (/judges, /prosecutors, /politicians).
 export const dynamicParams = false;
 // Profiles come from Firestore, cached for an hour (src/lib/profile-store.ts).
@@ -18,7 +26,7 @@ export async function generateMetadata(
     props: PageProps<'/[role]'>
 ): Promise<Metadata> {
     const { role } = await props.params;
-    if (!isPublicRole(role)) return {};
+    if (!ROLE_CHOICE || !isPublicRole(role)) return {};
     return {
         title: ROLES[role].label,
         description: `Every ${ROLES[role].singular} on Fedbook, with the news, video and records each profile is based on.`,
@@ -29,5 +37,6 @@ export async function generateMetadata(
 export default async function RolePage(props: PageProps<'/[role]'>) {
     const { role } = await props.params;
     if (!isPublicRole(role)) notFound();
+    if (!ROLE_CHOICE) permanentRedirect(listPath(role));
     return <RoleList role={role} />;
 }

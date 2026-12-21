@@ -128,8 +128,10 @@ describe('helpers', () => {
 
     it('builds paths', () => {
         expect(profilePath(base)).toBe('/police/jane-roe');
-        expect(listPath('police')).toBe('/police');
-        expect(listPath('judges', 'OH')).toBe('/judges/oh');
+        // Police only for now: lists are the find page, with the state selected.
+        expect(listPath('police')).toBe('/find');
+        expect(listPath('police', 'OH')).toBe('/find?location=Ohio');
+        expect(listPath('police', 'NY')).toBe('/find?location=New+York');
     });
 
     it.each([

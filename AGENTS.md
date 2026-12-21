@@ -79,6 +79,9 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   people move departments (Loehmann was rehired elsewhere), and the link must not change.
 - `/<role>/<state>` lists a state's profiles. It shares the segment with profile ids, which is why
   every id needs a hyphen.
+- Police only for now (Jade, 2026-12-20): `/police` 308-redirects to `/find`, and `/police/<state>`
+  to `/find?location=<State name>`. `listPath()` gives those `/find` links; `rolePagePath()` is the
+  page address for when `ROLE_CHOICE` comes back. Profile breadcrumbs read "All / Texas / Name".
 - `/profile/<id>` 308-redirects to the new address (`src/app/profile/[id]/page.tsx`, from Firestore).
 - Search is `/find` (everyone) and `/find/<role>` (one role), with the same filters (Jade,
   2026-12-05). `/browse` 308-redirects to `/find`, keeping the query. While police are the only

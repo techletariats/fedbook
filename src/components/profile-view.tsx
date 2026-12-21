@@ -16,6 +16,7 @@ import {
 } from '@/lib/profile-diff';
 import {
     EVENT_TYPES,
+    ROLE_CHOICE,
     ROLES,
     avatarPhoto,
     STATES,
@@ -124,7 +125,7 @@ export function ProfileView({
                             href={listPath(profile.role)}
                             className="underline underline-offset-4"
                         >
-                            {role.label}
+                            {ROLE_CHOICE ? role.label : 'All'}
                         </Link>
                     </li>
                     {profile.state && (
