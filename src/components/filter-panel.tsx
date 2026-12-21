@@ -52,6 +52,7 @@ export function FilterPanel({
     openOnWide = false,
     title = 'Filters',
     submitLabel = 'Show results',
+    applyWhenChanged = false,
 }: {
     formId: string;
     options: FilterOptions;
@@ -69,20 +70,36 @@ export function FilterPanel({
     openOnWide?: boolean;
     title?: string;
     submitLabel?: string;
+    /** A full-width submit, on only once something differs from the URL (on /find). */
+    applyWhenChanged?: boolean;
 }) {
     const hydrated = useHydrated();
     const details = useRef<HTMLDetailsElement>(null);
 
     // The boxes follow the URL: when it changes (back, forward, a "remove" link), reset them.
     const fromUrl = selectionOf(options);
-    const signature = JSON.stringify([fromUrl, location]);
+    const signature = JSON.stringify([fromUrl, location, query]);
     const [state, setState] = useState({
         signature,
         selected: fromUrl,
         location,
+        query: query ?? '',
     });
     if (state.signature !== signature)
-        setState({ signature, selected: fromUrl, location });
+        setState({
+            signature,
+            selected: fromUrl,
+            location,
+            query: query ?? '',
+        });
+    // Something differs from the URL (the last search), so there's something to apply.
+    const sameSet = (a: string[], b: string[]) =>
+        a.length === b.length && a.every((v) => b.includes(v));
+    const changed =
+        state.location.trim() !== location.trim() ||
+        state.query.trim() !== (query ?? '').trim() ||
+        !sameSet(state.selected.roles, fromUrl.roles) ||
+        !sameSet(state.selected.statuses, fromUrl.statuses);
     // The hint follows what the URL (the last submit) says, not every keystroke.
     const needsState = location.trim() !== '' && !parseLocation(location);
 
@@ -170,14 +187,17 @@ export function FilterPanel({
             </label>
             <Input
                 // Follows the URL: a new search (back, forward, a "remove" link) resets it.
-                key={query}
                 id={queryId}
                 form={formId}
                 name="q"
                 type="search"
                 autoComplete="off"
                 placeholder="Name, department or keyword"
-                defaultValue={query}
+                value={state.query}
+                onChange={(e) => {
+                    const value = e.currentTarget.value;
+                    setState((s) => ({ ...s, query: value }));
+                }}
                 className="h-10"
             />
         </div>
@@ -246,10 +266,25 @@ export function FilterPanel({
                 {group('roles')}
                 {locationBox}
                 {group('statuses')}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1">
+                <div
+                    className={
+                        applyWhenChanged
+                            ? 'flex flex-col items-center gap-2 px-1'
+                            : 'flex flex-wrap items-center gap-x-4 gap-y-2 px-1'
+                    }
+                >
                     {/* With autoSubmit and JavaScript, results already follow the boxes. */}
                     {!(autoSubmit && hydrated) && (
-                        <Button type="submit" form={formId} size="lg">
+                        <Button
+                            type="submit"
+                            form={formId}
+                            size="lg"
+                            // Without JavaScript it's always on; with it, on once something changed.
+                            disabled={applyWhenChanged && hydrated && !changed}
+                            className={
+                                applyWhenChanged ? 'min-h-10 w-full' : undefined
+                            }
+                        >
                             {submitLabel}
                         </Button>
                     )}

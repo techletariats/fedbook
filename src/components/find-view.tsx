@@ -127,7 +127,8 @@ export async function FindView({
                         params={FILTER_PARAMS}
                         location={filters.location}
                         query={filters.q}
-                        submitLabel="Apply"
+                        submitLabel="Apply filters"
+                        applyWhenChanged
                         title="Search and filters"
                         activeCount={active}
                         resetHref={href(resetFilters(filters))}
