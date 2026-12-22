@@ -119,7 +119,24 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   `departments`.
 - The old `snapshot.json` had placeholder `salary`, `badge`, `dob` and `zipcode` values. They were
   dropped when profiles moved to CSV (2026-12-02). Don't bring them back as fields.
-- `/admin` is the admin dashboard: not linked anywhere, `noindex`, disallowed in `robots.txt`.
+- `/admin` is the admin dashboard: `noindex`, disallowed in `robots.txt`, linked only by the
+  header's Admin button, which only a signed-in admin sees (see "Header").
+
+## Header (Jade, 2026-12-21)
+
+- `SiteHeader` (`src/components/site-header.tsx`): the logo and name, linking home, then `SiteNav`:
+  Police (`findPath()`, so `/find` while police only; the label is `PEOPLE_LABEL`, "People" once
+  `ROLE_CHOICE` is on) and Departments (`/departments`), quiet ghost buttons with `aria-current`
+  on the current section (`navSection()`, `src/lib/site-nav.ts`: `/find`, `/browse` and every
+  public role's pages are Police). One line from 360px: the Admin button drops its label below
+  400px (icon with an accessible name).
+- Admin (to `/admin`) shows only for a signed-in admin, decided in the browser so public pages stay
+  static (`src/lib/admin-nav.ts`, `src/components/admin-nav-link.tsx`). `/admin`'s session leaves a
+  hint (the uid) in localStorage when an admin signs in and clears it on sign-out. No hint: the
+  header loads no Firebase and reads nothing, so anonymous visitors never see it flash. With the
+  hint, it loads Firebase Auth on demand, waits for the signed-in user, and reads `admins/<uid>`
+  once per tab session (verdict in sessionStorage). An admin who was signed in before this shipped
+  sees it after opening `/admin` once.
 
 ## Departments
 
@@ -186,11 +203,13 @@ React App version is in git history.
 | `src/lib/filters.ts`            | Role, location (state only), status, harm level and commended filters: URL, matching, counts. Pure, tested  |
 | `src/lib/legacy-hash.ts`        | Sends the old `#/profile/<id>` links to `/profile/<id>`                                                     |
 | `src/lib/site.ts`               | Name, URL, description, and the Google Form for suggesting a profile                                        |
+| `src/lib/site-nav.ts`           | The header's links and current section. Pure and tested                                                     |
+| `src/lib/admin-nav.ts`          | When the header shows Admin (the /admin hint, the session's verdict). Pure and tested                       |
 | `src/app/`                      | Home, `/find?q=`, `/find/<role>`, `/<role>` lists, `/<role>/<state>`, `/<role>/<id>`, `/departments/<id>`   |
 | `src/app/admin/`                | The admin dashboard: sign in, profiles, one profile, departments, Record scores                             |
 | `src/app/api/admin/revalidate/` | Refreshes the site's cached copy of Firestore. Admins only                                                  |
 | `src/components/`               | Header, footer, profile cards, search, filter panel, media; `atoms/` from Communalists                      |
-| `src/components/admin/`         | The admin pages: session (Firebase Auth), list, review, editor, departments                                 |
+| `src/components/admin/`         | The admin pages: session (Firebase Auth, `firebase-auth.ts`), list, review, editor, departments             |
 | `og/share.html`                 | Source for `src/app/opengraph-image.jpg`, the link preview. Render command inside                           |
 
 ## Commands
