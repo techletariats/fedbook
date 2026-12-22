@@ -34,7 +34,7 @@ export default async function DepartmentsPage() {
     );
 
     return (
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-12">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-12">
             <div className="flex max-w-3xl flex-col gap-2">
                 <h1 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
                     Departments
@@ -45,32 +45,36 @@ export default async function DepartmentsPage() {
                 </p>
             </div>
 
-            {departmentsByState(departments).map((group) => {
-                const heading = `state-${group.state || 'none'}`;
-                return (
-                    <section
-                        key={heading}
-                        aria-labelledby={heading}
-                        className="flex flex-col gap-4"
-                    >
-                        <h2
-                            id={heading}
-                            className="font-heading text-xl font-semibold"
+            {/* States flow down three columns on desktop (two on tablets), like an index, so a
+                state with one department doesn't leave a row mostly empty. */}
+            <div className="columns-1 gap-x-6 sm:columns-2 lg:columns-3">
+                {departmentsByState(departments).map((group) => {
+                    const heading = `state-${group.state || 'none'}`;
+                    return (
+                        <section
+                            key={heading}
+                            aria-labelledby={heading}
+                            className="mb-10 flex break-inside-avoid flex-col gap-4"
                         >
-                            {group.state
-                                ? STATES[group.state]
-                                : 'Other departments'}
-                        </h2>
-                        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                            {group.departments.map((d) => (
-                                <li key={d.id}>
-                                    <DepartmentCard department={d} />
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                );
-            })}
+                            <h2
+                                id={heading}
+                                className="font-heading text-xl font-semibold"
+                            >
+                                {group.state
+                                    ? STATES[group.state]
+                                    : 'Other departments'}
+                            </h2>
+                            <ul className="flex flex-col gap-3">
+                                {group.departments.map((d) => (
+                                    <li key={d.id}>
+                                        <DepartmentCard department={d} />
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                    );
+                })}
+            </div>
         </div>
     );
 }
