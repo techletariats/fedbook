@@ -45,16 +45,14 @@ export default async function DepartmentsPage() {
                 </p>
             </div>
 
-            {/* States flow down three columns on desktop (two on tablets), like an index, so a
-                state with one department doesn't leave a row mostly empty. */}
-            <div className="columns-1 gap-x-6 sm:columns-2 lg:columns-3">
+            <div className="flex flex-col gap-10">
                 {departmentsByState(departments).map((group) => {
                     const heading = `state-${group.state || 'none'}`;
                     return (
                         <section
                             key={heading}
                             aria-labelledby={heading}
-                            className="mb-10 flex break-inside-avoid flex-col gap-4"
+                            className="flex flex-col gap-4"
                         >
                             <h2
                                 id={heading}
@@ -64,7 +62,7 @@ export default async function DepartmentsPage() {
                                     ? STATES[group.state]
                                     : 'Other departments'}
                             </h2>
-                            <ul className="flex flex-col gap-3">
+                            <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                                 {group.departments.map((d) => (
                                     <li key={d.id}>
                                         <DepartmentCard department={d} />
@@ -87,27 +85,36 @@ function DepartmentCard({ department: d }: { department: Department }) {
     const standings = officerStandings(d.profiles);
     const summary = standingSummary(standings, SHOW_RECORD_SCORE_PUBLICLY);
     return (
-        <Card className="relative h-full gap-4 px-4 transition-colors hover:ring-foreground/25 has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring sm:px-5">
+        // Same rhythm as ProfileCard: 16px (20px from sm) sides, name then place, and the officers
+        // row along the bottom, so every card in a row lines up whatever its text.
+        <Card className="relative h-full justify-between gap-3 px-4 transition-colors hover:ring-foreground/25 has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring sm:px-5">
             <div className="flex min-w-0 flex-col gap-0.5">
-                <h3 className="font-heading text-base leading-snug font-semibold text-balance">
+                <h3 className="font-heading text-base leading-snug font-semibold">
                     <Link
                         href={departmentPath(d.name)}
-                        className="underline underline-offset-4 outline-none after:absolute after:inset-0"
+                        className="outline-none group-hover/card:underline group-hover/card:underline-offset-4 after:absolute after:inset-0"
                     >
                         {d.name}
                     </Link>
                 </h3>
-                {d.city && (
-                    <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                        <MapPin aria-hidden className="size-3.5 shrink-0" />
-                        <span className="sr-only">Location: </span>
-                        {locationLabel(d)}
-                    </p>
-                )}
+                {/* The place line keeps its height when there's no place, so cards match. */}
+                <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <MapPin aria-hidden className="size-3.5 shrink-0" />
+                    {d.city || d.state ? (
+                        <>
+                            <span className="sr-only">Location: </span>
+                            {locationLabel(d)}
+                        </>
+                    ) : (
+                        <span aria-hidden className="invisible">
+                            &nbsp;
+                        </span>
+                    )}
+                </p>
             </div>
-            <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2">
+            <div className="flex items-center gap-3">
                 <OfficerAvatars standings={standings} />
-                <p className="text-sm text-muted-foreground tabular-nums">
+                <p className="min-w-0 text-xs text-muted-foreground tabular-nums">
                     {summary.map((part, i) => (
                         <span key={part}>
                             {i > 0 && (

@@ -173,5 +173,13 @@ describe('officer standings', () => {
         expect(standingSummary(officerStandings([people[2]]))).toEqual([
             '1 profile',
         ]);
+        expect(standingSummary(officerStandings([people[0]]))).toEqual([
+            '1 profile',
+            'Harm',
+        ]);
+        expect(standingSummary(officerStandings([people[1]]))).toEqual([
+            '1 profile',
+            'Commended',
+        ]);
     });
 });

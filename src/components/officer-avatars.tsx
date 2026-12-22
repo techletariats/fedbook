@@ -6,9 +6,10 @@ import { SHOW_RECORD_SCORE_PUBLICLY, scoreColor } from '@/lib/record-score';
 
 /**
  * A small overlapping row of a department's officers (photos first, `officerStandings()`), up to
- * `max`, then "+N". Each photo has a ring in its score bar's color (`scoreColor()`: grey neutral,
- * yellow or red for harm, green for commended with no harm) and a label with the name and the bar's
- * words, so color is never the only signal. The ring is left out while the score isn't public.
+ * `max`, then "+N". Each 28px photo has a thin ring in its score bar's color (`scoreColor()`: grey
+ * neutral, yellow or red for harm, green for commended with no harm), set off from its neighbor by
+ * a ring in the card's color, and a label with the name and the bar's words, so color is never the
+ * only signal. While the score isn't public the ring is neutral and the label is the name.
  */
 export function OfficerAvatars({
     standings,
@@ -19,8 +20,12 @@ export function OfficerAvatars({
 }) {
     const shown = standings.slice(0, max);
     const more = standings.length - shown.length;
+    const ring = (color: string) => ({
+        boxShadow: `0 0 0 2px ${color}, 0 0 0 4px var(--card)`,
+    });
     return (
-        <ul aria-label="Officers" className="flex items-center -space-x-2.5">
+        // Padded so the outer ring isn't clipped; each photo overlaps the one before it.
+        <ul aria-label="Officers" className="flex shrink-0 items-center px-1">
             {shown.map(({ profile, score, commendations, label }) => (
                 <li
                     key={profile.id}
@@ -28,37 +33,30 @@ export function OfficerAvatars({
                     aria-label={
                         SHOW_RECORD_SCORE_PUBLICLY ? label : profile.name
                     }
-                    // The card's color behind each photo separates the overlap; the inner ring
-                    // is the score's color.
-                    className="relative size-11 shrink-0 rounded-full bg-card p-1"
+                    className="relative size-7 shrink-0 overflow-hidden rounded-full bg-muted not-first:-ms-0.5"
+                    style={ring(
+                        SHOW_RECORD_SCORE_PUBLICLY
+                            ? scoreColor(score, 1, commendations > 0)
+                            : 'var(--border)'
+                    )}
                 >
-                    <span
-                        className="block size-full overflow-hidden rounded-full bg-muted ring-2 ring-foreground/15"
-                        style={
-                            SHOW_RECORD_SCORE_PUBLICLY
-                                ? {
-                                      boxShadow: `0 0 0 2px ${scoreColor(score, 1, commendations > 0)}`,
-                                  }
-                                : undefined
-                        }
-                    >
-                        <Image
-                            src={photoSrc(profile)}
-                            alt=""
-                            width={36}
-                            height={36}
-                            sizes="36px"
-                            className="size-full object-cover object-[50%_20%]"
-                        />
-                    </span>
+                    <Image
+                        src={photoSrc(profile)}
+                        alt=""
+                        width={28}
+                        height={28}
+                        sizes="28px"
+                        className="size-full object-cover object-[50%_20%]"
+                    />
                 </li>
             ))}
             {more > 0 && (
-                <li className="relative grid size-11 shrink-0 place-items-center rounded-full bg-card p-1">
-                    <span className="grid size-full place-items-center rounded-full bg-muted text-xs font-medium tabular-nums ring-1 ring-foreground/15">
-                        <span aria-hidden>+{more}</span>
-                        <span className="sr-only">and {more} more</span>
-                    </span>
+                <li
+                    className="relative -ms-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-muted text-[0.6875rem] font-medium tabular-nums"
+                    style={ring('var(--border)')}
+                >
+                    <span aria-hidden>+{more}</span>
+                    <span className="sr-only">and {more} more</span>
                 </li>
             )}
         </ul>

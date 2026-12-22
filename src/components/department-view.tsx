@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MapPin, Users } from 'lucide-react';
+import { Globe, MapPin, Users } from 'lucide-react';
 
 import { OutLink } from '@/components/media-links';
 import { ProfileList } from '@/components/profile-card';
@@ -23,7 +23,6 @@ export function DepartmentView({ department }: { department: Department }) {
     );
     const news = department.links.filter((l) => l.type === 'news');
     const links = [
-        ...(website ? [{ url: website, label: 'Official website' }] : []),
         ...department.links
             .filter((l) => l.type !== 'news')
             .map((l) => ({
@@ -71,6 +70,17 @@ export function DepartmentView({ department }: { department: Department }) {
                                 {place}
                             </p>
                         )}
+                        {website && (
+                            <p className="flex items-center gap-1.5">
+                                <Globe
+                                    aria-hidden
+                                    className="size-4 shrink-0"
+                                />
+                                <OutLink href={website}>
+                                    Official website
+                                </OutLink>
+                            </p>
+                        )}
                         <p className="flex items-center gap-1.5 text-muted-foreground">
                             <Users aria-hidden className="size-4 shrink-0" />
                             <span>
@@ -115,6 +125,11 @@ export function DepartmentView({ department }: { department: Department }) {
                 )}
 
                 <div className="flex min-w-0 flex-col gap-8 lg:col-start-1 lg:row-start-2">
+                    {!about && links.length === 0 && news.length === 0 && (
+                        <p className="text-sm text-muted-foreground">
+                            No about, links or news for this department yet.
+                        </p>
+                    )}
                     {about && (
                         <section
                             aria-labelledby="about"

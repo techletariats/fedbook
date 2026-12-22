@@ -210,12 +210,14 @@ no sign-up).
   width of the footer. Maybe we could do something like the profiles and show some cards on the
   right." and, for the index, "show some profile photos for officers that belong to them and
   indicate whether they're harm or commended." Both pages now use the header and footer's width
-  (`max-w-6xl`). A department page has the profile page's grid: name, place and "4 profiles · 3
+  (`max-w-6xl`). A department page has the profile page's grid: name, place, official website and "4 profiles · 3
   harm · 1 commended" with about, links and news on the left, and its `ProfileCard`s stacked on
   the right (22rem, not sticky, like the profile's side cards); phones show the cards right after
-  the name. `/departments` shows each department as a card in a three-column grid under its state,
-  with up to five officers' photos (with a photo first, then "+N"), each ringed in its score bar's
-  color and labeled with the name and the bar's words, and the same counts. Harm is a score above
+  the name. `/departments` shows each department as a card in a grid under its state heading (one column on phones, two at `md`, three at `lg`, equal heights),
+  with up to five small officers' photos (28px, with a photo first, then "+N"), each with a thin ring in its score bar's
+  color and labeled with the name and the bar's words, and the same counts (one profile reads "1 profile · Harm" or "1 profile · Commended"). Jade
+  (2026-12-21) turned down a first try that flowed states down CSS columns: states stay A to Z,
+  each a full-width heading over its own grid. Harm is a score above
   0 and commended is 0 with a commendation, as on the bar (`officerStandings()`,
   `standingSummary()` in `src/lib/departments.ts`). It all comes from the profiles already loaded,
   so no extra reads.

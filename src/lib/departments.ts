@@ -132,7 +132,10 @@ export function standingCounts(standings: OfficerStanding[]): {
     };
 }
 
-/** "3 profiles · 2 harm · 1 commended", leaving out counts of 0. */
+/**
+ * "2 profiles · 1 harm · 1 commended", leaving out counts of 0; one profile reads "1 profile ·
+ * Harm" or "1 profile · Commended".
+ */
 export function standingSummary(
     standings: OfficerStanding[],
     withScores = true
@@ -141,6 +144,11 @@ export function standingSummary(
     const parts = [`${n} ${n === 1 ? 'profile' : 'profiles'}`];
     if (!withScores) return parts;
     const { harm, commended } = standingCounts(standings);
+    if (n === 1) {
+        if (harm) parts.push('Harm');
+        if (commended) parts.push('Commended');
+        return parts;
+    }
     if (harm) parts.push(`${harm} harm`);
     if (commended) parts.push(`${commended} commended`);
     return parts;
