@@ -1,5 +1,6 @@
 // Filters for the home page and /find: role, location (a state, from "City, ST"), status, harm
-// level (?harm=10-60, the public Record score) and commended (?commended=1), on
+// level (?harm=10-60, the public Record score), commended (?commended=1) and tag (?tag=handcuffed, an
+// exact keyword, Jade 2026-12-21), on
 // top of the search (?q=). All of it lives in the URL query (?location=Nashville%2C+TN), so a filtered
 // list can be shared and works with back and forward. Pure: no React or Next imports.
 import {
@@ -144,10 +145,15 @@ export interface Filters {
     harm: HarmRange;
     /** Only profiles with a commendation event (?commended=1). */
     commended: boolean;
+    /**
+     * Keywords (?tag=), from the tag pills on a profile (Jade, 2026-12-21). Each must equal one of
+     * a profile's keywords, ignoring case and outer spaces; any of them matches.
+     */
+    tags: string[];
 }
 
 export type FilterGroup =
-    'roles' | 'location' | 'statuses' | 'harm' | 'commended';
+    'roles' | 'location' | 'statuses' | 'harm' | 'commended' | 'tags';
 
 /** The state in the location text, if it names one. */
 export const locationState = (filters: Filters): StateCode | null =>
@@ -160,6 +166,7 @@ export const FILTER_PARAMS: Record<FilterGroup, string> = {
     statuses: 'status',
     harm: 'harm',
     commended: 'commended',
+    tags: 'tag',
 };
 
 /** The commended filter's value in the URL: ?commended=1. */
@@ -180,6 +187,7 @@ export const EMPTY_FILTERS: Filters = {
     statuses: [],
     harm: FULL_HARM,
     commended: false,
+    tags: [],
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -236,6 +244,10 @@ export function parseFilters(params: SearchParams): Filters {
         commended: ['1', 'true', 'on'].includes(
             (values(params, FILTER_PARAMS.commended)[0] ?? '').toLowerCase()
         ),
+        // A keyword is short; a long value can't be one. A few at most.
+        tags: unique(values(params, FILTER_PARAMS.tags))
+            .filter((t) => t.length <= 100)
+            .slice(0, 10),
     };
 }
 
@@ -244,7 +256,7 @@ export function filtersToQuery(filters: Filters): string {
     const params = new URLSearchParams();
     if (filters.q) params.set('q', filters.q);
     if (filters.location) params.set(FILTER_PARAMS.location, filters.location);
-    for (const group of ['roles', 'statuses'] as const)
+    for (const group of ['roles', 'statuses', 'tags'] as const)
         for (const value of filters[group])
             params.append(FILTER_PARAMS[group], value);
     if (!isFullHarm(filters.harm))
@@ -269,7 +281,8 @@ export const activeFilterCount = (filters: Filters) =>
     filters.statuses.length +
     (locationState(filters) ? 1 : 0) +
     (isFullHarm(filters.harm) ? 0 : 1) +
-    (filters.commended ? 1 : 0);
+    (filters.commended ? 1 : 0) +
+    filters.tags.length;
 
 /** The same filters with one value taken out, for "remove this filter" links. */
 export function withoutFilter(
@@ -292,6 +305,27 @@ export const resetFilters = (filters: Filters): Filters => ({
     q: filters.q,
 });
 
+const tagKey = (t: string) => t.trim().toLowerCase();
+
+/** Whether one of a profile's keywords is one of the tags (ignoring case and outer spaces). */
+export function hasTag(p: Profile, tags: string[]): boolean {
+    const wanted = new Set(tags.map(tagKey));
+    return p.keywords.some((k) => wanted.has(tagKey(k)));
+}
+
+/**
+ * A keyword for display: its first letter capitalized, the rest as stored, so "pregnant woman"
+ * reads "Pregnant woman" and "MADD Hero" stays (Jade, 2026-12-21). The stored keyword is unchanged.
+ */
+export function tagLabel(tag: string): string {
+    const t = tag.trim();
+    return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+/** /find with only this tag: where a tag pill on a profile links. */
+export const tagHref = (tag: string) =>
+    findHref({ ...EMPTY_FILTERS, tags: [tag.trim()] });
+
 /** Whether a profile passes one group. An empty group lets everyone through. */
 function matchesGroup(p: Profile, group: FilterGroup, f: Filters): boolean {
     switch (group) {
@@ -310,6 +344,8 @@ function matchesGroup(p: Profile, group: FilterGroup, f: Filters): boolean {
             return inHarmRange(p, f.harm);
         case 'commended':
             return !f.commended || hasCommendation(p);
+        case 'tags':
+            return f.tags.length === 0 || hasTag(p, f.tags);
     }
 }
 
@@ -438,6 +474,8 @@ export function chosenFilters(
             value: COMMENDED_VALUE,
             label: 'Commended',
         });
+    for (const v of filters.tags)
+        out.push({ group: 'tags', value: v, label: `Tag: ${tagLabel(v)}` });
     return out;
 }
 

@@ -15,6 +15,7 @@ import {
     SideCardStatus,
     SideCardValue,
 } from '@/components/side-card';
+import { tagHref, tagLabel } from '@/lib/filters';
 import { departmentPath } from '@/lib/department-data';
 import {
     fieldAnchor,
@@ -520,16 +521,23 @@ export function ProfileView({
                                                       'flex items-center gap-2 text-sm',
                                                       kind
                                                   )
-                                                : 'rounded-full border border-control px-3 py-1 text-sm'
+                                                : undefined
                                         }
                                     >
                                         {kind && <ChangeTag kind={kind} />}
                                         {kind ? (
                                             <span className="change-text">
-                                                {k}
+                                                {tagLabel(k)}
                                             </span>
                                         ) : (
-                                            k
+                                            // Each pill finds every profile with that tag (Jade, 2026-12-21).
+                                            <Link
+                                                href={tagHref(k)}
+                                                aria-label={`Find profiles tagged ${tagLabel(k)}`}
+                                                className="block rounded-full border border-control px-3 py-1 text-sm transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+                                            >
+                                                {tagLabel(k)}
+                                            </Link>
                                         )}
                                     </li>
                                 ))}

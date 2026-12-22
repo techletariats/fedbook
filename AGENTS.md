@@ -168,7 +168,7 @@ React App version is in git history.
   thumbnails through Next's image optimizer; posts on X are static cards, never X's script.
   The one exception is analytics: Umami Cloud (`src/components/analytics.tsx`, Jade, 2026-12-20),
   cookie-free, production domains only, without search params, honoring Do Not Track, not on `/admin`.
-- **Filters live in the URL** (`?q=&role=&location=&status=&harm=10-60&commended=1`; `role` only with `ROLE_CHOICE`, `harm` only while the score is public) and work without JavaScript.
+- **Filters live in the URL** (`?q=&role=&location=&status=&harm=10-60&commended=1&tag=handcuffed`; `role` only with `ROLE_CHOICE`, `harm` only while the score is public) and work without JavaScript. `tag` is an exact keyword match (case ignored); profile keyword pills link to it and show `tagLabel()` (first letter capitalized, the rest as stored; never rewrite stored keywords) (Jade, 2026-12-21).
   Keep new filters that way, with the logic pure in `src/lib/filters.ts`.
 - **Vitest** for tests next to the code (`foo.test.ts`). Prettier with 4 spaces, like Communalists.
 
@@ -200,7 +200,7 @@ React App version is in git history.
 | `src/test/`                     | Fixtures: a few real profiles and departments as stored on 2026-12-20                                       |
 | `scripts/`                      | `draft-add.ts`, `admin-add.ts`, `migrate-*.ts`; `lib/cli-auth.ts` is the login, `lib/storage.ts` the bucket |
 | `drafts/`                       | Gitignored. Draft JSON files for `pnpm draft:add`                                                           |
-| `src/lib/filters.ts`            | Role, location (state only), status, harm level and commended filters: URL, matching, counts. Pure, tested  |
+| `src/lib/filters.ts`            | Role, location (state), status, harm, commended and tag filters: URL, matching, counts. Pure, tested        |
 | `src/lib/legacy-hash.ts`        | Sends the old `#/profile/<id>` links to `/profile/<id>`                                                     |
 | `src/lib/site.ts`               | Name, URL, description, and the Google Form for suggesting a profile                                        |
 | `src/lib/site-nav.ts`           | The header's links and current section. Pure and tested                                                     |

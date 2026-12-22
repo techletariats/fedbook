@@ -14,6 +14,7 @@ import {
     parseFilters,
     resetFilters,
     resultsSummary,
+    tagLabel,
     withoutFilter,
 } from '@/lib/filters';
 import { parseLocation } from '@/lib/location';
@@ -71,7 +72,9 @@ export async function FindView({
     ];
     // Says what the page is, for people and search engines (Jade, 2026-12-20: "not just Find").
     const place = parseLocation(filters.location);
-    const heading = `${role ? ROLES[role].label : 'Police'} accountability records${place ? ` in ${STATES[place]}` : ''}`;
+    // With one tag (a pill on a profile links here), the heading names it (Jade, 2026-12-21).
+    const tag = filters.tags.length === 1 ? tagLabel(filters.tags[0]) : '';
+    const heading = `${role ? ROLES[role].label : 'Police'} accountability records${tag ? ` tagged “${tag}”` : ''}${place ? ` in ${STATES[place]}` : ''}`;
 
     return (
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12">
@@ -85,7 +88,17 @@ export async function FindView({
                 </p>
             </div>
             {/* The fields live in the filter panel and join this form through their form attribute. */}
-            <Form id={FORM_ID} action={findPath(role)} scroll={false} />
+            <Form id={FORM_ID} action={findPath(role)} scroll={false}>
+                {/* The panel has no tag field, so applying filters keeps the tag. */}
+                {filters.tags.map((t) => (
+                    <input
+                        key={t}
+                        type="hidden"
+                        name={FILTER_PARAMS.tags}
+                        value={t}
+                    />
+                ))}
+            </Form>
             <div className="flex max-w-3xl flex-col gap-4 empty:hidden">
                 {ROLE_CHOICE && (
                     <nav aria-label="Categories">
@@ -203,9 +216,13 @@ export async function FindView({
                             No profiles match.{' '}
                             {/^\d+$/.test(filters.q)
                                 ? 'Fedbook doesn’t list badge numbers, so try a name, '
-                                : active > 0
-                                  ? 'Try removing a filter, '
-                                  : 'Try a last name, a city’s department, or a word like “shooting”, '}
+                                : filters.tags.length > 0 &&
+                                    active === filters.tags.length &&
+                                    !filters.q
+                                  ? 'Try another tag from a profile, '
+                                  : active > 0
+                                    ? 'Try removing a filter, '
+                                    : 'Try a last name, a city’s department, or a word like “shooting”, '}
                             or{' '}
                             <Link
                                 href={findPath(role)}

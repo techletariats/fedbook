@@ -16,6 +16,8 @@ import {
     parseFilters,
     resetFilters,
     resultsSummary,
+    tagHref,
+    tagLabel,
     withoutFilter,
     type Filters,
 } from './filters';
@@ -96,6 +98,7 @@ describe('parseFilters', () => {
             statuses: ['fired'],
             harm: [0, 100],
             commended: false,
+            tags: [],
         });
     });
 
@@ -445,5 +448,72 @@ describe('COMMENDED_FILTERS', () => {
     it('leaves out commended officers with documented harm (Jade, 2026-12-21)', () => {
         expect(COMMENDED_FILTERS.commended).toBe(true);
         expect(COMMENDED_FILTERS.harm).toEqual([0, 0]);
+    });
+});
+
+describe('tag filter (Jade, 2026-12-21)', () => {
+    it('reads ?tag=, trimmed and without repeats, and round-trips', () => {
+        expect(
+            parseFilters({ tag: [' shooting ', 'Shooting', 'Bail'] }).tags
+        ).toEqual(['shooting', 'Bail']);
+        expect(parseFilters({ tag: 'x'.repeat(101) }).tags).toEqual([]);
+        const filters = f({ q: 'doe', tags: ['pregnant woman'] });
+        const query = filtersToQuery(filters);
+        expect(query).toBe('q=doe&tag=pregnant+woman');
+        expect(
+            parseFilters(Object.fromEntries(new URLSearchParams(query)))
+        ).toEqual(filters);
+    });
+
+    it('keeps old links working: no ?tag= means no tag filter', () => {
+        expect(parseFilters({ q: 'x' }).tags).toEqual([]);
+        expect(EMPTY_FILTERS.tags).toEqual([]);
+    });
+
+    it('matches a whole keyword, ignoring case, never part of one', () => {
+        expect(
+            ids(filterProfiles(profiles, f({ tags: ['SHOOTING'] })))
+        ).toEqual(['jane-roe', 'john-doe']);
+        expect(ids(filterProfiles(profiles, f({ tags: ['shoot'] })))).toEqual(
+            []
+        );
+        expect(
+            ids(filterProfiles(profiles, f({ tags: ['restraint', 'bail'] })))
+        ).toEqual(['john-doe', 'ann-lee']);
+    });
+
+    it('counts, labels and removes like the other filters', () => {
+        const filters = f({ tags: ['handcuffed'], commended: true });
+        expect(activeFilterCount(filters)).toBe(2);
+        expect(chosenFilters(filters)).toContainEqual({
+            group: 'tags',
+            value: 'handcuffed',
+            label: 'Tag: Handcuffed',
+        });
+        expect(withoutFilter(filters, 'tags', 'handcuffed').tags).toEqual([]);
+        expect(resetFilters(filters).tags).toEqual([]);
+        expect(resultsSummary(1, 4, f({ tags: ['x'] }))).toBe(
+            '1 of 4 profiles matches your filters'
+        );
+    });
+
+    it('links a pill to /find with only that tag', () => {
+        expect(tagHref('MADD Hero')).toBe('/find?tag=MADD+Hero');
+    });
+});
+
+describe('tagLabel', () => {
+    it('capitalizes the first letter and keeps the rest as stored', () => {
+        expect(tagLabel('pregnant woman')).toBe('Pregnant woman');
+        expect(tagLabel('jail surveillance video')).toBe(
+            'Jail surveillance video'
+        );
+        expect(tagLabel('MADD Hero')).toBe('MADD Hero');
+        expect(tagLabel('COPS')).toBe('COPS');
+        expect(tagLabel('Riverside County Sheriff')).toBe(
+            'Riverside County Sheriff'
+        );
+        expect(tagLabel(' 911 call')).toBe('911 call');
+        expect(tagLabel('')).toBe('');
     });
 });

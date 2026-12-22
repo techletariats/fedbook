@@ -86,6 +86,15 @@ in the future." And: "The find page just becomes the find page."
   `?harmMin=&harmMax=`, which the parser reads too. Only while `SHOW_RECORD_SCORE_PUBLICLY` is on.
 - Commended (2026-12-20): "Commended only" (`?commended=1`), profiles with a `commendation`
   event. Listed only when someone has one (or it's on).
+- Tag (2026-12-21, Jade asked: "click them and it takes me to the find page and pull up all
+  profiles with that tag"): each keyword pill on a profile links to `/find?tag=<keyword>`, which
+  lists profiles with that exact keyword (case and outer spaces ignored, never part of a word).
+  Not in the panel: it shows as a "Tag: Handcuffed" remove chip, applying the panel keeps it (a
+  hidden field), and with one tag the heading reads "Police accountability records tagged
+  “Handcuffed”". Repeat `?tag=` for more than one (any matches, up to 10).
+- Tag display (Jade, 2026-12-21: "capitalize these so they're consistent"): pills show the
+  keyword with its first letter capitalized and the rest as stored (`tagLabel()`), so "pregnant
+  woman" reads "Pregnant woman" and "MADD Hero", "COPS" stay. Stored keywords aren't rewritten.
 
 ## Media on profiles (2026-12-04, Jade asked)
 
