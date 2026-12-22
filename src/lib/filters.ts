@@ -466,4 +466,12 @@ export const HIGH_HARM: HarmRange = [50, MAX_SCORE];
  * link always agree.
  */
 export const HIGH_HARM_FILTERS: Filters = { ...EMPTY_FILTERS, harm: HIGH_HARM };
-export const COMMENDED_FILTERS: Filters = { ...EMPTY_FILTERS, commended: true };
+/**
+ * Commended with no documented harm (Jade, 2026-12-21: "Officers shouldn't show here if they have a
+ * harm record"). /find?commended=1 on its own still lists every commended profile.
+ */
+export const COMMENDED_FILTERS: Filters = {
+    ...EMPTY_FILTERS,
+    commended: true,
+    harm: SHOW_RECORD_SCORE_PUBLICLY ? [0, 0] : FULL_HARM,
+};

@@ -393,7 +393,7 @@ describe('commended filter', () => {
                 Object.fromEntries(new URLSearchParams(filtersToQuery(filters)))
             )
         ).toEqual(filters);
-        expect(findHref(COMMENDED_FILTERS)).toBe('/find?commended=1');
+        expect(findHref(COMMENDED_FILTERS)).toBe('/find?harm=0-0&commended=1');
         expect(findHref(HIGH_HARM_FILTERS)).toBe('/find?harm=50-100');
     });
 
@@ -438,5 +438,12 @@ describe('commended filter', () => {
         expect(
             filterOptions([people[0]], f({ commended: true })).commended
         ).toHaveLength(1);
+    });
+});
+
+describe('COMMENDED_FILTERS', () => {
+    it('leaves out commended officers with documented harm (Jade, 2026-12-21)', () => {
+        expect(COMMENDED_FILTERS.commended).toBe(true);
+        expect(COMMENDED_FILTERS.harm).toEqual([0, 0]);
     });
 });
