@@ -9,7 +9,8 @@ import {
     type DepartmentLink,
     type DepartmentRecord,
 } from './department-data';
-import { STATES, type Profile, type StateCode } from './profiles';
+import { STATES, hasPhoto, type Profile, type StateCode } from './profiles';
+import { commendationCount, recordScore, scoreBarText } from './record-score';
 
 export { DEPARTMENT_LINK_TYPES, departmentId, departmentPath };
 export type { DepartmentLink, DepartmentRecord };
@@ -83,4 +84,64 @@ export function departmentsByState(
     return [...groups]
         .map(([state, list]) => ({ state, departments: list }))
         .sort((a, b) => (name(a.state) < name(b.state) ? -1 : 1));
+}
+
+/** One officer of a department, with what their score bar shows. */
+export interface OfficerStanding {
+    profile: Profile;
+    score: number;
+    /** `commendation` events: green "Commended" at score 0 when there's at least one. */
+    commendations: number;
+    /** "Jane Roe, Harm level 60 High" or "Jane Roe, Commended 2 Honors" (`scoreBarText()`). */
+    label: string;
+}
+
+/**
+ * A department's officers with their scores, those with a photo first (then in the order the
+ * profiles came), for the avatar row on /departments. From the profiles already loaded: no reads.
+ */
+export function officerStandings(profiles: Profile[]): OfficerStanding[] {
+    return [
+        ...profiles.filter(hasPhoto),
+        ...profiles.filter((p) => !hasPhoto(p)),
+    ].map((profile) => {
+        const { score } = recordScore(profile);
+        const commendations = commendationCount(profile);
+        const { label, value } = scoreBarText(score, commendations);
+        return {
+            profile,
+            score,
+            commendations,
+            label: `${profile.name}, ${label} ${value}`,
+        };
+    });
+}
+
+/**
+ * How many have documented harm (score above 0) and how many are commended (score 0 with a
+ * commendation), the same split as the score bar. Everyone else is neutral.
+ */
+export function standingCounts(standings: OfficerStanding[]): {
+    harm: number;
+    commended: number;
+} {
+    return {
+        harm: standings.filter((s) => s.score > 0).length,
+        commended: standings.filter((s) => s.score === 0 && s.commendations > 0)
+            .length,
+    };
+}
+
+/** "3 profiles · 2 harm · 1 commended", leaving out counts of 0. */
+export function standingSummary(
+    standings: OfficerStanding[],
+    withScores = true
+): string[] {
+    const n = standings.length;
+    const parts = [`${n} ${n === 1 ? 'profile' : 'profiles'}`];
+    if (!withScores) return parts;
+    const { harm, commended } = standingCounts(standings);
+    if (harm) parts.push(`${harm} harm`);
+    if (commended) parts.push(`${commended} commended`);
+    return parts;
 }

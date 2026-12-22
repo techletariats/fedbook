@@ -5,6 +5,9 @@ import {
     departmentsByState,
     findDepartment,
     listDepartments,
+    officerStandings,
+    standingCounts,
+    standingSummary,
     type DepartmentRecord,
 } from './departments';
 import { type Profile } from './profiles';
@@ -107,6 +110,68 @@ describe('departmentsByState', () => {
             'AL',
             'AK',
             '',
+        ]);
+    });
+});
+
+describe('officer standings', () => {
+    const death = {
+        date: '2020-01-01',
+        type: 'incident' as const,
+        description: 'x',
+        url: 'https://a.org/death',
+        harm: 'death' as const,
+    };
+    const honor = (n: number) => ({
+        date: `2021-01-0${n}`,
+        type: 'commendation' as const,
+        description: 'x',
+        url: `https://a.org/honor-${n}`,
+    });
+    const people = [
+        person({ id: 'no-photo', name: 'No Photo', events: [death] }),
+        person({
+            id: 'with-photo',
+            name: 'With Photo',
+            image: 'with-photo.jpg',
+            events: [honor(1), honor(2)],
+        }),
+        person({ id: 'plain-one', name: 'Plain One' }),
+        // A commendation never makes a score above 0 "commended".
+        person({
+            id: 'both-kinds',
+            name: 'Both Kinds',
+            events: [death, honor(3)],
+        }),
+    ];
+
+    it('puts photos first and labels each like the score bar', () => {
+        const s = officerStandings(people);
+        expect(s.map((o) => o.profile.id)).toEqual([
+            'with-photo',
+            'no-photo',
+            'plain-one',
+            'both-kinds',
+        ]);
+        expect(s.map((o) => o.label)).toEqual([
+            'With Photo, Commended 2 Honors',
+            'No Photo, Harm level 60 High',
+            'Plain One, Harm level 0 Neutral',
+            'Both Kinds, Harm level 60 High',
+        ]);
+    });
+
+    it('counts harm above 0 and commended at 0', () => {
+        const s = officerStandings(people);
+        expect(standingCounts(s)).toEqual({ harm: 2, commended: 1 });
+        expect(standingSummary(s)).toEqual([
+            '4 profiles',
+            '2 harm',
+            '1 commended',
+        ]);
+        expect(standingSummary(s, false)).toEqual(['4 profiles']);
+        expect(standingSummary(officerStandings([people[2]]))).toEqual([
+            '1 profile',
         ]);
     });
 });
