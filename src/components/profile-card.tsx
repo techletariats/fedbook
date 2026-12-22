@@ -253,18 +253,22 @@ export function ProfileGrid({
     children,
     equalRows = false,
     wide = false,
+    side = false,
 }: {
     children: ReactNode;
     equalRows?: boolean;
     /** Three columns on desktop, for a list that spans the full page width. */
     wide?: boolean;
+    /** One column on desktop, for a list in a page's right-hand column. */
+    side?: boolean;
 }) {
     return (
         <ul
             className={cn(
                 'grid gap-3 sm:grid-cols-2',
                 equalRows && 'sm:auto-rows-fr',
-                wide && 'lg:grid-cols-3'
+                wide && 'lg:grid-cols-3',
+                side && 'lg:grid-cols-1'
             )}
         >
             {children}
@@ -298,13 +302,15 @@ export function ProfileList({
     profiles,
     after,
     wide = false,
+    side = false,
 }: {
     profiles: Profile[];
     after?: ReactNode;
     wide?: boolean;
+    side?: boolean;
 }) {
     return (
-        <ProfileGrid equalRows wide={wide}>
+        <ProfileGrid equalRows wide={wide} side={side}>
             {profiles.map((p) => (
                 <li key={p.id}>
                     <ProfileCard

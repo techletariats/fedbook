@@ -20,8 +20,8 @@ Updated 2026-12-02, after the Next.js rebuild (branch `next-rebuild`, not commit
 | `/<role>`           | Everyone in a role (`/police`), with a link per state that has profiles                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `/<role>/<st>`      | One state's list (`/police/mn`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `/<role>/<id>`      | Profile: breadcrumb, photo, role · position · how they left · case status, department, city and state, employment and case status with dates and sources, summary, sourced timeline, news and video. `/profile/<id>` 308-redirects here                                                                                                                                                                                                                                                                                                                                             |
-| `/departments`      | Every department by state, with how many profiles each has                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `/departments/<id>` | Department: about with its source, official links, its profiles, news. Linked from profiles and cards                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `/departments`      | Every department by state, as cards: name, place, its officers' photos with score-colored rings, and "3 profiles · 2 harm · 1 commended"                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `/departments/<id>` | Department: name, place and profile counts, about with its source, official links, news, and its profile cards in a right-hand column                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 - Old `#/profile/<id>` and `#/browse` links redirect to the new paths (checked in a browser).
 - "Suggest a profile" is hidden everywhere until its Google Form works (Jade, 2026-12-20). The URL stays in `src/lib/site.ts` as `SUBMIT_URL`.
@@ -215,6 +215,21 @@ no sign-up).
   out. Fill these in from a normal browser.
 - Two names stay separate until Jade decides: "New York State Supreme Court, New York County" and
   the same with "(Criminal Term)".
+- **Redesign (Jade, 2026-12-21):** "The department pages need some love. It's not even the same
+  width of the footer. Maybe we could do something like the profiles and show some cards on the
+  right." and, for the index, "show some profile photos for officers that belong to them and
+  indicate whether they're harm or commended." Both pages now use the header and footer's width
+  (`max-w-6xl`). A department page has the profile page's grid: name, place, official website and "4 profiles · 3
+  harm · 1 commended" with about, links and news on the left, and its `ProfileCard`s stacked on
+  the right (22rem, not sticky, like the profile's side cards); phones show the cards right after
+  the name. `/departments` shows each department as a card in a grid under its state heading (one column on phones, two at `md`, three at `lg`, equal heights),
+  with up to four small officers' photos (28px, with a photo first, then "+N"), each with a thin ring in its score bar's
+  color and labeled with the name and the bar's words, and the same counts (one profile reads "1 profile · Harm" or "1 profile · Commended"). Jade
+  (2026-12-21) turned down a first try that flowed states down CSS columns: states stay A to Z,
+  each a full-width heading over its own grid. Harm is a score above
+  0 and commended is 0 with a commendation, as on the bar (`officerStandings()`,
+  `standingSummary()` in `src/lib/departments.ts`). It all comes from the profiles already loaded,
+  so no extra reads.
 
 ## Dropped in the rebuild
 
