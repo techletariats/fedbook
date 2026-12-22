@@ -6,14 +6,15 @@ import { SHOW_RECORD_SCORE_PUBLICLY, scoreColor } from '@/lib/record-score';
 
 /**
  * A small overlapping row of a department's officers (photos first, `officerStandings()`), up to
- * `max`, then "+N". Each 28px photo has a thin ring in its score bar's color (`scoreColor()`: grey
- * neutral, yellow or red for harm, green for commended with no harm), set off from its neighbor by
- * a ring in the card's color, and a label with the name and the bar's words, so color is never the
- * only signal. While the score isn't public the ring is neutral and the label is the name.
+ * `max` (4, so the row and its counts fit one line in a third of the page), then "+N". Each 28px
+ * photo has a thin ring in its score bar's color (`scoreColor()`: grey neutral, yellow or red for
+ * harm, green for commended with no harm), set off from its neighbor by a ring in the card's
+ * color, and a label with the name and the bar's words, so color is never the only signal. While
+ * the score isn't public the ring is neutral and the label is the name.
  */
 export function OfficerAvatars({
     standings,
-    max = 5,
+    max = 4,
 }: {
     standings: OfficerStanding[];
     max?: number;

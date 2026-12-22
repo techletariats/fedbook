@@ -133,7 +133,7 @@ Every profile is a real, named person, and some are tied to deaths that got nati
   current staff.
 - Layout (Jade, 2026-12-21): both department pages use the header and footer's width. A
   department page follows the profile page's grid, with its `ProfileCard`s (`ProfileList side`) in
-  the right-hand column. `/departments` cards show up to five photos (`OfficerAvatars`), ringed in
+  the right-hand column. `/departments` cards show up to four photos (`OfficerAvatars`), ringed in
   `scoreColor()` and labeled with `scoreBarText()`'s words, and "3 profiles · 2 harm · 1
   commended" (`standingSummary()`: harm is a score above 0, commended is 0 with a commendation).
   Only from the profiles already loaded: no reads per department.

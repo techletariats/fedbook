@@ -214,7 +214,7 @@ no sign-up).
   harm · 1 commended" with about, links and news on the left, and its `ProfileCard`s stacked on
   the right (22rem, not sticky, like the profile's side cards); phones show the cards right after
   the name. `/departments` shows each department as a card in a grid under its state heading (one column on phones, two at `md`, three at `lg`, equal heights),
-  with up to five small officers' photos (28px, with a photo first, then "+N"), each with a thin ring in its score bar's
+  with up to four small officers' photos (28px, with a photo first, then "+N"), each with a thin ring in its score bar's
   color and labeled with the name and the bar's words, and the same counts (one profile reads "1 profile · Harm" or "1 profile · Commended"). Jade
   (2026-12-21) turned down a first try that flowed states down CSS columns: states stay A to Z,
   each a full-width heading over its own grid. Harm is a score above
