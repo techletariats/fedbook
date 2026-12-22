@@ -116,7 +116,7 @@ in the future." And: "The find page just becomes the find page."
   column), so search matches names; a number-only search with no results says so.
 - Homepage "Browse by category": Police, Politicians, Prosecutors, Judges, with counts, linking to
   `/find/<role>`. Header nav: Police (`/find/police`), Find, Suggest a profile. (Removed while
-  police only, 2026-12-20: see above. Header nav is now Find, Suggest a profile.) 2026-12-20: the header is the wordmark only; Find moved to the homepage search and Suggest a profile is hidden.
+  police only, 2026-12-20: see above. Header nav is now Find, Suggest a profile.) 2026-12-20: the header is the wordmark only; Find moved to the homepage search and Suggest a profile is hidden. 2026-12-21 (Jade): the header has Police (`/find`) and Departments, and an Admin button only a signed-in admin sees (checked in the browser; see AGENTS.md "Header").
 - `/sitemap.xml` (`src/app/sitemap.ts`) lists home, the find pages, role and state lists and every
   profile; `robots.txt` points to it.
 - Avatars: until now only `public/profiles/<id>.jpg` was read, so profiles whose only photo was
@@ -162,7 +162,7 @@ no sign-up).
   never rendered shows an error page; there's no bundled stand-in. Department rows are optional, so
   if they can't be read, pages show without them for that request. Vercel previews read
   production's published data, like production.
-- **`/admin`** (not linked, `noindex`, disallowed in `robots.txt`): sign in, a list (drafts, then
+- **`/admin`** (linked only by the header's Admin button, which only a signed-in admin sees; `noindex`, disallowed in `robots.txt`): sign in, a list (drafts, then
   changes waiting, published, rejected) with search, each profile previewed with the public
   `ProfileView`, an editor for every field (form or JSON) that runs `validateProfile`, the
   actions above, departments, and "Refresh the live site". Firebase Auth runs in the browser only;

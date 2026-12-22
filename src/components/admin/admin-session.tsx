@@ -14,14 +14,10 @@ import {
     useState,
     type ReactNode,
 } from 'react';
-import { getApps, initializeApp } from '@firebase/app';
 import {
-    connectAuthEmulator,
-    getAuth,
     onIdTokenChanged,
     signInWithEmailAndPassword,
     signOut as firebaseSignOut,
-    type Auth,
     type User,
 } from '@firebase/auth';
 import {
@@ -33,26 +29,12 @@ import {
 } from '@firebase/storage';
 
 import { firebaseConfig } from '@/lib/firebase-config';
-import {
-    commit,
-    getDocument,
-    type RequestOptions,
-    type Write,
-} from '@/lib/firestore-rest';
-import { ADMINS } from '@/lib/firestore-profiles';
+import { commit, type RequestOptions, type Write } from '@/lib/firestore-rest';
+import { rememberAdmin } from '@/lib/admin-nav';
 import { PHOTO_CACHE_CONTROL } from '@/lib/photos';
+import { adminAuth, firebaseApp, isAdmin } from './firebase-auth';
 
-let auth: Auth | null = null;
 let storage: FirebaseStorage | null = null;
-
-const firebaseApp = () =>
-    getApps()[0] ??
-    initializeApp({
-        apiKey: firebaseConfig.apiKey,
-        authDomain: firebaseConfig.authDomain,
-        projectId: firebaseConfig.projectId,
-        storageBucket: firebaseConfig.storageBucket,
-    });
 
 function adminStorage(): FirebaseStorage {
     if (storage) return storage;
@@ -63,16 +45,6 @@ function adminStorage(): FirebaseStorage {
         connectStorageEmulator(storage, host, Number(port));
     }
     return storage;
-}
-
-function adminAuth(): Auth {
-    if (auth) return auth;
-    auth = getAuth(firebaseApp());
-    if (firebaseConfig.authEmulator)
-        connectAuthEmulator(auth, firebaseConfig.authEmulator, {
-            disableWarnings: true,
-        });
-    return auth;
 }
 
 type SessionState =
@@ -122,14 +94,6 @@ export function useSessionState() {
     return value;
 }
 
-async function isAdmin(user: User): Promise<boolean> {
-    const token = await user.getIdToken();
-    const doc = await getDocument(firebaseConfig, `${ADMINS}/${user.uid}`, {
-        headers: { authorization: `Bearer ${token}` },
-    }).catch(() => null);
-    return doc !== null;
-}
-
 export function AdminSessionProvider({ children }: { children: ReactNode }) {
     const [state, setState] = useState<SessionState>(() =>
         firebaseConfig.apiKey ? { kind: 'loading' } : { kind: 'unconfigured' }
@@ -138,13 +102,18 @@ export function AdminSessionProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         if (!firebaseConfig.apiKey) return;
         return onIdTokenChanged(adminAuth(), async (user) => {
-            if (!user) return setState({ kind: 'signed-out' });
+            if (!user) {
+                rememberAdmin(null);
+                return setState({ kind: 'signed-out' });
+            }
             setState((current) =>
                 current.kind === 'admin' && current.user.uid === user.uid
                     ? { kind: 'admin', user }
                     : { kind: 'loading' }
             );
             const admin = await isAdmin(user);
+            // Tells the header's Admin link (src/components/admin-nav-link.tsx) to look.
+            rememberAdmin(admin ? user.uid : null);
             setState({ kind: admin ? 'admin' : 'not-admin', user });
         });
     }, []);
